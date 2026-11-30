@@ -1,5 +1,5 @@
 {
-  "version": "files-internet-04",
+  "version": "files-internet-04-user-art",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -8,6 +8,9 @@
     "retired-private-email",
     "legacy-note-provenance",
     "no-green-bookmark-button",
-    "manual-search-static-keywords"
+    "manual-search-static-keywords",
+    "user-supplied-desktop-wallpaper",
+    "user-supplied-article-photos",
+    "photo-viewer-800-percent"
   ]
 }

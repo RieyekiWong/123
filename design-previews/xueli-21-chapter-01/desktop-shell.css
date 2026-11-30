@@ -66,3 +66,50 @@ body[data-site=chat] #wechat-host .chat-mobile-back { display:none; }
 #workspace-tabs { position:sticky; top:0; z-index:12; }
 #chapter-mail-notice { top:auto; bottom:78px; right:auto; left:24px; }
 #chapter-mail-notice [data-dismiss-chapter-mail] { background:#fff9e9; color:#3e304c; }
+
+/* The supplied wallpaper belongs only to the old-computer workspace. */
+body[data-site=xueli] #root .desktop {
+  min-height:calc(100dvh - 96px);
+  background:transparent;
+}
+body[data-site=xueli] #root .desktop::before {
+  content:"";
+  position:fixed;
+  inset:56px 0 0;
+  z-index:-1;
+  pointer-events:none;
+  background:#2865ba url("wallpaper/grass-sky.png") center / cover no-repeat;
+  image-rendering:pixelated;
+}
+body[data-site=xueli] #root .desk-brand,
+body[data-site=xueli] #root .desk-sub {
+  color:#fff;
+  text-shadow:1px 1px 2px #102843, -1px -1px 1px #102843;
+}
+body[data-site=xueli] #root .desktop-icon[data-app=browser],
+body[data-site=xueli] #root .desktop-icon[data-app=casebook] {
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  margin-bottom:0;
+}
+body[data-site=xueli] #root .desktop-icon .icon-label {
+  background:transparent;
+  color:#fff;
+  text-shadow:1px 1px 2px #102843, -1px -1px 1px #102843;
+}
+body[data-site=xueli] #root .desktop-icon:hover {
+  background:#245fa83d;
+}
+body[data-site=xueli] #root .desktop-icon:focus-visible {
+  outline:2px dotted #fff;
+  outline-offset:3px;
+}
+body[data-site=xueli] #root .taskbar {
+  background:#d4d0c8;
+  border-top:2px solid #f8f8f4;
+  box-shadow:0 -1px 0 #716d6a;
+}
+body[data-site=xueli] #root .desktop-icons {
+  gap:14px;
+}

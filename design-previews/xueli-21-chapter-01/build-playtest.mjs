@@ -18,8 +18,10 @@ for(const photo of context.StillwaterChatPhotos)assetPaths.add(photo.file);
 for(const photo of context.StillwaterMedia.photos)assetPaths.add('assets/'+photo.file);
 const iconModule=await import(path.join(base,'reuse/ready-icons.js'));
 for(const value of Object.values(iconModule.reuseById))if(fs.existsSync(path.join(base,'reuse',value.file)))assetPaths.add('reuse/'+value.file);
+const artModule=await import(path.join(base,'chapter-images.js'));
+for(const image of Object.values(artModule.storyImages))assetPaths.add(image.file);
 const assetMap={};
-for(const file of assetPaths){const full=file.startsWith('reuse/')?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
+for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
 let css=['chapter.css','../../chat-style.css','desktop-shell.css'].map(name=>{
   const file=path.join(base,name);
   return read(file).replace(/url\(['"]?([^'")]+)['"]?\)/g,(_m,url)=>`url("${data(path.resolve(path.dirname(file),url))}")`);
@@ -51,6 +53,7 @@ function bundle(file){
   }
  }
  for(const [start,end,text]of replacements.sort((a,b)=>b[0]-a[0]))source=source.slice(0,start)+text+source.slice(end);
+ if(file.endsWith('/chapter-app.js'))source=source.replace('src="${escape(approvedImage.file)}"','src="${escape(globalThis.XueliAssets[approvedImage.file]||approvedImage.file)}"');
  if(file.endsWith('/chapter-app.js'))source=source.replace('src="reuse/${escape(ready.file)}"','src="${escape(globalThis.XueliAssets["reuse/"+ready.file])}"');
  blocks.push(`const ${name}=(()=>{\n${source}\nreturn {${exports.join(',')}};\n})();`);
  return name;
