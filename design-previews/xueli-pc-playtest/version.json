@@ -1,10 +1,11 @@
 {
-  "version": "files-notebook-02",
+  "version": "files-notebook-03",
   "entry": "notebook-v1.html",
   "features": [
     "progressive-folders",
-    "file-to-search-links",
     "highlighted-search-terms",
-    "no-middle-dots"
+    "no-middle-dots",
+    "no-green-bookmark-button",
+    "manual-search-static-keywords"
   ]
 }
