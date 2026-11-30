@@ -1,16 +1,16 @@
 import { restoreChapterMail } from './chapter-mail.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
-import { ANSWER_ALIASES, BY_ID, DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
+import { ANSWER_ALIASES, BY_ID, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
 
 export const SAVE_KEY = 'stillwater-xueli-sample:v1';
-export const APPS = ['chat', 'files', 'browser', 'casebook'];
+export const APPS = ['chat', 'files', 'browser', 'casebook', 'notebook'];
 export const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '');
 const limited = (value, size = 500) => typeof value === 'string' ? value.slice(0, size) : '';
-const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && BY_ID[id]))] : [];
+const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && sourceById(id)))] : [];
 export function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, legacyCompletion: false,
     lang: 'zh', chatLayout: 1, clickSound: true, workspace: 'chat', directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
-    query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
+    folder: '', clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
     hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
 
@@ -20,18 +20,27 @@ export function unlockedApps(state) {
   if (state.read.some(id => ['profile', 'directory', 'reply'].includes(id))) list.push('casebook');
   return list;
 }
-export function canRead(state, id) {
-  if (!BY_ID[id]) return false;
-  if (id === 'back') return state.completed;
-  if (id === 'note' || id === 'diary') return true;
-  return state.read.includes('note');
+export function sourceUnlocked(state, doc) {
+  if (!doc || !['public_web', 'local_file', 'private_message'].includes(doc.sourceType)) return false;
+  if (doc.unlockRule === 'always') return true;
+  if (doc.unlockRule === 'note-read') return state.read.includes('note');
+  if (doc.unlockRule === 'chapter-01-complete') return state.completed === true;
+  return false; // Missing and future unlock policies are closed by default.
+}
+export function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
+export function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
+export function publicSearchDocuments(state) {
+  return PUBLIC_WEB_DOCUMENTS.filter(doc => sourceUnlocked(state, doc));
+}
+export function fileDocuments(state) {
+  if (!state.read.length && !state.completed) return [];
+  return [...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc)),
+    ...PUBLIC_WEB_DOCUMENTS.filter(doc => state.read.includes(doc.id) && sourceUnlocked(state, doc))];
 }
 export function openDocument(state, id) {
   if (!canRead(state, id)) return state;
-  const next = { ...state, app: 'browser', previousDoc: state.doc, doc: id,
+  const next = { ...state, app: isInternetDocument(BY_ID[id]) ? 'browser' : 'files', previousDoc: state.doc, doc: id,
     read: [...new Set([...state.read, id])], trail: [...state.trail, state.doc].filter(Boolean).slice(-20) };
-  // Local files do not accidentally unlock the browser before the note is read.
-  if ((id === 'diary' || id === 'note') && !state.read.includes('note') && id !== 'note') next.app = 'files';
   return next;
 }
 
@@ -39,12 +48,11 @@ export function search(state, rawQuery) {
   const query = normalize(limited(rawQuery, 120));
   if (!query || !unlockedApps(state).includes('browser')) return [];
   const terms = String(rawQuery).trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
-  return DOCUMENTS.filter(doc => doc.id !== 'back' && canRead(state, doc.id)).map(doc => {
+  return publicSearchDocuments(state).map(doc => {
     const title = normalize(`${doc.title.zh} ${doc.title.en} ${doc.file}`);
     const meta = normalize(`${doc.keywords.join(' ')} ${doc.date} ${doc.origin.zh} ${doc.origin.en} ${doc.author.zh} ${doc.author.en}`);
-    // Public pages have full-text indexing. Local mail deliberately has only a
-    // sender/filename index: it is not a magically public, searchable inbox.
-    const content = doc.kind === 'mail' ? '' : normalize(`${doc.paragraphs.zh.join(' ')} ${doc.paragraphs.en.join(' ')} ${doc.caption?.zh || ''} ${doc.caption?.en || ''}`);
+    // Only the physically separate public registry reaches this index.
+    const content = normalize(`${doc.paragraphs.zh.join(' ')} ${doc.paragraphs.en.join(' ')} ${doc.caption?.zh || ''} ${doc.caption?.en || ''}`);
     const haystack = `${title}${meta}${content}`;
     // An initial is part of the name, not a one-letter full-text keyword.
     // Otherwise "J. Ward" also matches the j and "afterwards" in a diary.
@@ -141,7 +149,6 @@ export function hydrate(value) {
     hint: Math.min(3, Math.max(0, Math.trunc(Number(value.hint) || 0))),
     readerSize: [18, 20, 22, 24].includes(value.readerSize) ? value.readerSize : 20, searchShown: value.searchShown === true };
   state.choices = value.choices && typeof value.choices === 'object' && !Array.isArray(value.choices) ? sanitizeChoices(value.choices) : choicesFromDraft(state.draft);
-  // Old citation arrays are intentionally ignored. Drafts and completed answers survive.
   const currentValid = validate(state).ok;
   const priorCompletion = value.completed === true &&
     (!value.contentRevision || value.contentRevision === 'directors-cut-p0-20261106' || value.legacyCompletion === true) && legacyValid(state.draft);
@@ -150,13 +157,21 @@ export function hydrate(value) {
   state.storyDelivered = state.completed;
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
   state.read = state.read.filter(id => id !== 'back' || state.completed);
+  state.folder = ['personal', 'weekly', 'directory', 'interview', 'scan'].includes(value.folder) ? value.folder : '';
+  state.clippingsOpen = value.clippingsOpen === true;
+  state.noteDraft = limited(value.noteDraft, 10000);
+  state.noteSource = sourceById(value.noteSource) && (canRead(state, value.noteSource) || RETIRED_SOURCES[value.noteSource] && state.read.includes(value.noteSource)) ? value.noteSource : null;
+  state.clippings = Array.isArray(value.clippings) ? value.clippings.filter(n => n && typeof n.text === 'string' && sourceById(n.source) && (canRead(state, n.source) || RETIRED_SOURCES[n.source])).slice(-200).map(n => ({ text: limited(n.text, 10000), source: n.source })) : [];
+  // Drafts and completed answers survive migration.
+
   state.app = value.app === 'desktop' || APPS.includes(value.app) ? value.app : 'chat';
   if (state.workspace === 'computer' && state.app === 'chat') state.app = 'desktop';
   state.doc = canRead(state, value.doc) ? value.doc : null;
+  if (state.doc && state.app === 'browser' && !isInternetDocument(BY_ID[state.doc])) state.app = 'files';
   state.previousDoc = canRead(state, value.previousDoc) ? value.previousDoc : null;
   state.trail = ids(value.trail).filter(id => canRead(state, id)).slice(-20);
   if (value.scroll && typeof value.scroll === 'object') {
-    for (const id of Object.keys(BY_ID)) {
+    for (const id of [...Object.keys(BY_ID), ...Object.keys(RETIRED_SOURCES)]) {
       const n = Number(value.scroll[id]);
       if (Number.isFinite(n) && n >= 0) state.scroll[id] = Math.min(100000, n);
     }
@@ -166,6 +181,6 @@ export function hydrate(value) {
 
 export function objective(state) {
   const key = state.completed ? 'newMessage' : !state.read.includes('note') ? 'start' :
-    state.read.includes('reply') ? 'afterEmail' : unlockedApps(state).includes('casebook') ? 'afterProfile' : 'afterNote';
+    unlockedApps(state).includes('casebook') ? 'afterProfile' : 'afterNote';
   return [UI_COPY[key].zh, UI_COPY[key].en];
 }

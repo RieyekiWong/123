@@ -47,7 +47,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       scan = document.createElement('button'); scan.dataset.sampleFile = 'back'; scan.className = 'sample-files-link';
       host.querySelector('[data-sample-file=note]')?.after(scan);
     }
-    scan.textContent = t('？？？的线索 · 合影背面扫描', '？？？’s lead · Photograph back scan');
+    scan.textContent = t('？？？的线索   合影背面扫描', '？？？’s lead   Photograph back scan');
   }
   function updateBadge() {
     const state = getState(), snapshot = chat.storyState();
@@ -73,7 +73,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
     const people = host.querySelector('[data-chat-action="people"]');
     if (people) {
-      people.setAttribute('aria-label', t('通讯录', 'Contacts') + (pending ? t(' · 新的朋友 1', ' · 1 new friend') : ''));
+      people.setAttribute('aria-label', t('通讯录', 'Contacts') + (pending ? t('   新的朋友 1', '   1 new friend') : ''));
       people.title = t('通讯录', 'Contacts');
       people.classList.toggle('has-request', pending);
     }
@@ -117,7 +117,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     tabs.querySelector('[data-workspace="chat"]').firstChild.textContent = t('微信 ', 'WeChat ');
     tabs.querySelector('[data-workspace="computer"]').textContent = t('旧电脑', 'Old computer');
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
-    tabs.querySelector(':scope > span').textContent = t('雪梨镇 · 本机调查', 'Snowley · Local investigation');
+    tabs.querySelector(':scope > span').textContent = t('雪梨镇 文件与互联网版 04', 'Snowley Files and Web 04');
     if (!active && mounted) { rememberChat(); chat.leave(); mounted = false; }
     if (active && (!mounted || lastLang !== state.lang)) {
       if (mounted) { rememberChat(); chat.leave(); }
@@ -128,7 +128,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       oldPC.textContent = t('旧电脑 →', 'Old computer →');
       host.querySelector('.chat-heading').append(oldPC);
       const files = document.createElement('button'); files.dataset.sampleFile = 'note'; files.className = 'sample-files-link';
-      files.textContent = t('王楚人的文件 · 拍照备忘', 'Churen’s files · Photo notes');
+      files.textContent = t('王楚人的文件   拍照备忘', 'Churen’s files   Photo notes');
       host.querySelector('.chat-heading').after(files);
       directory(); lastDirectory = state.directory;
     } else if (active && lastDirectory !== state.directory) { directory(); lastDirectory = state.directory; }
@@ -181,7 +181,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     if (target.hasAttribute('data-case-action') || ['instructions', 'settings'].includes(action) || target.hasAttribute('data-ad-action')) {
       event.preventDefault(); event.stopImmediatePropagation();
       const dialog = document.createElement('dialog'); dialog.className = 'workspace-help';
-      dialog.innerHTML = `<h2>${t('雪梨镇 · 本机记录', 'Snowley · Local record')}</h2><p>${t('通过顶部按钮切换微信与旧电脑。调查笔记在填写时自动保存，提交时才核对。聊天与调查分别保存在当前浏览器；本试玩不清除正式游戏记录。', 'Switch with the tabs above. Notes save while typing and are checked only on submission. Chat and investigation records are stored separately in this browser. Production saves are retained.')}</p><button>${t('关闭', 'Close')}</button>`;
+      dialog.innerHTML = `<h2>${t('雪梨镇   本机记录', 'Snowley   Local record')}</h2><p>${t('通过顶部按钮切换微信与旧电脑。调查笔记在填写时自动保存，提交时才核对。聊天与调查分别保存在当前浏览器；本试玩不清除正式游戏记录。', 'Switch with the tabs above. Notes save while typing and are checked only on submission. Chat and investigation records are stored separately in this browser. Production saves are retained.')}</p><button>${t('关闭', 'Close')}</button>`;
       dialog.querySelector('button').onclick = () => dialog.close(); dialog.onclose = () => dialog.remove(); document.body.append(dialog); dialog.showModal();
     }
   }, true);

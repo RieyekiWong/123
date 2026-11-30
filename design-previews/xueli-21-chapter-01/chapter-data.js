@@ -67,7 +67,7 @@ export const ASSETS = {
 
 export const ANSWER_ALIASES = {
   "person": [
-    "朱恩·沃德",
+    "朱恩 沃德",
     "朱恩沃德",
     "朱恩",
     "June Ward",
@@ -133,8 +133,8 @@ export const UI_COPY = {
     "en": "Who took the photograph in the Weekly?"
   },
   "afterProfile": {
-    "zh": "找到拍照的人，再查查楚人有没有联系过她。",
-    "en": "Find out who took it. Did Churen contact that person?"
+    "zh": "把备忘、摄影署名和商户目录对照一下。",
+    "en": "Compare the local notes, the photo credit and the business directory."
   },
   "afterEmail": {
     "zh": "他原本约了谁、去哪儿、看什么？",
@@ -165,12 +165,12 @@ export const UI_COPY = {
     "en": "Write down what you've found. A few words will do."
   },
   "noResults": {
-    "zh": "没有找到。试试简称、英文或别的关键词。",
-    "en": "Nothing found. Try a shorter name or another search term."
+    "zh": "公开资料中没有找到。私人文件请到文件夹中查看。",
+    "en": "No public sources found. Check Files for private documents."
   },
   "success": {
-    "zh": "记下来了。这能说明他有约见计划，不能证明他去了。",
-    "en": "Saved as a meeting plan. We still don't know whether he went."
+    "zh": "记下这条调查推断了，仍不能证明他实际到访。",
+    "en": "Saved as an investigative inference. We still don't know whether he went."
   },
   "newMessage": {
     "zh": "？？？有新留言。回微信查看。",
@@ -239,6 +239,10 @@ export const ENDING = [
 export const DOCUMENTS = [
   {
     "id": "note",
+    "sourceType": "local_file",
+    "entryPoint": "attachment-or-files",
+    "folderId": "personal",
+    "unlockRule": "always",
     "contentId": "P0-FILE-01",
     "kind": "file",
     "date": "2023-10-15",
@@ -285,6 +289,10 @@ export const DOCUMENTS = [
   },
   {
     "id": "weekly",
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "weekly",
+    "unlockRule": "note-read",
     "contentId": "P0-WEEK-01",
     "kind": "weekly",
     "date": "2006-09-24",
@@ -293,7 +301,7 @@ export const DOCUMENTS = [
       "en": "Stillwater Hotel holds its nineteenth-anniversary gathering"
     },
     "author": {
-      "zh": "艾达·里德",
+      "zh": "艾达 里德",
       "en": "Ada Reed"
     },
     "origin": {
@@ -323,7 +331,7 @@ export const DOCUMENTS = [
         "旅馆于 1987 年开业，位于雪梨镇旧湖区西侧。这里没有大型会议中心，来住的多是周末游客和喜欢来湖边钓鱼的人。",
         "酒店餐厅从中午就开始准备食物。领班露丝表示，周末一直都是很忙的时候，因此几名轮班的工作人员要等大概忙完后才能过来，因此拍照的事情推迟了很久。",
         "“本来约好三点半拍照，结果人一直没到齐。不过也是没办法的事情，这么重要的事情肯定要等人到齐了好。”露丝说。",
-        "常来度假的住客罗伯特·沃尔什和妻子也参加了聚会。两人说，九十年代初第一次来时，旅馆附近还没有现在这么多通往湖边的指示牌呢。后来孩子长大了，他们来的次数虽然比以前少了，但每年夏天仍会尽量安排来一趟。",
+        "常来度假的住客罗伯特 沃尔什和妻子也参加了聚会。两人说，九十年代初第一次来时，旅馆附近还没有现在这么多通往湖边的指示牌呢。后来孩子长大了，他们来的次数虽然比以前少了，但每年夏天仍会尽量安排来一趟。",
         "下午四点过后，天气放晴，员工和来宾分批站在门前的台阶上拍照。负责这次合影的是桦树街的青鸟照相馆（Bluebird Photo）。摄影师先拍了全体合影，又给几名没赶上第一张的员工补拍。",
         "聚会结束后，餐厅照常接待晚餐客人。酒店说，周年合影预计下周送到，届时也会给已经离职、当天回来看望同事的几个人寄去复印件。"
       ],
@@ -344,6 +352,10 @@ export const DOCUMENTS = [
   },
   {
     "id": "profile",
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "interview",
+    "unlockRule": "note-read",
     "contentId": "P0-WEEK-02",
     "kind": "weekly",
     "date": "2019-04-13",
@@ -352,7 +364,7 @@ export const DOCUMENTS = [
       "en": "Bluebird Photo still prints old photographs for local residents"
     },
     "author": {
-      "zh": "艾达·里德",
+      "zh": "艾达 里德",
       "en": "Ada Reed"
     },
     "origin": {
@@ -369,14 +381,14 @@ export const DOCUMENTS = [
       "J.W."
     ],
     "deck": {
-      "zh": "朱恩·沃德经营桦树街小店三十多年，越来越多的客人带着旧相册上门",
+      "zh": "朱恩 沃德经营桦树街小店三十多年，越来越多的客人带着旧相册上门",
       "en": "June Ward has run the small shop on Birch Street for more than thirty years, and more and more customers are bringing in old albums."
     },
     "figure": "portrait-june",
     "paragraphs": {
       "zh": [
         "桦树街的青鸟照相馆还在营业。这也是如今镇上唯一的一家冲洗胶卷和拍证件照的店。所以来问旧照片的人变得越来越多了。",
-        "店主朱恩·沃德（June Ward）从八十年代末就在这里工作。她说，虽然现在买胶卷的人远不如以前多，但是常有人过来让我们还原照片。",
+        "店主朱恩 沃德（June Ward）从八十年代末就在这里工作。她说，虽然现在买胶卷的人远不如以前多，但是常有人过来让我们还原照片。",
         "朱恩早年常给周刊供照片，照片下面的署名一般只写 J.W.。记者问她为什么没有写全名，她说当时照片下方留的位置不大，而且镇子不大，所以镇上报社知道怎么联系她。",
         "她保存的相册里有婚礼、校队和商店开张时的合影，也有静水旅馆在 2006 年举办十九周年聚会时拍的那张员工照。旅馆 2007 年停业后，一位曾在餐厅工作的员工把原来挂在餐厅的纸质合影送到店里，请她暂时代为保管，但到目前都还没来取。",
         "最近来店里找老照片的还有学生。朱恩说，她十分愿意也乐意让人查看店里还保存着的老照片，但希望对方提前说明要找哪一年的哪张照片，以免花一个下午翻错盒子。下个月她将在图书馆参加一场活动，向大家介绍这些老照片是如何诞生的。",
@@ -392,12 +404,16 @@ export const DOCUMENTS = [
       ]
     },
     "caption": {
-      "zh": "朱恩·沃德在青鸟照相馆整理取件袋。她为早期报刊照片使用过 J.W. 的署名。",
+      "zh": "朱恩 沃德在青鸟照相馆整理取件袋。她为早期报刊照片使用过 J.W. 的署名。",
       "en": "June Ward sorts collection envelopes at Bluebird Photo. She used the credit J.W. on her early newspaper photographs."
     }
   },
   {
     "id": "directory",
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "directory",
+    "unlockRule": "note-read",
     "contentId": "P0-SHOP-01",
     "kind": "directory",
     "date": "2023-10-01",
@@ -428,7 +444,7 @@ export const DOCUMENTS = [
     "paragraphs": {
       "zh": [
         "本季目录由商户自行核对营业时间和联系方式。节日营业安排或临时休息请以各店门口公告为准。以下仅列镇中心桦树街的几家小店。",
-        "青鸟照相馆 / Bluebird Photo  \n经营者：朱恩·沃德（June Ward）  \n地址：桦树街 6 号 / 6 Birch Street  \n周一至周六 13:00–18:00，周日休息。胶卷冲印、旧照片翻拍、证件照、相机配件。查询多年前的底片，请先与店主约时间。",
+        "青鸟照相馆 / Bluebird Photo  \n经营者：朱恩 沃德（June Ward）  \n地址：桦树街 6 号 / 6 Birch Street  \n周一至周六 13:00–18:00，周日休息。胶卷冲印、旧照片翻拍、证件照、相机配件。查询多年前的底片，请先与店主约时间。",
         "Maggie’s Diner  \n桦树街 2 号。早餐 7:00 开始，星期三休息。供应煎饼、鸡蛋、咖啡和当天做的派。周末午饭时可能需要等位。",
         "阿尔自行车修理 / Al’s Bicycle Repair  \n桦树街 11 号后院。工作日下午接补胎、换链条和刹车调整；从建筑右侧的小门进去，前门属于隔壁住户。",
         "Second Turn Books  \n桦树街 14 号。二手书、地图和旧杂志。星期六下午接受少量书籍交换，谢绝整箱没有整理过的杂志。",
@@ -444,62 +460,13 @@ export const DOCUMENTS = [
       ]
     }
   },
-  {
-    "id": "reply",
-    "contentId": "P0-MAIL-01",
-    "kind": "mail",
-    "date": "2023-10-15",
-    "title": {
-      "zh": "Re: 关于旅馆的那张合影",
-      "en": "Re: the hotel group photograph"
-    },
-    "author": {
-      "zh": "J. Ward → W. Churen",
-      "en": "J. Ward → W. Churen"
-    },
-    "origin": {
-      "zh": "GG 共享本机邮件留存副本",
-      "en": "Preserved local-mail copy shared by GG"
-    },
-    "file": "June_Ward_reply_2023-10-15.eml",
-    "keywords": [
-      "June Ward",
-      "J Ward",
-      "朱恩沃德",
-      "朱恩·沃德",
-      "朱恩",
-      "June"
-    ],
-    "paragraphs": {
-      "zh": [
-        "楚人，你好，",
-        "你想要的照片我已经找到了，就是你发过来那张缩图对应的员工合影。纸质照片背后有当时写的名字。但遗憾的是这个照片如果寄出的话很容易就损坏了，所以你最好过来亲自看看。",
-        "明天（周一）下午三点来吧。我在青鸟照相馆，桦树街 6 号。我的店门是天蓝色的，不难认。",
-        "我下午还要替一位客人取照片，可能得让你稍等几分钟。",
-        "如果临时改了时间或者有什么要求，回复这封邮件就好。",
-        "祝好，\nJune"
-      ],
-      "en": [
-        "Hi Churen,",
-        "I've found the photograph you wanted. It's the staff group photograph that matches the thumbnail you sent me. The names written at the time are on the back of the paper print. Unfortunately, the photograph could easily be damaged in the post, so it would be best if you came to see it in person.",
-        "Come at three in the afternoon tomorrow (Monday). I'll be at Bluebird Photo, 6 Birch Street. My shop has a sky-blue door, so it shouldn't be hard to find.",
-        "I also have to collect some photographs for a customer that afternoon, so I may have to keep you waiting a few minutes.",
-        "If the time changes, or if you have any particular requests, just reply to this email.",
-        "Best wishes,\nJune"
-      ]
-    },
-    "mail": {
-      "from": "J. Ward",
-      "to": "W. Churen",
-      "sent": "2023-10-15 17:26"
-    },
-    "status": {
-      "zh": "这是一封已留存的约见邮件；副本中没有 10 月 16 日的到访确认、后来回信或现场照片。",
-      "en": "This is a saved appointment email. This local copy includes no October 16 check-in, subsequent reply or photograph documenting an actual visit."
-    }
-  },
+
   {
     "id": "letter",
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "weekly",
+    "unlockRule": "note-read",
     "contentId": "P0-LIFE-01",
     "kind": "weekly",
     "date": "2023-09-08",
@@ -508,7 +475,7 @@ export const DOCUMENTS = [
       "en": "Letter: Please keep the riverside bench where it is"
     },
     "author": {
-      "zh": "安妮·贝克（Annie Baker），河湾路居民",
+      "zh": "安妮 贝克（Annie Baker），河湾路居民",
       "en": "Annie Baker, Riverbend Road"
     },
     "origin": {
@@ -532,7 +499,7 @@ export const DOCUMENTS = [
         "我知道椅子有问题。右边一块木板边缘翘起，扶手的漆也掉了不少。既然镇上要维修步道，我希望预算能把这些一起修好。停车场旁边虽然地方宽，但那里紧挨着进出车辆的路口，坐着并不舒服。",
         "公告没有说长椅以后是否会搬回原处。我给镇办公室打过电话，工作人员说还需要看施工安排。希望你们能在确定最终方案前听听经常用这条步道的人怎么想，至少把移走和维修的区别说清楚。",
         "如果需要社区志愿者，我愿意周末帮忙清理步道边的落叶。只是搬长椅这种事，请让有工具的人来做。",
-        "安妮·贝克  \n河湾路"
+        "安妮 贝克  \n河湾路"
       ],
       "en": [
         "Dear Editor,",
@@ -547,6 +514,10 @@ export const DOCUMENTS = [
   },
   {
     "id": "diary",
+    "sourceType": "local_file",
+    "entryPoint": "files",
+    "folderId": "personal",
+    "unlockRule": "always",
     "contentId": "P0-LIFE-02",
     "kind": "file",
     "date": "2023-10-03",
@@ -594,6 +565,10 @@ export const DOCUMENTS = [
   },
   {
     "id": "back",
+    "sourceType": "private_message",
+    "entryPoint": "attachment-or-files",
+    "folderId": "scan",
+    "unlockRule": "chapter-01-complete",
     "contentId": "P0-SCAN-01",
     "kind": "scan",
     "date": "",
@@ -624,8 +599,8 @@ export const DOCUMENTS = [
       ]
     },
     "dateLabel": {
-      "zh": "原始照片：2006 年 · 扫描日期与流转经过：未知",
-      "en": "Original photograph: 2006 · Scan date and subsequent history: unknown"
+      "zh": "原始照片：2006 年   扫描日期与流转经过：未知",
+      "en": "Original photograph: 2006   Scan date and subsequent history: unknown"
     },
     "figure": "photo-back",
     "caption": {
@@ -639,13 +614,22 @@ export const HINTS = {
   "zh": [
     "周年报道有张照片，看看图注的摄影署名。",
     "搜一下照相馆的名字，店主是谁？",
-    "再用这个人的名字查本机邮件。记得核对日期。"
+    "对照备忘中想找的照片，再查商户目录中的店主和地址。"
   ],
   "en": [
     "There's a photograph in the anniversary article. Check the credit.",
     "Search the photography shop's name. Who runs it?",
-    "Search the person's name in the local-mail index. Check the date."
+    "Compare the photograph described in the notes with the shop owner and address in the directory."
   ]
 };
 
 export const BY_ID = Object.fromEntries(DOCUMENTS.map(doc => [doc.id, doc]));
+
+
+// Separate in-game registries. The static payload is not encrypted or server protected.
+export const PUBLIC_WEB_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => doc.sourceType === 'public_web'));
+export const PRIVATE_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => ['local_file', 'private_message'].includes(doc.sourceType)));
+
+// Metadata only, retained so existing player notes do not lose their provenance.
+export const RETIRED_SOURCES = Object.freeze({reply: {id: 'reply', title: {"zh":"Re: 关于旅馆的那张合影","en":"Re: the hotel group photograph"}, file: "June_Ward_reply_2023-10-15.eml", sourceType: 'locked', retired: true}});
+export const sourceById = id => BY_ID[id] || RETIRED_SOURCES[id];

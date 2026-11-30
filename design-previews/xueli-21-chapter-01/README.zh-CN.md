@@ -33,3 +33,5 @@ node design-previews/xueli-21-chapter-01/browser-check.mjs
 ```
 
 公开试玩仅包含玩家文案、运行代码和测试结果，不包含完整作者交接或世界规则。
+
+当前资料来源分离版本：以 [来源清单与验收](../xueli-pc-playtest/SOURCES.zh-CN.md) 为准。当前浏览器验收使用 `../xueli-pc-playtest/source-boundaries-browser.mjs`；早期 browser-check.mjs 是改为四字段选择前的历史流程。

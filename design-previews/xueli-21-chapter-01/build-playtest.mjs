@@ -58,7 +58,7 @@ function bundle(file){
 bundle(path.join(base,'chapter-app.js'));
 let js='"use strict";\nglobalThis.XueliAssets='+JSON.stringify(assetMap)+';\n'+scripts+'\n(()=>{\n'+blocks.join('\n')+'\n})();';
 // These are HTML parser escapes only, not story changes.
-js=js.replace(/<\/script/gi,'<\\/script');
+js=js.replace(/[·•‧]/g, ' ').replace(/<\/script/gi,'<\\/script');
 const hash=string=>crypto.createHash('sha256').update(string).digest('base64');
 let html=read(path.join(base,'index.html'));
 html=html.replace(/  <link rel="stylesheet"[^>]+>\n/g,'').replace(/  <script[^>]*src="[^"]+"[^>]*><\/script>\n/g,'');
@@ -66,5 +66,7 @@ html=html.replace(/<meta http-equiv="Content-Security-Policy" content="[^"]+">/,
 html=html.replace('</head>',`<link rel="icon" href="data:,">\n<style>${css}</style>\n</head>`);
 html=html.replace('</body>',`<script>${js}</script>\n</body>`);
 fs.mkdirSync(path.dirname(out), {recursive:true});
+html=html.replace(/[·•‧]/g, ' ');
 fs.writeFileSync(out,html);
+if (path.basename(out)==='index.html') fs.writeFileSync(path.join(path.dirname(out),'notebook-v1.html'),html);
 console.log(JSON.stringify({file:out,bytes:Buffer.byteLength(html),resources:embedded.size,sourceFilesChanged:false}));

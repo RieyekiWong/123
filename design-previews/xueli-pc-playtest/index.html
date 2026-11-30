@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EfChWYKbZfYatJq7KgfFDZaVczMHMO+OQKfqLJv46jg='; style-src 'sha256-SvJqAco5s01hnYlxcija8mVkdriYwGaTcsRz5Rq24TI=' 'sha256-8k13Nv7IV0VwmGZYrB++GLj+tMFXT4MWcg/VOZwikQs=' 'sha256-2M7agkkuC54Z/ZX2WYU6/sh7MPYVfZW0nqJd6CDjc6Y=' 'unsafe-hashes'; font-src data:; img-src data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lUep5sM9hBEQmMBVl9klSnNqymyjUPjI2sPqVmEy4c0='; style-src 'sha256-IIoorKYTZjl1N4mmf1mF0YdDN8u9sMWFJnrcbKWRXSY=' 'unsafe-hashes'; font-src data:; img-src data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>照片背面 / Stillwater 2.1</title>
 <link rel="icon" href="data:,">
@@ -1009,6 +1009,18 @@ svg,img {
 .art.palette-coral { background:#eda493; }
 .contact .borrowed-art img,.chat-line .borrowed-art img { width:24px; height:24px; }
 
+
+.folder-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:24px; padding:24px; }
+.folder-card { display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px; }
+.folder-card > .art { margin:0; }
+.window { grid-template-rows:auto minmax(0,1fr); }
+.clipping-notebook { padding:20px; border-bottom:2px solid var(--ink, #453752); }
+.clipping-notebook textarea { display:block; width:100%; min-height:120px; margin:12px 0; }
+.clipping { margin-top:18px; padding:12px; border:1px solid; }
+.clipping p { white-space:pre-wrap; overflow-wrap:anywhere; }
+
+.search-term { display:inline; padding:0; border:0; box-shadow:none; background:transparent; color:#165a9c; font:inherit; font-weight:bold; text-decoration:none; }
+
 /* A desktop messenger, deliberately separate from the hotel and forum. */
 body[data-site=chat] {background:#d9dcde;color:#222;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;}
 body[data-site=chat] #case-shell {padding:0;}
@@ -1236,20 +1248,9 @@ body[data-site=chat] #wechat-host .chat-mobile-back { display:none; }
 #chapter-mail-notice { top:auto; bottom:78px; right:auto; left:24px; }
 #chapter-mail-notice [data-dismiss-chapter-mail] { background:#fff9e9; color:#3e304c; }
 </style>
-<style>
-.folder-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:24px; padding:24px; }
-.folder-card { display:flex; flex-direction:column; align-items:center; gap:12px; padding:20px; }
-.folder-card > .art { margin:0; }
-.window { grid-template-rows:auto minmax(0,1fr); }
-.clipping-notebook { padding:20px; border-bottom:2px solid var(--ink, #453752); }
-.clipping-notebook textarea { display:block; width:100%; min-height:120px; margin:12px 0; }
-.clipping { margin-top:18px; padding:12px; border:1px solid; }
-.clipping p { white-space:pre-wrap; overflow-wrap:anywhere; }
-</style>
-<style>.search-term { display:inline; padding:0; border:0; box-shadow:none; background:transparent; color:#165a9c; font:inherit; font-weight:bold; text-decoration:none; }</style>
 </head>
 <body>
-  <nav id="workspace-tabs" aria-label="工作区"><button data-workspace="chat">微信 <span data-wechat-unread></span></button><button data-workspace="computer">旧电脑</button><span>雪梨镇   文件与笔记版 03</span></nav>
+  <nav id="workspace-tabs" aria-label="工作区"><button data-workspace="chat">微信 <span data-wechat-unread></span></button><button data-workspace="computer">旧电脑</button><span>雪梨镇 文件与互联网版 04</span></nav>
   <div id="wechat-host"></div>
   <div id="root"></div>
   <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -2810,8 +2811,8 @@ const UI_COPY = {
     "en": "Who took the photograph in the Weekly?"
   },
   "afterProfile": {
-    "zh": "找到拍照的人，再查查楚人有没有联系过她。",
-    "en": "Find out who took it. Did Churen contact that person?"
+    "zh": "把备忘、摄影署名和商户目录对照一下。",
+    "en": "Compare the local notes, the photo credit and the business directory."
   },
   "afterEmail": {
     "zh": "他原本约了谁、去哪儿、看什么？",
@@ -2842,12 +2843,12 @@ const UI_COPY = {
     "en": "Write down what you've found. A few words will do."
   },
   "noResults": {
-    "zh": "没有找到。试试简称、英文或别的关键词。",
-    "en": "Nothing found. Try a shorter name or another search term."
+    "zh": "公开资料中没有找到。私人文件请到文件夹中查看。",
+    "en": "No public sources found. Check Files for private documents."
   },
   "success": {
-    "zh": "记下来了。这能说明他有约见计划，不能证明他去了。",
-    "en": "Saved as a meeting plan. We still don't know whether he went."
+    "zh": "记下这条调查推断了，仍不能证明他实际到访。",
+    "en": "Saved as an investigative inference. We still don't know whether he went."
   },
   "newMessage": {
     "zh": "？？？有新留言。回微信查看。",
@@ -2916,6 +2917,10 @@ const ENDING = [
 const DOCUMENTS = [
   {
     "id": "note",
+    "sourceType": "local_file",
+    "entryPoint": "attachment-or-files",
+    "folderId": "personal",
+    "unlockRule": "always",
     "contentId": "P0-FILE-01",
     "kind": "file",
     "date": "2023-10-15",
@@ -2962,6 +2967,10 @@ const DOCUMENTS = [
   },
   {
     "id": "weekly",
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "weekly",
+    "unlockRule": "note-read",
     "contentId": "P0-WEEK-01",
     "kind": "weekly",
     "date": "2006-09-24",
@@ -3021,6 +3030,10 @@ const DOCUMENTS = [
   },
   {
     "id": "profile",
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "interview",
+    "unlockRule": "note-read",
     "contentId": "P0-WEEK-02",
     "kind": "weekly",
     "date": "2019-04-13",
@@ -3075,6 +3088,10 @@ const DOCUMENTS = [
   },
   {
     "id": "directory",
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "directory",
+    "unlockRule": "note-read",
     "contentId": "P0-SHOP-01",
     "kind": "directory",
     "date": "2023-10-01",
@@ -3121,62 +3138,13 @@ const DOCUMENTS = [
       ]
     }
   },
-  {
-    "id": "reply",
-    "contentId": "P0-MAIL-01",
-    "kind": "mail",
-    "date": "2023-10-15",
-    "title": {
-      "zh": "Re: 关于旅馆的那张合影",
-      "en": "Re: the hotel group photograph"
-    },
-    "author": {
-      "zh": "J. Ward → W. Churen",
-      "en": "J. Ward → W. Churen"
-    },
-    "origin": {
-      "zh": "GG 共享本机邮件留存副本",
-      "en": "Preserved local-mail copy shared by GG"
-    },
-    "file": "June_Ward_reply_2023-10-15.eml",
-    "keywords": [
-      "June Ward",
-      "J Ward",
-      "朱恩沃德",
-      "朱恩 沃德",
-      "朱恩",
-      "June"
-    ],
-    "paragraphs": {
-      "zh": [
-        "楚人，你好，",
-        "你想要的照片我已经找到了，就是你发过来那张缩图对应的员工合影。纸质照片背后有当时写的名字。但遗憾的是这个照片如果寄出的话很容易就损坏了，所以你最好过来亲自看看。",
-        "明天（周一）下午三点来吧。我在青鸟照相馆，桦树街 6 号。我的店门是天蓝色的，不难认。",
-        "我下午还要替一位客人取照片，可能得让你稍等几分钟。",
-        "如果临时改了时间或者有什么要求，回复这封邮件就好。",
-        "祝好，\nJune"
-      ],
-      "en": [
-        "Hi Churen,",
-        "I've found the photograph you wanted. It's the staff group photograph that matches the thumbnail you sent me. The names written at the time are on the back of the paper print. Unfortunately, the photograph could easily be damaged in the post, so it would be best if you came to see it in person.",
-        "Come at three in the afternoon tomorrow (Monday). I'll be at Bluebird Photo, 6 Birch Street. My shop has a sky-blue door, so it shouldn't be hard to find.",
-        "I also have to collect some photographs for a customer that afternoon, so I may have to keep you waiting a few minutes.",
-        "If the time changes, or if you have any particular requests, just reply to this email.",
-        "Best wishes,\nJune"
-      ]
-    },
-    "mail": {
-      "from": "J. Ward",
-      "to": "W. Churen",
-      "sent": "2023-10-15 17:26"
-    },
-    "status": {
-      "zh": "这是一封已留存的约见邮件；副本中没有 10 月 16 日的到访确认、后来回信或现场照片。",
-      "en": "This is a saved appointment email. This local copy includes no October 16 check-in, subsequent reply or photograph documenting an actual visit."
-    }
-  },
+
   {
     "id": "letter",
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "weekly",
+    "unlockRule": "note-read",
     "contentId": "P0-LIFE-01",
     "kind": "weekly",
     "date": "2023-09-08",
@@ -3224,6 +3192,10 @@ const DOCUMENTS = [
   },
   {
     "id": "diary",
+    "sourceType": "local_file",
+    "entryPoint": "files",
+    "folderId": "personal",
+    "unlockRule": "always",
     "contentId": "P0-LIFE-02",
     "kind": "file",
     "date": "2023-10-03",
@@ -3271,6 +3243,10 @@ const DOCUMENTS = [
   },
   {
     "id": "back",
+    "sourceType": "private_message",
+    "entryPoint": "attachment-or-files",
+    "folderId": "scan",
+    "unlockRule": "chapter-01-complete",
     "contentId": "P0-SCAN-01",
     "kind": "scan",
     "date": "",
@@ -3316,18 +3292,27 @@ const HINTS = {
   "zh": [
     "周年报道有张照片，看看图注的摄影署名。",
     "搜一下照相馆的名字，店主是谁？",
-    "再用这个人的名字查本机邮件。记得核对日期。"
+    "对照备忘中想找的照片，再查商户目录中的店主和地址。"
   ],
   "en": [
     "There's a photograph in the anniversary article. Check the credit.",
     "Search the photography shop's name. Who runs it?",
-    "Search the person's name in the local-mail index. Check the date."
+    "Compare the photograph described in the notes with the shop owner and address in the directory."
   ]
 };
 
 const BY_ID = Object.fromEntries(DOCUMENTS.map(doc => [doc.id, doc]));
 
-return {CONTENT_REVISION,ASSETS,ANSWER_ALIASES,UI_COPY,OPENING,ENDING,DOCUMENTS,HINTS,BY_ID};
+
+// Separate in-game registries. The static payload is not encrypted or server protected.
+const PUBLIC_WEB_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => doc.sourceType === 'public_web'));
+const PRIVATE_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => ['local_file', 'private_message'].includes(doc.sourceType)));
+
+// Metadata only, retained so existing player notes do not lose their provenance.
+const RETIRED_SOURCES = Object.freeze({reply: {id: 'reply', title: {"zh":"Re: 关于旅馆的那张合影","en":"Re: the hotel group photograph"}, file: "June_Ward_reply_2023-10-15.eml", sourceType: 'locked', retired: true}});
+const sourceById = id => BY_ID[id] || RETIRED_SOURCES[id];
+
+return {CONTENT_REVISION,ASSETS,ANSWER_ALIASES,UI_COPY,OPENING,ENDING,DOCUMENTS,HINTS,BY_ID,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,RETIRED_SOURCES,sourceById};
 })();
 const xueliModule1=(()=>{
 /* First-chapter options drawn from the existing public cast, places and files.
@@ -3413,13 +3398,13 @@ return {CHAPTER_MAIL,chapterVerified,announceChapter,restoreChapterMail};
 const xueliModule3=(()=>{
 const {restoreChapterMail}=xueliModule4;
 const {freshChoices,sanitizeChoices,choicesFromDraft,draftFromChoices,isSelectedName}=xueliModule1;
-const {ANSWER_ALIASES,BY_ID,DOCUMENTS,UI_COPY,CONTENT_REVISION}=xueliModule2;
+const {ANSWER_ALIASES,BY_ID,RETIRED_SOURCES,sourceById,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,UI_COPY,CONTENT_REVISION}=xueliModule2;
 
 const SAVE_KEY = 'stillwater-xueli-sample:v1';
 const APPS = ['chat', 'files', 'browser', 'casebook', 'notebook'];
 const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '');
 const limited = (value, size = 500) => typeof value === 'string' ? value.slice(0, size) : '';
-const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && BY_ID[id]))] : [];
+const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && sourceById(id)))] : [];
 function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, legacyCompletion: false,
     lang: 'zh', chatLayout: 1, clickSound: true, workspace: 'chat', directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
@@ -3433,18 +3418,27 @@ function unlockedApps(state) {
   if (state.read.some(id => ['profile', 'directory', 'reply'].includes(id))) list.push('casebook');
   return list;
 }
-function canRead(state, id) {
-  if (!BY_ID[id]) return false;
-  if (id === 'back') return state.completed;
-  if (id === 'note' || id === 'diary') return true;
-  return state.read.includes('note');
+function sourceUnlocked(state, doc) {
+  if (!doc || !['public_web', 'local_file', 'private_message'].includes(doc.sourceType)) return false;
+  if (doc.unlockRule === 'always') return true;
+  if (doc.unlockRule === 'note-read') return state.read.includes('note');
+  if (doc.unlockRule === 'chapter-01-complete') return state.completed === true;
+  return false; // Missing and future unlock policies are closed by default.
+}
+function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
+function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
+function publicSearchDocuments(state) {
+  return PUBLIC_WEB_DOCUMENTS.filter(doc => sourceUnlocked(state, doc));
+}
+function fileDocuments(state) {
+  if (!state.read.length && !state.completed) return [];
+  return [...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc)),
+    ...PUBLIC_WEB_DOCUMENTS.filter(doc => state.read.includes(doc.id) && sourceUnlocked(state, doc))];
 }
 function openDocument(state, id) {
   if (!canRead(state, id)) return state;
-  const next = { ...state, app: 'browser', previousDoc: state.doc, doc: id,
+  const next = { ...state, app: isInternetDocument(BY_ID[id]) ? 'browser' : 'files', previousDoc: state.doc, doc: id,
     read: [...new Set([...state.read, id])], trail: [...state.trail, state.doc].filter(Boolean).slice(-20) };
-  // Local files do not accidentally unlock the browser before the note is read.
-  if ((id === 'diary' || id === 'note') && !state.read.includes('note') && id !== 'note') next.app = 'files';
   return next;
 }
 
@@ -3452,12 +3446,11 @@ function search(state, rawQuery) {
   const query = normalize(limited(rawQuery, 120));
   if (!query || !unlockedApps(state).includes('browser')) return [];
   const terms = String(rawQuery).trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
-  return DOCUMENTS.filter(doc => doc.id !== 'back' && canRead(state, doc.id)).map(doc => {
+  return publicSearchDocuments(state).map(doc => {
     const title = normalize(`${doc.title.zh} ${doc.title.en} ${doc.file}`);
     const meta = normalize(`${doc.keywords.join(' ')} ${doc.date} ${doc.origin.zh} ${doc.origin.en} ${doc.author.zh} ${doc.author.en}`);
-    // Public pages have full-text indexing. Local mail deliberately has only a
-    // sender/filename index: it is not a magically public, searchable inbox.
-    const content = doc.kind === 'mail' ? '' : normalize(`${doc.paragraphs.zh.join(' ')} ${doc.paragraphs.en.join(' ')} ${doc.caption?.zh || ''} ${doc.caption?.en || ''}`);
+    // Only the physically separate public registry reaches this index.
+    const content = normalize(`${doc.paragraphs.zh.join(' ')} ${doc.paragraphs.en.join(' ')} ${doc.caption?.zh || ''} ${doc.caption?.en || ''}`);
     const haystack = `${title}${meta}${content}`;
     // An initial is part of the name, not a one-letter full-text keyword.
     // Otherwise "J. Ward" also matches the j and "afterwards" in a diary.
@@ -3562,20 +3555,21 @@ function hydrate(value) {
   state.storyDelivered = state.completed;
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
   state.read = state.read.filter(id => id !== 'back' || state.completed);
-  state.folder = ['personal', 'weekly', 'directory', 'interview', 'mail', 'scan'].includes(value.folder) ? value.folder : '';
+  state.folder = ['personal', 'weekly', 'directory', 'interview', 'scan'].includes(value.folder) ? value.folder : '';
   state.clippingsOpen = value.clippingsOpen === true;
   state.noteDraft = limited(value.noteDraft, 10000);
-  state.noteSource = BY_ID[value.noteSource] && canRead(state, value.noteSource) ? value.noteSource : null;
-  state.clippings = Array.isArray(value.clippings) ? value.clippings.filter(n => n && typeof n.text === 'string' && BY_ID[n.source] && canRead(state, n.source)).slice(-200).map(n => ({ text: limited(n.text, 10000), source: n.source })) : [];
+  state.noteSource = sourceById(value.noteSource) && (canRead(state, value.noteSource) || RETIRED_SOURCES[value.noteSource] && state.read.includes(value.noteSource)) ? value.noteSource : null;
+  state.clippings = Array.isArray(value.clippings) ? value.clippings.filter(n => n && typeof n.text === 'string' && sourceById(n.source) && (canRead(state, n.source) || RETIRED_SOURCES[n.source])).slice(-200).map(n => ({ text: limited(n.text, 10000), source: n.source })) : [];
   // Drafts and completed answers survive migration.
 
   state.app = value.app === 'desktop' || APPS.includes(value.app) ? value.app : 'chat';
   if (state.workspace === 'computer' && state.app === 'chat') state.app = 'desktop';
   state.doc = canRead(state, value.doc) ? value.doc : null;
+  if (state.doc && state.app === 'browser' && !isInternetDocument(BY_ID[state.doc])) state.app = 'files';
   state.previousDoc = canRead(state, value.previousDoc) ? value.previousDoc : null;
   state.trail = ids(value.trail).filter(id => canRead(state, id)).slice(-20);
   if (value.scroll && typeof value.scroll === 'object') {
-    for (const id of Object.keys(BY_ID)) {
+    for (const id of [...Object.keys(BY_ID), ...Object.keys(RETIRED_SOURCES)]) {
       const n = Number(value.scroll[id]);
       if (Number.isFinite(n) && n >= 0) state.scroll[id] = Math.min(100000, n);
     }
@@ -3585,11 +3579,11 @@ function hydrate(value) {
 
 function objective(state) {
   const key = state.completed ? 'newMessage' : !state.read.includes('note') ? 'start' :
-    state.read.includes('reply') ? 'afterEmail' : unlockedApps(state).includes('casebook') ? 'afterProfile' : 'afterNote';
+    unlockedApps(state).includes('casebook') ? 'afterProfile' : 'afterNote';
   return [UI_COPY[key].zh, UI_COPY[key].en];
 }
 
-return {SAVE_KEY,APPS,normalize,fresh,unlockedApps,canRead,openDocument,search,FEEDBACK,validate,submit,submitChoices,hydrate,objective};
+return {SAVE_KEY,APPS,normalize,fresh,unlockedApps,sourceUnlocked,canRead,isInternetDocument,publicSearchDocuments,fileDocuments,openDocument,search,FEEDBACK,validate,submit,submitChoices,hydrate,objective};
 })();
 const xueliModule5=(()=>{
 /* Stable old-computer sounds. Keep the original click; typing has a softer,
@@ -3792,7 +3786,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     tabs.querySelector('[data-workspace="chat"]').firstChild.textContent = t('微信 ', 'WeChat ');
     tabs.querySelector('[data-workspace="computer"]').textContent = t('旧电脑', 'Old computer');
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
-    tabs.querySelector(':scope > span').textContent = t('雪梨镇   本机调查', 'Snowley   Local investigation');
+    tabs.querySelector(':scope > span').textContent = t('雪梨镇 文件与互联网版 04', 'Snowley Files and Web 04');
     if (!active && mounted) { rememberChat(); chat.leave(); mounted = false; }
     if (active && (!mounted || lastLang !== state.lang)) {
       if (mounted) { rememberChat(); chat.leave(); }
@@ -4027,8 +4021,8 @@ return {reuseById};
 })();
 const xueliModule0=(()=>{
 const {CHOICE_OPTIONS,unmappedDraft}=xueliModule1;
-const {ASSETS,OPENING,ENDING,BY_ID,HINTS,UI_COPY}=xueliModule2;
-const {SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,submitChoices,objective,FEEDBACK}=xueliModule3;
+const {ASSETS,OPENING,ENDING,BY_ID,HINTS,UI_COPY,PUBLIC_WEB_DOCUMENTS,sourceById}=xueliModule2;
+const {SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,canRead,fileDocuments,isInternetDocument,submitChoices,objective,FEEDBACK}=xueliModule3;
 const {createDesktopClick}=xueliModule5;
 const {createWorkspace}=xueliModule6;
 const {reuseById}=xueliModule7;
@@ -4082,32 +4076,32 @@ function chatLine(message, index, ending = false) {
 function chatView() {
   return `<div class="chat-layout"><aside class="chat-sidebar"><div class="contact">${art('avatar-gg')}<div><p>GGbond</p><small>${t('私聊   旧电脑这件事', 'Private chat   The old PC')}</small></div></div><p>${t('GG 分享的旧盘副本可以从文件夹打开。', 'The drive copy GG shared is in Files.')}</p></aside><section class="chat-main" aria-label="${t('GGbond 的消息', 'Messages from GGbond')}"><p class="chat-date">2026 / 11</p>${OPENING.map((message, index) => chatLine(message, index)).join('')}<button class="attachment" data-open="note">${t('附件   拍照备忘.txt', 'Attachment   photo-notes.txt')}<small>${t('W.C. / 2023.10.15   点击阅读', 'W.C. / 2023.10.15   Open to read')}</small></button>${state.completed ? `<div class="complete-note">${local(UI_COPY.success)}</div>${ENDING.map((message, index) => chatLine(message, index, true)).join('')}<button class="attachment" data-open="back">${t('新附件   合影背面扫描', 'New attachment   Scan of the photograph’s back')}<small>${t('来自外接盘   打开扫描与转录', 'From the external drive   View scan and transcript')}</small></button>` : ''}<p class="chat-foot">${state.completed ? t('新附件收到了。之前的资料也都还在。', 'The new attachment is here. The earlier sources are still available, too.') : t('先看看附件。切换程序不会丢掉正在读的文章。', 'Start with the attachment. Switching apps keeps your place in an article.')}</p></section></div>`;
 }
-const FOLDERS = { personal: ['个人文档', 'Personal documents'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件', 'Mail'], scan: ['扫描件', 'Scans'] };
-const folderOf = doc => doc.id === 'profile' ? 'interview' : ({ file: 'personal', weekly: 'weekly', directory: 'directory', mail: 'mail', scan: 'scan' })[doc.kind];
+const FOLDERS = { personal: ['个人文档', 'Personal documents'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], scan: ['扫描件', 'Scans'] };
+const folderOf = doc => doc.folderId;
 function filesView() {
   if (state.doc) return readerView(BY_ID[state.doc]);
-  const available = [...new Set([...state.read, ...(state.read.some(id => BY_ID[id]?.kind === 'file') ? ['note', 'diary'] : [])])].filter(id => id !== 'back' || state.completed);
-  if (!available.length) return `<p>${t('尚未阅读资料。', 'No documents read yet.')}</p><button data-file="note">${escape(local(BY_ID.note.title))}</button>`;
+  const available = fileDocuments(state).map(doc => doc.id);
+  if (!available.length) return `<p>${t('从本地备忘开始查看资料。', 'Start with the local photo notes.')}</p><button data-file="note">${escape(local(BY_ID.note.title))}</button>`;
   if (!state.folder) return `<div class="folder-grid">${Object.entries(FOLDERS).filter(([id]) => available.some(key => folderOf(BY_ID[key]) === id)).map(([id, label]) => `<button class="folder-card" data-folder="${id}">${art('app-files')}<strong>${escape(label[state.lang === 'en' ? 1 : 0])}</strong><small>${available.filter(key => folderOf(BY_ID[key]) === id).length}</small></button>`).join('')}</div>`;
   const documents = available.filter(id => folderOf(BY_ID[id]) === state.folder);
   return `<button class="text-button" data-action="folder-home">${t('← 所有文件夹', '← All folders')}</button><h1>${escape(FOLDERS[state.folder][state.lang === 'en' ? 1 : 0])}</h1><div class="file-list">${documents.map(id => `<div class="file-row"><h2>${escape(local(BY_ID[id].title))}</h2><button data-file="${id}">${t('打开', 'Open')}</button></div>`).join('') || `<p>${t('还没有收藏的文章。', 'No saved articles yet.')}</p>`}</div>`;
 }
 function searchToolbar() {
-  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入人名、店名或文章里的词…', 'A name, a shop, a phrase from an article…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('文章检索', 'Article search')}</p></div>`;
+  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入人名、店名或文章里的词…', 'A name, a shop, a phrase from an article…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
 }
 function searchHome() {
-  return `<section class="search-home"><p class="pixel">SNOWLEY / LOCAL INDEX</p><h1>${t('从文章里的一个名字开始。', 'Start with a name in an article.')}</h1><p>${t('按标题、作者或关键词查找文章。', 'Find articles by title, author or keyword.')}</p></section>`;
+  return `<section class="search-home"><p class="pixel">SNOWLEY / WEB INDEX</p><h1>${t('从文章里的一个名字开始。', 'Start with a name in an article.')}</h1><p>${t('检索公开新闻、商户资料和已发表文章。私人文件请到文件夹中查看。', 'Search public news, business listings and published articles. Private files are in Files.')}</p></section>`;
 }
 function resultsView() {
   const results = search(state, state.query);
-  return `<section class="search-results"><p class="article-kicker">LOCAL INDEX</p><h1>${t('检索：', 'Search: ')}${escape(state.query)}</h1><p class="muted">${results.length} ${t('份资料', 'sources')}</p>${state.searches.length > 1 ? `<div class="search-history">${state.searches.slice(-4).filter(q => q !== state.query).map(q => `<button class="text-button" data-search="${escape(q)}">${escape(q)}</button>`).join('')}</div>` : ''}${results.length ? results.map(doc => `<article class="search-result"><p class="result-meta">${escape(sourceName(doc))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}${state.read.includes(doc.id) ? '   ' + t('已读', 'Read') : ''}</p><h2><button class="text-button" data-open="${doc.id}">${escape(local(doc.title))}</button></h2><p>${escape(doc.kind === 'mail' ? t('本机邮件。按发件人与文件名找到这份留存副本。', 'Local mail. Found through the sender and filename index.') : (local(doc.deck) || local(doc.paragraphs)[0]).slice(0, state.lang === 'en' ? 180 : 80))}${doc.kind === 'mail' ? '' : '…'}</p><p class="result-meta">${escape(doc.file)}</p></article>`).join('') : `<p class="empty-result">${local(UI_COPY.noResults)}</p>`}</section>`;
+  return `<section class="search-results"><p class="article-kicker">WEB INDEX</p><h1>${t('检索：', 'Search: ')}${escape(state.query)}</h1><p class="muted">${results.length} ${t('份资料', 'sources')}</p>${state.searches.length > 1 ? `<div class="search-history">${state.searches.filter(q => q !== state.query && search(state, q).length > 0).slice(-4).map(q => `<button class="text-button" data-search="${escape(q)}">${escape(q)}</button>`).join('')}</div>` : ''}${results.length ? results.map(doc => `<article class="search-result"><p class="result-meta">${escape(sourceName(doc))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}${state.read.includes(doc.id) ? '   ' + t('已读', 'Read') : ''}</p><h2><button class="text-button" data-open="${doc.id}">${escape(local(doc.title))}</button></h2><p>${escape((local(doc.deck) || local(doc.paragraphs)[0]).slice(0, state.lang === 'en' ? 180 : 80))}…</p><p class="result-meta">${escape(doc.file)}</p></article>`).join('') : `<p class="empty-result">${local(UI_COPY.noResults)}</p>`}</section>`;
 }
 let markedTermsKey = '', markedTermsPattern = null;
 function searchableText(value) {
   const key = state.lang + ':' + state.read.join(',') + ':' + state.completed;
   if (markedTermsKey !== key) {
     markedTermsKey = key;
-    const docs = xueliModule2.DOCUMENTS.filter(doc => doc.id !== 'back');
+    const docs = PUBLIC_WEB_DOCUMENTS.filter(doc => canRead(state, doc.id));
     const candidates = [...new Set(docs.flatMap(doc => [...doc.keywords, local(doc.author), doc.date.slice(0, 4)]))]
       .filter(term => term.length >= 2 && search(state, term).length > 0).sort((a, b) => b.length - a.length);
     markedTermsPattern = candidates.length ? new RegExp(candidates.map(term => Array.from(term, c => '\\^$.*+?()[]{}|'.includes(c) ? '\\' + c : c).join('')).join('|'), 'giu') : null;
@@ -4127,7 +4121,7 @@ function readerView(doc) {
   return `${state.app === 'files' ? `<button class="notebook-shortcut" data-action="toggle-notebook">${t('打开调查笔记', 'Open investigation notes')}</button>` : ''}<nav class="browser-nav" aria-label="${t('阅读工具', 'Reading tools')}"><button class="text-button" data-action="back-to-index">${state.app === 'files' ? t('← 文件夹', '← Files') : t('← 返回检索', '← Search')}</button><button data-app="notebook">${t("笔记本", "Notebook")}</button><div class="reading-controls"><span>${t('字号', 'Text')}</span><button data-size="-2" aria-label="${t('缩小正文', 'Smaller text')}" ${state.readerSize === 18 ? 'disabled' : ''}>A−</button><button data-size="2" aria-label="${t('放大正文', 'Larger text')}" ${state.readerSize === 24 ? 'disabled' : ''}>A+</button></div></nav><article class="reader" data-document="${doc.id}">${isWeekly ? `<div class="masthead"><strong>${t('雪梨镇周刊', 'Snowley Weekly')}</strong><small>${t('周末慢一点，镇上也一样。', 'A little time for the town.')}<br>${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</small></div>` : ''}<header class="article-header"><p class="article-kicker">${escape(sourceName(doc))}</p><div class="article-heading">${doc.figure ? art(doc.figure) : ''}<div><h1 tabindex="-1">${escape(local(doc.title))}</h1>${doc.deck ? `<p class="deck">${searchableText(local(doc.deck))}</p>` : ''}<p class="byline">${escape(local(doc.author))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</p></div></div>${doc.caption ? `<p class="article-caption">${searchableText(local(doc.caption))}</p>` : ''}</header>${doc.mail ? `<dl class="mail-headers"><div><dt>${t('发件人', 'From')}</dt><dd>${escape(doc.mail.from)}</dd></div><div><dt>${t('收件人', 'To')}</dt><dd>${escape(doc.mail.to)}</dd></div><div><dt>${t('日期', 'Date')}</dt><dd>${escape(doc.mail.sent)}   ${t('星期日', 'Sunday')}</dd></div><div><dt>${t('主题', 'Subject')}</dt><dd>${escape(local(doc.title))}</dd></div></dl>` : ''}<div class="article-body">${local(doc.paragraphs).map(p => `<p>${searchableText(p)}</p>`).join('')}</div>${doc.status ? `<aside class="mail-status" aria-label="${t('本机邮件查看器状态', 'Local mail viewer status')}"><small>${t('本机留存状态', 'LOCAL COPY STATUS')}</small><p>${escape(local(doc.status))}</p></aside>` : ''}<footer class="article-end"><p>${escape(doc.file)}</p>${doc.id === 'weekly' ? `<div class="related-reading"><p>${local(UI_COPY.optional)}</p><button class="text-button" data-open="letter">${escape(local(BY_ID.letter.title))}</button></div>` : ''}${doc.id === 'back' ? `<div class="complete-note">${t('她是谁？', 'Who is she?')}</div>` : ''}</footer></article>`;
 }
 function savedReadings() {
-  const read = state.read.filter(id => id !== 'back' || state.completed);
+  const read = state.read.filter(id => isInternetDocument(BY_ID[id]) && canRead(state, id));
   if (!read.length) return '';
   return `<details class="saved-readings"><summary>${t('读过的资料', 'Reading history')}   ${read.length}</summary><ul>${read.map(id => `<li><button class="text-button" data-open="${id}">${escape(local(BY_ID[id].title))}</button></li>`).join('')}</ul></details>`;
 }
@@ -4135,7 +4129,7 @@ function browserView() {
   return `${searchToolbar()}${state.doc ? readerView(BY_ID[state.doc]) : state.searchShown ? resultsView() : searchHome()}`;
 }
 function clippingsView() {
-  return `<section class="clipping-notebook"><h2>${t('摘录笔记本', 'Clipping notebook')}</h2><label for="note-draft">${t('粘贴文章摘录或写下笔记', 'Paste an excerpt or write a note')}</label><textarea id="note-draft" maxlength="10000">${escape(state.noteDraft)}</textarea><button data-action="save-clipping">${t('保存笔记', 'Save note')}</button>${state.clippings.map((n, i) => `<article class="clipping"><p>${escape(n.text)}</p><button class="text-button" data-open="${n.source}">${t('来源：', 'Source: ')}${escape(local(BY_ID[n.source].title))}</button><button data-remove-clipping="${i}" aria-label="${t('删除这条笔记', 'Delete this note')}">×</button></article>`).join('')}</section>`;
+  return `<section class="clipping-notebook"><h2>${t('摘录笔记本', 'Clipping notebook')}</h2><label for="note-draft">${t('粘贴文章摘录或写下笔记', 'Paste an excerpt or write a note')}</label><textarea id="note-draft" maxlength="10000">${escape(state.noteDraft)}</textarea><button data-action="save-clipping">${t('保存笔记', 'Save note')}</button>${state.clippings.map((n, i) => `<article class="clipping"><p>${escape(n.text)}</p>${sourceById(n.source)?.retired ? `<span>${t('来源：', 'Source: ')}${escape(local(sourceById(n.source).title))} ${t('（资料已移除）', '(source removed)')}</span>` : `<button class="text-button" data-open="${n.source}">${t('来源：', 'Source: ')}${escape(local(sourceById(n.source).title))}</button>`}<button data-remove-clipping="${i}" aria-label="${t('删除这条笔记', 'Delete this note')}">×</button></article>`).join('')}</section>`;
 }
 let copiedSource = null; let copiedText = '';
 root.addEventListener('copy', event => {
@@ -4157,7 +4151,7 @@ function casebookView() {
   const fieldError = field => errors.some(error => error.field === field);
   const select = (field, label, errorField = field) => `<div><label for="${field}">${label}</label><select id="${field}" name="${field}" aria-invalid="${fieldError(errorField)}" ${fieldError(errorField) ? 'aria-describedby="feedback"' : ''}><option value="">${t('请选择', 'Choose…')}</option>${CHOICE_OPTIONS[field].map(o => `<option value="${o.id}" ${state.choices[field] === o.id ? 'selected' : ''}>${escape(local(o.label))}</option>`).join('')}</select></div>`;
   const retained = unmappedDraft(state.draft);
-  return `<section class="casebook"><p class="chapter-no pixel">NOTE 01 / A PHOTOGRAPH</p><h1 tabindex="-1">${t('调查笔记 01   照片背面', 'Investigation notes 01   A photograph')}</h1><h2>${local(UI_COPY.prompt)}</h2><p class="tutorial">${t('根据报道与邮件，分别选择姓氏、名字、地点和所找资料。选择会自动保存，点击提交后才核对。', 'Use the reports and email to choose the surname, given name, place and source. Selections save automatically; only Submit checks them.')}</p><span class="plan-tag">${t('这页只核对计划，不代表人已经到场。', 'This page checks a plan, not proof of arrival.')}</span>${retained.length ? `<details class="legacy-draft"><summary>${t('此前填写的文字（已保留）', 'Earlier writing (retained)')}</summary>${retained.map(([field, value]) => `<p><strong>${local(UI_COPY[field])}</strong> ${escape(value)}</p>`).join('')}</details>` : ''}<form id="case-form" novalidate><div class="answer-fields"><fieldset class="choice-name wide"><legend>${local(UI_COPY.person)}</legend><div class="name-choice-fields">${select('surname', t('姓氏', 'Surname'), 'person')}${select('given', t('名字', 'Given name'), 'person')}</div></fieldset><div class="wide">${select('place', local(UI_COPY.place))}</div><div class="wide">${select('purpose', local(UI_COPY.purpose))}</div></div><div class="submit-row"><button class="primary" type="submit">${t('提交核对', 'Submit for review')}</button><p>${t('四项需要一起核对。未通过时保留当前选择，可以继续检索再提交。', 'All four fields are reviewed together. A mismatch keeps your selections so you can investigate and submit again.')}</p></div>${errors.length ? `<div id="feedback" class="feedback" role="alert"><ul>${[...new Set(errors.map(e => e.code))].map(code => `<li>${escape(FEEDBACK[code][state.lang === 'en' ? 1 : 0])}</li>`).join('')}</ul></div>` : ''}</form>${state.completed ? `<div class="complete-note">${local(UI_COPY.success)} <button class="text-button" data-app="chat">${t('查看消息', 'Read messages')}</button></div>` : ''}<div class="help-area"><button class="text-button" data-action="hint">${state.hint ? state.hint < 3 ? t('再给一点提示', 'Another hint') : t('已展开全部提示', 'All hints shown') : t('卡住了？查看提示', 'Stuck? Show a hint')}${state.hint ? `   ${state.hint}/3` : ''}</button>${local(HINTS).slice(0, state.hint).map((hint, i) => `<p>${i + 1}. ${escape(hint)}</p>`).join('')}</div><div class="bottom-links"><button class="text-button" data-app="browser">${t('← 回资料里继续看', '← Back to the sources')}</button><span>${t('选择自动保存', 'Selections save automatically')}</span></div></section>`;
+  return `<section class="casebook"><p class="chapter-no pixel">NOTE 01 / A PHOTOGRAPH</p><h1 tabindex="-1">${t('调查笔记 01   照片背面', 'Investigation notes 01   A photograph')}</h1><h2>${local(UI_COPY.prompt)}</h2><p class="tutorial">${t('根据本地备忘与公开报道，分别选择姓氏、名字、地点和所找资料。选择会自动保存，点击提交后才核对。', 'Use the local notes and public reports to choose the surname, given name, place and source. Selections save automatically; only Submit checks them.')}</p><span class="plan-tag">${t('这页只核对计划，不代表人已经到场。', 'This page checks a plan, not proof of arrival.')}</span>${retained.length ? `<details class="legacy-draft"><summary>${t('此前填写的文字（已保留）', 'Earlier writing (retained)')}</summary>${retained.map(([field, value]) => `<p><strong>${local(UI_COPY[field])}</strong> ${escape(value)}</p>`).join('')}</details>` : ''}<form id="case-form" novalidate><div class="answer-fields"><fieldset class="choice-name wide"><legend>${local(UI_COPY.person)}</legend><div class="name-choice-fields">${select('surname', t('姓氏', 'Surname'), 'person')}${select('given', t('名字', 'Given name'), 'person')}</div></fieldset><div class="wide">${select('place', local(UI_COPY.place))}</div><div class="wide">${select('purpose', local(UI_COPY.purpose))}</div></div><div class="submit-row"><button class="primary" type="submit">${t('提交核对', 'Submit for review')}</button><p>${t('四项需要一起核对。未通过时保留当前选择，可以继续检索再提交。', 'All four fields are reviewed together. A mismatch keeps your selections so you can investigate and submit again.')}</p></div>${errors.length ? `<div id="feedback" class="feedback" role="alert"><ul>${[...new Set(errors.map(e => e.code))].map(code => `<li>${escape(FEEDBACK[code][state.lang === 'en' ? 1 : 0])}</li>`).join('')}</ul></div>` : ''}</form>${state.completed ? `<div class="complete-note">${local(UI_COPY.success)} <button class="text-button" data-app="chat">${t('查看消息', 'Read messages')}</button></div>` : ''}<div class="help-area"><button class="text-button" data-action="hint">${state.hint ? state.hint < 3 ? t('再给一点提示', 'Another hint') : t('已展开全部提示', 'All hints shown') : t('卡住了？查看提示', 'Stuck? Show a hint')}${state.hint ? `   ${state.hint}/3` : ''}</button>${local(HINTS).slice(0, state.hint).map((hint, i) => `<p>${i + 1}. ${escape(hint)}</p>`).join('')}</div><div class="bottom-links"><button class="text-button" data-app="browser">${t('← 回资料里继续看', '← Back to the sources')}</button><span>${t('选择自动保存', 'Selections save automatically')}</span></div></section>`;
 }
 function render({ focus = false, restore = true } = {}) {
   const unlocked = ['files', 'browser', 'casebook', 'notebook'];
@@ -4165,7 +4159,7 @@ function render({ focus = false, restore = true } = {}) {
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
   document.body.className = state.lang === 'en' ? 'en' : '';
   document.title = local(UI_COPY.chapter) + '   Stillwater 2.1';
-  root.innerHTML = `<header class="sample-strip"><p>${t('STILLWATER 2.1   独立章节样本', 'STILLWATER 2.1   CHAPTER SAMPLE')}</p><div><button data-action="language">${t('English', '中文')}</button></div></header>${storageWarning ? `<div class="storage-warning" role="status">${storageWarning === 'restore' ? t('样本存档暂时无法读取，原始内容已保留。现在可以临时试玩；如需重新保存，请用底部的“重开样本”确认。正式游戏存档未动。', 'The sample save could not be read and has been kept intact. You can play without saving, or confirm “Restart sample” to start a new sample save. Production saves are untouched.') : t('浏览器未能保存这个样本。可以继续试玩，但刷新后可能回到之前的进度。', 'The browser could not save this sample. You can continue, but a refresh may return to earlier progress.')}</div>` : ''}<div class="desktop"><header class="desk-header"><div><p class="desk-brand pixel">SNOWLEY / FILE COPY</p><p class="desk-sub">${local(UI_COPY.shared)}</p></div><p class="objective"><small>${t('正在想的事', 'THE QUESTION')}</small>${escape(objective(state)[state.lang === 'en' ? 1 : 0])}</p></header><div class="desktop-layout"><nav class="desktop-icons" aria-label="${t('已发现的程序', 'Available apps')}">${unlocked.map(app => `<button class="desktop-icon" data-app="${app}" aria-label="${escape(t('打开', 'Open ') + appName(app))}">${art(`app-${app === 'notebook' ? 'casebook' : app}`)}<span class="icon-label">${escape(appName(app))}</span></button>`).join('')}</nav>${state.app === 'desktop' ? `<main class="desktop-rest">${art('prop-pc')}</main>` : `<main class="window"><header class="window-title" data-app="${state.app}"><p>${appName(state.app)} / ${state.app === 'chat' ? 'GGbond' : state.app === 'browser' ? 'LOCAL INDEX' : state.app === 'files' ? 'W.C. / NOTES' : 'WANG CHUREN'}</p><div class="title-controls"><button data-action="minimize" aria-label="${t('最小化窗口', 'Minimize window')}">—</button></div></header><div class="window-content" tabindex="-1">${names[state.app]?.() || chatView()}</div></main>`}</div></div><nav class="taskbar" aria-label="${t('程序切换', 'Switch apps')}"><span class="task-label pixel">X /</span>${unlocked.map(app => `<button data-app="${app}" aria-pressed="${state.app === app}">${escape(appName(app))}</button>`).join('')}<span class="clock">${'2026 / 11'}</span><button class="text-button" title="${t('点击、打字与消息提示音', 'Click, typing and message sounds')}" data-action="click-sound" aria-pressed="${state.clickSound}">${state.clickSound ? t('交互音效：开', 'Interaction sounds: on') : t('交互音效：关', 'Interaction sounds: off')}</button><button class="text-button" data-action="reset">${t('重开样本', 'Restart sample')}</button></nav><dialog class="reset-dialog"><h2>${t('从这段调查的开头重来？', 'Restart this sample?')}</h2><p>${t('只重开本试玩的调查与聊天，不会清除正式游戏或原版微信记录。', 'This restarts this sample investigation and chat. Production game and messenger records are retained.')}</p><button data-action="cancel-reset">${t('继续当前调查', 'Keep investigating')}</button><button class="primary" data-action="confirm-reset">${t('重开这个样本', 'Restart this sample')}</button></dialog>`;
+  root.innerHTML = `<header class="sample-strip"><p>${t('STILLWATER 2.1   独立章节样本', 'STILLWATER 2.1   CHAPTER SAMPLE')}</p><div><button data-action="language">${t('English', '中文')}</button></div></header>${storageWarning ? `<div class="storage-warning" role="status">${storageWarning === 'restore' ? t('样本存档暂时无法读取，原始内容已保留。现在可以临时试玩；如需重新保存，请用底部的“重开样本”确认。正式游戏存档未动。', 'The sample save could not be read and has been kept intact. You can play without saving, or confirm “Restart sample” to start a new sample save. Production saves are untouched.') : t('浏览器未能保存这个样本。可以继续试玩，但刷新后可能回到之前的进度。', 'The browser could not save this sample. You can continue, but a refresh may return to earlier progress.')}</div>` : ''}<div class="desktop"><header class="desk-header"><div><p class="desk-brand pixel">SNOWLEY / FILE COPY</p><p class="desk-sub">${local(UI_COPY.shared)}</p></div><p class="objective"><small>${t('正在想的事', 'THE QUESTION')}</small>${escape(objective(state)[state.lang === 'en' ? 1 : 0])}</p></header><div class="desktop-layout"><nav class="desktop-icons" aria-label="${t('已发现的程序', 'Available apps')}">${unlocked.map(app => `<button class="desktop-icon" data-app="${app}" aria-label="${escape(t('打开', 'Open ') + appName(app))}">${art(`app-${app === 'notebook' ? 'casebook' : app}`)}<span class="icon-label">${escape(appName(app))}</span></button>`).join('')}</nav>${state.app === 'desktop' ? `<main class="desktop-rest">${art('prop-pc')}</main>` : `<main class="window"><header class="window-title" data-app="${state.app}"><p>${appName(state.app)} / ${state.app === 'chat' ? 'GGbond' : state.app === 'browser' ? 'WEB INDEX' : state.app === 'files' ? 'W.C. / NOTES' : 'WANG CHUREN'}</p><div class="title-controls"><button data-action="minimize" aria-label="${t('最小化窗口', 'Minimize window')}">—</button></div></header><div class="window-content" tabindex="-1">${names[state.app]?.() || chatView()}</div></main>`}</div></div><nav class="taskbar" aria-label="${t('程序切换', 'Switch apps')}"><span class="task-label pixel">X /</span>${unlocked.map(app => `<button data-app="${app}" aria-pressed="${state.app === app}">${escape(appName(app))}</button>`).join('')}<span class="clock">${'2026 / 11'}</span><button class="text-button" title="${t('点击、打字与消息提示音', 'Click, typing and message sounds')}" data-action="click-sound" aria-pressed="${state.clickSound}">${state.clickSound ? t('交互音效：开', 'Interaction sounds: on') : t('交互音效：关', 'Interaction sounds: off')}</button><button class="text-button" data-action="reset">${t('重开样本', 'Restart sample')}</button></nav><dialog class="reset-dialog"><h2>${t('从这段调查的开头重来？', 'Restart this sample?')}</h2><p>${t('只重开本试玩的调查与聊天，不会清除正式游戏或原版微信记录。', 'This restarts this sample investigation and chat. Production game and messenger records are retained.')}</p><button data-action="cancel-reset">${t('继续当前调查', 'Keep investigating')}</button><button class="primary" data-action="confirm-reset">${t('重开这个样本', 'Restart this sample')}</button></dialog>`;
   const reader = root.querySelector('.reader');
   if (reader) reader.style.setProperty('--reading-size', `${state.readerSize}px`);
   const pane = root.querySelector('.window-content');
@@ -4193,14 +4187,16 @@ function switchApp(app) {
   if (!['chat', 'files', 'browser', 'casebook', 'notebook'].includes(app)) return;
   rememberScroll();
   if (app === 'files') { state.doc = null; state.folder = ''; }
+  if (app === 'browser' && state.doc && !isInternetDocument(BY_ID[state.doc])) state.doc = null;
   state.app = app;
   persist(); render({ focus: true });
 }
-function goDocument(id, app = 'browser') {
+function goDocument(id, app) {
   rememberScroll();
   const next = openDocument(state, id);
   if (next === state) return;
-  state = next; state.app = app;
+  state = next;
+  if (app === 'files') state.app = 'files';
   persist(); render({ focus: true });
   announce(t('已打开：', 'Opened: ') + local(BY_ID[id]?.title));
 }

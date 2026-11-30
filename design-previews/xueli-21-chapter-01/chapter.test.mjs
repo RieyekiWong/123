@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+const retiredEmail = JSON.parse(readFileSync(new URL('./retired/private-reply.json', import.meta.url)));
 import assert from 'node:assert/strict';
 import { ANSWER_ALIASES, ASSETS, DOCUMENTS, OPENING, ENDING, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
 import { fresh, hydrate, search, validate, submit, openDocument, unlockedApps, canRead, objective, FEEDBACK } from './chapter-model.js';
@@ -27,7 +29,7 @@ test('Chinese and English queries follow the source chain', () => {
     assert.ok(search(state, query).some(doc => doc.id === 'directory'));
     assert.ok(!search(state, query).some(doc => doc.id === 'reply'));
   }
-  for (const query of ['朱恩·沃德', 'June Ward', 'juneward', 'j. ward']) assert.ok(search(state, query).some(doc => doc.id === 'reply'));
+  for (const query of ['朱恩·沃德', 'June Ward', 'juneward', 'j. ward']) assert.ok(!search(state, query).some(doc => doc.id === 'reply'));
   assert.equal(search(state, '不存在的关键词').length, 0);
   assert.equal(search(state, 'Nora Bell').length, 0);
 });
@@ -190,8 +192,8 @@ test('new bilingual search terms return the same relevant sources in either inte
   const state = openDocument(fresh(), 'note');
   for (const [zh, en, expected] of [
     ['青鸟照相馆', 'Bluebird Photo', ['weekly', 'profile', 'directory']],
-    ['朱恩', 'June Ward', ['profile', 'directory', 'reply']],
-    ['朱恩沃德', 'June Ward', ['profile', 'directory', 'reply']]
+    ['朱恩', 'June Ward', ['profile', 'directory']],
+    ['朱恩沃德', 'June Ward', ['profile', 'directory']]
   ]) {
     for (const lang of ['zh', 'en']) {
       const found = query => search({ ...state, lang }, query).map(doc => doc.id).sort();
@@ -200,7 +202,8 @@ test('new bilingual search terms return the same relevant sources in either inte
     }
   }
   for (const lang of ['zh', 'en']) for (const query of ['J. Ward', 'j ward', 'Ｊ． Ｗａｒｄ']) {
-    assert.deepEqual(search({ ...state, lang }, query).map(doc => doc.id), ['reply']);
+    assert.ok(search({ ...state, lang }, query).every(doc => doc.sourceType === 'public_web'));
+    assert.ok(!search({ ...state, lang }, query).some(doc => doc.id === 'reply'));
   }
   for (const lang of ['zh', 'en']) for (const query of ['原底片也还在', 'three in the afternoon', '歪', 'collection order']) {
     assert.ok(!search({ ...state, lang }, query).some(doc => doc.id === 'reply'));
@@ -211,7 +214,7 @@ test('calendar dates, shop details and the limited scan provenance survive the p
   for (const [date, weekday] of [['2006-09-23',6],['2006-09-24',0],['2019-04-13',6],['2023-10-03',2],['2023-10-15',0],['2023-10-16',1]]) {
     assert.equal(new Date(date + 'T12:00:00Z').getUTCDay(), weekday, date);
   }
-  const doc = id => DOCUMENTS.find(item => item.id === id);
+  const doc = id => id === 'reply' ? retiredEmail : DOCUMENTS.find(item => item.id === id);
   for (const lang of ['zh', 'en']) {
     assert.match(doc('directory').paragraphs[lang].join(' '), /June Ward/);
     assert.match(doc('directory').paragraphs[lang].join(' '), /6 Birch Street/);
@@ -271,7 +274,7 @@ test('different reading orders and optional life documents do not become complet
 });
 
 test('visible documents provide all search steps, without exposing future material', () => {
-  const doc = id => DOCUMENTS.find(item => item.id === id);
+  const doc = id => id === 'reply' ? retiredEmail : DOCUMENTS.find(item => item.id === id);
   for (const lang of ['zh', 'en']) {
     const weekly = `${doc('weekly').paragraphs[lang].join(' ')} ${doc('weekly').caption[lang]}`;
     assert.match(weekly, /Bluebird/);
@@ -286,7 +289,7 @@ test('visible documents provide all search steps, without exposing future materi
   assert.deepEqual(doc('reply').mail, { from: 'J. Ward', to: 'W. Churen', sent: '2023-10-15 17:26' });
   const state = openDocument(fresh(), 'note');
   for (const query of ['J.W.', 'j w', '青鸟', 'BLUEBIRD']) assert.ok(search(state, query).some(item => item.id === 'profile'));
-  for (const query of ['June', 'June Ward', 'Ｊ． Ｗａｒｄ', '朱恩']) assert.ok(search(state, query).some(item => item.id === 'reply'));
+  for (const query of ['June', 'June Ward', 'Ｊ． Ｗａｒｄ', '朱恩']) assert.ok(!search(state, query).some(item => item.id === 'reply'));
   for (const query of ['Nora Bell', 'NULL', '位体教']) assert.equal(search(state, query).length, 0);
   assert.ok(!doc('note').keywords.includes('王楚人'));
 });
@@ -298,18 +301,20 @@ test('objectives follow the authored question without answering it for the playe
   const profile = openDocument(note, 'profile');
   assert.deepEqual(objective(profile), [UI_COPY.afterProfile.zh, UI_COPY.afterProfile.en]);
   const reply = openDocument(profile, 'reply');
-  assert.deepEqual(objective(reply), [UI_COPY.afterEmail.zh, UI_COPY.afterEmail.en]);
+  assert.equal(reply, profile);
+  assert.deepEqual(objective(reply), [UI_COPY.afterProfile.zh, UI_COPY.afterProfile.en]);
 });
 
 test('developer directions and unapproved optional pages are absent from runtime copy', () => {
   const runtime = JSON.stringify([DOCUMENTS, OPENING, ENDING]);
   assert.doesNotMatch(runtime, /开发备注|导演备注|配图由用户绘制|artis[t’']|Developer note|Production note|Director's note|Image to be drawn/);
-  assert.equal(DOCUMENTS.length, 8);
+  assert.equal(DOCUMENTS.length, 7);
+  assert.ok(!DOCUMENTS.some(doc => doc.id === 'reply'));
   assert.ok(!DOCUMENTS.some(doc => ['market', 'umbrella'].includes(doc.id)));
 });
 
-test('Snowley naming and the five English articles track the revised Chinese rather than the superseded draft', () => {
-  const doc = id => DOCUMENTS.find(d => d.id === id);
+test('Snowley naming and retained/archived English copy track the revised Chinese rather than the superseded draft', () => {
+  const doc = id => id === 'reply' ? retiredEmail : DOCUMENTS.find(d => d.id === id);
   for (const id of ['weekly', 'profile', 'note', 'reply', 'diary']) assert.equal(doc(id).paragraphs.en.length, doc(id).paragraphs.zh.length, id);
   const publicEnglish = DOCUMENTS.map(d => [d.title.en, d.origin.en, d.deck?.en, d.caption?.en, ...d.paragraphs.en].filter(Boolean).join(' ')).join(' ');
   assert.doesNotMatch(publicEnglish, /Xueli|Sydney/);
