@@ -1,5 +1,5 @@
 {
-  "version": "files-internet-04-user-art",
+  "version": "files-internet-04-diary-photo",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -11,6 +11,7 @@
     "manual-search-static-keywords",
     "user-supplied-desktop-wallpaper",
     "user-supplied-article-photos",
-    "photo-viewer-800-percent"
+    "photo-viewer-800-percent",
+    "user-supplied-october-03-photo"
   ]
 }

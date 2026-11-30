@@ -47,6 +47,10 @@ export const ASSETS = {
       2
     ]
   },
+  "photo-diary-rain": {
+    "zh": "雨天街景",
+    "en": "Rainy street"
+  },
   "prop-camera-bag": {
     "zh": "日记里的相机包",
     "en": "The camera bag in the diary",
@@ -561,7 +565,7 @@ export const DOCUMENTS = [
         "Tomorrow I'll start by renaming the assignment images by date. Right now the folder has final2, final-new and final-new-really, and I don't even know where the real final version is. Also, stop leaving the camera bag on the kitchen chair to dry. It never dries there."
       ]
     },
-    "figure": "prop-camera-bag"
+    "figure": "photo-diary-rain"
   },
   {
     "id": "back",

@@ -2,6 +2,7 @@
 export const storyImages = Object.freeze({
   'photo-anniversary': { file: 'art/hotel-staff.png', width: 1824, height: 1368 },
   'portrait-june': { file: 'art/june-at-work.png', width: 1400, height: 933 },
+  'photo-diary-rain': { file: 'art/diary-october-03.png', width: 2400, height: 1872 },
 });
 
 export function createPhotoViewer({ root, getPhoto, t, escape }) {

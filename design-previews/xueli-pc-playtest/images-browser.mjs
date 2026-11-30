@@ -8,9 +8,10 @@ try {
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(base+path);await page.locator('[data-workspace=computer]').click();await page.locator('.desktop-icon[data-app=files]').click();await page.locator('[data-file=note]').click();
  await page.locator('.desktop-icon[data-app=browser]').click();await page.locator('#query').fill('静水旅馆');await page.locator('#search-form button').click();
- for(const [id,file,asset] of [['weekly',new URL('../xueli-21-chapter-01/art/hotel-staff.png', import.meta.url),'photo-anniversary'],['profile',new URL('../xueli-21-chapter-01/art/june-at-work.png', import.meta.url),'portrait-june']]) {
+ for(const [id,file,asset] of [['weekly',new URL('../xueli-21-chapter-01/art/hotel-staff.png', import.meta.url),'photo-anniversary'],['profile',new URL('../xueli-21-chapter-01/art/june-at-work.png', import.meta.url),'portrait-june'],['diary',new URL('../xueli-21-chapter-01/art/diary-october-03.png', import.meta.url),'photo-diary-rain']]) {
   if(id==='profile'){await page.locator('#query').fill('青鸟');await page.locator('#search-form button').click();}
-  await page.locator(`.search-result [data-open=${id}]`).click();
+  if(id==='diary'){await page.locator('.desktop-icon[data-app=files]').click();await page.locator('[data-folder=personal]').click();await page.locator('[data-file=diary]').click();await expect(page.locator('.article-caption')).toHaveCount(0);}
+  else await page.locator(`.search-result [data-open=${id}]`).click();
   const photo=page.locator(`.article-photo [data-asset=${asset}] img`);await expect(photo).toBeVisible();
   const dimensions=await photo.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return {width:r.width,height:r.height,nw:el.naturalWidth,nh:el.naturalHeight,src:el.src};});
   expect(dimensions.width).toBeGreaterThan(600);expect(dimensions.width/dimensions.height).toBeCloseTo(dimensions.nw/dimensions.nh,2);
@@ -33,7 +34,7 @@ try {
   expect(after.save).toBe(before.save);expect(after.scroll).toBe(before.scroll);await expect(page.locator(`button[data-photo=${id}]`)).toBeFocused();
   if(path.includes('pc-playtest'))await page.screenshot({path:`/tmp/snowley-${id}-uploaded.png`});
  }
- await page.locator('[data-action=language]').click();await page.locator('button[data-photo=profile]').click();await expect(page.locator('[data-photo-zoom=fit]')).toHaveText('Fit to window');await page.locator('[data-photo-close]').click();await expect(page.locator('.photo-dialog')).toHaveCount(0);
+ await page.locator('[data-action=language]').click();await page.locator('button[data-photo=diary]').click();await expect(page.locator('[data-photo-zoom=fit]')).toHaveText('Fit to window');await page.locator('[data-photo-close]').click();await expect(page.locator('.photo-dialog')).toHaveCount(0);
  if(errors.length)throw Error(errors.join('\n'));
  console.log('PASS original uploads, full-size articles, 800% zoom, native size, panning, Escape, focus/scroll/save preservation, bilingual controls',path);await page.close();
  }
