@@ -692,7 +692,7 @@ svg,img {
   font-size:14px;
   line-height:1.8;
   max-width:760px;
-  margin:16px 0 30px;
+  margin:16px auto 30px;
   border-left:3px solid var(--teal);
   padding-left:15px;
   color:#65536a;
@@ -1013,7 +1013,7 @@ svg,img {
 
 /* Approved article photographs use their original shape at newspaper reading size. */
 .reader .article-heading-with-photo { display:block; }
-.article-photo { margin:28px auto 0; width:100%; max-width:900px; }
+.article-photo { margin:28px auto 0; width:100%; max-width:800px; }
 .article-photo-open { display:block; width:100%; padding:0; border:1px solid var(--ink); box-shadow:none; background:#fff; cursor:zoom-in; }
 .article-photo-open:active { transform:none; }
 .art.story-art { display:block; width:100%; height:auto; aspect-ratio:auto; border:0; background:transparent; overflow:visible; }

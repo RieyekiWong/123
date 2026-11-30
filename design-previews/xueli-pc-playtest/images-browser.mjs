@@ -14,6 +14,16 @@ try {
   else await page.locator(`.search-result [data-open=${id}]`).click();
   const photo=page.locator(`.article-photo [data-asset=${asset}] img`);await expect(photo).toBeVisible();
   const dimensions=await photo.evaluate(async el=>{await el.decode();const r=el.getBoundingClientRect();return {width:r.width,height:r.height,nw:el.naturalWidth,nh:el.naturalHeight,src:el.src};});
+  const layout = await page.locator('.reader').evaluate(el => {
+    const body=el.querySelector('.article-body'),figure=el.querySelector('.article-photo');
+    const a=body.getBoundingClientRect(),b=figure.getBoundingClientRect();
+    return {textWidth:a.width,imageWidth:b.width,centerDelta:Math.abs((a.left+a.width/2)-(b.left+b.width/2)),afterText:Boolean(body.compareDocumentPosition(figure)&Node.DOCUMENT_POSITION_FOLLOWING),figures:el.querySelectorAll('.article-photo').length};
+  });
+  expect(layout.imageWidth).toBeLessThanOrEqual(800);
+  expect(layout.imageWidth).toBeGreaterThanOrEqual(layout.textWidth);
+  expect(layout.imageWidth-layout.textWidth).toBeLessThanOrEqual(40);
+  expect(layout.centerDelta).toBeLessThan(1);
+  expect(layout.figures).toBe(1);expect(layout.afterText).toBe(id==='diary');
   expect(dimensions.width).toBeGreaterThan(600);expect(dimensions.width/dimensions.height).toBeCloseTo(dimensions.nw/dimensions.nh,2);
   if(dimensions.src.startsWith('data:'))expect(digest(Buffer.from(dimensions.src.split(',')[1],'base64'))).toBe(digest(readFileSync(file)));
   await page.locator(`button[data-photo=${id}]`).scrollIntoViewIfNeeded();

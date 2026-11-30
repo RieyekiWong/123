@@ -1,5 +1,5 @@
 {
-  "version": "files-internet-04-diary-photo",
+  "version": "files-internet-04-reader-layout",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -12,6 +12,8 @@
     "user-supplied-desktop-wallpaper",
     "user-supplied-article-photos",
     "photo-viewer-800-percent",
-    "user-supplied-october-03-photo"
+    "user-supplied-october-03-photo",
+    "body-width-article-photos",
+    "diary-photo-after-text"
   ]
 }
