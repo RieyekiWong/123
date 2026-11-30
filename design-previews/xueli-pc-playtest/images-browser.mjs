@@ -6,7 +6,7 @@ const digest=b=>createHash('sha256').update(b).digest('hex');
 try {
  for(const path of ['/design-previews/xueli-pc-playtest/notebook-v1.html','/design-previews/xueli-21-chapter-01/']) {
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+path);await page.locator('[data-workspace=computer]').click();await page.locator('.desktop-icon[data-app=files]').click();await page.locator('[data-file=note]').click();
+ await page.goto(base+path);await page.locator('[data-workspace=computer]').click();await page.locator('.desktop-icon[data-app=files]').click();await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
  await page.locator('.desktop-icon[data-app=browser]').click();await page.locator('#query').fill('静水旅馆');await page.locator('#search-form button').click();
  for(const [id,file,asset] of [['weekly',new URL('../xueli-21-chapter-01/art/hotel-staff.png', import.meta.url),'photo-anniversary'],['profile',new URL('../xueli-21-chapter-01/art/june-at-work.png', import.meta.url),'portrait-june'],['diary',new URL('../xueli-21-chapter-01/art/diary-october-03.png', import.meta.url),'photo-diary-rain']]) {
   if(id==='profile'){await page.locator('#query').fill('青鸟');await page.locator('#search-form button').click();}

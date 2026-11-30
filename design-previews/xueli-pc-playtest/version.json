@@ -1,5 +1,5 @@
 {
-  "version": "files-internet-04-reader-layout",
+  "version": "files-internet-04-initial-memo",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -14,6 +14,7 @@
     "photo-viewer-800-percent",
     "user-supplied-october-03-photo",
     "body-width-article-photos",
-    "diary-photo-after-text"
+    "diary-photo-after-text",
+    "first-files-click-opens-photo-notes"
   ]
 }

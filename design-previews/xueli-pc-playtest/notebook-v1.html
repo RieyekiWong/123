@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-EkfclGLtGEu8vp1NhVlSThLPTPliooR2FeV0AAHaecw='; style-src 'sha256-+hgb23OZA5tGjNSEFAE92XPZAzLdOJtDhJagF3Gwas8=' 'unsafe-hashes'; font-src data:; img-src data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RT31LDGGiOWRvmVGlbBH9pb3TYniG+BAnRmuJRE2yes='; style-src 'sha256-+hgb23OZA5tGjNSEFAE92XPZAzLdOJtDhJagF3Gwas8=' 'unsafe-hashes'; font-src data:; img-src data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>照片背面 / Stillwater 2.1</title>
 <link rel="icon" href="data:,">
@@ -4372,6 +4372,7 @@ function switchApp(app) {
   if (app === 'notebook' && ['browser', 'files'].includes(state.app)) { state.clippingsOpen = !state.clippingsOpen; state.notebookOpen = false; persist(); render(); return; }
   if (app === 'casebook' && ['browser', 'files'].includes(state.app)) { state.notebookOpen = !state.notebookOpen; state.clippingsOpen = false; persist(); render(); return; }
   if (!['chat', 'files', 'browser', 'casebook', 'notebook'].includes(app)) return;
+  if (app === 'files' && !state.read.length && !state.completed) return goDocument('note', 'files');
   rememberScroll();
   if (app === 'files') { state.doc = null; state.folder = ''; }
   if (app === 'browser' && state.doc && !isInternetDocument(BY_ID[state.doc])) state.doc = null;

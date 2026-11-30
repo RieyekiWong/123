@@ -172,6 +172,7 @@ function switchApp(app) {
   if (app === 'notebook' && ['browser', 'files'].includes(state.app)) { state.clippingsOpen = !state.clippingsOpen; state.notebookOpen = false; persist(); render(); return; }
   if (app === 'casebook' && ['browser', 'files'].includes(state.app)) { state.notebookOpen = !state.notebookOpen; state.clippingsOpen = false; persist(); render(); return; }
   if (!['chat', 'files', 'browser', 'casebook', 'notebook'].includes(app)) return;
+  if (app === 'files' && !state.read.length && !state.completed) return goDocument('note', 'files');
   rememberScroll();
   if (app === 'files') { state.doc = null; state.folder = ''; }
   if (app === 'browser' && state.doc && !isInternetDocument(BY_ID[state.doc])) state.doc = null;
