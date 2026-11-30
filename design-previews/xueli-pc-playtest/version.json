@@ -1,9 +1,10 @@
 {
-  "version": "files-notebook-01",
+  "version": "files-notebook-02",
   "entry": "notebook-v1.html",
   "features": [
-    "categorized-files",
-    "source-linked-notebook",
-    "clean-desktop"
+    "progressive-folders",
+    "file-to-search-links",
+    "highlighted-search-terms",
+    "no-middle-dots"
   ]
 }
