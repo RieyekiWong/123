@@ -1,0 +1,9 @@
+{
+  "version": "files-notebook-01",
+  "entry": "notebook-v1.html",
+  "features": [
+    "categorized-files",
+    "source-linked-notebook",
+    "clean-desktop"
+  ]
+}
