@@ -1,4 +1,4 @@
-import {enterRemote,openPersonalNote,skipIntro,discoverIntro} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote,skipIntro,discoverIntro,filesHome} from './playtest-helpers.mjs';
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
 const base=process.env.SNOWLEY_BASE || 'http://127.0.0.1:3139';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -47,7 +47,7 @@ try {
   await expect(page.locator('.search-result [data-open=reply]')).toHaveCount(0);
   await expect(page.locator('.search-result [data-open=profile]')).toHaveCount(1);
   await page.locator('.search-result [data-open=profile]').click();
-  await page.locator('.desktop-icon[data-app=files]').click();
+  await filesHome(page);
   await expect(page.locator('[data-folder=mail]')).toHaveCount(0);
   await expect(page.locator('[data-folder=interview]')).toHaveCount(1);
   // Source switching and formal four-field review still work with no private email.

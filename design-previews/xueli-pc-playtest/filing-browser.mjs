@@ -1,5 +1,5 @@
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
-import {enterRemote,openPersonalNote} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote,filesHome} from './playtest-helpers.mjs';
 const base=process.env.SNOWLEY_BASE||'http://127.0.0.1:3139';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
 try {
@@ -18,7 +18,7 @@ try {
   const filed=folder=>lang==='zh'?`已加入「${folder}」文件夹`:`Added to “${folder}” folder`;
   const query=async q=>{await page.locator('#query').fill(q);await page.locator('#search-form button').click();};
   await openPersonalNote(page);await expect(toast).toBeHidden();
-  await page.locator('.desktop-icon[data-app=files]').click();await page.locator('[data-folder=personal]').click();await page.locator('[data-file=diary]').click();await expect(toast).toBeHidden();
+  await filesHome(page);await page.locator('[data-folder=personal]').click();await page.locator('[data-file=diary]').click();await expect(toast).toBeHidden();
   await page.locator('.desktop-icon[data-app=browser]').click();
   await expect(page.locator('[data-action=toggle-favorites],.local-favorites')).toHaveCount(0);
   await query('静水旅馆');await expect(toast).toBeHidden();
@@ -33,7 +33,7 @@ try {
   await expect(toast).toHaveText(filed(lang==='zh'?'采访文档':'Interviews'));
   await page.clock.runFor(2300);await expect(toast).toBeVisible();
   await page.clock.runFor(1000);await expect(toast).toBeHidden();
-  await page.locator('.desktop-icon[data-app=files]').click();
+  await filesHome(page);
   await expect(page.locator('[data-folder=weekly]')).toHaveCount(1);await expect(page.locator('[data-folder=interview]')).toHaveCount(1);
   await page.locator('[data-folder=weekly]').click();await page.locator('[data-file=weekly]').click();await expect(toast).toBeHidden();
   // A different article in an existing folder still gets its own receipt.

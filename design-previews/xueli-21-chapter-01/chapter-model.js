@@ -6,13 +6,15 @@ import { ANSWER_ALIASES, BY_ID, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENT
 
 export const SAVE_KEY = 'stillwater-xueli-sample:v1';
 export const APPS = ['chat', 'files', 'mail', 'browser', 'casebook', 'notebook'];
+export const READING_APPS = ['files', 'mail', 'browser'];
+const freshReadingViews = () => Object.fromEntries(READING_APPS.map(app => [app, {doc:null, scroll:{}}]));
 export const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu, '');
 const limited = (value, size = 500) => typeof value === 'string' ? value.slice(0, size) : '';
 const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && sourceById(id)))] : [];
 export function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
     lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
-    folder: '', clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
+    folder: '', appViews: freshReadingViews(), clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
     annie: freshAnnie(), casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
 
@@ -41,10 +43,45 @@ export function fileDocuments(state) {
   return [...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc) && (doc.entryPoint !== 'mail' || state.read.includes(doc.id))),
     ...PUBLIC_WEB_DOCUMENTS.filter(doc => state.read.includes(doc.id) && sourceUnlocked(state, doc))];
 }
-export function openDocument(state, id) {
+function readingSourceAllowed(state, app, id) {
+  if (!canRead(state,id)) return false;
+  const doc=BY_ID[id];
+  if (app==='browser') return isInternetDocument(doc);
+  if (app==='mail') return doc.entryPoint==='mail';
+  return app==='files' && fileDocuments(state).some(file=>file.id===id);
+}
+function readingLocation(state) {
+  if(state.doc) return `doc:${state.doc}`;
+  if(state.app==='files') return `folder:${state.folder}`;
+  if(state.app==='browser') return state.searchShown ? `search:${state.query}` : 'home';
+  return 'index';
+}
+// Each program owns its reader and positions, including folder and search lists.
+// These are presentation records only; they never grant reads or chapter access.
+export function rememberReadingView(state, top) {
+  if(!READING_APPS.includes(state.app)) return state;
+  const views=state.appViews || freshReadingViews(), view=views[state.app] || {doc:null,scroll:{}};
+  const positions={...view.scroll};
+  if(Number.isFinite(top) && top>=0) {
+    const key=readingLocation(state);delete positions[key];positions[key]=Math.min(100000,top);
+  }
+  return {...state,appViews:{...views,[state.app]:{doc:state.doc,scroll:Object.fromEntries(Object.entries(positions).slice(-80))}}};
+}
+export function readingPosition(state) {
+  return state.appViews?.[state.app]?.scroll?.[readingLocation(state)] || 0;
+}
+export function switchReadingApp(state, app) {
+  if(!APPS.includes(app) && app!=='desktop') return state;
+  const next=rememberReadingView(state);
+  const doc=next.appViews?.[app]?.doc;
+  return {...next,app,doc:readingSourceAllowed(next,app,doc)?doc:null};
+}
+export function openDocument(state, id, requestedApp) {
   if (!canRead(state, id)) return state;
-  const next = { ...state, app: isInternetDocument(BY_ID[id]) ? 'browser' : BY_ID[id].entryPoint === 'mail' ? 'mail' : 'files', previousDoc: state.doc, doc: id,
+  let next = { ...rememberReadingView(state), app: isInternetDocument(BY_ID[id]) ? 'browser' : BY_ID[id].entryPoint === 'mail' ? 'mail' : 'files', previousDoc: state.doc, doc: id,
     read: [...new Set([...state.read, id])], trail: [...state.trail, state.doc].filter(Boolean).slice(-20) };
+  if(readingSourceAllowed(next,requestedApp,id)) next.app=requestedApp;
+  next=rememberReadingView(next);
   if (id === INTRO_ID && !state.read.includes(id)) { next.query = ''; next.searchShown = false; }
   return restoreDeferred(next);
 }
@@ -208,6 +245,33 @@ export function hydrate(value) {
       if (Number.isFinite(n) && n >= 0) state.scroll[id] = Math.min(100000, n);
     }
   }
+  for(const app of READING_APPS) {
+    const saved=value.appViews?.[app], view=state.appViews[app];
+    view.doc=readingSourceAllowed(state,app,saved?.doc)?saved.doc:null;
+    if(saved?.scroll && typeof saved.scroll==='object' && !Array.isArray(saved.scroll)) {
+      for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
+        const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
+          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth'].includes(key.slice(7)) :
+          app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : key==='index';
+        if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
+      }
+    }
+  }
+  // Older saves had one shared document. Preserve it in its original program.
+  if(!value.appViews) {
+    for(const [id,top] of Object.entries(state.scroll)) {
+      const app=isInternetDocument(BY_ID[id])?'browser':BY_ID[id]?.entryPoint==='mail'?'mail':'files';
+      if(readingSourceAllowed(state,app,id)) state.appViews[app].scroll[`doc:${id}`]=top;
+    }
+    if(state.doc) {
+      const app=READING_APPS.includes(state.app)?state.app:isInternetDocument(BY_ID[state.doc])?'browser':BY_ID[state.doc].entryPoint==='mail'?'mail':'files';
+      if(readingSourceAllowed(state,app,state.doc)) {
+        state.appViews[app].doc=state.doc;
+        if(Number.isFinite(state.scroll[state.doc])) state.appViews[app].scroll[`doc:${state.doc}`]=state.scroll[state.doc];
+      }
+    }
+  }
+  if(READING_APPS.includes(state.app)) state.appViews[state.app].doc=state.doc;
   return restoreDeferred(state);
 }
 

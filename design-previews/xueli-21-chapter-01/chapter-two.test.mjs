@@ -12,6 +12,7 @@ const verified=()=>submitChoices({...first(),choices:{surname:'ward',given:'june
 const second=()=>openDocument(verified(),INTRO_ID);
 const evidence=()=>['NEWS-007','NEWS-017','NEWS-018'].reduce((s,id)=>openDocument(s,id),second());
 const answers={surname:'walker',given:'lucy',company:'湖区设施管理公司',tenure:'约半年'};
+const third=()=>{const s=evidence();Object.assign(s.annie.draft,answers);return submitAnnie(s).state;};
 test('core Chinese body text exactly matches the confirmed PDF extraction, including revised differences',()=>{
  const approved=JSON.parse(readFileSync(new URL('handoff/chapter-02/approved-core.zh.json',import.meta.url)));
  for(const [id,paragraphs] of Object.entries(approved)) assert.deepEqual(BY_ID[id].paragraphs.zh,paragraphs,id);
@@ -62,9 +63,10 @@ test('the removed scan cannot survive in sources, images, chat ending, saved rea
  const old={...second(),app:'files',doc:'back',read:['note','back'],folder:'scan',noteSource:'back',noteDraft:'obsolete source',clippings:[{text:'obsolete',source:'back'},{text:'keep this',source:'note'}],scroll:{back:80,note:15}};
  const s=hydrate(old);assert.equal(s.completed,true);assert.equal(s.doc,null);assert.equal(s.folder,'');assert.deepEqual(s.read,['note']);assert.equal(s.noteSource,null);assert.equal(s.noteDraft,'');assert.deepEqual(s.clippings,[{text:'keep this',source:'note'}]);assert.deepEqual(s.scroll,{note:15});
 });
-test('the Annie design retains eleven slots and renders only questions one to nine',()=>{
+test('the Annie design retains eleven slots and stages later questions behind chapter three',()=>{
  assert.equal(ANNIE_QUESTIONS.length,11);assert.deepEqual(visibleAnnieQuestions(first()),[]);assert.deepEqual(visibleAnnieQuestions(verified()),[]);
- assert.deepEqual(visibleAnnieQuestions(second()).map(q=>q.id),[1,2,3,4,5,6,7,8,9]);
+ assert.deepEqual(visibleAnnieQuestions(second()).map(q=>q.id),[1,2,3]);
+ assert.deepEqual(visibleAnnieQuestions(third()).map(q=>q.id),[1,2,3,4,5,6,7,8,9]);
  assert.deepEqual(annieNameOptions(fresh(),'given'),[]);
  assert.ok(!annieNameOptions(first(),'given').some(o=>o.id==='lucy'));
  assert.ok(annieNameOptions(evidence(),'given').some(o=>o.id==='lucy'));
@@ -104,7 +106,7 @@ test('sixth-chapter and final archives remain inaccessible even after chapter tw
 });
 
 test('all nine Annie questions have selectable fields and both name questions split surname and given name',()=>{
- const s=evidence(),questions=visibleAnnieQuestions(s);
+ const s=third(),questions=visibleAnnieQuestions(s);
  assert.equal(questions.flatMap(q=>q.fields).length,11);
  assert.deepEqual(questions.find(q=>q.id===8).fields,['officerSurname','officerGiven']);
  assert.ok(questions.flatMap(q=>q.fields).every(f=>Array.isArray(annieAnswerOptions(s,f))));
@@ -114,7 +116,7 @@ test('all nine Annie questions have selectable fields and both name questions sp
  assert.ok(annieAnswerOptions(s,'tenure').some(o=>o.id==='约半年'));
 });
 test('choice options require encountered evidence and exclude later identities, addresses and records',()=>{
- const s=evidence();assert.ok(!annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
+ const s=third();assert.ok(!annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
  const more=openDocument(openDocument(s,'NEWS-034'),'NEWS-024');
  assert.ok(annieAnswerOptions(more,'occupation').some(o=>o.id==='面包店经营者'));
  const options=JSON.stringify(visibleAnnieQuestions(more).flatMap(q=>q.fields.flatMap(f=>annieAnswerOptions(more,f))));
@@ -138,4 +140,20 @@ test('choosing dropdown answers saves a draft but only submitting the first thre
  const r=submitAnnie(s);assert.equal(r.ok,true);assert.equal(unlockedChapter(r.state),3);
  for(const id of [5,6,7,8,9])assert.equal(annieQuestionVerified(r.state,id),false);
  assert.deepEqual(r.state.annie.draft,s.annie.draft);
+});
+
+test('hidden later questions preserve old drafts but expose neither selectors nor retained prose before chapter three',()=>{
+ let s=evidence();Object.assign(s.annie.draft,{occupation:'旧职业推测',dormitory:'旧地点推测',officer:'旧警员推测',records:'旧记录推测'});
+ s=hydrate(JSON.parse(JSON.stringify(s)));assert.deepEqual(visibleAnnieQuestions(s).map(q=>q.id),[1,2,3]);
+ assert.deepEqual(unmappedAnnieDraft(s),[]);
+ for(const field of ['occupation','dormitory','controller','destination','officerSurname','officerGiven','records'])assert.deepEqual(annieAnswerOptions(s,field),[]);
+ Object.assign(s.annie.draft,answers);assert.equal(visibleAnnieQuestions(s).length,3);
+ const next=submitAnnie(s).state;assert.equal(visibleAnnieQuestions(next).length,9);assert.equal(next.annie.draft.dormitory,'旧地点推测');
+ assert.ok(unmappedAnnieDraft(next).some(([f])=>f==='officer'));
+});
+
+test('submitting the first three does not silently review an old hidden fourth answer',()=>{
+ let s=openDocument(openDocument(evidence(),'NEWS-034'),'NEWS-024');Object.assign(s.annie.draft,answers,{occupation:'面包店经营者'});
+ s=submitAnnie(s).state;assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),false);
+ s=submitAnnie(s).state;assert.equal(annieQuestionVerified(s,4),true);
 });

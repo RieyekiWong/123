@@ -8,7 +8,7 @@ import { visibleAnnieQuestions, annieAnswerOptions, annieChoiceId, unmappedAnnie
 import { storyImages, createPhotoViewer } from './chapter-images.js';
 import { CHOICE_OPTIONS, unmappedDraft } from './notebook-choices.js';
 import { ASSETS, BY_ID, HINTS, UI_COPY, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, sourceById } from './chapter-data.js';
-import { SAVE_KEY, fresh, hydrate, unlockedApps, openDocument, search, canRead, fileDocuments, isInternetDocument, submitChoices, objective, FEEDBACK } from './chapter-model.js';
+import { SAVE_KEY, fresh, hydrate, unlockedApps, openDocument, search, canRead, fileDocuments, isInternetDocument, rememberReadingView, readingPosition, switchReadingApp, submitChoices, objective, FEEDBACK } from './chapter-model.js';
 import { createDesktopClick } from './desktop-audio.js';
 import { createWorkspace } from './desktop-shell.js';
 import { reuseById } from './reuse/ready-icons.js';
@@ -52,6 +52,7 @@ function rememberScroll() {
   if(state.workspace !== 'computer' || root.hidden)return;
   const pane = root.querySelector('.window-content');
   if (pane && state.doc && ['browser', 'files', 'mail'].includes(state.app)) state.scroll[state.doc] = pane.scrollTop;
+  if (pane) state=rememberReadingView(state,pane.scrollTop);
 }
 function announce(message) { announcement.textContent = message; }
 function art(id, sizeClass = '') {
@@ -194,7 +195,7 @@ function casebookView() {
     const label=isSurname?t('姓氏','Surname'):isGiven?t('名字','Given name'):local(question.prompt);
     return `<div><label ${isSurname||isGiven?'':'class="sr-only"'} for="annie-${field}">${escape(label)}</label><select id="annie-${field}" data-annie-field="${field}"><option value="">${question.id>=5?t('待查证','To investigate'):t('请选择','Choose…')}</option>${annieAnswerOptions(state,field).map(o=>`<option value="${escape(selected===o.id?raw:o.id)}" ${selected===o.id?'selected':''}>${escape(local(o.label))}</option>`).join('')}</select></div>`;
   };
-  return nav + `<section class="casebook annie-casebook"><p class="chapter-no pixel">CHAPTER 02 / ANNIE WALKER</p><h1 tabindex="-1">${t('安妮 沃克','Annie Walker')}</h1><p>${t('从选项中选择，提交时统一核对。选项随已读资料增加，尚无把握的题目可保留“待查证”。前三题完成后可以继续，其他问题可在后续章节补选。','Choose from the options and submit them together. Options grow with the sources you have read. Leave uncertain questions as “To investigate”. Complete the first three questions to continue; the others can be revisited in later chapters.')}</p>${retained.length?`<details class="legacy-annie-draft"><summary>${t('此前填写的文字（已保留）','Earlier writing (retained)')}</summary>${retained.map(([field,value])=>{const q=visibleAnnieQuestions(state).find(q=>q.fields.includes(field)||(field==='officer'&&q.id===8));return `<p><strong>${escape(q?local(q.prompt):field)}</strong> ${escape(value)}</p>`;}).join('')}</details>`:''}<form id="annie-form" novalidate>${visibleAnnieQuestions(state).map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.fields.length>1?`<div class="name-choice-fields">${q.fields.map(field=>select(field,q)).join('')}</div>`:select(q.fields[0],q)}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${annieFeedback?`<div id="annie-feedback" role="status"><p>${annieFeedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+annieFeedback.errors.map(id=>String(id).padStart(2,'0')).join(' / '):t('前三题已核对。','The first three questions have been reviewed.')}</p><p>${t('其他记录已保存，可以之后补完。','Your other notes are saved and can be completed later.')}</p></div>`:''}</form>${annieComplete(state)?`<div class="complete-note">${t('可以继续下一章了。','You can continue to the next chapter.')} <button data-case-chapter="3">${t('进入第三章','Enter chapter three')}</button></div>`:''}</section>`;
+  return nav + `<section class="casebook annie-casebook"><p class="chapter-no pixel">CHAPTER 02 / ANNIE WALKER</p><h1 tabindex="-1">${t('安妮 沃克','Annie Walker')}</h1><p>${t('从选项中选择，提交时统一核对。选项随已读资料增加，尚无把握的题目可保留“待查证”。第二章先显示前三题。第三章解锁后，第4—9题才会显示，可以跨章节补选。','Choose from the options and submit them together. Options grow with the sources you have read. Leave uncertain questions as “To investigate”. Chapter two initially shows three questions. Questions 4–9 appear after chapter three unlocks and can be completed across chapters.')}</p>${retained.length?`<details class="legacy-annie-draft"><summary>${t('此前填写的文字（已保留）','Earlier writing (retained)')}</summary>${retained.map(([field,value])=>{const q=visibleAnnieQuestions(state).find(q=>q.fields.includes(field)||(field==='officer'&&q.id===8));return `<p><strong>${escape(q?local(q.prompt):field)}</strong> ${escape(value)}</p>`;}).join('')}</details>`:''}<form id="annie-form" novalidate>${visibleAnnieQuestions(state).map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.fields.length>1?`<div class="name-choice-fields">${q.fields.map(field=>select(field,q)).join('')}</div>`:select(q.fields[0],q)}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${annieFeedback?`<div id="annie-feedback" role="status"><p>${annieFeedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+annieFeedback.errors.map(id=>String(id).padStart(2,'0')).join(' / '):t('前三题已核对。','The first three questions have been reviewed.')}</p><p>${t('其他记录已保存，可以之后补完。','Your other notes are saved and can be completed later.')}</p></div>`:''}</form>${annieComplete(state)?`<div class="complete-note">${t('可以继续下一章了。','You can continue to the next chapter.')} <button data-case-chapter="3">${t('进入第三章','Enter chapter three')}</button></div>`:''}</section>`;
 }
 function render({ focus = false, restore = true } = {}) {
   photoViewer?.close();
@@ -203,7 +204,7 @@ function render({ focus = false, restore = true } = {}) {
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
   document.body.className = state.lang === 'en' ? 'en' : '';
   document.title = (chapter2Started(state) && state.casebookChapter === 2 ? t('安妮 沃克','Annie Walker') : local(UI_COPY.chapter)) + ' / Snowley';
-  root.innerHTML = `<header class="sample-strip"><p>${t('STILLWATER 2.1   独立章节样本', 'STILLWATER 2.1   CHAPTER SAMPLE')}</p><div><button data-action="language">${t('English', '中文')}</button></div></header>${storageWarning ? `<div class="storage-warning" role="status">${storageWarning === 'restore' ? t('样本存档暂时无法读取，原始内容已保留。现在可以临时试玩；如需重新保存，请用底部的“重开样本”确认。正式游戏存档未动。', 'The sample save could not be read and has been kept intact. You can play without saving, or confirm “Restart sample” to start a new sample save. Production saves are untouched.') : t('浏览器未能保存这个样本。可以继续试玩，但刷新后可能回到之前的进度。', 'The browser could not save this sample. You can continue, but a refresh may return to earlier progress.')}</div>` : ''}<div class="desktop"><header class="desk-header"><div><p class="desk-brand pixel">SNOWLEY-PC / REMOTE DESKTOP</p><p class="desk-sub">${local(UI_COPY.shared)}</p></div><p class="objective"><small>${t('正在想的事', 'THE QUESTION')}</small>${escape(objective(state)[state.lang === 'en' ? 1 : 0])}</p></header><div class="desktop-layout"><nav class="desktop-icons" aria-label="${t('已发现的程序', 'Available apps')}">${unlocked.map(app => `<button class="desktop-icon" data-app="${app}" aria-label="${escape(t('打开', 'Open ') + appName(app))}">${art(`app-${app === 'notebook' ? 'casebook' : app}`)}<span class="icon-label">${escape(appName(app))}</span></button>`).join('')}</nav>${state.app === 'desktop' ? `<main class="desktop-rest" aria-label="${t('桌面', 'Desktop')}"></main>` : `<main class="window"><header class="window-title" data-app="${state.app}"><p>${appName(state.app)} / ${state.app === 'chat' ? 'GGbond' : state.app === 'browser' ? 'WEB INDEX' : state.app === 'files' ? (state.folder ? FOLDERS[state.folder][state.lang === 'en' ? 1 : 0] : t('本地文件','Local files')) : state.app === 'mail' ? 'LOCAL MAIL' : 'WANG CHUREN'}</p><div class="title-controls"><button data-action="minimize" aria-label="${t('最小化窗口', 'Minimize window')}">—</button></div></header><div class="window-content" tabindex="-1">${names[state.app]?.() || chatView()}</div></main>`}</div></div><nav class="taskbar" aria-label="${t('程序切换', 'Switch apps')}"><span class="task-label pixel">X /</span>${unlocked.map(app => `<button data-app="${app}" aria-pressed="${state.app === app}">${escape(appName(app))}</button>`).join('')}<span class="clock">${'2026 / 11'}</span><button class="text-button" title="${t('点击、打字与消息提示音', 'Click, typing and message sounds')}" data-action="click-sound" aria-pressed="${state.clickSound}">${state.clickSound ? t('交互音效：开', 'Interaction sounds: on') : t('交互音效：关', 'Interaction sounds: off')}</button><button class="text-button" data-action="reset">${t('重开样本', 'Restart sample')}</button></nav><dialog class="reset-dialog"><h2>${t('从这段调查的开头重来？', 'Restart this sample?')}</h2><p>${t('只重开本试玩的调查与聊天，不会清除正式游戏或原版微信记录。', 'This restarts this sample investigation and chat. Production game and messenger records are retained.')}</p><button data-action="cancel-reset">${t('继续当前调查', 'Keep investigating')}</button><button class="primary" data-action="confirm-reset">${t('重开这个样本', 'Restart this sample')}</button></dialog>`;
+  root.innerHTML = `<header class="sample-strip"><p>${t('STILLWATER 2.1   独立章节样本', 'STILLWATER 2.1   CHAPTER SAMPLE')}</p><div><button data-action="language">${t('English', '中文')}</button></div></header>${storageWarning ? `<div class="storage-warning" role="status">${storageWarning === 'restore' ? t('样本存档暂时无法读取，原始内容已保留。现在可以临时试玩；如需重新保存，请用底部的“重开样本”确认。正式游戏存档未动。', 'The sample save could not be read and has been kept intact. You can play without saving, or confirm “Restart sample” to start a new sample save. Production saves are untouched.') : t('浏览器未能保存这个样本。可以继续试玩，但刷新后可能回到之前的进度。', 'The browser could not save this sample. You can continue, but a refresh may return to earlier progress.')}</div>` : ''}<div class="desktop"><header class="desk-header"><div><p class="desk-brand pixel">SNOWLEY-PC / REMOTE DESKTOP</p><p class="desk-sub">${local(UI_COPY.shared)}</p></div><p class="objective"><small>${t('正在想的事', 'THE QUESTION')}</small>${escape(objective(state)[state.lang === 'en' ? 1 : 0])}</p></header><div class="desktop-layout"><nav class="desktop-icons" aria-label="${t('已发现的程序', 'Available apps')}">${unlocked.map(app => `<button class="desktop-icon" data-app="${app}" aria-label="${escape(t('打开', 'Open ') + appName(app))}">${art(`app-${app === 'notebook' ? 'casebook' : app}`)}<span class="icon-label">${escape(appName(app))}</span></button>`).join('')}</nav>${state.app === 'desktop' ? `<main class="desktop-rest" aria-label="${t('桌面', 'Desktop')}"></main>` : `<main class="window"><header class="window-title" data-app="${state.app}"><p>${appName(state.app)} / ${state.app === 'chat' ? 'GGbond' : state.app === 'browser' ? 'WEB INDEX' : state.app === 'files' ? (state.folder ? FOLDERS[state.folder][state.lang === 'en' ? 1 : 0] : t('本地文件','Local files')) : state.app === 'mail' ? 'LOCAL MAIL' : 'WANG CHUREN'}</p><div class="title-controls"><button data-action="minimize" aria-label="${t('最小化窗口', 'Minimize window')}">—</button><button data-action="close-window" aria-label="${t('关闭窗口', 'Close window')}">×</button></div></header><div class="window-content" tabindex="-1">${names[state.app]?.() || chatView()}</div></main>`}</div></div><nav class="taskbar" aria-label="${t('程序切换', 'Switch apps')}"><span class="task-label pixel">X /</span>${unlocked.map(app => `<button data-app="${app}" aria-pressed="${state.app === app}">${escape(appName(app))}</button>`).join('')}<span class="clock">${'2026 / 11'}</span><button class="text-button" title="${t('点击、打字与消息提示音', 'Click, typing and message sounds')}" data-action="click-sound" aria-pressed="${state.clickSound}">${state.clickSound ? t('交互音效：开', 'Interaction sounds: on') : t('交互音效：关', 'Interaction sounds: off')}</button><button class="text-button" data-action="reset">${t('重开样本', 'Restart sample')}</button></nav><dialog class="reset-dialog"><h2>${t('从这段调查的开头重来？', 'Restart this sample?')}</h2><p>${t('只重开本试玩的调查与聊天，不会清除正式游戏或原版微信记录。', 'This restarts this sample investigation and chat. Production game and messenger records are retained.')}</p><button data-action="cancel-reset">${t('继续当前调查', 'Keep investigating')}</button><button class="primary" data-action="confirm-reset">${t('重开这个样本', 'Restart this sample')}</button></dialog>`;
   const reader = root.querySelector('.reader');
   if (reader) reader.style.setProperty('--reading-size', `${state.readerSize}px`);
   const pane = root.querySelector('.window-content');
@@ -221,7 +222,7 @@ function render({ focus = false, restore = true } = {}) {
   if(state.workspace!=='computer')hideFilingNotice();
   else if(!filingNotice.hidden)filingNotice.textContent=filingMessage(filingNotice.dataset.folder);
   if(state.workspace==='computer') {
-    if(pane && state.doc && restore) pane.scrollTop=state.scroll[state.doc] || 0;
+    if(pane && restore) pane.scrollTop=readingPosition(state);
     const notes=root.querySelector('.notebook-panel');if(notes && state.notebookOpen)notes.scrollTop=state.notebookScroll;
   }
   if (focus) {
@@ -235,19 +236,15 @@ function switchApp(app) {
   if (app === 'casebook' && ['browser', 'files', 'mail'].includes(state.app)) { state.notebookOpen = !state.notebookOpen; state.clippingsOpen = false; persist(); render(); return; }
   if (!['chat', 'files', 'mail', 'browser', 'casebook', 'notebook'].includes(app)) return;
   rememberScroll();
-  if (app === 'files') { state.doc = null; state.folder = ''; }
-  if (app === 'mail') state.doc = null;
-  if (app === 'browser' && state.doc && !isInternetDocument(BY_ID[state.doc])) state.doc = null;
-  state.app = app;
+  state = switchReadingApp(state,app);
   persist(); render({ focus: true });
 }
 function goDocument(id, app) {
   rememberScroll();
   const newlyFiled=isInternetDocument(BY_ID[id]) && !state.read.includes(id);
-  const next = openDocument(state, id);
+  const next = openDocument(state, id, app==='files'?'files':undefined);
   if (next === state) return;
   state = next;
-  if (app === 'files') state.app = 'files';
   persist(); render({ focus: true });
   announce(t('已打开：', 'Opened: ') + local(BY_ID[id]?.title));
   if(newlyFiled)showFilingNotice(BY_ID[id].folderId);
@@ -256,7 +253,9 @@ function doSearch(query) {
   rememberScroll();
   state.query = String(query).trim().slice(0, 120);
   state.searches = [...state.searches.filter(s => s !== state.query), state.query].filter(Boolean).slice(-20);
-  state.searchShown = true; state.doc = null; state.app = 'browser';
+  state=switchReadingApp(state,'browser');
+  state.searchShown = true; state.doc = null;
+  state=rememberReadingView(state,0);
   persist(); render({ focus: true, restore: false });
   announce(`${search(state, state.query).length} ${t('份检索结果', 'search results')}`);
 }
@@ -269,7 +268,7 @@ root.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
   if (button.dataset.caseChapter) { const chapter = Number(button.dataset.caseChapter); if (chapter >= 1 && chapter <= unlockedChapter(state)) { rememberScroll(); state.casebookChapter = chapter; persist(); render({focus:true,restore:false}); } return; }
-  if (button.dataset.folder) { state.folder = button.dataset.folder; state.doc = null; persist(); render(); return; }
+  if (button.dataset.folder) { rememberScroll(); state.folder = button.dataset.folder; state.doc = null; state=rememberReadingView(state); persist(); render(); return; }
   if (button.dataset.file) return goDocument(button.dataset.file, 'files');
   if (button.dataset.removeClipping !== undefined) { state.clippings.splice(Number(button.dataset.removeClipping), 1); persist(); render(); return; }
   if (button.dataset.app) return switchApp(button.dataset.app);
@@ -281,7 +280,7 @@ root.addEventListener('click', event => {
   }
   const action = button.dataset.action;
   if (action === 'click-sound') { rememberScroll(); state.clickSound = !state.clickSound; persist(); render(); return; }
-  if (action === 'folder-home') { state.folder = state.folder==='unsorted'?'personal':''; state.doc = null; persist(); render(); return; }
+  if (action === 'folder-home') { rememberScroll(); state.folder = state.folder==='unsorted'?'personal':''; state.doc = null; state=rememberReadingView(state); persist(); render(); return; }
   if (action === 'save-clipping') {
     const source = state.noteSource;
     if (!state.noteDraft.trim()) return;
@@ -289,11 +288,11 @@ root.addEventListener('click', event => {
     state.clippings.push({ text: state.noteDraft.trim().slice(0, 10000), source });
     state.clippings = state.clippings.slice(-200); state.noteDraft = ''; state.noteSource = null; persist(); render(); return;
   }
-  if (action === 'browser-home') { rememberScroll(); state.doc = null; state.searchShown = false; state.query = ''; state.app = 'browser'; persist(); render({restore:false}); return; }
+  if (action === 'browser-home') { rememberScroll(); state.doc = null; state.searchShown = false; state.query = ''; state=rememberReadingView(state,0); persist(); render({restore:false}); return; }
   if (action === 'toggle-notebook') { rememberScroll(); state.notebookOpen = !state.notebookOpen; state.clippingsOpen = false; persist(); render(); return; }
   if (action === 'language') { rememberScroll(); state.lang = state.lang === 'zh' ? 'en' : 'zh'; persist(); render(); }
-  if (action === 'minimize') { rememberScroll(); state.app = 'desktop'; persist(); render(); }
-  if (action === 'back-to-index') { rememberScroll(); state.doc = null; persist(); render({ focus: true, restore: false }); }
+  if (action === 'minimize' || action === 'close-window') { rememberScroll(); state=switchReadingApp(state,'desktop'); persist(); render(); }
+  if (action === 'back-to-index') { rememberScroll(); state.doc = null; state=rememberReadingView(state); persist(); render({ focus: true }); }
   if (action === 'hint' && state.hint < 3) {
     const scroll = root.querySelector('.window-content')?.scrollTop || 0;
     state.hint++; persist(); render();

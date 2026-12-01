@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createMusicManager,MUSIC_SAVE_KEY} from './global-music.js';
+import {createMusicManager,MUSIC_SAVE_KEY,MUSIC_MIN_GAP_MS,MUSIC_MAX_GAP_MS} from './global-music.js';
 import {MUSIC_LIBRARY} from './music-library.js';
 class Clock {
  time=0;next=0;tasks=new Map();now=()=>this.time;
@@ -31,19 +31,20 @@ test('Tired is first, default volume is 25%, and playback fades in without reloa
  assert.equal(music.getState().currentId,'tired');assert.equal(audio.plays.length,1);assert.equal(music.getState().volume,.25);assert.ok(audio.volume<.001);
  clock.advance(1250);assert.equal(audio.volume,.125);music.setVolume(.4);assert.equal(audio.volume,.2);clock.advance(1250);assert.equal(audio.volume,.4);assert.equal(audio.srcWrites,1);
 });
-test('each natural ending gets a fresh 45–120s gap; selection never repeats the previous song',async()=>{
+test('each natural ending gets a fresh 100–190s gap; selection never repeats the previous song',async()=>{
+ assert.equal(MUSIC_MIN_GAP_MS,100000);assert.equal(MUSIC_MAX_GAP_MS,190000);
  for(const draw of [0,.5,1]) {
   const {music,audio,clock}=setup({random:()=>draw});music.start();await flush();
   for(let i=0;i<12;i++) {
    const previous=music.getState().currentId;audio.end();const gap=music.getState().gapRemainingMs;
-   assert.ok(gap>=45000&&gap<=120000);clock.advance(gap-1);assert.equal(music.getState().status,'waiting');
+   assert.ok(gap>=100000&&gap<=190000);clock.advance(gap-1);assert.equal(music.getState().status,'waiting');
    clock.advance(1);await flush();assert.notEqual(music.getState().currentId,previous);assert.equal(music.getState().status,'playing');
   }
  }
 });
 test('Tired stays eligible after its opening play',async()=>{
- const {music,audio,clock}=setup();music.start();await flush();audio.end();clock.advance(45000);await flush();assert.equal(music.getState().currentId,'loaded');
- audio.end();clock.advance(45000);await flush();assert.equal(music.getState().currentId,'tired');assert.equal(music.getState().firstCompleted,true);
+ const {music,audio,clock}=setup();music.start();await flush();audio.end();clock.advance(MUSIC_MIN_GAP_MS);await flush();assert.equal(music.getState().currentId,'loaded');
+ audio.end();clock.advance(MUSIC_MIN_GAP_MS);await flush();assert.equal(music.getState().currentId,'tired');assert.equal(music.getState().firstCompleted,true);
 });
 test('manual off pauses a track at its exact position and on resumes that same source',async()=>{
  const {music,audio,clock}=setup();music.start();await flush();clock.advance(2500);audio.currentTime=41.75;
@@ -52,8 +53,8 @@ test('manual off pauses a track at its exact position and on resumes that same s
 });
 test('manual off freezes the remaining quiet interval and on resumes its countdown',async()=>{
  const {music,audio,clock}=setup();music.start();await flush();audio.end();clock.advance(10000);music.setEnabled(false);
- assert.equal(music.getState().gapRemainingMs,35000);clock.advance(300000);assert.equal(music.getState().gapRemainingMs,35000);assert.equal(audio.plays.length,1);
- music.setEnabled(true);clock.advance(34999);assert.equal(audio.plays.length,1);clock.advance(1);await flush();assert.equal(music.getState().currentId,'loaded');
+ assert.equal(music.getState().gapRemainingMs,90000);clock.advance(300000);assert.equal(music.getState().gapRemainingMs,90000);assert.equal(audio.plays.length,1);
+ music.setEnabled(true);clock.advance(89999);assert.equal(audio.plays.length,1);clock.advance(1);await flush();assert.equal(music.getState().currentId,'loaded');
 });
 test('autoplay rejection waits for interaction and repeated start/unlock calls cannot stack players',async()=>{
  const {music,audio}=setup();audio.denied=true;music.start();await flush();assert.equal(music.getState().status,'blocked');
@@ -66,21 +67,21 @@ test('story pause, one-shot override and explicit random resume retain the origi
 });
 test('story overrides preserve a suspended random gap and never bypass a manual off preference',async()=>{
  const {music,audio,clock}=setup();music.start();await flush();audio.end();clock.advance(7000);music.pauseRandom();music.playTrack('hope');await flush();clock.advance(9000);
- music.setEnabled(false);music.resumeRandom();assert.equal(music.getState().status,'paused');assert.equal(music.getState().gapRemainingMs,38000);
- clock.advance(500000);music.setEnabled(true);clock.advance(38000);await flush();assert.equal(music.getState().currentId,'loaded');
+ music.setEnabled(false);music.resumeRandom();assert.equal(music.getState().status,'paused');assert.equal(music.getState().gapRemainingMs,93000);
+ clock.advance(500000);music.setEnabled(true);clock.advance(93000);await flush();assert.equal(music.getState().currentId,'loaded');
 });
 test('saved volume, mute, track position and quiet-gap remainder restore independently of game saves',async()=>{
  const first=setup();first.music.start();await flush();first.audio.currentTime=52;first.music.setVolume(.18);first.music.setEnabled(false);
  const restored=setup({saved:JSON.parse(first.savedValues.get(MUSIC_SAVE_KEY))});restored.music.start();assert.equal(restored.audio.plays.length,0);assert.equal(restored.music.getState().volume,.18);
  restored.music.setEnabled(true);await flush();assert.equal(restored.audio.currentTime,52);restored.audio.end();restored.clock.advance(12345);restored.music.persist();
- const waiting=setup({saved:JSON.parse(restored.savedValues.get(MUSIC_SAVE_KEY))});waiting.music.start();assert.equal(waiting.music.getState().gapRemainingMs,32655);assert.equal(waiting.audio.plays.length,0);
+ const waiting=setup({saved:JSON.parse(restored.savedValues.get(MUSIC_SAVE_KEY))});waiting.music.start();assert.equal(waiting.music.getState().gapRemainingMs,87655);assert.equal(waiting.audio.plays.length,0);
 });
 test('missing files stay silent, keep Tired selected and never load a webpage or run a retry loop',()=>{
  const {music,audio,clock}=setup({available:[]});music.start();clock.advance(1000000);music.unlock();assert.equal(music.getState().status,'unavailable');assert.equal(music.getState().currentId,'tired');assert.equal(audio.plays.length,0);assert.equal(audio.srcWrites,0);assert.equal(music.playTrack('unknown'),false);
 });
 test('duplicate ended events cannot reset the gap; invalid saved data cannot skip the first Tired',async()=>{
  const {music,audio,clock}=setup({saved:{schema:1,firstCompleted:false,volume:8,random:{phase:'track',id:'hope',position:150}}});music.start();await flush();assert.equal(music.getState().currentId,'tired');assert.equal(music.getState().volume,1);
- audio.end();clock.advance(5000);audio.end();assert.equal(music.getState().gapRemainingMs,40000);
+ audio.end();clock.advance(5000);audio.end();assert.equal(music.getState().gapRemainingMs,95000);
 });
 test('a stale play promise cannot restart music after manual off; denied storage does not stop playback',async()=>{
  const {music,audio}=setup({storageThrows:true});let resolve;audio.play=()=>new Promise(done=>resolve=done);
@@ -92,5 +93,5 @@ test('providing other tracks alone cannot replace the required first Tired',()=>
  const {music,audio}=setup({available:['loaded','hope','twilight-blur']});music.start();assert.equal(music.getState().currentId,'tired');assert.equal(music.getState().status,'unavailable');assert.equal(audio.plays.length,0);
 });
 test('a one-track library never loops the same song when the silence ends',async()=>{
- const {music,audio,clock}=setup({available:['tired']});music.start();await flush();audio.end();clock.advance(45000);assert.equal(music.getState().status,'unavailable');assert.equal(audio.plays.length,1);assert.equal(clock.tasks.size,0);
+ const {music,audio,clock}=setup({available:['tired']});music.start();await flush();audio.end();clock.advance(MUSIC_MIN_GAP_MS);assert.equal(music.getState().status,'unavailable');assert.equal(audio.plays.length,1);assert.equal(clock.tasks.size,0);
 });

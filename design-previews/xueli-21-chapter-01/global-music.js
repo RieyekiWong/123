@@ -1,7 +1,7 @@
 export const MUSIC_SAVE_KEY='snowley-music:v1';
 export const MUSIC_DEFAULT_VOLUME=.25;
-export const MUSIC_MIN_GAP_MS=45000;
-export const MUSIC_MAX_GAP_MS=120000;
+export const MUSIC_MIN_GAP_MS=100000;
+export const MUSIC_MAX_GAP_MS=190000;
 const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const finite=(n,fallback=0)=>Number.isFinite(n)?n:fallback;
 

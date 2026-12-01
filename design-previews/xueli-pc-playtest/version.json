@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v11-original-jazz-recordings",
+  "version": "chapters-01-02-v12-reading-memory-and-staged-questions",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -18,7 +18,7 @@
     "local-appointment-mail",
     "eight-chapter-two-public-articles",
     "chapter-scoped-public-search",
-    "annie-nine-visible-questions",
+    "annie-first-three-until-chapter-three",
     "annie-first-three-batch-unlock",
     "cross-chapter-draft-retention",
     "gg-owned-remote-desktop",
@@ -53,13 +53,17 @@
     "restart-preserves-language-and-mute",
     "global-singleton-background-music",
     "tired-first-at-intro-text",
-    "random-45-120-second-silence",
+    "random-100-190-second-silence",
     "no-consecutive-track-repeat",
     "persistent-music-controls-25-percent-default",
     "pause-resume-track-and-gap",
     "story-music-override-hooks",
     "four-user-supplied-sergequadrado-recordings",
     "original-mp3-bytes-preserved",
-    "four-local-music-files-available"
+    "four-local-music-files-available",
+    "separate-browser-files-mail-readers",
+    "independent-article-and-list-scroll",
+    "retro-close-and-minimize-controls",
+    "hidden-later-drafts-preserved"
   ]
 }

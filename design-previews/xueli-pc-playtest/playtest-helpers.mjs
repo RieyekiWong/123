@@ -6,7 +6,7 @@ export async function skipIntro(page) {
   }
 }
 export async function discoverIntro(page) {
-  await page.locator('.desktop-icon[data-app=files]').click();
+  await filesHome(page);
   await page.locator('[data-folder=personal]').click();
   await page.locator('[data-folder=unsorted]').click();
   await page.locator('[data-file=local-investigation-note]').click();
@@ -14,6 +14,11 @@ export async function discoverIntro(page) {
   await expect(page.locator('.article-body')).toContainText('2007');
   await page.locator('.article-end [data-action=minimize]').click();
   await expect(page.locator('.desktop-rest')).toBeVisible();
+}
+export async function filesHome(page) {
+  await page.locator('.desktop-icon[data-app=files]').click();
+  if(await page.locator('.reader').count()) await page.locator('.browser-nav [data-action=back-to-index]').click();
+  while(await page.locator('[data-action=folder-home]').count()) await page.locator('[data-action=folder-home]').click();
 }
 export async function enterRemote(page) {
   await skipIntro(page);

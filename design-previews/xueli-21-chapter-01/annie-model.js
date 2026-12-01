@@ -21,7 +21,7 @@ export function freshAnnie() { return {draft:Object.fromEntries(fields.map(f=>[f
 export function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 }
-export function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=9) : []; }
+export function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=(annieComplete(state)?9:3)) : []; }
 const has = (s,...sources) => chapter2Started(s) && sources.every(id=>s.read.includes(id));
 function matches(state,id,draft) {
   if(!draft || typeof draft!=='object')return false;
@@ -44,7 +44,7 @@ export function restoreAnnie(raw,state) {
 export function submitAnnie(state) {
   if(!chapter2Started(state))return {state,ok:false,errors:[1,2,3],milestones:[]};
   const annie=restoreAnnie(state.annie,state),errors=[],milestones=[];
-  for(const id of [1,2,3,4]) {
+  for(const {id} of visibleAnnieQuestions(state).filter(q=>q.id<=4)) {
     if(matches(state,id,annie.draft)) {
       if(id===1&&!annieQuestionVerified(state,1))milestones.push({id:'annie-01',verified:true,source:'NEWS-018'});
       const keys=ANNIE_QUESTIONS.find(q=>q.id===id).fields;
@@ -108,7 +108,7 @@ const answerChoices={
   ],
 };
 export function annieAnswerOptions(state,field) {
-  if(!chapter2Started(state))return [];
+  if(!visibleAnnieQuestions(state).some(q=>q.fields.includes(field)))return [];
   if(['surname','officerSurname'].includes(field))return annieNameOptions(state,'surname');
   if(['given','officerGiven'].includes(field))return annieNameOptions(state,'given');
   return (answerChoices[field] || []).filter(o=>o.seen.some(id=>state.read.includes(id))&&o.all.every(id=>state.read.includes(id)));
@@ -118,5 +118,6 @@ export function annieChoiceId(state,field,raw=state.annie?.draft?.[field]) {
   return annieAnswerOptions(state,field).find(o=>[o.id,...o.aliases].some(alias=>norm(alias)===norm(raw)))?.id || '';
 }
 export function unmappedAnnieDraft(state) {
-  return Object.entries(state.annie?.draft || {}).filter(([field,value])=>value && !annieChoiceId(state,field,value));
+  const visible=visibleAnnieQuestions(state).flatMap(q=>q.id===8?[...q.fields,'officer']:q.fields);
+  return Object.entries(state.annie?.draft || {}).filter(([field,value])=>visible.includes(field) && value && !annieChoiceId(state,field,value));
 }

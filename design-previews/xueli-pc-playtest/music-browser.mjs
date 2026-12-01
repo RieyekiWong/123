@@ -53,7 +53,7 @@ try {
  await page.locator('#global-music-player').evaluate(a=>a.currentTime=a.duration-.05);
  await expect.poll(()=>page.evaluate(()=>SnowleyMusic.getState().status)).toBe('waiting');
  await page.clock.pauseAt(await page.evaluate(()=>Date.now()+100));
- const gap=await page.evaluate(()=>SnowleyMusic.getState().gapRemainingMs);expect(gap).toBeGreaterThanOrEqual(44000);expect(gap).toBeLessThanOrEqual(120000);
+ const gap=await page.evaluate(()=>SnowleyMusic.getState().gapRemainingMs);expect(gap).toBeGreaterThanOrEqual(99000);expect(gap).toBeLessThanOrEqual(190000);
  await page.clock.runFor(10000);await page.locator('[data-music-toggle]').click();const remaining=await page.evaluate(()=>SnowleyMusic.getState().gapRemainingMs);
  expect(remaining).toBe(gap-10000);await page.clock.runFor(200000);expect(await page.evaluate(()=>SnowleyMusic.getState().gapRemainingMs)).toBe(remaining);
  await page.locator('[data-music-toggle]').click();await page.clock.runFor(remaining-1);expect(await page.evaluate(()=>SnowleyMusic.getState().status)).toBe('waiting');
