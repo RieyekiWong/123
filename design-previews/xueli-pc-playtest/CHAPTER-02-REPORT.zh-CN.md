@@ -1,5 +1,7 @@
 # 两章试玩和远程连接修改报告
 
+> 这是此前版本的制作记录。其中旧湖区收藏夹和整章开放规则已被作者新要求替代。当前实现及验收见 [章节修复报告](DISCOVERY-FIX.zh-CN.md)。
+
 基线为已发布试玩 `af78a54`，开发分支 `preview/annie-chapter-02`，发布目标 `preview/xueli-pc-playtest`。main、正式版与旧版源文件未修改。
 
 ## 已确认的正文优先级

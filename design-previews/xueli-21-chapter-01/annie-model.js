@@ -1,3 +1,4 @@
+import { chapter2Started } from './chapter-access.js';
 // Chapter two reviews are separate from Churen's appointment deductions.
 const text = (zh,en) => ({zh,en});
 const norm = value => String(value ?? '').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
@@ -20,8 +21,8 @@ export function freshAnnie() { return {draft:Object.fromEntries(fields.map(f=>[f
 export function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 }
-export function visibleAnnieQuestions(state) { return state.completed ? ANNIE_QUESTIONS.filter(q=>q.id<=9) : []; }
-const has = (s,...sources) => s.completed === true && sources.every(id=>s.read.includes(id));
+export function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=9) : []; }
+const has = (s,...sources) => chapter2Started(s) && sources.every(id=>s.read.includes(id));
 function matches(state,id,draft) {
   if(!draft || typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
@@ -34,14 +35,14 @@ function matches(state,id,draft) {
 }
 export function annieQuestionVerified(state,id) { return matches(state,id,state.annie?.reviews?.[id]); }
 export function annieComplete(state) { return [1,2,3].every(id=>annieQuestionVerified(state,id)); }
-export function unlockedChapter(state) { return !state.completed ? 1 : annieComplete(state) ? 3 : 2; }
+export function unlockedChapter(state) { return !chapter2Started(state) ? 1 : annieComplete(state) ? 3 : 2; }
 export function restoreAnnie(raw,state) {
   const out={draft:sanitizeAnnieDraft(raw?.draft),reviews:{}};
   for(const id of [1,2,3,4])if(matches(state,id,raw?.reviews?.[id]))out.reviews[id]=sanitizeAnnieDraft(raw.reviews[id]);
   return out;
 }
 export function submitAnnie(state) {
-  if(!state.completed)return {state,ok:false,errors:[1,2,3],milestones:[]};
+  if(!chapter2Started(state))return {state,ok:false,errors:[1,2,3],milestones:[]};
   const annie=restoreAnnie(state.annie,state),errors=[],milestones=[];
   for(const id of [1,2,3,4]) {
     if(matches(state,id,annie.draft)) {
@@ -64,7 +65,7 @@ const discoveredNames=[
   ['reed','里德','Reed','ada','艾达','Ada',['weekly','profile','NEWS-034']],
 ];
 export function annieNameOptions(state,field) {
-  if(!state.completed)return [];
+  if(!chapter2Started(state))return [];
   const options=new Map();
   for(const [surname,sz,se,given,gz,ge,sources]of discoveredNames)if(sources.some(id=>state.read.includes(id))){
     const id=field==='surname'?surname:given,label=field==='surname'?text(sz,se):text(gz,ge);
@@ -107,7 +108,7 @@ const answerChoices={
   ],
 };
 export function annieAnswerOptions(state,field) {
-  if(!state.completed)return [];
+  if(!chapter2Started(state))return [];
   if(['surname','officerSurname'].includes(field))return annieNameOptions(state,'surname');
   if(['given','officerGiven'].includes(field))return annieNameOptions(state,'given');
   return (answerChoices[field] || []).filter(o=>o.seen.some(id=>state.read.includes(id))&&o.all.every(id=>state.read.includes(id)));

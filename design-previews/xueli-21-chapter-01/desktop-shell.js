@@ -1,3 +1,4 @@
+import { chapter1Verified } from './chapter-access.js';
 import { CHAPTER_MAIL, announceChapter, chapterVerified } from './chapter-mail.js';
 import { annieQuestionVerified } from './annie-model.js';
 export const CHAT_KEY = 'stillwater-xueli-chat:v1';
@@ -14,6 +15,33 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   let chatWritable = true;
   let connecting = false, connectionAttempt = 0, latestIncoming = null, messageDismissed = false;
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
+  function restrictStory(record) {
+    const state=getState();
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[])];
+    const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
+    const list=v=>Array.isArray(v)?v:[];
+    const removed=list(record.messages).filter(m=>future(m.key));
+    record.messages=list(record.messages).filter(m=>!future(m.key));
+    record.story ||= {};
+    record.story.delivered=list(record.story.delivered).filter(id=>!future(id));
+    if(record.story.opening)record.story.opening.queue=list(record.story.opening.queue).filter(id=>!future(id));
+    for(const m of removed)if(record.ui?.unread?.[m.conversation])record.ui.unread[m.conversation]=Math.max(0,record.ui.unread[m.conversation]-1);
+  }
+  // Enforce the same gate in memory even when storage is read-only or full.
+  const opening=globalThis.StillwaterChatOpening, hydrateOpening=opening.hydrate;
+  opening.hydrate=(record,raw)=>{hydrateOpening(record,raw);restrictStory(record);};
+  // Preserve an isolated backup before writing any migrated chat record.
+  try {
+    const original=localStorage.getItem(CHAT_KEY), raw=original && JSON.parse(original);
+    if(raw?.schema===1) {
+      restrictStory(raw);
+      const repaired=JSON.stringify(raw);
+      if(repaired!==original) {
+        if(!localStorage.getItem(CHAT_KEY+':before-progressive-discovery'))localStorage.setItem(CHAT_KEY+':before-progressive-discovery',original);
+        localStorage.setItem(CHAT_KEY,repaired);
+      }
+    }
+  } catch { /* The in-memory gate still applies, and the original is preserved. */ }
   const chat = globalThis.StillwaterChat.create({ t, esc, storageKey: CHAT_KEY,
     assetBase: '../../', canPersist: () => chatWritable,
     getRoute: () => mounted ? 'chat' : 'computer', isConversationVisible: () => !getState().directory,
@@ -130,7 +158,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     tabs.querySelector('[data-workspace="computer"]').textContent = t('远程电脑','Remote computer');
     tabs.querySelector('[data-workspace="computer"]').disabled = !state.remoteConnected;
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
-    tabs.querySelector(':scope > span').textContent = t('雪梨镇 第二章试玩版', 'Snowley Chapter Two Playtest');
+    tabs.querySelector(':scope > span').textContent = t('雪梨镇 试玩版', 'Snowley Playtest');
     if (!active && mounted) { rememberChat(); chat.leave(); mounted = false; }
     if (active && (!mounted || lastLang !== state.lang)) {
       if (mounted) { rememberChat(); chat.leave(); }
@@ -208,6 +236,6 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       if (result?.id !== 'annie-01' || result?.verified !== true || result?.source !== 'NEWS-018' || !annieQuestionVerified(getState(),1) || chat.storyState().request !== 'accepted') return false;
       chat.deliverStory('xueli.annie-01'); updateBadge(); return true;
     },
-    reset() { connectionAttempt++;connecting=false;latestIncoming=null;messageDismissed=false;document.querySelector('.remote-connecting')?.remove();dismissed.clear(); chatWritable = true; chat.reset(); mounted = false; lastDirectory = null; },
+    reset() { try{localStorage.removeItem(CHAT_KEY+':before-progressive-discovery');}catch{} connectionAttempt++;connecting=false;latestIncoming=null;messageDismissed=false;document.querySelector('.remote-connecting')?.remove();dismissed.clear(); chatWritable = true; chat.reset(); mounted = false; lastDirectory = null; },
   };
 }

@@ -1,3 +1,4 @@
+import { INTRO_DOCUMENT } from './intro-note.js';
 import { CHAPTER_TWO_DOCUMENTS } from './chapter-two-data.js';
 // Only player-facing copy is imported. Production instructions remain in handoff/.
 export const CONTENT_REVISION = 'snowley-chapters-01-02-20261130';
@@ -180,8 +181,8 @@ export const UI_COPY = {
     "en": "Saved as an investigative inference. We still don't know whether he went."
   },
   "newMessage": {
-    "zh": "旧湖区收藏夹可以继续查看。微信有新的留言。",
-    "en": "Continue with the Old Lake District bookmarks. There is a new message in WeChat."
+    "zh": "调查记录已保存。可以到我的文档中继续查找。",
+    "en": "Your investigation has been saved. Continue looking in My Documents."
   },
   "optional": {
     "zh": "镇上其他消息",
@@ -652,7 +653,7 @@ export const HINTS = {
   ]
 };
 
-export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, ...CHAPTER_TWO_DOCUMENTS];
+export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS];
 export const BY_ID = Object.fromEntries(DOCUMENTS.map(doc => [doc.id, doc]));
 // In-game access rules only; static files are not encrypted or server protected.
 export const PUBLIC_WEB_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => doc.sourceType === 'public_web'));

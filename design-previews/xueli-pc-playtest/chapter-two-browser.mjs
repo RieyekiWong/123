@@ -1,4 +1,4 @@
-import {enterRemote,openPersonalNote} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote,skipIntro,discoverIntro} from './playtest-helpers.mjs';
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
 const base=process.env.SNOWLEY_BASE || 'http://127.0.0.1:3139';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -8,7 +8,7 @@ try {
   const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();
   const errors=[];page.on('pageerror',e=>errors.push(e.message));page.setDefaultTimeout(8000);
   console.log('Checking chapter two',path,lang);
-  await page.clock.install();await page.goto(base+path);
+  await page.clock.install();await page.goto(base+path);await skipIntro(page);
   if(lang==='en')await page.locator('[data-case-language]').click();
   await enterRemote(page);
   await openPersonalNote(page);
@@ -25,30 +25,23 @@ try {
   await page.locator('.desktop-icon[data-app=files]').click();
   await expect(page.locator('[data-folder=mail]')).toHaveCount(1);
   await page.locator('.desktop-icon[data-app=browser]').click();
-  await expect(page.locator('.local-favorites')).toBeVisible();
-  await expect(page.locator('[data-action=toggle-favorites]')).toHaveAttribute('aria-expanded','true');
-  await page.locator('[data-action=toggle-favorites]').click();
-  await expect(page.locator('.local-favorites')).toBeVisible();
-  await expect(page.locator('.local-favorites')).not.toContainText('Lucy');
-  await expect(page.locator('.local-favorites [data-open=NEWS-007]')).toBeDisabled();
+  await expect(page.locator('.local-favorites')).toHaveCount(0);
   const query=async q=>{await page.locator('#query').fill(q);await page.locator('#search-form button').click();};
-  for(const q of ['露西·沃克','Lucy Walker','1996','2007','记忆星期日','news-018.html','June_Ward_reply_2023-10-15.eml','王楚人','W.C.']){await query(q);await expect(page.locator('.search-result [data-open^="NEWS-"]')).toHaveCount(0);if(q!=='2007')await expect(page.locator('.search-result')).toHaveCount(0);}
-  await page.locator('[data-action=browser-home]').click();
-  await expect(page.locator('.local-favorites')).toBeVisible();
-  await expect(page.locator('.local-favorites [data-open=NEWS-007]')).toBeDisabled();
-  // An injected direct click still passes through the model gate.
-  await page.locator('.local-favorites [data-open=NEWS-007]').evaluate(el=>el.disabled=false);
-  await page.locator('.local-favorites [data-open=NEWS-007]').click();await expect(page.locator('.reader')).toHaveCount(0);
+  for(const q of ['露西·沃克','Lucy Walker','1996','2007','记忆星期日','news-018.html','June_Ward_reply_2023-10-15.eml','王楚人','W.C.']){await query(q);await expect(page.locator('.search-result [data-open^="NEWS-"]')).toHaveCount(0);}
   await page.locator('.desktop-icon[data-app=casebook]').click();
   for(const [field,value]of Object.entries({surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}))await page.locator('#'+field).selectOption(value);
-  await expect(page.locator('[data-case-chapter="2"]').first()).toBeDisabled();
+  await expect(page.locator('[data-case-chapter="2"]')).toHaveCount(0);
   await page.locator('#case-form button[type=submit]').click();
-  await expect(page.locator('[data-case-chapter="2"]').first()).toBeEnabled();
+  await expect(page.locator('[data-case-chapter="2"]')).toHaveCount(0);
+  await discoverIntro(page);
   await page.locator('.desktop-icon[data-app=browser]').click();
-  await expect(page.locator('.local-favorites [data-open=NEWS-007]')).toBeEnabled();
-  await page.locator('.local-favorites [data-open=NEWS-007]').click();
+  await expect(page.locator('.search-result')).toHaveCount(0);
+  await expect(page.locator('.reader')).toHaveCount(0);
+  await query('NEWS-018');await expect(page.locator('.search-result')).toHaveCount(0);
+  await query('2007 河湾社区中心');
+  await expect(page.locator('.search-result [data-open^="NEWS-"]')).toHaveCount(1);
+  await page.locator('.search-result [data-open=NEWS-007]').click();
   await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-007');
-  await page.locator('[data-action=toggle-favorites]').click();
   await query(lang==='zh'?'露西 沃克':'Lucy Walker');
   await expect(page.locator('[data-open=NEWS-018]').first()).toBeVisible();
   await page.locator('.search-result [data-open=NEWS-018]').click();
@@ -98,7 +91,7 @@ try {
   await expect(page.locator('.legacy-annie-draft')).toContainText('旧版警员姓名推测');
   await expect(page.locator('#annie-form textarea,#annie-form input')).toHaveCount(0);
   await expect(page.locator('[data-case-chapter="3"]').first()).toBeEnabled();
-  expect(errors).toEqual([]);reports.push({path,lang,firstChapter:true,localMail:true,bookmarkGate:true,searchGate:true,nineQuestions:true,formalReview:true,firstThreeOnly:true,thirdChapterEntry:true,laterDrafts:true,lateArchivesLocked:true});
+  expect(errors).toEqual([]);reports.push({path,lang,firstChapter:true,localMail:true,localIntroGate:true,searchGate:true,nineQuestions:true,formalReview:true,firstThreeOnly:true,thirdChapterEntry:true,laterDrafts:true,lateArchivesLocked:true});
   if(lang==='zh'&&path.includes('pc-playtest'))await page.screenshot({path:'/tmp/snowley-annie-archive.png'});
   await context.close();
  }

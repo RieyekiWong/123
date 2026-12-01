@@ -9,5 +9,19 @@
   "silkscreen": {
     "repo": "https://github.com/google/fonts/tree/main/ofl/silkscreen",
     "license": "SIL OFL 1.1"
+  },
+  "xiaolai": {
+    "repo": "https://github.com/lxgw/kose-font",
+    "release": "v3.126",
+    "asset": "https://github.com/lxgw/kose-font/releases/download/v3.126/Xiaolai-Regular.ttf",
+    "license": "SIL OFL 1.1",
+    "usage": "Subset of all current Intro text plus Skip labels",
+    "sha256": "6a4f4fd7c6a775fc5bc14e9c1e7aa339de88cb8b236a8a307f01a9e47ffeda8f"
+  },
+  "patrick-hand": {
+    "repo": "https://github.com/google/fonts/tree/main/ofl/patrickhand",
+    "asset": "https://raw.githubusercontent.com/google/fonts/main/ofl/patrickhand/PatrickHand-Regular.ttf",
+    "license": "SIL OFL 1.1",
+    "sha256": "0f173b3e6cb6d1af25babf7f0057c5ac4ee11f9992b0469bb817e967ef4ad0fc"
   }
 }

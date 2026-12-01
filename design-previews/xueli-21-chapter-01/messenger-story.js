@@ -42,8 +42,8 @@
   lines('xueli.appointment-confirmed', 'gg', [
     ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went.'],
   ]);
-  lines('xueli.old-lake', 'wcr_new', [
-    ['他不只收藏了照片。去看看旧湖区那一栏。先从2007年那篇读起，再留意不同年份里反复出现的人名和公司。', 'He saved more than photographs. Look at the Old Lake District section. Start with the report from 2007, then watch for people and companies that recur across different years.'],
+  lines('xueli.local-file', 'wcr_new', [
+    ['入门调查已经核对过了。接下来，去旧电脑的“我的文档”里看看未整理的文件。', 'The opening investigation has been reviewed. Next, look through the unsorted files in My Documents on the old computer.'],
   ]);
   lines('xueli.chapter-02', 'wcr_new', [
     ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Record what you have found so far. New sources you find later can also be added to earlier notes.'],

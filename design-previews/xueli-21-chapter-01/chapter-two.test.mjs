@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {BY_ID,DOCUMENTS,ASSETS,ENDING} from './chapter-data.js';
 import {CHAPTER_TWO_DOCUMENTS} from './chapter-two-data.js';
-import {OLD_LAKE_BOOKMARKS} from './local-bookmarks.js';
+import {INTRO_ID,discoveryStage} from './chapter-access.js';
 import {fresh,openDocument,search,canRead,sourceUnlocked,fileDocuments,hydrate,submitChoices} from './chapter-model.js';
 import {ANNIE_QUESTIONS,visibleAnnieQuestions,annieNameOptions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft,submitAnnie,annieQuestionVerified,annieComplete,unlockedChapter} from './annie-model.js';
 import {announceChapter} from './chapter-mail.js';
 const first=()=>openDocument(fresh(),'note');
-const second=()=>submitChoices({...first(),choices:{surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}}).state;
+const verified=()=>submitChoices({...first(),choices:{surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}}).state;
+const second=()=>openDocument(verified(),INTRO_ID);
 const evidence=()=>['NEWS-007','NEWS-017','NEWS-018'].reduce((s,id)=>openDocument(s,id),second());
 const answers={surname:'walker',given:'lucy',company:'湖区设施管理公司',tenure:'约半年'};
 test('core Chinese body text exactly matches the confirmed PDF extraction, including revised differences',()=>{
@@ -23,22 +24,28 @@ test('core Chinese body text exactly matches the confirmed PDF extraction, inclu
  for(const doc of CHAPTER_TWO_DOCUMENTS)assert.equal(doc.paragraphs.zh.length,doc.paragraphs.en.length,doc.id);
  assert.ok(BY_ID['NEWS-007'].paragraphs.zh.join('').includes(BY_ID['NEWS-017'].author.zh));
 });
-test('bookmarks are local metadata, not searchable documents, and reveal no full missing-person name',()=>{
- assert.equal(OLD_LAKE_BOOKMARKS.sourceType,'local_file');
- assert.equal(BY_ID[OLD_LAKE_BOOKMARKS.id],undefined);
- assert.doesNotMatch(JSON.stringify(OLD_LAKE_BOOKMARKS),/露西|Lucy|NULL|Nora|诺拉/);
- assert.deepEqual(OLD_LAKE_BOOKMARKS.links.map(d=>d.id),['NEWS-007','NEWS-017','NEWS-018']);
- for(const link of OLD_LAKE_BOOKMARKS.links){assert.equal(canRead(first(),link.id),false);assert.equal(openDocument(first(),link.id).doc,'note');assert.equal(canRead(second(),link.id),true);}
- assert.deepEqual(search(second(),'Favorites/old-lake-district.html'),[]);
+test('chapter one verification exposes only the ordinary local file, then web discovery follows actual reads',()=>{
+ const s=verified();assert.equal(discoveryStage(s),1);assert.equal(canRead(s,INTRO_ID),true);
+ assert.equal(BY_ID[INTRO_ID].sourceType,'local_file');assert.equal(BY_ID[INTRO_ID].folderId,'unsorted');
+ assert.equal(BY_ID[INTRO_ID].paragraphs.zh.join('\n\n'),readFileSync(new URL('handoff/progressive-discovery/author-note.txt',import.meta.url),'utf8').trim());
+ for(const q of ['NEWS-007','2007 河湾社区中心','招聘'])assert.ok(!search(s,q).some(d=>d.chapter===2));
+ const started=second();assert.equal(discoveryStage(started),2);assert.deepEqual(search(started,''),[]);
+ for(const q of ['2007 河湾社区中心','招聘','社区中心 巴士','2007年4月 河湾社区中心'])assert.deepEqual(search(started,q).filter(d=>d.chapter===2).map(d=>d.id),['NEWS-007'],q);
+ for(const doc of CHAPTER_TWO_DOCUMENTS)assert.equal(canRead(started,doc.id),doc.id==='NEWS-007');
+ const bus=openDocument(started,'NEWS-007');assert.equal(discoveryStage(bus),3);
+ for(const id of ['NEWS-017','NEWS-018'])assert.equal(canRead(bus,id),true);
+ for(const id of ['NEWS-004','NEWS-024','NEWS-034'])assert.equal(canRead(bus,id),false);
+ assert.equal(discoveryStage(openDocument(bus,'NEWS-018')),4);
 });
-test('chapter lock applies to names, filenames, body words, years and direct opens',()=>{
- for(const query of ['露西·沃克','Lucy Walker','1996','2007','记忆星期日','NEWS-007','news-018.html','起薪每月2500美元']) {
-  assert.ok(!search(first(),query).some(d=>d.chapter===2),query);
-  assert.ok(search(second(),query).some(d=>d.chapter===2),query);
+test('hard chapter and discovery gates apply equally to IDs, titles, files, body text and direct opens',()=>{
+ for(const state of [first(),verified()])for(const doc of CHAPTER_TWO_DOCUMENTS) {
+  for(const q of [doc.id,doc.file,doc.title.zh,doc.title.en])assert.ok(!search(state,q).some(d=>d.chapter===2),q);
+  assert.equal(canRead(state,doc.id),false);assert.equal(openDocument(state,doc.id),state);
  }
- for(const doc of CHAPTER_TWO_DOCUMENTS){assert.equal(openDocument(first(),doc.id).doc,'note');assert.equal(canRead(first(),doc.id),false);assert.equal(canRead(second(),doc.id),true);}
  const spoof=hydrate({...first(),doc:'NEWS-018',read:['note','NEWS-018'],app:'browser',casebookChapter:2,unlockedChapter:8});
  assert.equal(spoof.doc,null);assert.deepEqual(spoof.read,['note']);assert.equal(spoof.casebookChapter,1);assert.equal(unlockedChapter(spoof),1);
+ const started=second();for(const id of ['NEWS-018','NEWS-017','NEWS-024'])for(const q of [id,BY_ID[id].title.zh,BY_ID[id].title.en,BY_ID[id].file])assert.ok(!search(started,q).some(d=>d.id===id));
+ for(const doc of CHAPTER_TWO_DOCUMENTS)assert.equal(canRead(evidence(),doc.id),true);
 });
 test('private sources never enter web results after either chapter opens; mail is read through a local program',()=>{
  for(const s of [first(),second(),evidence()])for(const query of ['王楚人','W.C.','photo-notes.txt','wcr-diary-2023-10-03.txt','June_Ward_reply_2023-10-15.eml'])assert.deepEqual(search(s,query),[],query);
@@ -56,7 +63,7 @@ test('the removed scan cannot survive in sources, images, chat ending, saved rea
  const s=hydrate(old);assert.equal(s.completed,true);assert.equal(s.doc,null);assert.equal(s.folder,'');assert.deepEqual(s.read,['note']);assert.equal(s.noteSource,null);assert.equal(s.noteDraft,'');assert.deepEqual(s.clippings,[{text:'keep this',source:'note'}]);assert.deepEqual(s.scroll,{note:15});
 });
 test('the Annie design retains eleven slots and renders only questions one to nine',()=>{
- assert.equal(ANNIE_QUESTIONS.length,11);assert.deepEqual(visibleAnnieQuestions(first()),[]);
+ assert.equal(ANNIE_QUESTIONS.length,11);assert.deepEqual(visibleAnnieQuestions(first()),[]);assert.deepEqual(visibleAnnieQuestions(verified()),[]);
  assert.deepEqual(visibleAnnieQuestions(second()).map(q=>q.id),[1,2,3,4,5,6,7,8,9]);
  assert.deepEqual(annieNameOptions(fresh(),'given'),[]);
  assert.ok(!annieNameOptions(first(),'given').some(o=>o.id==='lucy'));

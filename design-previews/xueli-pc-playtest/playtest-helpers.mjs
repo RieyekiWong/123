@@ -1,5 +1,22 @@
 import {expect} from '../../node_modules/@playwright/test/index.mjs';
+export async function skipIntro(page) {
+  if(await page.locator('.intro-skip').count()) {
+    await page.locator('.intro-skip').click();await page.clock.runFor(750);
+    await expect(page.locator('.opening-intro')).toHaveCount(0);
+  }
+}
+export async function discoverIntro(page) {
+  await page.locator('.desktop-icon[data-app=files]').click();
+  await page.locator('[data-folder=personal]').click();
+  await page.locator('[data-folder=unsorted]').click();
+  await page.locator('[data-file=local-investigation-note]').click();
+  await expect(page.locator('.reader')).toHaveAttribute('data-document','local-investigation-note');
+  await expect(page.locator('.article-body')).toContainText('2007');
+  await page.locator('.article-end [data-action=minimize]').click();
+  await expect(page.locator('.desktop-rest')).toBeVisible();
+}
 export async function enterRemote(page) {
+  await skipIntro(page);
   await page.clock.runFor(12500);
   await expect(page.locator('.remote-connection-card')).toBeVisible();
   await page.locator('.remote-connection-card [data-connect-remote]').click();

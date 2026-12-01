@@ -1,7 +1,7 @@
 import { annieComplete } from './annie-model.js';
 /* Register actual completed chapters here; never infer progress from a message. */
 export const CHAPTER_MAIL = {
-  'chapter-01': { batch: 'xueli.old-lake', title: { zh: '第一章调查已完成', en: 'Chapter one reviewed' } },
+  'chapter-01': { batch: 'xueli.local-file', title: { zh: '第一章调查已完成', en: 'Chapter one reviewed' } },
   'chapter-02': { batch: 'xueli.chapter-02', title: { zh:'第二章前三题已核对', en:'Chapter two opening questions reviewed' } },
 };
 export function chapterVerified(state, id) {

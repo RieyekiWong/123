@@ -1,12 +1,12 @@
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
-import {enterRemote,openPersonalNote} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote,skipIntro,discoverIntro} from './playtest-helpers.mjs';
 const base=process.env.SNOWLEY_BASE||'http://127.0.0.1:3139';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
 try{
  for(const path of ['/design-previews/xueli-pc-playtest/notebook-v1.html','/design-previews/xueli-21-chapter-01/']){
   const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();page.setDefaultTimeout(8000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.clock.install();await page.goto(base+path);await expect(page.locator('[data-workspace=computer]')).toBeDisabled();
+  await page.clock.install();await page.goto(base+path);await skipIntro(page);await expect(page.locator('[data-workspace=computer]')).toBeDisabled();
   await expect(page.locator('#root')).toBeHidden();
   await enterRemote(page);await expect(page.locator('.desktop-rest')).toBeVisible();
   await openPersonalNote(page);await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
@@ -16,10 +16,12 @@ try{
   await expect(page.locator('#root')).toBeVisible();await expect(page.locator('#chapter-mail-notice')).toBeVisible();
   await page.locator('[data-workspace=chat]').click();await page.clock.runFor(2000);
   await page.locator('[data-chat-action=people]').click();await page.locator('[data-accept-friend]').click();
-  await page.clock.runFor(60000);await expect(page.locator('.chat-messages')).toContainText('去看看旧湖区那一栏。');
+  await page.clock.runFor(60000);await expect(page.locator('.chat-messages')).toContainText('我的文档');
   await expect(page.locator('.chat-messages')).not.toContainText('背面');
   await page.locator('.chat-heading [data-connect-remote]').click();await page.clock.runFor(500);
   await page.locator('.desktop-icon[data-app=browser]').click();
+  await discoverIntro(page);await page.locator('.desktop-icon[data-app=browser]').click();
+  await page.locator('#query').fill('2007 河湾社区中心');await page.locator('#search-form button').click();await page.locator('.search-result [data-open=NEWS-007]').click();
   await page.locator('#query').fill('露西 沃克');await page.locator('#search-form button').click();await page.locator('.search-result [data-open=NEWS-018]').click();
   await page.locator('.browser-nav [data-app=notebook]').click();
   await page.locator('.article-body p').first().evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);const data=new DataTransfer();el.dispatchEvent(new ClipboardEvent('copy',{bubbles:true,clipboardData:data}));window.remoteClipboard=data;});

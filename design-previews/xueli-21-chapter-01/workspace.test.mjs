@@ -75,13 +75,13 @@ test('formal submission leaves the computer open and does not turn the photo ded
 });
 test('chapter reports use the guide and keep paced delivery off the computer page', () => {
   const c = messenger(), M = c.StillwaterChatModel, s = M.fresh();
-  s.story.request = 'accepted'; M.deliver(s, 'xueli.old-lake');
+  s.story.request = 'accepted'; M.deliver(s, 'xueli.local-file');
   for (let i = 0; i < 15; i++) M.advance(s, 2000, { chatActive:false });
-  const report = s.messages.filter(m => m.key?.startsWith('xueli.old-lake.'));
+  const report = s.messages.filter(m => m.key?.startsWith('xueli.local-file.'));
   assert.equal(report.length, 1);
   assert.ok(report.every(m => m.conversation === 'wcr_new'));
   assert.ok(report.every(m => c.StillwaterChatStory.entry(m.key).person === 'wcr_new'));
-  assert.equal(M.deliver(s, 'xueli.old-lake').length, 0);
+  assert.equal(M.deliver(s, 'xueli.local-file').length, 0);
 });
 
 test('remote access and the exact investigation workspace survive returning to chat and legacy saves',()=>{

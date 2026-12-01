@@ -1,4 +1,4 @@
-import {enterRemote,openPersonalNote} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote,skipIntro,discoverIntro} from './playtest-helpers.mjs';
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
 import{readFileSync}from'node:fs';import{createHash}from'node:crypto';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -7,14 +7,13 @@ const digest=b=>createHash('sha256').update(b).digest('hex');
 try {
  for(const path of ['/design-previews/xueli-pc-playtest/notebook-v1.html','/design-previews/xueli-21-chapter-01/']) {
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.clock.install();await page.goto(base+path);await enterRemote(page);await openPersonalNote(page);await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
+ await page.clock.install();await page.goto(base+path);await skipIntro(page);await enterRemote(page);await openPersonalNote(page);await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
  await page.locator('.desktop-icon[data-app=browser]').click();await page.locator('#query').fill('静水旅馆');await page.locator('#search-form button').click();
  for(const [id,file,asset] of [['weekly',new URL('../xueli-21-chapter-01/art/hotel-staff.png', import.meta.url),'photo-anniversary'],['profile',new URL('../xueli-21-chapter-01/art/june-at-work.png', import.meta.url),'portrait-june'],['diary',new URL('../xueli-21-chapter-01/art/diary-october-03.png', import.meta.url),'photo-diary-rain'],['NEWS-007',new URL('../xueli-21-chapter-01/art/recruitment-bus.png', import.meta.url),'photo-recruitment-bus'],['NEWS-018',new URL('../xueli-21-chapter-01/art/lucy-portrait.png', import.meta.url),'portrait-lucy'],['NEWS-024',new URL('../xueli-21-chapter-01/art/lucy-red-sweater.png', import.meta.url),'photo-lucy-red-sweater'],['NEWS-034',new URL('../xueli-21-chapter-01/art/closed-bakery.png', import.meta.url),'photo-closed-bakery'],['NEWS-011',new URL('../xueli-21-chapter-01/art/pupils-after-school.png', import.meta.url),'photo-pupils-after-school'],['NEWS-004',new URL('../xueli-21-chapter-01/art/ice-fishing.png', import.meta.url),'photo-ice-fishing'],['NEWS-012',new URL('../xueli-21-chapter-01/art/burger-date.png', import.meta.url),'photo-burger-date']]) {
   if(id==='NEWS-007'){
    await page.locator('.desktop-icon[data-app=casebook]').click();
    for(const[field,value]of Object.entries({surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}))await page.locator('#'+field).selectOption(value);
-   await page.locator('#case-form button[type=submit]').click();await page.locator('.desktop-icon[data-app=browser]').click();
-   await page.locator('.desktop-icon[data-app=casebook]').click();
+   await page.locator('#case-form button[type=submit]').click();await discoverIntro(page);await page.locator('.desktop-icon[data-app=browser]').click();
   }
   if(id.startsWith('NEWS-')){await page.locator('#query').fill(id);await page.locator('#search-form button').click();}
   if(id==='profile'){await page.locator('#query').fill('青鸟');await page.locator('#search-form button').click();}

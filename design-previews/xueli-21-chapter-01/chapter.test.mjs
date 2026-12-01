@@ -235,10 +235,11 @@ test('previous chapter revision keeps its completed and partial saves without ne
   assert.equal(hydrate(partial).completed, false);
   const completed = { ...partial, completed: true, storyDelivered: true, app: 'browser', doc: 'back', read: [...partial.read, 'back'], draft: { person: '未必是朱恩', place: '青鸟', purpose: '合影' } };
   const restored = hydrate(completed);
-  assert.equal(restored.completed, true);
-  assert.equal(restored.legacyCompletion, true);
+  assert.equal(restored.completed, false);
+  assert.equal(restored.legacyCompletion, false);
+  assert.deepEqual(restored.draft,completed.draft);
   assert.equal(restored.doc, null);
-  assert.equal(hydrate(restored).completed, true);
+  assert.equal(hydrate(restored).completed, false);
   assert.equal(hydrate(restored).schema, 1);
   assert.deepEqual(Object.keys(fresh()).sort(), Object.keys(hydrate(restored)).sort());
 });
@@ -255,11 +256,12 @@ test('old completed samples survive stricter validation without certifying their
   delete old.contentRevision;
   const state = hydrate(old);
   assert.equal(validate(state).ok, false);
-  assert.equal(state.completed, true);
-  assert.equal(state.legacyCompletion, true);
+  assert.equal(state.completed, false);
+  assert.equal(state.legacyCompletion, false);
+  assert.deepEqual(state.draft,old.draft);
   assert.equal(state.contentRevision, CONTENT_REVISION);
   assert.equal(canRead(state, 'back'), false);
-  assert.equal(hydrate(JSON.parse(JSON.stringify(state))).completed, true);
+  assert.equal(hydrate(JSON.parse(JSON.stringify(state))).completed, false);
   assert.equal(hydrate({ ...old, contentRevision: CONTENT_REVISION }).completed, false);
   assert.equal(hydrate({ ...fresh(), completed: true, legacyCompletion: true }).completed, false);
 });
@@ -309,8 +311,8 @@ test('objectives follow the authored question without answering it for the playe
 test('developer directions and unapproved optional pages are absent from runtime copy', () => {
   const runtime = JSON.stringify([DOCUMENTS, OPENING, ENDING]);
   assert.doesNotMatch(runtime, /开发备注|导演备注|配图由用户绘制|artis[t’']|Developer note|Production note|Director's note|Image to be drawn/);
-  assert.equal(DOCUMENTS.filter(d=>d.chapter===1).length, 7);
-  assert.equal(DOCUMENTS.length, 15);
+  assert.equal(DOCUMENTS.filter(d=>d.chapter===1).length, 8);
+  assert.equal(DOCUMENTS.length, 16);
   assert.equal(BY_ID.reply.sourceType, 'local_file');
   assert.ok(!DOCUMENTS.some(doc => ['market', 'umbrella'].includes(doc.id)));
 });

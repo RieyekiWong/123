@@ -1,4 +1,5 @@
-import { freshAnnie, restoreAnnie, unlockedChapter } from './annie-model.js';
+import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
+import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, unlockedChapter } from './annie-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
 import { ANSWER_ALIASES, BY_ID, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
@@ -9,8 +10,8 @@ export const normalize = value => String(value ?? '').normalize('NFKC').toLowerC
 const limited = (value, size = 500) => typeof value === 'string' ? value.slice(0, size) : '';
 const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && sourceById(id)))] : [];
 export function fresh() {
-  return { schema: 1, contentRevision: CONTENT_REVISION, legacyCompletion: false,
-    lang: 'zh', chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
+  return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
+    lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
     annie: freshAnnie(), casebookChapter: 1, favoritesOpen: false, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
@@ -24,9 +25,11 @@ export function unlockedApps(state) {
 export function sourceUnlocked(state, doc) {
   if (!doc || !['public_web', 'local_file', 'private_message'].includes(doc.sourceType)) return false;
   if (!Number.isInteger(doc.chapter) || doc.chapter < 1 || doc.chapter > unlockedChapter(state)) return false;
+  if (doc.chapter === 2 && !discoveredWebSource(state,doc.id)) return false;
   if (doc.unlockRule === 'always') return true;
   if (doc.unlockRule === 'note-read') return state.read.includes('note');
-  if (doc.unlockRule === 'chapter-02-open') return state.completed === true && unlockedChapter(state) >= 2;
+  if (doc.unlockRule === 'chapter-01-verified') return chapter1Verified(state);
+  if (doc.unlockRule === 'chapter-02-open') return discoveredWebSource(state, doc.id);
   return false; // Missing and future unlock policies are closed by default.
 }
 export function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
@@ -42,7 +45,23 @@ export function openDocument(state, id) {
   if (!canRead(state, id)) return state;
   const next = { ...state, app: isInternetDocument(BY_ID[id]) ? 'browser' : BY_ID[id].entryPoint === 'mail' ? 'mail' : 'files', previousDoc: state.doc, doc: id,
     read: [...new Set([...state.read, id])], trail: [...state.trail, state.doc].filter(Boolean).slice(-20) };
-  return next;
+  if (id === INTRO_ID && !state.read.includes(id)) { next.query = ''; next.searchShown = false; next.favoritesOpen = false; }
+  return restoreDeferred(next);
+}
+
+// Old excerpts and reviewed checkpoints are retained offscreen until their sources
+// have actually been rediscovered. Historical read flags never unlock new stages.
+function restoreDeferred(state) {
+  const usable = n => state.read.includes(n.source) && canRead(state,n.source);
+  state.clippings = [...state.clippings, ...state.deferredClippings.filter(usable)].slice(-200);
+  state.deferredClippings = state.deferredClippings.filter(n=>!usable(n));
+  if (state.deferredNote && usable(state.deferredNote) && !state.noteDraft) {
+    state.noteDraft=state.deferredNote.text; state.noteSource=state.deferredNote.source; state.deferredNote=null;
+  }
+  const allReviews={...state.deferredAnnieReviews,...state.annie.reviews};
+  state.annie=restoreAnnie({...state.annie,reviews:allReviews},state);
+  state.deferredAnnieReviews=Object.fromEntries(Object.entries(allReviews).filter(([id])=>!state.annie.reviews[id]));
+  return state;
 }
 
 export function search(state, rawQuery) {
@@ -51,7 +70,9 @@ export function search(state, rawQuery) {
   const terms = String(rawQuery).trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
   return publicSearchDocuments(state).map(doc => {
     const title = normalize(`${doc.title.zh} ${doc.title.en} ${doc.file}`);
-    const meta = normalize(`${doc.keywords.join(' ')} ${doc.date} ${doc.origin.zh} ${doc.origin.en} ${doc.author.zh} ${doc.author.en}`);
+    const dateParts = doc.date?.split('-') || [];
+    const dateAlias = dateParts.length === 3 ? `${dateParts[0]}年${Number(dateParts[1])}月${Number(dateParts[2])}日` : '';
+    const meta = normalize(`${doc.id} ${doc.keywords.join(' ')} ${dateAlias} ${doc.date} ${doc.origin.zh} ${doc.origin.en} ${doc.author.zh} ${doc.author.en}`);
     // Only the physically separate public registry reaches this index.
     const content = normalize(`${doc.paragraphs.zh.join(' ')} ${doc.paragraphs.en.join(' ')} ${doc.caption?.zh || ''} ${doc.caption?.en || ''}`);
     const haystack = `${title}${meta}${content}`;
@@ -129,22 +150,10 @@ export function submitChoices(state) {
   return submit({ ...state, choices: sanitizeChoices(state.choices), draft });
 }
 
-// Migration only: v1 once accepted generic "old photo" and even denials that
-// happened to contain a name. Keep a genuinely completed old sample accessible,
-// with an explicit compatibility marker, without re-certifying those answers.
-function legacyValid(draft) {
-  const person = normalize(draft.person), place = normalize(draft.place), purpose = normalize(draft.purpose);
-  const p = /朱恩|juneward|jward/.test(person) || /(?:^|[^a-z])june(?:$|[^a-z])/i.test(draft.person);
-  const l = /青鸟|bluebird/.test(place);
-  const photo = /合影|合照|照片|相片|团体照|集体照|photo|picture|portrait|print|negative/.test(purpose);
-  const specific = /合影|合照|团体照|集体照|员工|职工|周年|十九|19|旅馆|酒店|旧|老|底片|原件|原片|原版|原始|名字|staff|employee|anniversary|hotel|original|negative|old|group/.test(purpose);
-  return p && l && (purpose === '底片' || photo && specific);
-}
-
 export function hydrate(value) {
   const base = fresh();
   if (!value || typeof value !== 'object' || value.schema !== 1) return base;
-  const state = { ...base, lang: value.lang === 'en' ? 'en' : 'zh', read: ids(value.read),
+  const state = { ...base, introSeen: value.introSeen !== false, lang: value.lang === 'en' ? 'en' : 'zh', read: ids(value.read),
     chatLayout: value.chatLayout === 1 ? 1 : 0, clickSound: value.clickSound !== false, workspace: value.workspace === 'computer' ? 'computer' : 'chat', remoteConnected: value.remoteConnected === true || value.workspace === 'computer' || ids(value.read).length > 0 || value.completed === true, directory: value.directory === true, chatSearch: limited(value.chatSearch, 120), notebookOpen: value.notebookOpen === true, notebookScroll: Number.isFinite(value.notebookScroll) ? Math.max(0, Math.min(100000, value.notebookScroll)) : 0,
     query: limited(value.query, 120), searches: Array.isArray(value.searches) ? value.searches.filter(s => typeof s === 'string').slice(-20).map(s => s.slice(0, 120)) : [],
     draft: Object.fromEntries(['person', 'place', 'purpose'].map(key => [key, limited(value.draft?.[key], key === 'purpose' ? 500 : 160)])),
@@ -152,27 +161,46 @@ export function hydrate(value) {
     readerSize: [18, 20, 22, 24].includes(value.readerSize) ? value.readerSize : 20, searchShown: value.searchShown === true };
   state.choices = value.choices && typeof value.choices === 'object' && !Array.isArray(value.choices) ? sanitizeChoices(value.choices) : choicesFromDraft(state.draft);
   const currentValid = validate(state).ok;
-  const priorCompletion = value.completed === true &&
-    (!value.contentRevision || value.contentRevision === 'directors-cut-p0-20261106' || value.legacyCompletion === true) && legacyValid(state.draft);
-  state.completed = value.completed === true && (currentValid || priorCompletion);
-  state.legacyCompletion = state.completed && !currentValid && priorCompletion;
+  // Completion requires a saved formal review of affirmative, specific answers.
+  // Older permissive approvals remain in the draft, but must be reviewed again.
+  state.completed = value.completed === true && currentValid;
+  state.legacyCompletion = false;
   state.storyDelivered = state.completed;
-  state.read = state.read.filter(id => canRead(state, id));
-  state.annie = restoreAnnie(value.annie, state);
-  state.casebookChapter = [1, 2, 3].includes(value.casebookChapter) && value.casebookChapter <= unlockedChapter(state) ? value.casebookChapter : 1;
+  const requestedRead=ids(value.read);
+  state.read=[];
+  // Reach a fixed point so restoration does not depend on array ordering.
+  for(let pass=0;pass<5;pass++) {
+    const next=requestedRead.filter(id=>canRead(state,id));
+    if(next.every(id=>state.read.includes(id)))break;
+    state.read=[...new Set([...state.read,...next])];
+  }
+  state.read=requestedRead.filter(id=>state.read.includes(id));
+  state.deferredRead=ids([...(Array.isArray(value.deferredRead)?value.deferredRead:[]),...requestedRead.filter(id=>!state.read.includes(id))]);
+  state.annie = restoreAnnie(value.annie,state);
+  const reviews={...value.deferredAnnieReviews,...value.annie?.reviews};
+  state.deferredAnnieReviews=Object.fromEntries(Object.entries(reviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.annie.reviews[id]).map(([id,draft])=>[id,sanitizeAnnieDraft(draft)]));
+  state.casebookChapter = [1,2,3].includes(value.casebookChapter) && value.casebookChapter<=unlockedChapter(state) ? value.casebookChapter : 1;
   state.favoritesOpen = value.favoritesOpen === true;
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
-  state.folder = ['personal', 'weekly', 'directory', 'interview', 'mail', 'north-shore', 'riverbend', 'youth'].includes(value.folder) ? value.folder : '';
-  state.clippingsOpen = value.clippingsOpen === true;
-  state.noteDraft = value.noteSource && !sourceById(value.noteSource) ? '' : limited(value.noteDraft, 10000);
-  state.noteSource = sourceById(value.noteSource) && (canRead(state, value.noteSource) || RETIRED_SOURCES[value.noteSource] && state.read.includes(value.noteSource)) ? value.noteSource : null;
-  state.clippings = Array.isArray(value.clippings) ? value.clippings.filter(n => n && typeof n.text === 'string' && sourceById(n.source) && (canRead(state, n.source) || RETIRED_SOURCES[n.source])).slice(-200).map(n => ({ text: limited(n.text, 10000), source: n.source })) : [];
-  // Drafts and completed answers survive migration.
-
+  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth'].includes(value.folder) ? value.folder : '';
+  if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder))state.folder='';
+  state.clippingsOpen=value.clippingsOpen===true;
+  const validNote = n=>n && typeof n.text==='string' && sourceById(n.source);
+  const clip=n=>({text:limited(n.text,10000),source:n.source});
+  const notes=[...(Array.isArray(value.clippings)?value.clippings:[]),...(Array.isArray(value.deferredClippings)?value.deferredClippings:[])].filter(validNote).slice(-200).map(clip);
+  state.clippings=notes.filter(n=>canRead(state,n.source)||RETIRED_SOURCES[n.source]);
+  state.deferredClippings=notes.filter(n=>!canRead(state,n.source)&&!RETIRED_SOURCES[n.source]);
+  state.noteDraft=!value.noteSource || sourceById(value.noteSource) ? limited(value.noteDraft,10000) : '';
+  state.noteSource=canRead(state,value.noteSource) ? value.noteSource : null;
+  state.deferredNote=validNote(value.deferredNote)?clip(value.deferredNote):null;
+  if(value.noteSource && sourceById(value.noteSource) && !canRead(state,value.noteSource)) {
+    state.deferredNote={text:state.noteDraft,source:value.noteSource};state.noteDraft='';
+  }
   state.app = value.app === 'desktop' || APPS.includes(value.app) ? value.app : 'chat';
   if (state.workspace === 'computer' && state.app === 'chat') state.app = 'desktop';
   state.doc = canRead(state, value.doc) ? value.doc : null;
   if (state.doc && state.app === 'browser' && !isInternetDocument(BY_ID[state.doc])) state.app = BY_ID[state.doc].entryPoint === 'mail' ? 'mail' : 'files';
+  if (value.doc && !state.doc) { state.query=''; state.searchShown=false; }
   state.previousDoc = canRead(state, value.previousDoc) ? value.previousDoc : null;
   state.trail = ids(value.trail).filter(id => canRead(state, id)).slice(-20);
   if (value.scroll && typeof value.scroll === 'object') {
@@ -181,11 +209,15 @@ export function hydrate(value) {
       if (Number.isFinite(n) && n >= 0) state.scroll[id] = Math.min(100000, n);
     }
   }
-  return state;
+  return restoreDeferred(state);
 }
 
 export function objective(state) {
-  if (state.completed) return unlockedChapter(state) >= 3 ? ['第三章已开启，也可以回填之前的调查笔记。', 'Chapter three is open. You can also revisit earlier notes.'] : ['查看收藏夹中的旧湖区，继续调查安妮。', 'Open Old Lake District in Favorites to investigate Annie.'];
+  if (chapter1Verified(state)) {
+    if (!chapter2Started(state)) return ['到我的文档里看看尚未整理的文件。','Look through the unsorted files in My Documents.'];
+    if (unlockedChapter(state)>=3) return ['第三章已开启，也可以回填之前的调查笔记。','Chapter three is open. You can also revisit earlier notes.'];
+    return discoveryStage(state)===2 ? ['从本地线索中找出关键词，再到浏览器检索。','Take keywords from the local note and search in the browser.'] : ['对照读过的资料，继续调查。','Compare the sources you have read and keep investigating.'];
+  }
   const key = state.completed ? 'newMessage' : !state.read.includes('note') ? 'start' :
     unlockedApps(state).includes('casebook') ? 'afterProfile' : 'afterNote';
   return [UI_COPY[key].zh, UI_COPY[key].en];

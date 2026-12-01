@@ -1,11 +1,10 @@
 {
-  "version": "chapters-01-02-v6-files-and-favorites",
+  "version": "chapters-01-02-v7-progressive-search-and-memory-intro",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
     "local-file-exploration",
     "source-aware-reading",
-    "retired-private-email",
     "legacy-note-provenance",
     "no-green-bookmark-button",
     "manual-search-static-keywords",
@@ -17,7 +16,6 @@
     "diary-photo-after-text",
     "appointment-without-back-scan",
     "local-appointment-mail",
-    "old-lake-local-favorites",
     "eight-chapter-two-public-articles",
     "chapter-scoped-public-search",
     "annie-nine-visible-questions",
@@ -37,7 +35,14 @@
     "paragraph-aware-news-photos",
     "slightly-expanded-mystery-guidance",
     "files-opens-personal-folder",
-    "favorites-on-browser-home",
-    "visible-local-favorites-navigation"
+    "verified-chapter-one-hard-gate",
+    "my-documents-unsorted-clue",
+    "read-driven-public-search-stages",
+    "no-automatic-news-or-future-tabs",
+    "deferred-legacy-evidence-retention",
+    "author-approved-cumulative-memory-intro",
+    "xiaolai-and-patrick-hand-fonts",
+    "four-second-final-hold",
+    "explicit-intro-replay-preserves-progress"
   ]
 }
