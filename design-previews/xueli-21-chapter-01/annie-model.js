@@ -16,12 +16,13 @@ export const ANNIE_QUESTIONS = [
   {id:10,fields:[],requiresPrerequisites:54},
   {id:11,fields:[],requiresPrerequisites:54},
 ];
+export const ANNIE_REQUIRED_IDS = [1,2,3,4];
 const fields = [...ANNIE_QUESTIONS.flatMap(q=>q.fields),'officer'];
 export function freshAnnie() { return {draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}}; }
 export function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 }
-export function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=(annieComplete(state)?9:3)) : []; }
+export function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=(annieComplete(state)?9:ANNIE_REQUIRED_IDS.length)) : []; }
 const has = (s,...sources) => chapter2Started(s) && sources.every(id=>s.read.includes(id));
 function matches(state,id,draft) {
   if(!draft || typeof draft!=='object')return false;
@@ -34,22 +35,22 @@ function matches(state,id,draft) {
   return false;
 }
 export function annieQuestionVerified(state,id) { return matches(state,id,state.annie?.reviews?.[id]); }
-export function annieComplete(state) { return [1,2,3].every(id=>annieQuestionVerified(state,id)); }
+export function annieComplete(state) { return ANNIE_REQUIRED_IDS.every(id=>annieQuestionVerified(state,id)); }
 export function unlockedChapter(state) { return !chapter2Started(state) ? 1 : annieComplete(state) ? 3 : 2; }
 export function restoreAnnie(raw,state) {
   const out={draft:sanitizeAnnieDraft(raw?.draft),reviews:{}};
-  for(const id of [1,2,3,4])if(matches(state,id,raw?.reviews?.[id]))out.reviews[id]=sanitizeAnnieDraft(raw.reviews[id]);
+  for(const id of ANNIE_REQUIRED_IDS)if(matches(state,id,raw?.reviews?.[id]))out.reviews[id]=sanitizeAnnieDraft(raw.reviews[id]);
   return out;
 }
 export function submitAnnie(state) {
-  if(!chapter2Started(state))return {state,ok:false,errors:[1,2,3],milestones:[]};
+  if(!chapter2Started(state))return {state,ok:false,errors:[...ANNIE_REQUIRED_IDS],milestones:[]};
   const annie=restoreAnnie(state.annie,state),errors=[],milestones=[];
-  for(const {id} of visibleAnnieQuestions(state).filter(q=>q.id<=4)) {
+  for(const id of ANNIE_REQUIRED_IDS) {
     if(matches(state,id,annie.draft)) {
       if(id===1&&!annieQuestionVerified(state,1))milestones.push({id:'annie-01',verified:true,source:'NEWS-018'});
       const keys=ANNIE_QUESTIONS.find(q=>q.id===id).fields;
       annie.reviews[id]=Object.fromEntries(keys.map(f=>[f,annie.draft[f]]));
-    } else if(id<=3)errors.push(id);
+    } else errors.push(id);
   }
   const next={...state,annie};
   return {state:next,ok:annieComplete(next),errors,milestones};

@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v15-intro-language-toggle",
+  "version": "chapters-01-02-v16-annie-first-four-required",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -18,8 +18,8 @@
     "local-appointment-mail",
     "eight-chapter-two-public-articles",
     "chapter-scoped-public-search",
-    "annie-first-three-until-chapter-three",
-    "annie-first-three-batch-unlock",
+    "annie-first-four-until-chapter-three",
+    "annie-first-four-batch-unlock",
     "cross-chapter-draft-retention",
     "gg-owned-remote-desktop",
     "wechat-connection-card",
@@ -72,6 +72,9 @@
     "no-opening-quiet-gap",
     "intro-bottom-left-language-toggle",
     "intro-language-change-without-replay",
-    "intro-language-persists-into-game"
+    "intro-language-persists-into-game",
+    "occupation-required-for-chapter-three",
+    "legacy-three-answer-progress-retained",
+    "chapter-two-four-questions-five-selectors"
   ]
 }

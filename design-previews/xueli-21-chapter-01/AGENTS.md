@@ -21,3 +21,4 @@
 
 - Keep the localized notebook title and questions. Do not add a separate decorative English `CHAPTER` line above them.
 - Do not add narrative disclaimers to investigation notebooks, including explanations that reviewing a plan does not prove arrival. Keep necessary operating instructions concise.
+- Chapter two shows Annie questions 1–4 and unlocks chapter three only after all four have been formally verified against their read sources. Questions 5–9 appear after that unlock; preserve earned reviews and drafts when updating older saves.

@@ -45,13 +45,13 @@ test('old leaked chapter-two read flags and excerpts are retained offscreen with
  assert.equal(discoveryStage(roundtrip(s)),4);
 });
 test('old formal Annie reviews return only with the newly required reads; ordinary drafts never certify themselves',()=>{
- let earned=['NEWS-007','NEWS-017','NEWS-018'].reduce((s,id)=>openDocument(s,id),openDocument(reviewed(),INTRO_ID));
- Object.assign(earned.annie.draft,{surname:'walker',given:'lucy',company:'湖区设施管理公司',tenure:'约半年'});
+ let earned=['NEWS-007','NEWS-017','NEWS-018','NEWS-034','NEWS-024'].reduce((s,id)=>openDocument(s,id),openDocument(reviewed(),INTRO_ID));
+ Object.assign(earned.annie.draft,{surname:'walker',given:'lucy',company:'湖区设施管理公司',tenure:'约半年',occupation:'面包店经营者'});
  earned=submitAnnie(earned).state;assert.equal(unlockedChapter(earned),3);
  earned.read=earned.read.filter(id=>id!==INTRO_ID);delete earned.accessRevision;
- let s=roundtrip(earned);assert.equal(unlockedChapter(s),1);assert.equal(Object.keys(s.annie.reviews).length,0);assert.equal(Object.keys(s.deferredAnnieReviews).length,3);
+ let s=roundtrip(earned);assert.equal(unlockedChapter(s),1);assert.equal(Object.keys(s.annie.reviews).length,0);assert.equal(Object.keys(s.deferredAnnieReviews).length,4);
  s=openDocument(s,INTRO_ID);assert.equal(unlockedChapter(s),2);s=openDocument(s,'NEWS-007');s=openDocument(s,'NEWS-018');assert.equal(unlockedChapter(s),2);
- s=openDocument(s,'NEWS-017');assert.equal(unlockedChapter(s),3);
+ s=openDocument(s,'NEWS-017');assert.equal(unlockedChapter(s),2);s=openDocument(s,'NEWS-024');assert.equal(unlockedChapter(s),2);s=openDocument(s,'NEWS-034');assert.equal(unlockedChapter(s),3);
 });
 test('restoration ignores malformed deferred metadata while preserving valid first-chapter records',()=>{
  const s=hydrate({...reviewed(),deferredRead:7,deferredClippings:{},deferredNote:'bad',deferredAnnieReviews:0});

@@ -52,8 +52,8 @@ try {
   await expect(page.locator('.article-body')).toContainText(lang==='zh'?'湖区设施管理公司':'Lake District Facilities Management Company');
   if(!await page.locator('[data-case-chapter="2"]').count()) await page.locator('.desktop-icon[data-app=casebook]').click();
   await page.locator('[data-case-chapter="2"]').first().click();
-  await expect(page.locator('.annie-question')).toHaveCount(3);
-  await expect(page.locator('#annie-form select')).toHaveCount(4);
+  await expect(page.locator('.annie-question')).toHaveCount(4);
+  await expect(page.locator('#annie-form select')).toHaveCount(5);
   await expect(page.locator('#annie-form textarea,#annie-form input')).toHaveCount(0);
   await expect(page.locator('[data-question="8"]')).toHaveCount(0);
   await expect(page.locator('[data-question="10"],[data-question="11"]')).toHaveCount(0);
@@ -68,9 +68,18 @@ try {
   await page.locator('#annie-tenure').selectOption('约半年');
   await expect(page.locator('#annie-feedback')).toHaveCount(0);await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
   await page.reload();await expect(page.locator('#annie-tenure')).toHaveValue('约半年');
-  await expect(page.locator('.annie-question')).toHaveCount(3);
+  await expect(page.locator('.annie-question')).toHaveCount(4);
   await expect(page.locator('#annie-dormitory')).toHaveCount(0);
   await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
+  await page.locator('#annie-form button[type=submit]').click();
+  await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);await expect(page.locator('#annie-feedback')).toContainText('04');
+  await page.locator('#annie-occupation').selectOption('新闻记者');await page.locator('#annie-form button[type=submit]').click();
+  await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);await expect(page.locator('#annie-feedback')).toContainText('04');
+  await page.locator('.desktop-icon[data-app=browser]').click();
+  for(const [term,id] of [['第16年','NEWS-024'],['苹果派','NEWS-034']]){await query(term);await page.locator(`.search-result [data-open=${id}]`).click();}
+  await page.locator('#annie-occupation').selectOption('面包店经营者');
+  await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
+  await page.reload();await expect(page.locator('#annie-occupation')).toHaveValue('面包店经营者');await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
   await page.locator('#annie-form button[type=submit]').click();
   await expect(page.locator('[data-case-chapter="3"]').first()).toBeEnabled();
   await expect(page.locator('.annie-question')).toHaveCount(9);await expect(page.locator('#annie-form select')).toHaveCount(11);
@@ -97,7 +106,17 @@ try {
   await expect(page.locator('.legacy-annie-draft')).toContainText('旧版警员姓名推测');
   await expect(page.locator('#annie-form textarea,#annie-form input')).toHaveCount(0);
   await expect(page.locator('[data-case-chapter="3"]').first()).toBeEnabled();
-  expect(errors).toEqual([]);reports.push({path,lang,firstChapter:true,localMail:true,localIntroGate:true,searchGate:true,nineQuestions:true,formalReview:true,firstThreeOnly:true,thirdChapterEntry:true,laterDrafts:true,lateArchivesLocked:true});
+  const threeOnly=await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1'));delete s.annie.reviews[4];s.annie.draft.occupation='';s.casebookChapter=3;s.chapterMail['chapter-02']={announced:true,read:false};return s;});
+  await page.addInitScript(s=>{if(!localStorage.getItem('annie-four-rule-migration-tested')){localStorage.setItem('stillwater-xueli-sample:v1',JSON.stringify(s));localStorage.setItem('annie-four-rule-migration-tested','1');}},threeOnly);
+  await page.reload();await expect(page.locator('.annie-question')).toHaveCount(4);await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
+  await expect(page.locator('#annie-company')).toHaveValue('Lake District Facilities Management Company');
+  const old=await page.evaluate(()=>JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1')));expect(Object.keys(old.annie.reviews)).toEqual(['1','2','3']);expect(old.chapterMail['chapter-02']).toBeUndefined();expect(old.casebookChapter).toBe(2);
+  await expect(page.locator('.legacy-annie-draft')).toHaveCount(0);
+  await page.locator('#annie-form button[type=submit]').click();await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
+  await page.locator('#annie-occupation').selectOption('面包店经营者');await page.locator('#annie-form button[type=submit]').click();
+  await expect(page.locator('[data-case-chapter="3"]').first()).toBeEnabled();await page.reload();await expect(page.locator('[data-case-chapter="3"]').first()).toBeEnabled();
+  await expect(page.locator('.legacy-annie-draft')).toContainText('旧版留下的待查记录');
+  expect(errors).toEqual([]);reports.push({path,lang,firstChapter:true,localMail:true,localIntroGate:true,searchGate:true,nineQuestions:true,formalReview:true,firstFourRequired:true,missingOrWrongFourthBlocked:true,fourthEvidenceRead:true,thirdChapterEntry:true,laterDrafts:true,oldThreeReviewMigration:true,lateArchivesLocked:true});
   if(lang==='zh'&&path.includes('pc-playtest'))await page.screenshot({path:'/tmp/snowley-annie-archive.png'});
   await context.close();
  }

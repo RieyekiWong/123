@@ -11,8 +11,9 @@ const first=()=>openDocument(fresh(),'note');
 const verified=()=>submitChoices({...first(),choices:{surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}}).state;
 const second=()=>openDocument(verified(),INTRO_ID);
 const evidence=()=>['NEWS-007','NEWS-017','NEWS-018'].reduce((s,id)=>openDocument(s,id),second());
-const answers={surname:'walker',given:'lucy',company:'湖区设施管理公司',tenure:'约半年'};
-const third=()=>{const s=evidence();Object.assign(s.annie.draft,answers);return submitAnnie(s).state;};
+const fullEvidence=()=>['NEWS-034','NEWS-024'].reduce((s,id)=>openDocument(s,id),evidence());
+const answers={surname:'walker',given:'lucy',company:'湖区设施管理公司',tenure:'约半年',occupation:'面包店经营者'};
+const third=()=>{const s=fullEvidence();Object.assign(s.annie.draft,answers);return submitAnnie(s).state;};
 test('core Chinese body text exactly matches the confirmed PDF extraction, including revised differences',()=>{
  const approved=JSON.parse(readFileSync(new URL('handoff/chapter-02/approved-core.zh.json',import.meta.url)));
  for(const [id,paragraphs] of Object.entries(approved)) assert.deepEqual(BY_ID[id].paragraphs.zh,paragraphs,id);
@@ -65,40 +66,43 @@ test('the removed scan cannot survive in sources, images, chat ending, saved rea
 });
 test('the Annie design retains eleven slots and stages later questions behind chapter three',()=>{
  assert.equal(ANNIE_QUESTIONS.length,11);assert.deepEqual(visibleAnnieQuestions(first()),[]);assert.deepEqual(visibleAnnieQuestions(verified()),[]);
- assert.deepEqual(visibleAnnieQuestions(second()).map(q=>q.id),[1,2,3]);
+ assert.deepEqual(visibleAnnieQuestions(second()).map(q=>q.id),[1,2,3,4]);
  assert.deepEqual(visibleAnnieQuestions(third()).map(q=>q.id),[1,2,3,4,5,6,7,8,9]);
  assert.deepEqual(annieNameOptions(fresh(),'given'),[]);
  assert.ok(!annieNameOptions(first(),'given').some(o=>o.id==='lucy'));
  assert.ok(annieNameOptions(evidence(),'given').some(o=>o.id==='lucy'));
 });
 test('correct drafts and forged verification flags never unlock chapter three without a formal review',()=>{
- const s=evidence();s.annie.draft={...s.annie.draft,...answers};
+ const s=fullEvidence();s.annie.draft={...s.annie.draft,...answers};
  assert.equal(annieComplete(s),false);assert.equal(unlockedChapter(s),2);
- const restored=hydrate({...s,annie:{...s.annie,verified:[1,2,3]},unlockedChapter:8});
+ const restored=hydrate({...s,annie:{...s.annie,verified:[1,2,3,4]},unlockedChapter:8});
  assert.equal(annieComplete(restored),false);assert.equal(unlockedChapter(restored),2);
  assert.deepEqual(restored.annie.draft,s.annie.draft);
  const withoutSources=second();withoutSources.annie.draft={...withoutSources.annie.draft,...answers};
  assert.equal(submitAnnie(withoutSources).ok,false);
 });
-test('one verified answer sends its milestone but all first three are required to unlock the third chapter',()=>{
+test('one verified answer sends its milestone; all four sourced reviews are required to unlock chapter three',()=>{
  let s=evidence();s.annie.draft.surname='walker';s.annie.draft.given='lucy';
  let r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.equal(unlockedChapter(s),2);assert.equal(annieQuestionVerified(s,1),true);assert.equal(r.milestones.length,1);
  assert.equal(submitAnnie(s).milestones.length,0);
  s.annie.draft.company=answers.company;r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.equal(unlockedChapter(s),2);
- s.annie.draft.tenure=answers.tenure;r=submitAnnie(s);s=r.state;assert.equal(r.ok,true);assert.equal(unlockedChapter(s),3);
- assert.ok([4,5,6,7,8,9].every(id=>!annieQuestionVerified(s,id)));
+ s.annie.draft.tenure=answers.tenure;r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.deepEqual(r.errors,[4]);assert.equal(unlockedChapter(s),2);
+ assert.equal(announceChapter(s,'chapter-02'),false);
+ s.annie.draft.occupation=answers.occupation;assert.equal(submitAnnie(s).ok,false);
+ s=openDocument(s,'NEWS-034');assert.equal(submitAnnie(s).ok,false);
+ s=openDocument(s,'NEWS-024');r=submitAnnie(s);s=r.state;assert.equal(r.ok,true);assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),true);
+ assert.ok([5,6,7,8,9].every(id=>!annieQuestionVerified(s,id)));
  assert.equal(announceChapter(s,'chapter-02'),true);assert.equal(announceChapter(s,'chapter-02'),false);
  assert.equal(unlockedChapter(hydrate(JSON.parse(JSON.stringify(s)))),3);
 });
-test('later questions save across chapters and blank or incorrect optional drafts never block progression',()=>{
- let s=evidence();s.annie.draft={...s.annie.draft,...answers,occupation:'面包店经营者',dormitory:'玩家待查记录',controller:'留待以后',destination:'尚无证据',officer:'待查',records:'自己的推测'};
- s=submitAnnie(s).state;assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),false);
+test('later drafts survive across chapters and never block four correctly reviewed answers',()=>{
+ let s=fullEvidence();s.annie.draft={...s.annie.draft,...answers,dormitory:'玩家待查记录',controller:'留待以后',destination:'尚无证据',officer:'待查',records:'自己的推测'};
+ s=submitAnnie(s).state;assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),true);
  const saved=hydrate(JSON.parse(JSON.stringify(s)));assert.deepEqual(saved.annie.draft,s.annie.draft);assert.equal(visibleAnnieQuestions(saved).length,9);
- s=openDocument(openDocument(s,'NEWS-034'),'NEWS-024');s=submitAnnie(s).state;assert.equal(annieQuestionVerified(s,4),true);
- for(const id of [5,6,7,8,9])assert.equal(annieQuestionVerified(s,id),false);
+ for(const id of [5,6,7,8,9])assert.equal(annieQuestionVerified(saved,id),false);
 });
 test('sixth-chapter and final archives remain inaccessible even after chapter two is verified',()=>{
- const s=evidence();s.annie.draft={...s.annie.draft,...answers};const done=submitAnnie(s).state;
+ const done=third();
  for(const id of ['NEWS-085','NEWS-102']){assert.equal(BY_ID[id],undefined);assert.equal(canRead(done,id),false);assert.equal(openDocument(done,id).doc,done.doc);assert.deepEqual(search(done,id),[]);}
  assert.equal(sourceUnlocked(done,{id:'NEWS-085',sourceType:'public_web',chapter:6,unlockRule:'always'}),false);
  assert.equal(sourceUnlocked(done,{id:'NEWS-102',sourceType:'public_web',chapter:8,unlockRule:'always'}),false);
@@ -116,15 +120,15 @@ test('all nine Annie questions have selectable fields and both name questions sp
  assert.ok(annieAnswerOptions(s,'tenure').some(o=>o.id==='约半年'));
 });
 test('choice options require encountered evidence and exclude later identities, addresses and records',()=>{
- const s=third();assert.ok(!annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
+ const s=evidence();assert.ok(!annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
  const more=openDocument(openDocument(s,'NEWS-034'),'NEWS-024');
  assert.ok(annieAnswerOptions(more,'occupation').some(o=>o.id==='面包店经营者'));
  const options=JSON.stringify(visibleAnnieQuestions(more).flatMap(q=>q.fields.flatMap(f=>annieAnswerOptions(more,f))));
  assert.doesNotMatch(options,/马修|Matthew|Nora|诺拉|NULL|人体资源/);
- assert.ok(annieAnswerOptions(s,'officerGiven').some(o=>o.id==='lucy'));
+ assert.ok(annieAnswerOptions(third(),'officerGiven').some(o=>o.id==='lucy'));
 });
 test('previous English answers and custom writing are retained without silently selecting a new answer',()=>{
- let s=evidence();s.annie.draft={...s.annie.draft,...answers};s=submitAnnie(s).state;
+ let s=third();
  Object.assign(s.annie.draft,{company:'Lake District Facilities Management Company',tenure:'about six months',dormitory:'旧版待查记录',officer:'此前写下的推测'});
  const before=JSON.stringify(s.annie),r=hydrate(JSON.parse(JSON.stringify(s)));
  assert.equal(annieChoiceId(r,'company'),'湖区设施管理公司');assert.equal(annieChoiceId(r,'tenure'),'约半年');
@@ -134,26 +138,41 @@ test('previous English answers and custom writing are retained without silently 
  assert.equal(JSON.stringify(s.annie),before);assert.equal(unlockedChapter(r),3);
  assert.equal(r.annie.draft.company,'Lake District Facilities Management Company');assert.equal(r.annie.draft.tenure,'about six months');
 });
-test('choosing dropdown answers saves a draft but only submitting the first three can unlock chapter three',()=>{
- let s=evidence();Object.assign(s.annie.draft,answers,{dormitory:'雪梨镇旧湖区',controller:'湖区设施管理公司',destination:'河湾社区中心',officerSurname:'walker',officerGiven:'lucy',records:'招聘广告'});
+test('choosing four answers saves a draft but only formal review can unlock chapter three',()=>{
+ let s=fullEvidence();Object.assign(s.annie.draft,answers,{dormitory:'雪梨镇旧湖区',controller:'湖区设施管理公司',destination:'河湾社区中心',officerSurname:'walker',officerGiven:'lucy',records:'招聘广告'});
  assert.equal(unlockedChapter(s),2);assert.equal(unlockedChapter(hydrate(s)),2);
  const r=submitAnnie(s);assert.equal(r.ok,true);assert.equal(unlockedChapter(r.state),3);
  for(const id of [5,6,7,8,9])assert.equal(annieQuestionVerified(r.state,id),false);
  assert.deepEqual(r.state.annie.draft,s.annie.draft);
 });
 
-test('hidden later questions preserve old drafts but expose neither selectors nor retained prose before chapter three',()=>{
- let s=evidence();Object.assign(s.annie.draft,{occupation:'旧职业推测',dormitory:'旧地点推测',officer:'旧警员推测',records:'旧记录推测'});
- s=hydrate(JSON.parse(JSON.stringify(s)));assert.deepEqual(visibleAnnieQuestions(s).map(q=>q.id),[1,2,3]);
- assert.deepEqual(unmappedAnnieDraft(s),[]);
- for(const field of ['occupation','dormitory','controller','destination','officerSurname','officerGiven','records'])assert.deepEqual(annieAnswerOptions(s,field),[]);
- Object.assign(s.annie.draft,answers);assert.equal(visibleAnnieQuestions(s).length,3);
+test('hidden later questions preserve old drafts until all four required reviews are complete',()=>{
+ let s=fullEvidence();Object.assign(s.annie.draft,{dormitory:'旧地点推测',officer:'旧警员推测',records:'旧记录推测'});
+ s=hydrate(JSON.parse(JSON.stringify(s)));assert.deepEqual(visibleAnnieQuestions(s).map(q=>q.id),[1,2,3,4]);assert.deepEqual(unmappedAnnieDraft(s),[]);
+ for(const field of ['dormitory','controller','destination','officerSurname','officerGiven','records'])assert.deepEqual(annieAnswerOptions(s,field),[]);
+ Object.assign(s.annie.draft,answers);assert.equal(visibleAnnieQuestions(s).length,4);
  const next=submitAnnie(s).state;assert.equal(visibleAnnieQuestions(next).length,9);assert.equal(next.annie.draft.dormitory,'旧地点推测');
  assert.ok(unmappedAnnieDraft(next).some(([f])=>f==='officer'));
 });
-
-test('submitting the first three does not silently review an old hidden fourth answer',()=>{
- let s=openDocument(openDocument(evidence(),'NEWS-034'),'NEWS-024');Object.assign(s.annie.draft,answers,{occupation:'面包店经营者'});
- s=submitAnnie(s).state;assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),false);
- s=submitAnnie(s).state;assert.equal(annieQuestionVerified(s,4),true);
+test('each required answer, including a missing or incorrect occupation, blocks completion on its own',()=>{
+ for(const field of ['surname','company','tenure','occupation']) {
+  const s=fullEvidence();Object.assign(s.annie.draft,answers,{[field]:''});const r=submitAnnie(s);
+  assert.equal(r.ok,false,field);assert.equal(unlockedChapter(r.state),2);assert.equal(announceChapter(r.state,'chapter-02'),false);
+ }
+ const s=fullEvidence();Object.assign(s.annie.draft,answers,{occupation:'新闻记者'});const r=submitAnnie(s);
+ assert.deepEqual(r.errors,[4]);assert.equal(r.ok,false);assert.equal(unlockedChapter(r.state),2);
+});
+test('old three-answer saves return to chapter two with earned reviews and drafts intact',()=>{
+ const old=third();delete old.annie.reviews[4];old.annie.draft.occupation='以前的职业推测';old.annie.draft.dormitory='留给后续章节的记录';old.casebookChapter=3;
+ old.chapterMail={'chapter-02':{announced:true,read:false}};
+ const saved=hydrate(JSON.parse(JSON.stringify(old)));
+ assert.equal(unlockedChapter(saved),2);assert.equal(saved.casebookChapter,2);assert.deepEqual(Object.keys(saved.annie.reviews),['1','2','3']);
+ assert.equal(saved.chapterMail['chapter-02'],undefined);assert.equal(saved.annie.draft.occupation,'以前的职业推测');assert.equal(saved.annie.draft.dormitory,'留给后续章节的记录');
+ assert.deepEqual(saved.read,old.read);assert.equal(submitAnnie(saved).ok,false);
+ saved.annie.draft.occupation=answers.occupation;const r=submitAnnie(saved);assert.equal(r.ok,true);assert.equal(unlockedChapter(r.state),3);
+});
+test('old saves that already earned all four reviews retain chapter three and its announcement',()=>{
+ const old=third();old.casebookChapter=3;announceChapter(old,'chapter-02');old.chapterMail['chapter-02'].read=true;
+ const saved=hydrate(JSON.parse(JSON.stringify(old)));assert.equal(unlockedChapter(saved),3);assert.equal(saved.casebookChapter,3);
+ assert.deepEqual(saved.chapterMail,old.chapterMail);assert.equal(announceChapter(saved,'chapter-02'),false);
 });

@@ -216,7 +216,7 @@ export function hydrate(value) {
   state.annie = restoreAnnie(value.annie,state);
   const reviews={...value.deferredAnnieReviews,...value.annie?.reviews};
   state.deferredAnnieReviews=Object.fromEntries(Object.entries(reviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.annie.reviews[id]).map(([id,draft])=>[id,sanitizeAnnieDraft(draft)]));
-  state.casebookChapter = [1,2,3].includes(value.casebookChapter) && value.casebookChapter<=unlockedChapter(state) ? value.casebookChapter : 1;
+  state.casebookChapter = [1,2,3].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
   state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth'].includes(value.folder) ? value.folder : '';
   if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder))state.folder='';
