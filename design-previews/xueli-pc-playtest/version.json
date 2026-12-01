@@ -1,5 +1,5 @@
 {
-  "version": "files-internet-04-initial-memo",
+  "version": "chapters-01-02-remote-v1",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -15,6 +15,18 @@
     "user-supplied-october-03-photo",
     "body-width-article-photos",
     "diary-photo-after-text",
-    "first-files-click-opens-photo-notes"
+    "first-files-click-opens-photo-notes",
+    "appointment-without-back-scan",
+    "local-appointment-mail",
+    "old-lake-local-favorites",
+    "eight-chapter-two-public-articles",
+    "chapter-scoped-public-search",
+    "annie-nine-visible-questions",
+    "annie-first-three-batch-unlock",
+    "cross-chapter-draft-retention",
+    "gg-owned-remote-desktop",
+    "wechat-connection-card",
+    "optional-message-notifications",
+    "return-with-reader-scroll"
   ]
 }

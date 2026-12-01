@@ -1,30 +1,40 @@
-# Snowley — The Back of the Photograph
+# The Agreed Afternoon
 
-The English text below translates the current Chinese documents used in the first-chapter playtest.
+You there?
+
+The old computer I bought on Xianyu has arrived.
+
+It came from Snowley. It is at my place now.
+
+It is a model from around 2008, but the hard drive was replaced later. There are files from 2023 on it.
+
+I have started that computer up.
+
+There is quite a lot on it. Some of it looks like things Churen saved.
+
+But I cannot be sure it is his.
+
+I have set up a remote connection. Go in and take a look yourself.
+
+By the way, I have left the files alone. Do not go deleting everything.
 
 ## photo-notes.txt
 
-GG’s shared local-file copy / Photography coursework · W.C. · 2023-10-15
+Old computer / Photography coursework / 2023-10-15 / W.C.
 
 10/15, Sunday
 
 Last class, the tutor said my topic was getting too broad and unfocused again. She criticised me for saying just last week that I would only photograph old shop signs, when today's PowerPoint suddenly included all sorts of things—maps, hotels and tourist ads from thirty years ago. After class, she told me to choose one photograph first and at least find out who took it before talking about “local memory.”
 
-So I chose the staff group photograph from Stillwater Hotel's nineteenth anniversary. The version online is too small and the writing is blurry. It would be good if I could find a paper copy there. Apparently someone wrote the names of the people in the photograph on the back.
+So I chose the staff group photograph from Stillwater Hotel's nineteenth anniversary. The version online is too small, and many faces are unclear. It would be good to find the paper photograph and original negative; at least I could establish what this group photograph originally looked like.
 
 Tomorrow I absolutely, absolutely, absolutely have to remember to charge the camera battery. And don't forget the card reader. When I get back to Chicago, remember to buy Bond a coffee and take him out for a meal.
 
 W.C.
 
-photo-notes.txt
-
----
-
 ## Stillwater Hotel holds its nineteenth-anniversary gathering
 
-Snowley Weekly / This Week in Town · Ada Reed · 2006-09-24
-
-Some staff members and regular guests posed for a group photograph at the hotel on Saturday, to be kept as a memento.
+Snowley Weekly / This Week in Town / 2006-09-24 / Ada Reed
 
 Stillwater Hotel held a gathering on Saturday afternoon to celebrate its nineteenth anniversary. The hotel invited not only current employees, but also several former employees and some regular holiday guests. It had rained that afternoon, so the refreshments originally planned for the courtyard were moved to the porch, and the group photograph was taken more than half an hour later than planned.
 
@@ -40,17 +50,11 @@ After four o'clock that afternoon, the weather cleared, and staff and guests sto
 
 After the gathering, the restaurant served dinner guests as usual. The hotel said the anniversary photograph was expected to arrive the following week, and copies would also be mailed to several former employees who had returned that day to see their colleagues.
 
-Photo caption: Stillwater Hotel staff and some guests pose at the anniversary gathering on September 23. Photograph: J.W. / Bluebird Photo. This page shows a reduced-size reproduction. The photograph will be displayed in the hotel restaurant, and the negative will be kept by the photography shop.
-
-weekly-2006-09-24.html
-
----
+Stillwater Hotel staff and some guests pose at the anniversary gathering on September 23. Photograph: J.W. / Bluebird Photo. This page shows a reduced-size reproduction. The photograph will be displayed in the hotel restaurant, and the negative will be kept by the photography shop.
 
 ## Bluebird Photo still prints old photographs for local residents
 
-Snowley Weekly / People & Shops · Ada Reed · 2019-04-13
-
-June Ward has run the small shop on Birch Street for more than thirty years, and more and more customers are bringing in old albums.
+Snowley Weekly / People & Shops / 2019-04-13 / Ada Reed
 
 Bluebird Photo on Birch Street is still open. It is now the only shop in town that develops film and takes ID photographs, so more and more people are coming in to ask about old photographs.
 
@@ -64,66 +68,33 @@ Students have also been coming to the shop recently to look for old photographs.
 
 The shop's opening hours have not changed because of the interview. When the reporter left, several paper bags were still waiting to be collected on the counter. A customer called to ask whether they could pick up their photographs the following week instead. June wrote down the customer's name in her register and told them to come when they had time.
 
-Photo caption: June Ward sorts collection envelopes at Bluebird Photo. She used the credit J.W. on her early newspaper photographs.
-
-june-ward-bluebird.html
-
----
+June Ward sorts collection envelopes at Bluebird Photo. She used the credit J.W. on her early newspaper photographs.
 
 ## Birch Street business directory — Autumn 2023
 
-Snowley Traders' Bulletin / Public business directory · Snowley Traders' Bulletin editorial team · 2023-10-01
+Snowley Traders' Bulletin / Public business directory / 2023-10-01 / Snowley Traders' Bulletin editorial team
 
 The businesses listed here checked their own hours and contact details for the autumn edition. Holiday hours and temporary closures may be posted at the shop. The following listings cover selected Birch Street businesses in the town centre.
 
-Bluebird Photo<br>
-Owner: June Ward<br>
-Address: 6 Birch Street<br>
+Bluebird Photo
+Owner: June Ward
+Address: 6 Birch Street
 Monday–Saturday, 1:00–6:00 p.m.; closed Sundays. Film processing, reproduction of older prints, passport photographs, camera accessories. Please arrange a time with the owner before asking to inspect negatives from previous years.
 
-Maggie's Diner<br>
+Maggie's Diner
 2 Birch Street. Breakfast from 7:00 a.m.; closed Wednesdays. Pancakes, eggs, coffee and freshly made pies. There may be a short wait at weekend lunchtimes.
 
-Al's Bicycle Repair<br>
+Al's Bicycle Repair
 Rear of 11 Birch Street. Weekday afternoon puncture repairs, chains and brake adjustments. Enter by the small gate to the right of the building; the front door belongs to a different resident.
 
-Second Turn Books<br>
+Second Turn Books
 14 Birch Street. Used books, maps and old magazines. Small quantities of books accepted for exchange on Saturday afternoons. Please do not bring unsorted boxes of magazines.
 
 Editor's note: Information was collected in late September. Prices, appointments and stock availability are not verified by this directory.
 
-birch-street-autumn-2023.html
-
----
-
-## Re: the hotel group photograph
-
-Preserved local-mail copy shared by GG · J. Ward → W. Churen · 2023-10-15
-
-From: J. Ward<br>
-To: W. Churen<br>
-Sent: October 15, 2023 (Sunday), 17:26
-
-Hi Churen,
-
-I've found the photograph you wanted. It's the staff group photograph that matches the thumbnail you sent me. The names written at the time are on the back of the paper print. Unfortunately, the photograph could easily be damaged in the post, so it would be best if you came to see it in person.
-
-Come at three in the afternoon tomorrow (Monday). I'll be at Bluebird Photo, 6 Birch Street. My shop has a sky-blue door, so it shouldn't be hard to find.
-
-I also have to collect some photographs for a customer that afternoon, so I may have to keep you waiting a few minutes.
-
-If the time changes, or if you have any particular requests, just reply to this email.
-
-Best wishes,
-June
-
-June_Ward_reply_2023-10-15.eml
-
----
-
 ## Letter: Please keep the riverside bench where it is
 
-Snowley Weekly / Letters to the Editor · Annie Baker, Riverbend Road · 2023-09-08
+Snowley Weekly / Letters to the Editor / 2023-09-08 / Annie Baker, Riverbend Road
 
 Dear Editor,
 
@@ -137,16 +108,12 @@ The notice does not say whether the bench would eventually return. I rang the to
 
 I'm happy to help clear leaves beside the path on a weekend if volunteers are needed. I will leave moving the bench to somebody with the right equipment.
 
-Annie Baker<br>
+Annie Baker
 Riverbend Road
-
-riverbench-letter-2023-09-08.html
-
----
 
 ## October 3
 
-Drive copy / Personal diary, coursework folder · W.C. · 2023-10-03
+Drive copy / Personal diary, coursework folder / 2023-10-03 / W.C.
 
 The camera bag is still wet today. I forgot to open it up to dry when I got home yesterday. It stinks.
 
@@ -160,23 +127,23 @@ She sent me a photograph of it afterwards. One of the dog's ears was folded over
 
 Tomorrow I'll start by renaming the assignment images by date. Right now the folder has final2, final-new and final-new-really, and I don't even know where the real final version is. Also, stop leaving the camera bag on the kitchen chair to dry. It never dries there.
 
-wcr-diary-2023-10-03.txt
+## Re: the hotel group photograph
 
----
+Old computer / Saved local mail / 2023-10-15 / J. Ward → W. Churen
 
-## Back-of-photograph scan: readable transcription
+Hi Churen,
 
-GG’s external-drive file / Digital scan · File transcription · Original photograph: 2006 · Scan date and subsequent history: unknown
+I've found the photograph you wanted. It is the staff group photograph that matches the thumbnail you sent me. Both the paper photograph and the original negative are still here. The version online is too small; you can come and see a clear print yourself.
 
-This appears to show the back of a paper group photograph. Old tape has left a mark along one edge. Some words overlap and the right-hand corner is cut off. The following can be read:
+Come at three in the afternoon tomorrow (Monday). I'll be at Bluebird Photo, 6 Birch Street. My shop has a sky-blue door, so it shouldn't be hard to find.
 
-Ruth — dining room<br>
-Nora Bell — night shift
+I also have to collect some photographs for a customer that afternoon, so I may have to keep you waiting a few minutes.
 
-Below is a much fainter line that may read “Other copy for the kitchen”; the rest is obscured by a fold. Unreadable letters have not been filled in.
+If the time changes, or if you have any particular requests, just reply to this email.
 
-Photo caption: Scanned copy found on the external drive; scan date unknown. Associated with the 2006 staff photograph, but no independent record of the scanning has been located.
+Best wishes,
+June
 
-stillwater_anniversary_back_scan.png
+## After the appointment deduction
 
----
+So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went.

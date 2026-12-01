@@ -1,12 +1,13 @@
+import {enterRemote} from './playtest-helpers.mjs';
 import { chromium, expect } from '../../node_modules/@playwright/test/index.mjs';
 const browser = await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
 try {
 const page = await browser.newPage({viewport:{width:1440,height:1000}});
 page.setDefaultTimeout(7000);
 const errors=[]; page.on('pageerror',e=>{errors.push(e.message);console.log('PAGE ERROR',e.message);});
-await page.goto(process.env.SNOWLEY_URL || 'http://127.0.0.1:3138/design-previews/xueli-pc-playtest/');
+await page.clock.install();await page.goto(process.env.SNOWLEY_URL || 'http://127.0.0.1:3138/design-previews/xueli-pc-playtest/');
 await expect(page.locator('#chat-title')).toHaveText('GGbond');
-await page.locator('[data-workspace=computer]').click();
+await enterRemote(page);
 await expect(page.locator('.desktop-rest')).not.toContainText('机器很旧');
 await page.locator('.desktop-icon[data-app=files]').click();
 await expect(page.locator('.reader')).toHaveAttribute('data-document','note');

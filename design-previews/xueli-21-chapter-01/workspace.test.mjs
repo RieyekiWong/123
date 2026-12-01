@@ -10,20 +10,20 @@ function messenger() {
   }
   return context;
 }
-test('GG finishes before the pending request; neither time nor sending can accept it', () => {
-  const c = messenger(), M = c.StillwaterChatModel, s = M.fresh();
-  assert.equal(s.ui.conversation, 'gg');
-  for (let i = 0; i < 3; i++) M.advance(s, 2000);
-  assert.equal(s.messages.filter(m => m.key?.startsWith('xueli.opening.')).length, 5);
-  assert.equal(s.story.request, 'none');
-  M.advance(s, 2000);
-  assert.equal(s.story.request, 'pending');
-  assert.equal(M.send(s, 'hello', 'wcr_new'), false);
-  assert.equal(s.messages.some(m => m.conversation === 'wcr_new'), false);
-  const restored = M.hydrate(JSON.parse(JSON.stringify(s)));
-  assert.equal(restored.story.request, 'pending');
-  for (let i = 0; i < 5; i++) M.advance(restored, 2000);
-  assert.equal(restored.messages.filter(m => m.key?.startsWith('xueli.opening.')).length, 5);
+test('GG explains the remote computer before the card and the pending request; time cannot accept it', () => {
+  const c=messenger(),M=c.StillwaterChatModel,s=M.fresh();
+  for(let i=0;i<9;i++)M.advance(s,1500);
+  assert.equal(s.messages.filter(m=>m.key?.startsWith('xueli.opening.')).length,9);
+  assert.ok(s.story.delivered.includes('xueli.remote-ready'));assert.equal(s.story.request,'none');
+  M.advance(s,1500);assert.equal(s.story.request,'pending');
+  assert.equal(M.send(s,'hello','wcr_new'),false);
+  const restored=M.hydrate(JSON.parse(JSON.stringify(s)));
+  for(let i=0;i<5;i++)M.advance(restored,2000);
+  assert.equal(restored.messages.filter(m=>m.key?.startsWith('xueli.opening.')).length,9);
+  assert.equal(restored.story.request,'pending');
+  const copy=c.StillwaterStoryData.messages;
+  assert.match(copy['xueli.opening.2'].text[0],/放在我家/);
+  assert.match(copy['xueli.opening.7'].text[0],/远程连接/);
 });
 test('mystery lines arrive individually, survive interruption and refresh, and keep their order off-chat', () => {
   const c = messenger(), M = c.StillwaterChatModel, s = M.fresh();
@@ -75,11 +75,22 @@ test('formal submission leaves the computer open and does not turn the photo ded
 });
 test('chapter reports use the guide and keep paced delivery off the computer page', () => {
   const c = messenger(), M = c.StillwaterChatModel, s = M.fresh();
-  s.story.request = 'accepted'; M.deliver(s, 'xueli.chapter-01');
+  s.story.request = 'accepted'; M.deliver(s, 'xueli.old-lake');
   for (let i = 0; i < 15; i++) M.advance(s, 2000, { chatActive:false });
-  const report = s.messages.filter(m => m.key?.startsWith('xueli.chapter-01.'));
-  assert.equal(report.length, 4);
+  const report = s.messages.filter(m => m.key?.startsWith('xueli.old-lake.'));
+  assert.equal(report.length, 1);
   assert.ok(report.every(m => m.conversation === 'wcr_new'));
   assert.ok(report.every(m => c.StillwaterChatStory.entry(m.key).person === 'wcr_new'));
-  assert.equal(M.deliver(s, 'xueli.chapter-01').length, 0);
+  assert.equal(M.deliver(s, 'xueli.old-lake').length, 0);
+});
+
+test('remote access and the exact investigation workspace survive returning to chat and legacy saves',()=>{
+  assert.equal(fresh().remoteConnected,false);
+  const source=openDocument(openDocument(fresh(),'note'),'weekly');
+  Object.assign(source,{remoteConnected:true,workspace:'chat',app:'browser',query:'青鸟',notebookOpen:true,notebookScroll:180});source.scroll.weekly=480;
+  const r=hydrate(JSON.parse(JSON.stringify(source)));
+  for(const key of ['remoteConnected','workspace','app','doc','query','notebookOpen','notebookScroll'])assert.equal(r[key],source[key]);
+  assert.equal(r.scroll.weekly,480);
+  const legacy={...source,workspace:'computer'};delete legacy.remoteConnected;
+  assert.equal(hydrate(legacy).remoteConnected,true);
 });

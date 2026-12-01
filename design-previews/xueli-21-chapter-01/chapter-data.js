@@ -1,6 +1,6 @@
-// Player-facing P0 copy: 2026-11-06 local-publication realism revision.
-// Full author/editor handoff remains local and is never imported here.
-export const CONTENT_REVISION = "snowley-translation-20261117";
+import { CHAPTER_TWO_DOCUMENTS } from './chapter-two-data.js';
+// Only player-facing copy is imported. Production instructions remain in handoff/.
+export const CONTENT_REVISION = 'snowley-chapters-01-02-20261130';
 
 export const ASSETS = {
   "app-chat": {
@@ -59,13 +59,9 @@ export const ASSETS = {
       2
     ]
   },
-  "photo-back": {
-    "zh": "合影背面的扫描",
-    "en": "Scan of the back of the print",
-    "tiles": [
-      2,
-      1
-    ]
+  "app-mail": {
+    "zh": "邮件",
+    "en": "Mail"
   }
 };
 
@@ -121,24 +117,24 @@ export const ANSWER_ALIASES = {
 
 export const UI_COPY = {
   "chapter": {
-    "zh": "照片背面",
-    "en": "The Back of the Photograph"
+    "zh": "约好的下午",
+    "en": "The Agreed Afternoon"
   },
   "shared": {
-    "zh": "GG 分享的文件副本",
-    "en": "File copies shared by GG"
+    "zh": "远程连接 / SNOWLEY-PC",
+    "en": "Remote connection / SNOWLEY-PC"
   },
   "start": {
-    "zh": "先看看 GG 发来的备忘。",
-    "en": "Have a look at the note GG sent."
+    "zh": "先打开旧电脑里的拍照备忘。",
+    "en": "Open the photo notes on the old computer."
   },
   "afterNote": {
     "zh": "周刊里那张合影，谁拍的？",
     "en": "Who took the photograph in the Weekly?"
   },
   "afterProfile": {
-    "zh": "把备忘、摄影署名和商户目录对照一下。",
-    "en": "Compare the local notes, the photo credit and the business directory."
+    "zh": "对照本地备忘、摄影署名、商户目录和约见邮件。",
+    "en": "Compare the local notes, photo credit, business directory and appointment email."
   },
   "afterEmail": {
     "zh": "他原本约了谁、去哪儿、看什么？",
@@ -177,8 +173,8 @@ export const UI_COPY = {
     "en": "Saved as an investigative inference. We still don't know whether he went."
   },
   "newMessage": {
-    "zh": "？？？有新留言。回微信查看。",
-    "en": "？？？ has a new message. Check WeChat."
+    "zh": "旧湖区收藏夹可以继续查看。微信有新的留言。",
+    "en": "Continue with the Old Lake District bookmarks. There is a new message in WeChat."
   },
   "optional": {
     "zh": "镇上其他消息",
@@ -204,47 +200,55 @@ export const UI_COPY = {
 
 export const OPENING = [
   {
-    "zh": "我在闲虾买的那台电脑到了。",
-    "en": "That old PC I bought on Xianxia finally arrived."
+    "zh": "在吗？",
+    "en": "You there?"
   },
   {
-    "zh": "雪梨镇寄来的。卖家已经销号了，连个“收到没”都没法问。机箱比照片里还大，放桌上像多了台微波炉。",
-    "en": "Shipped from Snowley. Seller deleted their account, so I can't even ask if it got here in one piece. The tower is enormous. Looks like I've put a microwave next to my monitor."
+    "zh": "我在闲鱼买的那台旧电脑到了。",
+    "en": "The old computer I bought on Xianyu has arrived."
   },
   {
-    "zh": "说是 08 年的机器，硬盘倒是后来换过。里面有些 2023 年的东西，我没敢乱删。",
-    "en": "It's a 2008 model, but somebody swapped the hard drive later. There are files from 2023 on it. I haven't deleted anything."
+    "zh": "雪梨镇寄来的，现在放在我家。",
+    "en": "It came from Snowley. It is at my place now."
   },
   {
-    "zh": "有个拍照备忘，落款 W.C.，还写着欠我一杯咖啡。也可能是巧合……咱们找楚人找了三年，我现在真不敢光凭这几个字母下结论。",
-    "en": "Found a note about taking photos. Signed W.C. And whoever wrote it owes me a coffee. Could be nothing. We've been looking for Churen for three years; I really don't want to jump at a couple of initials."
+    "zh": "大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。",
+    "en": "It is a model from around 2008, but the hard drive was replaced later. There are files from 2023 on it."
   },
   {
-    "zh": "我把能打开的文件拷了一份，原盘先留着。你看一下这个？",
-    "en": "I copied the files I could open. Leaving the original drive alone for now. Can you look at this one?"
+    "zh": "我把那台电脑开起来了。",
+    "en": "I have started that computer up."
+  },
+  {
+    "zh": "里面东西还挺多的，好像还有楚人以前存的资料。",
+    "en": "There is quite a lot on it. Some of it looks like things Churen saved."
+  },
+  {
+    "zh": "不过我也不敢确定是不是他的。",
+    "en": "But I cannot be sure it is his."
+  },
+  {
+    "zh": "我弄了个远程连接，你自己进去看看吧。",
+    "en": "I have set up a remote connection. Go in and take a look yourself."
+  },
+  {
+    "zh": "对了，里面的文件我没动，别给我全删了啊。",
+    "en": "By the way, I have left the files alone. Do not go deleting everything."
   }
 ];
 
 export const ENDING = [
   {
-    "zh": "所以他原本是约了 10 月 16 号下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。",
-    "en": "So he had a meeting arranged for three on October 16 at Bluebird Photo, to see that group picture. We can put that down. Still doesn't mean he actually went."
-  },
-  {
-    "zh": "我刚才顺手看了一下跟主机一起寄来的那个小外接盘。前面一直读不出来，换了个接口倒能打开几个文件。",
-    "en": "I've just tried the little external drive that came in the box with the PC. It wasn't opening earlier. Switched ports and managed to get into a few files."
-  },
-  {
-    "zh": "有张照片的背面扫描，字能看清一些。我发你。",
-    "en": "There's a scan of the back of a photograph. Some of the writing's clearer. Sending it."
+    "zh": "所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。",
+    "en": "So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went."
   }
 ];
 
-export const DOCUMENTS = [
+export const FIRST_CHAPTER_DOCUMENTS = [
   {
     "id": "note",
     "sourceType": "local_file",
-    "entryPoint": "attachment-or-files",
+    "entryPoint": "files",
     "folderId": "personal",
     "unlockRule": "always",
     "contentId": "P0-FILE-01",
@@ -259,8 +263,8 @@ export const DOCUMENTS = [
       "en": "W.C."
     },
     "origin": {
-      "zh": "GG 分享的本机文件副本 / 摄影课程文件夹",
-      "en": "GG’s shared local-file copy / Photography coursework"
+      "zh": "旧电脑 / 摄影课程文件夹",
+      "en": "Old computer / Photography coursework"
     },
     "file": "photo-notes.txt",
     "keywords": [
@@ -273,23 +277,19 @@ export const DOCUMENTS = [
       "zh": [
         "10/15 周日",
         "上节课时老师说我的选题又太大太杂了。批评我上周还说只拍旧招牌，今天 PPT 里突然冒出一大堆东西，地图、酒店和三十年前的旅游广告啥都有。所以下课后她让我先从中选择一张照片，起码把照片是谁拍的搞清楚，再讲什么“地方记忆”。",
-        "所以我选择了这张静水旅馆十九周年那张员工合影。网上能看到的图太小，字也糊。要是能到那边找到纸质照片就好了，背面据说有人写了合影里的人的名字。",
+        "所以我选择了这张静水旅馆十九周年那张员工合影。网上能看到的图太小，很多人的脸也看不清。要是能找到纸质照片和原底片就好了，我至少能确认这张合影最初是什么样子。",
         "明天一定一定一定要记得给相机电池充电。还有别忘了带读卡器。回芝加哥后记得给 bond哥 买咖啡，请他吃个饭。",
         "W.C."
       ],
       "en": [
         "10/15, Sunday",
         "Last class, the tutor said my topic was getting too broad and unfocused again. She criticised me for saying just last week that I would only photograph old shop signs, when today's PowerPoint suddenly included all sorts of things—maps, hotels and tourist ads from thirty years ago. After class, she told me to choose one photograph first and at least find out who took it before talking about “local memory.”",
-        "So I chose the staff group photograph from Stillwater Hotel's nineteenth anniversary. The version online is too small and the writing is blurry. It would be good if I could find a paper copy there. Apparently someone wrote the names of the people in the photograph on the back.",
+        "So I chose the staff group photograph from Stillwater Hotel's nineteenth anniversary. The version online is too small, and many faces are unclear. It would be good to find the paper photograph and original negative; at least I could establish what this group photograph originally looked like.",
         "Tomorrow I absolutely, absolutely, absolutely have to remember to charge the camera battery. And don't forget the card reader. When I get back to Chicago, remember to buy Bond a coffee and take him out for a meal.",
         "W.C."
       ]
     },
-    "link": "weekly",
-    "linkLabel": {
-      "zh": "雪梨镇周刊｜静水旅馆十九周年",
-      "en": "Snowley Weekly | Stillwater Hotel's nineteenth anniversary"
-    }
+    "chapter": 1
   },
   {
     "id": "weekly",
@@ -352,7 +352,8 @@ export const DOCUMENTS = [
     "caption": {
       "zh": "静水旅馆员工与部分来宾在 9 月 23 日周年聚会中合影。摄影：J.W. / 青鸟照相馆（Bluebird Photo）。本页为缩印件，照片将在旅馆餐厅展示，底片由照相馆保留。",
       "en": "Stillwater Hotel staff and some guests pose at the anniversary gathering on September 23. Photograph: J.W. / Bluebird Photo. This page shows a reduced-size reproduction. The photograph will be displayed in the hotel restaurant, and the negative will be kept by the photography shop."
-    }
+    },
+    "chapter": 1
   },
   {
     "id": "profile",
@@ -410,7 +411,8 @@ export const DOCUMENTS = [
     "caption": {
       "zh": "朱恩 沃德在青鸟照相馆整理取件袋。她为早期报刊照片使用过 J.W. 的署名。",
       "en": "June Ward sorts collection envelopes at Bluebird Photo. She used the credit J.W. on her early newspaper photographs."
-    }
+    },
+    "chapter": 1
   },
   {
     "id": "directory",
@@ -462,9 +464,9 @@ export const DOCUMENTS = [
         "Second Turn Books  \n14 Birch Street. Used books, maps and old magazines. Small quantities of books accepted for exchange on Saturday afternoons. Please do not bring unsorted boxes of magazines.",
         "Editor's note: Information was collected in late September. Prices, appointments and stock availability are not verified by this directory."
       ]
-    }
+    },
+    "chapter": 1
   },
-
   {
     "id": "letter",
     "sourceType": "public_web",
@@ -514,7 +516,8 @@ export const DOCUMENTS = [
         "I'm happy to help clear leaves beside the path on a weekend if volunteers are needed. I will leave moving the bench to somebody with the right equipment.",
         "Annie Baker  \nRiverbend Road"
       ]
-    }
+    },
+    "chapter": 1
   },
   {
     "id": "diary",
@@ -565,52 +568,67 @@ export const DOCUMENTS = [
         "Tomorrow I'll start by renaming the assignment images by date. Right now the folder has final2, final-new and final-new-really, and I don't even know where the real final version is. Also, stop leaving the camera bag on the kitchen chair to dry. It never dries there."
       ]
     },
-    "figure": "photo-diary-rain"
+    "figure": "photo-diary-rain",
+    "chapter": 1
   },
   {
-    "id": "back",
-    "sourceType": "private_message",
-    "entryPoint": "attachment-or-files",
-    "folderId": "scan",
-    "unlockRule": "chapter-01-complete",
-    "contentId": "P0-SCAN-01",
-    "kind": "scan",
-    "date": "",
+    "id": "reply",
+    "sourceType": "local_file",
+    "entryPoint": "mail",
+    "folderId": "mail",
+    "unlockRule": "note-read",
+    "contentId": "P0-MAIL-01",
+    "kind": "mail",
+    "date": "2023-10-15",
     "title": {
-      "zh": "照片背面扫描：文字转录",
-      "en": "Back-of-photograph scan: readable transcription"
+      "zh": "Re: 关于旅馆的那张合影",
+      "en": "Re: the hotel group photograph"
     },
     "author": {
-      "zh": "文件转录",
-      "en": "File transcription"
+      "zh": "J. Ward → W. Churen",
+      "en": "J. Ward → W. Churen"
     },
     "origin": {
-      "zh": "GG 从外接盘读取的文件 / 扫描副本",
-      "en": "GG’s external-drive file / Digital scan"
+      "zh": "旧电脑 / 本地邮件留存",
+      "en": "Old computer / Saved local mail"
     },
-    "file": "stillwater_anniversary_back_scan.png",
-    "keywords": [],
+    "file": "June_Ward_reply_2023-10-15.eml",
+    "keywords": [
+      "June Ward",
+      "J Ward",
+      "朱恩沃德",
+      "朱恩 沃德",
+      "朱恩",
+      "June"
+    ],
     "paragraphs": {
       "zh": [
-        "扫描的是一张纸质合影的背面。边缘留有旧胶带的痕迹，有些字压在一起，右侧一角没扫完整。能认出的几处写着：",
-        "Ruth — dining room  \nNora Bell — night shift",
-        "下面还有一行比较浅的字，像是“厨房那张另放”，后半句被折痕挡住了。看不清的地方保持空白，不替它补字。"
+        "楚人，你好，",
+        "你想要的照片我已经找到了，就是你发过来那张缩图对应的员工合影。纸质照片和原底片都还在。网上那张太小了，你过来可以自己看看清晰的印片。",
+        "明天（周一）下午三点来吧。我在青鸟照相馆，桦树街 6 号。我的店门是天蓝色的，不难认。",
+        "我下午还要替一位客人取照片，可能得让你稍等几分钟。",
+        "如果临时改了时间或者有什么要求，回复这封邮件就好。",
+        "祝好，\nJune"
       ],
       "en": [
-        "This appears to show the back of a paper group photograph. Old tape has left a mark along one edge. Some words overlap and the right-hand corner is cut off. The following can be read:",
-        "Ruth — dining room  \nNora Bell — night shift",
-        "Below is a much fainter line that may read “Other copy for the kitchen”; the rest is obscured by a fold. Unreadable letters have not been filled in."
+        "Hi Churen,",
+        "I've found the photograph you wanted. It is the staff group photograph that matches the thumbnail you sent me. Both the paper photograph and the original negative are still here. The version online is too small; you can come and see a clear print yourself.",
+        "Come at three in the afternoon tomorrow (Monday). I'll be at Bluebird Photo, 6 Birch Street. My shop has a sky-blue door, so it shouldn't be hard to find.",
+        "I also have to collect some photographs for a customer that afternoon, so I may have to keep you waiting a few minutes.",
+        "If the time changes, or if you have any particular requests, just reply to this email.",
+        "Best wishes,\nJune"
       ]
     },
-    "dateLabel": {
-      "zh": "原始照片：2006 年   扫描日期与流转经过：未知",
-      "en": "Original photograph: 2006   Scan date and subsequent history: unknown"
+    "mail": {
+      "from": "J. Ward",
+      "to": "W. Churen",
+      "sent": "2023-10-15 17:26"
     },
-    "figure": "photo-back",
-    "caption": {
-      "zh": "外接盘中的扫描副本；扫描时间不详。与 2006 年员工合照有关，但尚未找到能独立核对的原始扫描记录。",
-      "en": "Scanned copy found on the external drive; scan date unknown. Associated with the 2006 staff photograph, but no independent record of the scanning has been located."
-    }
+    "status": {
+      "zh": "这是一封已留存的约见邮件；副本中没有 10 月 16 日的到访确认、后来回信或现场照片。",
+      "en": "This is a saved appointment email. This local copy includes no October 16 check-in, subsequent reply or photograph documenting an actual visit."
+    },
+    "chapter": 1
   }
 ];
 
@@ -618,22 +636,19 @@ export const HINTS = {
   "zh": [
     "周年报道有张照片，看看图注的摄影署名。",
     "搜一下照相馆的名字，店主是谁？",
-    "对照备忘中想找的照片，再查商户目录中的店主和地址。"
+    "对照备忘中想找的照片，再查看本地邮件中的约见安排。"
   ],
   "en": [
     "There's a photograph in the anniversary article. Check the credit.",
     "Search the photography shop's name. Who runs it?",
-    "Compare the photograph described in the notes with the shop owner and address in the directory."
+    "Compare the photograph described in the notes with the appointment in the local mail."
   ]
 };
 
+export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, ...CHAPTER_TWO_DOCUMENTS];
 export const BY_ID = Object.fromEntries(DOCUMENTS.map(doc => [doc.id, doc]));
-
-
-// Separate in-game registries. The static payload is not encrypted or server protected.
+// In-game access rules only; static files are not encrypted or server protected.
 export const PUBLIC_WEB_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => doc.sourceType === 'public_web'));
 export const PRIVATE_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => ['local_file', 'private_message'].includes(doc.sourceType)));
-
-// Metadata only, retained so existing player notes do not lose their provenance.
-export const RETIRED_SOURCES = Object.freeze({reply: {id: 'reply', title: {"zh":"Re: 关于旅馆的那张合影","en":"Re: the hotel group photograph"}, file: "June_Ward_reply_2023-10-15.eml", sourceType: 'locked', retired: true}});
-export const sourceById = id => BY_ID[id] || RETIRED_SOURCES[id];
+export const RETIRED_SOURCES = Object.freeze({});
+export const sourceById = id => BY_ID[id];

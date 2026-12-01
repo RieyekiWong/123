@@ -39,7 +39,7 @@ test('existing completed text answers migrate without losing text, sources, scro
   const restored = hydrate(JSON.parse(JSON.stringify(old)));
   assert.deepEqual(restored.choices, correct);
   assert.deepEqual(restored.draft, old.draft);
-  assert.deepEqual(restored.read, old.read);
+  assert.deepEqual(restored.read, old.read.filter(id=>id!=='back'));
   assert.deepEqual(restored.scroll, old.scroll);
   assert.equal(restored.completed, true); assert.equal(restored.clickSound, false);
 });

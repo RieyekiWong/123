@@ -1,5 +1,5 @@
-/* First-chapter options drawn from the existing public cast, places and files.
-   Do not include the names first disclosed by the locked photograph scan. */
+/* First-chapter options drawn from the existing cast, places and files.
+   Later-chapter identities do not enter the appointment choices. */
 import { ANSWER_ALIASES } from './chapter-data.js';
 const option = (id, zh, en, aliases = []) => ({ id, label: { zh, en }, aliases: [zh, en, ...aliases] });
 export const CHOICE_OPTIONS = {

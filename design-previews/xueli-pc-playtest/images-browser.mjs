@@ -1,3 +1,4 @@
+import {enterRemote} from './playtest-helpers.mjs';
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
 import{readFileSync}from'node:fs';import{createHash}from'node:crypto';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -6,7 +7,7 @@ const digest=b=>createHash('sha256').update(b).digest('hex');
 try {
  for(const path of ['/design-previews/xueli-pc-playtest/notebook-v1.html','/design-previews/xueli-21-chapter-01/']) {
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto(base+path);await page.locator('[data-workspace=computer]').click();await page.locator('.desktop-icon[data-app=files]').click();await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
+ await page.clock.install();await page.goto(base+path);await enterRemote(page);await page.locator('.desktop-icon[data-app=files]').click();await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
  await page.locator('.desktop-icon[data-app=browser]').click();await page.locator('#query').fill('静水旅馆');await page.locator('#search-form button').click();
  for(const [id,file,asset] of [['weekly',new URL('../xueli-21-chapter-01/art/hotel-staff.png', import.meta.url),'photo-anniversary'],['profile',new URL('../xueli-21-chapter-01/art/june-at-work.png', import.meta.url),'portrait-june'],['diary',new URL('../xueli-21-chapter-01/art/diary-october-03.png', import.meta.url),'photo-diary-rain']]) {
   if(id==='profile'){await page.locator('#query').fill('青鸟');await page.locator('#search-form button').click();}
@@ -28,6 +29,7 @@ try {
   if(dimensions.src.startsWith('data:'))expect(digest(Buffer.from(dimensions.src.split(',')[1],'base64'))).toBe(digest(readFileSync(file)));
   await page.locator(`button[data-photo=${id}]`).scrollIntoViewIfNeeded();
   await page.evaluate(()=>new Promise(requestAnimationFrame));
+  await page.waitForFunction(()=>{const s=JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1'));return s.scroll[s.doc]===document.querySelector('.window-content').scrollTop;});
   const before=await page.evaluate(()=>({save:localStorage.getItem('stillwater-xueli-sample:v1'),scroll:document.querySelector('.window-content').scrollTop}));
   await page.locator(`button[data-photo=${id}]`).click();await expect(page.locator('.photo-dialog')).toBeVisible();
   const stage=page.locator('.photo-stage');const fitWidth=await page.locator('.photo-surface').evaluate(el=>el.getBoundingClientRect().width);

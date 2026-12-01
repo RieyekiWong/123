@@ -14,14 +14,19 @@
   };
   const opening = lines('xueli.opening', 'gg', [
     ['在吗？', 'You there?'],
-    ['那台电脑你收到了吧？', 'You received that computer, right?'],
-    ['里面的东西你看过没有？', 'Have you looked through it?'],
-    ['我昨天试着看了一下，王楚人这家伙到底往里面存了多少东西啊。', 'I tried yesterday. How much stuff did Wang Churen save on that thing?'],
-    ['你要是发现了什么记得告诉我。', 'Tell me if you find anything.'],
+    ['我在闲鱼买的那台旧电脑到了。', 'The old computer I bought on Xianyu has arrived.'],
+    ['雪梨镇寄来的，现在放在我家。', 'It came from Snowley. It is at my place now.'],
+    ['大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。', 'It is a model from around 2008, but the hard drive was replaced later. There are files from 2023 on it.'],
+    ['我把那台电脑开起来了。', 'I have started that computer up.'],
+    ['里面东西还挺多的，好像还有楚人以前存的资料。', 'There is quite a lot on it. Some of it looks like things Churen saved.'],
+    ['不过我也不敢确定是不是他的。', 'But I cannot be sure it is his.'],
+    ['我弄了个远程连接，你自己进去看看吧。', 'I have set up a remote connection. Go in and take a look yourself.'],
+    ['对了，里面的文件我没动，别给我全删了啊。', 'By the way, I have left the files alone. Do not go deleting everything.'],
   ]);
+  batches['xueli.remote-ready'] = {room:'gg',keys:[]};
   lines('xueli.accepted', 'wcr_new', [
     ['你好。', 'Hello.'],
-    ['你应该已经收到那台电脑了吧？', 'You should have received that computer by now.'],
+    ['你应该已经连上那台旧电脑了吧？', 'You should have connected to that old computer by now.'],
     ['我知道你一直在找你的那位“好朋友”。', 'I know you have been looking for that “good friend” of yours.'],
     ['电脑里有些东西，或许能帮你找到他。', 'Some things on that computer might help you find him.'],
     ['不过，在告诉你更多事情之前，我得先确认一件事。', 'Before I tell you more, I need to establish something.'],
@@ -32,16 +37,18 @@
     ['还有一件事。', 'One more thing.'],
     ['不要把我们的对话告诉任何人。', 'Do not tell anyone about this conversation.'],
     ['尤其不要让别人知道我的存在。', 'Especially do not let anyone know I exist.'],
-    ['去吧。我会知道你什么时候完成的。', 'Go. I will know when you finish.'],
+    ['去吧。查到什么以后再来找我。', 'Go. Come back when you have found something.'],
   ]);
-  lines('xueli.chapter-01', 'wcr_new', [
-    ['看来你确实找到了一点东西。', 'You did find something after all.'],
-    ['楚人约好了去青鸟照相馆看那张员工合影。但这还不能证明他真的去过。', 'Churen arranged to see the staff photograph at Bluebird Photo. That does not prove he actually went.'],
-    ['电脑里还留着一份合影背面的扫描。', 'There is also a saved scan of the back of that photograph on the computer.'],
-    ['看一下这份留存的扫描。留意背面的字。', 'Look at the saved scan. Pay attention to the writing on the back.'],
+  lines('xueli.appointment-confirmed', 'gg', [
+    ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went.'],
   ]);
-  // Registered for the real Annie review event only. The photograph task is
-  // deliberately not treated as Annie question 01.
+  lines('xueli.old-lake', 'wcr_new', [
+    ['他不只收藏了照片。去看看旧湖区那一栏。', 'He saved more than photographs. Look at the Old Lake District section.'],
+  ]);
+  lines('xueli.chapter-02', 'wcr_new', [
+    ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Record what you have found so far. New sources you find later can also be added to earlier notes.'],
+  ]);
+  // Sent only after the first Annie answer is formally verified.
   lines('xueli.annie-01', 'wcr_new', [
     ['看来你确实找到了一点东西。', 'You did find something after all.'],
     ['不过这只是开始。', 'But this is only the beginning.'],
@@ -62,7 +69,7 @@
     initialize(s) {
       s.messages = [{ id: 'm1', kind: 'story', key: opening[0], conversation: 'gg', at: s.messages[0].at }];
       s.ui.conversation = 'gg';
-      s.story.opening = { edition: 'xueli-pc', elapsed: 0, queue: [], remaining: 650 };
+      s.story.opening = { edition: 'snowley-remote-v1', elapsed: 0, queue: [], remaining: 650 };
       return s;
     },
     hydrate(s, raw) {
@@ -71,7 +78,7 @@
       const queue = [...new Set((Array.isArray(rawQueue) ? rawQueue : []).filter(id => batches[id]?.room === 'wcr_new' && !s.story.delivered.includes(id)))];
       if (s.story.request === 'accepted' && !s.story.delivered.includes('xueli.accepted') && !queue.includes('xueli.accepted')) queue.unshift('xueli.accepted');
       const remaining = raw.story?.opening?.remaining;
-      s.story.opening = { edition: 'xueli-pc', elapsed: Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, 86400000)) : 0,
+      s.story.opening = { edition: 'snowley-remote-v1', elapsed: Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, raw.story?.opening?.edition === 'snowley-remote-v1' ? 86400000 : Math.max(0,s.messages.filter(m=>opening.includes(m.key)).length-1)*1500)) : 0,
         queue, remaining: Number.isFinite(remaining) ? Math.max(0, Math.min(remaining, 3500)) : 650 };
     },
     queueBatch(s, id, batch) {
@@ -106,12 +113,12 @@
       }
       if (!chatActive) return changed;
       o.elapsed += dt;
-      opening.forEach((key, i) => {
-        if (s.story.opening.elapsed >= i * 1500 && !s.messages.some(m => m.key === key)) {
-          append(s, { kind: 'story', key, conversation: 'gg' }); changed = true;
-        }
-      });
-      if (s.story.opening.elapsed >= 8000 && s.story.request === 'none') { s.story.request = 'pending'; changed = true; }
+      const next = opening.findIndex(key=>!s.messages.some(m=>m.key===key));
+      if(next >= 0 && o.elapsed >= next * 1500) {
+        append(s,{kind:'story',key:opening[next],conversation:'gg'}); changed=true;
+      }
+      if(opening.every(key=>s.messages.some(m=>m.key===key)) && !s.story.delivered.includes('xueli.remote-ready')) {s.story.delivered.push('xueli.remote-ready');changed=true;}
+      if(o.elapsed >= 14500 && s.story.delivered.includes('xueli.remote-ready') && s.story.request === 'none') {s.story.request='pending';changed=true;}
       return changed;
     },
     batchId: (_s, id) => id,

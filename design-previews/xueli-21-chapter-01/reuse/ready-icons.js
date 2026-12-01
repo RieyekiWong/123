@@ -1,5 +1,6 @@
 // Only generic icons are loaded by the chapter. No future story-art inventory.
 export const reuseById = {
+  "app-mail": {"status":"ready","file":"pixelarticons/message.svg","palette":"gold"},
   "app-chat": {
     "status": "ready",
     "file": "pixelarticons/message.svg",

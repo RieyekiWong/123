@@ -1,3 +1,4 @@
+import {enterRemote} from './playtest-helpers.mjs';
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
 const base=process.env.SNOWLEY_BASE || 'http://127.0.0.1:3139';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -7,9 +8,9 @@ try {
   const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();
   page.setDefaultTimeout(8000);console.log('Checking',path,lang);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+path);await page.locator('[data-workspace=computer]').click();
+  await page.clock.install();await page.goto(base+path);await enterRemote(page);
   if(lang==='en')await page.locator('[data-action=language]').click();
-  await expect(page.locator('#workspace-tabs')).toContainText(lang==='zh'?'文件与互联网版 04':'Files and Web 04');
+  await expect(page.locator('#workspace-tabs')).toContainText(lang==='zh'?'第二章试玩版':'Chapter Two Playtest');
   await page.locator('.desktop-icon[data-app=files]').click();
   await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
   await expect(page.locator('.reader h1')).toHaveText(lang==='zh'?'拍照备忘.txt':'photo-notes.txt');

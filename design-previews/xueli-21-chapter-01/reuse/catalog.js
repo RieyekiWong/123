@@ -48,6 +48,15 @@ export const sources = [
 ];
 export const items = [
   {
+    "id": "app-mail",
+    "title": "本地邮件图标",
+    "status": "ready",
+    "source": "pixelarticons",
+    "file": "pixelarticons/message.svg",
+    "palette": "gold",
+    "reason": "沿用同套开源通讯图标，邮件在本机程序内阅读。"
+  },
+  {
     "id": "app-chat",
     "title": "微信程序",
     "status": "ready",
@@ -853,12 +862,6 @@ export const items = [
     "reason": "需要与同一位虚构店主、相馆柜台一致；不拿真人店主照片扮演她。"
   },
   {
-    "id": "photo-back",
-    "title": "员工合影背面",
-    "status": "original",
-    "reason": "必须与原相纸形状、折痕、姓名及后续转录一致。"
-  },
-  {
     "id": "person-wcr-old",
     "title": "王楚人旧头像",
     "status": "original",
@@ -975,5 +978,5 @@ export const items = [
     "reason": "复用项目中已批准的 4.15 鬼脸和信号效果，不额外从网上找脸；后期使用，不接入正常开场。它不是新下载素材，也不计入互联网免画数量。"
   }
 ];
-export const counts = {"ready":28,"components":19,"existing":1,"original":21};
+export const counts = {"ready":29,"components":19,"existing":1,"original":20};
 export const reuseById = Object.fromEntries(items.map(item => [item.id, item]));

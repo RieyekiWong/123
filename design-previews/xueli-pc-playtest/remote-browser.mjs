@@ -1,0 +1,57 @@
+import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
+import {enterRemote} from './playtest-helpers.mjs';
+const base=process.env.SNOWLEY_BASE||'http://127.0.0.1:3139';
+const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
+try{
+ for(const path of ['/design-previews/xueli-pc-playtest/notebook-v1.html','/design-previews/xueli-21-chapter-01/']){
+  const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();page.setDefaultTimeout(8000);
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.clock.install();await page.goto(base+path);await expect(page.locator('[data-workspace=computer]')).toBeDisabled();
+  await expect(page.locator('#root')).toBeHidden();
+  await enterRemote(page);await expect(page.locator('.desktop-rest')).toBeVisible();
+  await page.locator('.desktop-icon[data-app=files]').click();await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
+  await page.locator('.desktop-icon[data-app=casebook]').click();
+  for(const[field,value]of Object.entries({surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}))await page.locator('#'+field).selectOption(value);
+  await page.locator('#case-form button[type=submit]').click();
+  await expect(page.locator('#root')).toBeVisible();await expect(page.locator('#chapter-mail-notice')).toBeVisible();
+  await page.locator('[data-workspace=chat]').click();await page.clock.runFor(2000);
+  await page.locator('[data-chat-action=people]').click();await page.locator('[data-accept-friend]').click();
+  await page.clock.runFor(60000);await expect(page.locator('.chat-messages')).toContainText('去看看旧湖区那一栏。');
+  await expect(page.locator('.chat-messages')).not.toContainText('背面');
+  await page.locator('.chat-heading [data-connect-remote]').click();await page.clock.runFor(500);
+  await page.locator('.desktop-icon[data-app=browser]').click();
+  await page.locator('#query').fill('露西 沃克');await page.locator('#search-form button').click();await page.locator('.search-result [data-open=NEWS-018]').click();
+  await page.locator('.browser-nav [data-app=notebook]').click();
+  await page.locator('.article-body p').first().evaluate(el=>{const r=document.createRange();r.selectNodeContents(el);const s=window.getSelection();s.removeAllRanges();s.addRange(r);const data=new DataTransfer();el.dispatchEvent(new ClipboardEvent('copy',{bubbles:true,clipboardData:data}));window.remoteClipboard=data;});
+  await page.locator('#note-draft').evaluate(el=>el.dispatchEvent(new ClipboardEvent('paste',{bubbles:true,clipboardData:window.remoteClipboard})));
+  await page.locator('#note-draft').fill('保留寻人启事摘录');await page.locator('[data-action=save-clipping]').click();
+  await page.locator('.desktop-icon[data-app=casebook]').click();await page.locator('[data-case-chapter="2"]').first().click();
+  await page.locator('#annie-surname').selectOption('walker');await page.locator('#annie-given').selectOption('lucy');
+  await page.locator('#annie-dormitory').fill('之后回填');
+  await page.locator('.window-content').evaluate(el=>{el.scrollTop=480;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
+  const before=await page.evaluate(()=>({s:JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1')),scroll:document.querySelector('.window-content').scrollTop}));
+  await page.locator('[data-workspace=chat]').click();await page.locator('[data-chat-room=gg]').click();await page.clock.runFor(350);
+  await page.locator('#chat-input').fill('我再看看。');await page.locator('.chat-composer button[type=submit]').click();
+  await page.locator('#chat-input').fill('回头再聊');
+  await expect(page.locator('.remote-connection-card')).toBeVisible();
+  await page.locator('.remote-connection-card [data-connect-remote]').click();await page.clock.runFor(500);
+  await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-018');await expect(page.locator('#query')).toHaveValue('露西 沃克');
+  await expect(page.locator('#annie-dormitory')).toHaveValue('之后回填');
+  const after=await page.evaluate(()=>({s:JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1')),scroll:document.querySelector('.window-content').scrollTop}));
+  for(const key of ['app','doc','query','read','clippings','annie','readerSize','casebookChapter'])expect(after.s[key]).toEqual(before.s[key]);
+  expect(after.scroll).toBe(before.scroll);expect(after.s.clippings[0].source).toBe('NEWS-018');
+  await page.locator('#annie-form button[type=submit]').click();await page.clock.runFor(3500);
+  await expect(page.locator('#root')).toBeVisible();await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-018');
+  await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
+  await expect(page.locator('#chapter-mail-notice')).toContainText('？？？');
+  await page.locator('[data-keep-investigating]').click();await expect(page.locator('#root')).toBeVisible();
+  await page.locator('[data-workspace=chat]').click();await expect(page.locator('#chat-title')).toHaveText('GGbond');await expect(page.locator('#chat-input')).toHaveValue('回头再聊');
+  await page.reload();await expect(page.locator('#chat-input')).toHaveValue('回头再聊');
+  await expect(page.locator('.remote-connection-card')).toBeVisible();
+  await page.locator('.remote-connection-card [data-connect-remote]').click();await page.clock.runFor(500);
+  await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-018');await expect(page.locator('#annie-dormitory')).toHaveValue('之后回填');
+  await expect(page.locator('[data-sample-file=back]')).toHaveCount(0);expect(errors).toEqual([]);
+  console.log('PASS remote card, reconnect, NEWS-018 window/query/scroll, sourced clippings, Annie drafts, real WeChat draft, refresh, optional notification, no forced jump',path);
+  await context.close();
+ }
+}finally{await browser.close();}

@@ -1,5 +1,5 @@
 import { CHAPTER_MAIL, announceChapter, chapterVerified } from './chapter-mail.js';
-import { ENDING } from './chapter-data.js';
+import { annieQuestionVerified } from './annie-model.js';
 export const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
 export function createWorkspace({ getState, persist, render, rememberScroll, openSource, notify = () => {} }) {
@@ -12,42 +12,49 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   const dismissed = new Set();
   let mounted = false, badge = '', lastLang = '', lastDirectory = null;
   let chatWritable = true;
+  let connecting = false, connectionAttempt = 0, latestIncoming = null, messageDismissed = false;
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
-  const story = globalThis.StillwaterStoryData;
-  // Read-only compatibility for messages received in older saves. New chapters
-  // never call this GG batch again.
-  story.batches['xueli.photo-complete'] = { room: 'gg', keys: ENDING.map((line, i) => {
-    const key = `xueli.photo-complete.${i}`;
-    story.messages[key] = { person: 'gg', room: 'gg', text: [line.zh, line.en] };
-    return key;
-  }) };
   const chat = globalThis.StillwaterChat.create({ t, esc, storageKey: CHAT_KEY,
     assetBase: '../../', canPersist: () => chatWritable,
     getRoute: () => mounted ? 'chat' : 'computer', isConversationVisible: () => !getState().directory,
-    audio: { effect() {} }, onIncoming: () => updateBadge(),
+    audio: { effect() {} }, onIncoming: messages => { if(messages.length){latestIncoming=messages.at(-1);messageDismissed=false;} updateBadge(); },
   });
+  const canConnect = () => getState().remoteConnected || chat.storyState().delivered.includes('xueli.remote-ready');
+  function connectionCard() {
+    if(!mounted)return;
+    const log=host.querySelector('.chat-messages');if(!log)return;
+    let card=log.querySelector('.remote-connection-card');
+    if(chat.storyState().conversation !== 'gg' || !canConnect()){card?.remove();return;}
+    if(!card){
+      const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+      card=document.createElement('article');card.className='remote-connection-card';
+      card.innerHTML=`<h2>${t('远程连接：旧电脑','Remote connection: old computer')}</h2><dl><div><dt>${t('设备名称','Device')}</dt><dd>SNOWLEY-PC</dd></div><div><dt>${t('连接状态','Status')}</dt><dd>${t('可连接','Available')}</dd></div></dl><p>${t('GGbond 家中的电脑','Computer at GGbond’s home')}</p><button data-connect-remote>${t('连接','Connect')}</button>`;
+      log.append(card);if(atBottom)log.scrollTop=log.scrollHeight;
+    }
+    card.querySelector('button').disabled=connecting;
+  }
+  function connectRemote() {
+    if(connecting || !canConnect())return;
+    const attempt=++connectionAttempt;connecting=true;
+    const overlay=document.createElement('section');overlay.className='remote-connecting';overlay.setAttribute('role','status');overlay.setAttribute('aria-live','polite');
+    overlay.innerHTML=`<strong>${t('正在连接','Connecting')} SNOWLEY-PC</strong><div class="connection-progress" aria-hidden="true"><i></i></div>`;
+    document.body.append(overlay);connectionCard();
+    setTimeout(()=>{
+      overlay.remove();if(attempt!==connectionAttempt)return;
+      connecting=false;getState().remoteConnected=true;switchTo('computer');
+    },450);
+  }
   function completeChapter(id, audible = true) {
     const spec = CHAPTER_MAIL[id], state = getState();
     if (!spec || !chapterVerified(state, id)) return false;
     const first = announceChapter(state, id);
     // A player may solve the sample before accepting the request. Keep the
     // notice, then enqueue the guide's report only after explicit acceptance.
+    if (id === 'chapter-01') chat.deliverStory('xueli.appointment-confirmed');
     if (chat.storyState().request === 'accepted') chat.deliverStory(spec.batch);
     if (first) { persist(); if (audible) notify(); }
     updateBadge();
     return first;
-  }
-  function guideFiles() {
-    if (!mounted) return;
-    const snapshot = chat.storyState();
-    const show = getState().completed && snapshot.conversation === 'wcr_new' && snapshot.delivered.includes(CHAPTER_MAIL['chapter-01'].batch);
-    let scan = host.querySelector('[data-sample-file=back]');
-    if (!show) { scan?.remove(); return; }
-    if (!scan) {
-      scan = document.createElement('button'); scan.dataset.sampleFile = 'back'; scan.className = 'sample-files-link';
-      host.querySelector('[data-sample-file=note]')?.after(scan);
-    }
-    scan.textContent = t('？？？的线索   合影背面扫描', '？？？’s lead   Photograph back scan');
   }
   function updateBadge() {
     const state = getState(), snapshot = chat.storyState();
@@ -64,13 +71,17 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     if (value !== badge) { tabs.querySelector('[data-wechat-unread]').textContent = value; badge = value; }
     tabs.querySelector('[data-workspace=chat]').classList.toggle('has-chapter-mail', unreadChapters.length > 0);
     const reminder = unreadChapters.find(([id]) => !dismissed.has(id));
-    notice.hidden = !reminder || state.workspace === 'chat';
-    const noticeKey = `${state.lang}:${reminder?.[0]}:${snapshot.request}`;
+    const generic = unreadChapters.length === 0 && latestIncoming && !messageDismissed && chat.unread(latestIncoming.room)>0;
+    notice.hidden = (!reminder && !generic) || state.workspace === 'chat';
+    const noticeKey = `${state.lang}:${reminder?.[0]}:${snapshot.request}:${generic?latestIncoming.room:''}`;
     if (!notice.hidden && notice.dataset.key !== noticeKey) {
       notice.dataset.key = noticeKey;
+      if(generic){notice.innerHTML=`<strong>${esc(latestIncoming.name)}${t(' 发来一条新消息。',' sent a new message.')}</strong><p>${t('可以继续调查，稍后再查看。','You can keep investigating and read it later.')}</p><button data-read-incoming>${t('返回微信','Return to WeChat')}</button> <button data-keep-investigating>${t('继续调查','Keep investigating')}</button>`;} else {
       const title = CHAPTER_MAIL[reminder[0]].title[state.lang];
       notice.innerHTML = `<strong>${esc(title)}</strong><p>${snapshot.request === 'accepted' ? t('？？？发来了新的留言。回微信看看。', '？？？ has a new message. Check WeChat.') : t('微信有新的动态。回去查看。', 'There is something new in WeChat.')}</p><button data-open-chapter-mail>${t('查看微信留言 →', 'Read WeChat messages →')}</button> <button data-dismiss-chapter-mail>${t('稍后', 'Later')}</button>`;
     }
+    }
+    connectionCard();
     const people = host.querySelector('[data-chat-action="people"]');
     if (people) {
       people.setAttribute('aria-label', t('通讯录', 'Contacts') + (pending ? t('   新的朋友 1', '   1 new friend') : ''));
@@ -79,7 +90,6 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
     const panel = host.querySelector('.friends-directory');
     if (panel && panel.dataset.request !== snapshot.request) directory();
-    guideFiles();
   }
   function directory() {
     host.querySelector('.friends-directory')?.remove();
@@ -99,6 +109,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   function switchTo(workspace) {
     rememberScroll(); rememberChat();
     const state = getState();
+    if(workspace==='computer' && !state.remoteConnected)return;
     state.workspace = workspace;
     if (workspace === 'computer' && state.app === 'chat') state.app = 'desktop';
     persist(); render();
@@ -110,26 +121,25 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       if (saved.request === 'accepted' && saved.conversation === 'wcr_new' && !'？？？'.includes(state.chatSearch.trim().toLowerCase())) state.chatSearch = '';
       state.chatLayout = 1; persist();
     }
+    if (annieQuestionVerified(state,1) && chat.storyState().request === 'accepted') chat.deliverStory('xueli.annie-01');
     for (const id of Object.keys(CHAPTER_MAIL)) if (chapterVerified(state, id)) completeChapter(id, false);
     root.hidden = active; host.hidden = !active;
     document.body.dataset.site = active ? 'chat' : 'xueli';
     tabs.querySelectorAll('[data-workspace]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.workspace === state.workspace)));
-    tabs.querySelector('[data-workspace="chat"]').firstChild.textContent = t('微信 ', 'WeChat ');
-    tabs.querySelector('[data-workspace="computer"]').textContent = t('旧电脑', 'Old computer');
+    tabs.querySelector('[data-workspace="chat"]').firstChild.textContent = active ? t('微信 ', 'WeChat ') : t('返回微信 ', 'Return to WeChat ');
+    tabs.querySelector('[data-workspace="computer"]').textContent = t('远程电脑','Remote computer');
+    tabs.querySelector('[data-workspace="computer"]').disabled = !state.remoteConnected;
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
-    tabs.querySelector(':scope > span').textContent = t('雪梨镇 文件与互联网版 04', 'Snowley Files and Web 04');
+    tabs.querySelector(':scope > span').textContent = t('雪梨镇 第二章试玩版', 'Snowley Chapter Two Playtest');
     if (!active && mounted) { rememberChat(); chat.leave(); mounted = false; }
     if (active && (!mounted || lastLang !== state.lang)) {
       if (mounted) { rememberChat(); chat.leave(); }
       chat.mount(host); mounted = true;
       host.querySelector('#chat-search').value = state.chatSearch;
       host.querySelector('#chat-search').dispatchEvent(new Event('input', { bubbles: true }));
-      const oldPC = document.createElement('button'); oldPC.dataset.openOldPc = '';
-      oldPC.textContent = t('旧电脑 →', 'Old computer →');
+      const oldPC = document.createElement('button'); oldPC.dataset.connectRemote = ''; oldPC.hidden = !state.remoteConnected;
+      oldPC.textContent = t('重新连接旧电脑','Reconnect to old computer');
       host.querySelector('.chat-heading').append(oldPC);
-      const files = document.createElement('button'); files.dataset.sampleFile = 'note'; files.className = 'sample-files-link';
-      files.textContent = t('王楚人的文件   拍照备忘', 'Churen’s files   Photo notes');
-      host.querySelector('.chat-heading').after(files);
       directory(); lastDirectory = state.directory;
     } else if (active && lastDirectory !== state.directory) { directory(); lastDirectory = state.directory; }
     lastLang = state.lang; updateBadge();
@@ -144,19 +154,22 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     if (latest) host.querySelector('[data-chat-action=latest]')?.click();
     updateBadge();
   }
-  function openMessages() {
+  function openMessages(room = null) {
     switchTo('chat');
+    if(room){getState().directory=false;chat.openRoom(room);persist();sync();return;}
     if (chat.storyState().request === 'accepted') openMystery(true);
     else if (chat.storyState().request === 'pending') { getState().directory = true; persist(); sync(); }
   }
   notice.addEventListener('click', event => {
+    if(event.target.closest('[data-read-incoming]')){openMessages(latestIncoming?.room);return;}
+    if(event.target.closest('[data-keep-investigating]')){messageDismissed=true;updateBadge();return;}
     if (event.target.closest('[data-dismiss-chapter-mail]')) {
       const id = Object.entries(getState().chapterMail || {}).find(([id, mail]) => !mail.read && !dismissed.has(id))?.[0];
       if (id) dismissed.add(id); updateBadge(); return;
     }
     if (event.target.closest('[data-open-chapter-mail]')) openMessages();
   });
-  tabs.addEventListener('click', event => { const value = event.target.closest('[data-workspace]')?.dataset.workspace; if (value) switchTo(value); });
+  tabs.addEventListener('click', event => { const value = event.target.closest('[data-workspace]')?.dataset.workspace; if (value === 'computer') connectRemote(); else if(value) switchTo(value); });
   host.addEventListener('input', event => { if (event.target.id === 'chat-search') { rememberChat(); persist(); } });
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
@@ -173,15 +186,14 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       openMystery(); return;
     }
     if (target.hasAttribute('data-mystery-chat')) { openMystery(); return; }
-    if (target.hasAttribute('data-open-old-pc')) { switchTo('computer'); return; }
-    if (target.dataset.sampleFile) { switchTo('computer'); openSource(target.dataset.sampleFile); return; }
+    if(target.hasAttribute('data-connect-remote')){connectRemote();return;}
     if (target.hasAttribute('data-case-language')) {
       event.preventDefault(); getState().lang = getState().lang === 'zh' ? 'en' : 'zh'; persist(); render(); return;
     }
     if (target.hasAttribute('data-case-action') || ['instructions', 'settings'].includes(action) || target.hasAttribute('data-ad-action')) {
       event.preventDefault(); event.stopImmediatePropagation();
       const dialog = document.createElement('dialog'); dialog.className = 'workspace-help';
-      dialog.innerHTML = `<h2>${t('雪梨镇   本机记录', 'Snowley   Local record')}</h2><p>${t('通过顶部按钮切换微信与旧电脑。调查笔记在填写时自动保存，提交时才核对。聊天与调查分别保存在当前浏览器；本试玩不清除正式游戏记录。', 'Switch with the tabs above. Notes save while typing and are checked only on submission. Chat and investigation records are stored separately in this browser. Production saves are retained.')}</p><button>${t('关闭', 'Close')}</button>`;
+      dialog.innerHTML = `<h2>${t('雪梨镇   本机记录', 'Snowley   Local record')}</h2><p>${t('通过GGbond的连接卡片进入远程电脑，使用顶部入口返回微信。调查笔记在填写时自动保存，提交时才核对。聊天与调查分别保存在当前浏览器；本试玩不清除正式游戏记录。', 'Use GGbond’s connection card to enter the remote computer, and the top button to return to WeChat. Notes save while typing and are checked only on submission. Chat and investigation records are stored separately in this browser. Production saves are retained.')}</p><button>${t('关闭', 'Close')}</button>`;
       dialog.querySelector('button').onclick = () => dialog.close(); dialog.onclose = () => dialog.remove(); document.body.append(dialog); dialog.showModal();
     }
   }, true);
@@ -191,12 +203,11 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     sync,
     completeSample() { return completeChapter('chapter-01'); },
     completeChapter, openMessages,
-    // Integration point: only the missing Annie validator may emit this event.
-    // No photograph result, draft change, or arbitrary chapter change calls it.
+    // A formal Annie review and retained evidence are both required.
     verifiedMilestone(result) {
-      if (result?.id !== 'annie-01' || result?.verified !== true || result?.source !== 'NEWS-018' || chat.storyState().request !== 'accepted') return false;
+      if (result?.id !== 'annie-01' || result?.verified !== true || result?.source !== 'NEWS-018' || !annieQuestionVerified(getState(),1) || chat.storyState().request !== 'accepted') return false;
       chat.deliverStory('xueli.annie-01'); updateBadge(); return true;
     },
-    reset() { dismissed.clear(); chatWritable = true; chat.reset(); mounted = false; lastDirectory = null; },
+    reset() { connectionAttempt++;connecting=false;latestIncoming=null;messageDismissed=false;document.querySelector('.remote-connecting')?.remove();dismissed.clear(); chatWritable = true; chat.reset(); mounted = false; lastDirectory = null; },
   };
 }

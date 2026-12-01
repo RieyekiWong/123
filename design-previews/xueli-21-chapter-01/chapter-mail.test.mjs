@@ -19,7 +19,7 @@ test('each chapter announcement occurs once and preserves read status on repeat 
   assert.equal(announceChapter(state, 'chapter-01'), false);
   const restored = hydrate(JSON.parse(JSON.stringify(state)));
   assert.deepEqual(restored.chapterMail, state.chapterMail);
-  assert.equal(CHAPTER_MAIL['chapter-01'].batch, 'xueli.chapter-01');
+  assert.equal(CHAPTER_MAIL['chapter-01'].batch, 'xueli.old-lake');
 });
 test('unread reminders survive refresh while unverified or unknown records grant nothing', () => {
   const state = solved(); announceChapter(state, 'chapter-01');

@@ -1,6 +1,6 @@
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
-const retiredEmail = JSON.parse(readFileSync(new URL('./retired/private-reply.json', import.meta.url)));
+import { BY_ID } from './chapter-data.js';
+const restoredEmail = BY_ID.reply;
 import assert from 'node:assert/strict';
 import { ANSWER_ALIASES, ASSETS, DOCUMENTS, OPENING, ENDING, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
 import { fresh, hydrate, search, validate, submit, openDocument, unlockedApps, canRead, objective, FEEDBACK } from './chapter-model.js';
@@ -19,7 +19,7 @@ test('optional diary does not unlock everything; the note unlocks the index', ()
   const diary = openDocument(fresh(), 'diary');
   assert.deepEqual(unlockedApps(diary), ['chat', 'files']);
   const note = openDocument(diary, 'note');
-  assert.deepEqual(unlockedApps(note), ['chat', 'files', 'browser']);
+  assert.deepEqual(unlockedApps(note), ['chat', 'files', 'mail', 'browser']);
   assert.equal(canRead(note, 'back'), false);
 });
 test('Chinese and English queries follow the source chain', () => {
@@ -47,7 +47,7 @@ test('correct Chinese free text passes without source citations', () => {
   const result = submit(ready());
   assert.equal(result.state.app, 'chat');
   assert.equal(result.state.completed, true);
-  assert.equal(canRead(result.state, 'back'), true);
+  assert.equal(canRead(result.state, 'back'), false);
 });
 test('English prose, aliases and mixed language are accepted', () => {
   const answers = [
@@ -210,16 +210,16 @@ test('new bilingual search terms return the same relevant sources in either inte
   }
 });
 
-test('calendar dates, shop details and the limited scan provenance survive the prose replacement', () => {
+test('calendar dates, shop details and removed-source handling survive the prose replacement', () => {
   for (const [date, weekday] of [['2006-09-23',6],['2006-09-24',0],['2019-04-13',6],['2023-10-03',2],['2023-10-15',0],['2023-10-16',1]]) {
     assert.equal(new Date(date + 'T12:00:00Z').getUTCDay(), weekday, date);
   }
-  const doc = id => id === 'reply' ? retiredEmail : DOCUMENTS.find(item => item.id === id);
+  const doc = id => id === 'reply' ? restoredEmail : DOCUMENTS.find(item => item.id === id);
   for (const lang of ['zh', 'en']) {
     assert.match(doc('directory').paragraphs[lang].join(' '), /June Ward/);
     assert.match(doc('directory').paragraphs[lang].join(' '), /6 Birch Street/);
     assert.match(doc('directory').paragraphs[lang].join(' '), /13:00–18:00|1:00–6:00 p\.m\./);
-    assert.match(doc('back').caption[lang], /扫描时间不详|scan date unknown/);
+    assert.equal(BY_ID.back, undefined);
     assert.doesNotMatch(doc('profile').caption[lang], /照片待画|portrait is pending/);
   }
   assert.equal(doc('weekly').date, '2006-09-24');
@@ -237,7 +237,7 @@ test('previous chapter revision keeps its completed and partial saves without ne
   const restored = hydrate(completed);
   assert.equal(restored.completed, true);
   assert.equal(restored.legacyCompletion, true);
-  assert.equal(restored.doc, 'back');
+  assert.equal(restored.doc, null);
   assert.equal(hydrate(restored).completed, true);
   assert.equal(hydrate(restored).schema, 1);
   assert.deepEqual(Object.keys(fresh()).sort(), Object.keys(hydrate(restored)).sort());
@@ -258,7 +258,7 @@ test('old completed samples survive stricter validation without certifying their
   assert.equal(state.completed, true);
   assert.equal(state.legacyCompletion, true);
   assert.equal(state.contentRevision, CONTENT_REVISION);
-  assert.equal(canRead(state, 'back'), true);
+  assert.equal(canRead(state, 'back'), false);
   assert.equal(hydrate(JSON.parse(JSON.stringify(state))).completed, true);
   assert.equal(hydrate({ ...old, contentRevision: CONTENT_REVISION }).completed, false);
   assert.equal(hydrate({ ...fresh(), completed: true, legacyCompletion: true }).completed, false);
@@ -274,7 +274,7 @@ test('different reading orders and optional life documents do not become complet
 });
 
 test('visible documents provide all search steps, without exposing future material', () => {
-  const doc = id => id === 'reply' ? retiredEmail : DOCUMENTS.find(item => item.id === id);
+  const doc = id => id === 'reply' ? restoredEmail : DOCUMENTS.find(item => item.id === id);
   for (const lang of ['zh', 'en']) {
     const weekly = `${doc('weekly').paragraphs[lang].join(' ')} ${doc('weekly').caption[lang]}`;
     assert.match(weekly, /Bluebird/);
@@ -284,7 +284,7 @@ test('visible documents provide all search steps, without exposing future materi
     assert.match(doc('reply').paragraphs[lang].join(' '), /下午三点|three in the afternoon/);
     assert.doesNotMatch(doc('reply').paragraphs[lang].join(' '), /没有 10 月 16 日的到访确认|no October 16 check-in/);
     assert.match(doc('reply').status[lang], /没有|no October 16/);
-    assert.match(doc('back').paragraphs[lang].join(' '), /Nora Bell — night shift/);
+    assert.equal(BY_ID.back, undefined);
   }
   assert.deepEqual(doc('reply').mail, { from: 'J. Ward', to: 'W. Churen', sent: '2023-10-15 17:26' });
   const state = openDocument(fresh(), 'note');
@@ -301,20 +301,22 @@ test('objectives follow the authored question without answering it for the playe
   const profile = openDocument(note, 'profile');
   assert.deepEqual(objective(profile), [UI_COPY.afterProfile.zh, UI_COPY.afterProfile.en]);
   const reply = openDocument(profile, 'reply');
-  assert.equal(reply, profile);
+  assert.equal(reply.doc, 'reply');
+  assert.equal(reply.app, 'mail');
   assert.deepEqual(objective(reply), [UI_COPY.afterProfile.zh, UI_COPY.afterProfile.en]);
 });
 
 test('developer directions and unapproved optional pages are absent from runtime copy', () => {
   const runtime = JSON.stringify([DOCUMENTS, OPENING, ENDING]);
   assert.doesNotMatch(runtime, /开发备注|导演备注|配图由用户绘制|artis[t’']|Developer note|Production note|Director's note|Image to be drawn/);
-  assert.equal(DOCUMENTS.length, 7);
-  assert.ok(!DOCUMENTS.some(doc => doc.id === 'reply'));
+  assert.equal(DOCUMENTS.filter(d=>d.chapter===1).length, 7);
+  assert.equal(DOCUMENTS.length, 15);
+  assert.equal(BY_ID.reply.sourceType, 'local_file');
   assert.ok(!DOCUMENTS.some(doc => ['market', 'umbrella'].includes(doc.id)));
 });
 
 test('Snowley naming and retained/archived English copy track the revised Chinese rather than the superseded draft', () => {
-  const doc = id => id === 'reply' ? retiredEmail : DOCUMENTS.find(d => d.id === id);
+  const doc = id => id === 'reply' ? restoredEmail : DOCUMENTS.find(d => d.id === id);
   for (const id of ['weekly', 'profile', 'note', 'reply', 'diary']) assert.equal(doc(id).paragraphs.en.length, doc(id).paragraphs.zh.length, id);
   const publicEnglish = DOCUMENTS.map(d => [d.title.en, d.origin.en, d.deck?.en, d.caption?.en, ...d.paragraphs.en].filter(Boolean).join(' ')).join(' ');
   assert.doesNotMatch(publicEnglish, /Xueli|Sydney/);
@@ -323,9 +325,9 @@ test('Snowley naming and retained/archived English copy track the revised Chines
   assert.doesNotMatch(doc('weekly').paragraphs.en.join(' '), /scones|apple cake|reception|publicly ticketed|names and jobs/);
   assert.doesNotMatch(doc('profile').paragraphs.en.join(' '), /biscuit|sports day|picture agency|changed their surnames/);
   const email = doc('reply').paragraphs.en.join(' ');
-  assert.match(email, /damaged in the post/);
+  assert.match(email, /clear print/);
   assert.match(email, /sky-blue door/);
-  assert.doesNotMatch(email, /OPEN sign|original negative|no need to print|photograph the original/);
+  assert.doesNotMatch(email, /OPEN sign|no need to print|photograph the original/);
   assert.doesNotMatch(doc('note').paragraphs.en.join(' '), /train ticket|Bookmarked|drinking his by mistake/);
   assert.doesNotMatch(doc('diary').paragraphs.en.join(' '), /sandwich|computer lab|three question marks|cold this morning|school bag/);
   assert.match(doc('diary').paragraphs.en.join(' '), /half raw/);
