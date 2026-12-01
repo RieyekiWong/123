@@ -756,12 +756,6 @@ svg,img {
   background:#f8ebbd;
   min-height:100%;
 }
-.casebook .chapter-no {
-  font-size:12px;
-  letter-spacing:2px;
-  color:#815e64;
-  margin-bottom:10px;
-}
 .casebook h1 {
   font-size:29px;
   line-height:1.5;
@@ -775,11 +769,6 @@ svg,img {
   border-left:3px solid #a57e65;
   font-size:15px;
   margin-bottom:24px;
-}
-.casebook .plan-tag {
-  font-size:13px;
-  margin-bottom:20px;
-  display:block;
 }
 .answer-fields {
   display:grid;

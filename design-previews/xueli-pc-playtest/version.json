@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v12-reading-memory-and-staged-questions",
+  "version": "chapters-01-02-v13-clean-casebook-copy",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -64,6 +64,8 @@
     "separate-browser-files-mail-readers",
     "independent-article-and-list-scroll",
     "retro-close-and-minimize-controls",
-    "hidden-later-drafts-preserved"
+    "hidden-later-drafts-preserved",
+    "no-decorative-english-chapter-lines",
+    "no-plan-arrival-disclaimer"
   ]
 }

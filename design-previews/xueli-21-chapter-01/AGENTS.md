@@ -15,3 +15,8 @@
 - The town name 雪梨 is **Snowley**; use **Snowley Weekly** for 雪梨镇周刊. Keep legacy storage keys, file paths and compatibility aliases stable.
 - Treat the user's latest supplied Chinese articles as the authoritative copy. Translate those paragraphs, titles and captions directly into English in the same update; do not reuse obsolete English, add plot facts or expand the articles.
 - Keep names, dates, mail headers and clues aligned between languages. Preserve the original Chinese text, answers and progress rules.
+
+# Investigation notebook presentation
+
+- Keep the localized notebook title and questions. Do not add a separate decorative English `CHAPTER` line above them.
+- Do not add narrative disclaimers to investigation notebooks, including explanations that reviewing a plan does not prove arrival. Keep necessary operating instructions concise.
