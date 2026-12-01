@@ -1,5 +1,7 @@
 # 雪梨镇 PC 试玩
 
+开场左下角新增 English / 中文 按钮，可以原地切换语言，保留已出现的段落及音乐播放进度；微信与旧电脑继续沿用所选语言。
+
 调查笔记已移除顶部额外的英文章节行和计划到场说明。保留标题、题目及必要的操作提示。
 
 已接入用户提供的四首原始爵士MP3。每次进入试玩和确认重开都从Tired的0秒开始，开场不等待；歌曲播完后再按100–190秒静默间隔随机播放。[放置路径、播放规则与剧情接口](MUSIC.zh-CN.md)。
@@ -29,4 +31,4 @@ node design-previews/xueli-pc-playtest/chapter-two-browser.mjs
 node design-previews/xueli-pc-playtest/reading-memory-browser.mjs
 ```
 
-源目录是 `../xueli-21-chapter-01/`。开发隔离在 `preview/immediate-opening-music`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。
+源目录是 `../xueli-21-chapter-01/`。开发隔离在 `preview/intro-language-toggle`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。

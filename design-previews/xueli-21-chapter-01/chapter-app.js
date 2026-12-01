@@ -376,7 +376,7 @@ function startIntro() {
   document.querySelector('#workspace-tabs').hidden=true;
   document.querySelector('#chapter-mail-notice')?.setAttribute('hidden','');
   announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';musicControls.sync();
-  playIntro({lang:state.lang,onFirstText:()=>music.restart(),onFinish(){desktopClick.notify();startWorkspace();}});
+  playIntro({lang:state.lang,onFirstText:()=>music.restart(),onLanguageChange(lang){state.lang=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';persist();musicControls.sync();},onFinish(){desktopClick.notify();startWorkspace();}});
 }
 if(state.introSeen) startWorkspace();
 else startIntro();

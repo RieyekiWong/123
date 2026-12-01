@@ -26,27 +26,38 @@ export const INTRO_COPY = {
   ],
 };
 export const INTRO_HOLD_MS=4000;
-export function playIntro({lang='zh',onFinish,onFirstText=()=>{}}) {
-  const copy=INTRO_COPY[lang] || INTRO_COPY.zh;
-  const overlay=document.createElement('section');overlay.className='opening-intro';overlay.lang=lang==='en'?'en':'zh-CN';
-  overlay.setAttribute('aria-label',lang==='en'?'Opening memory':'开场回忆');
+export function playIntro({lang='zh',onFinish,onFirstText=()=>{},onLanguageChange=()=>{}}) {
+  lang=lang==='en'?'en':'zh';
+  const overlay=document.createElement('section');overlay.className='opening-intro';
   const column=document.createElement('div');column.className='intro-copy';column.setAttribute('aria-live','polite');
-  const skip=document.createElement('button');skip.className='intro-skip';skip.textContent=lang==='en'?'Skip':'跳过';
-  const rows=copy.map((line,i)=>{
+  const skip=document.createElement('button');skip.type='button';skip.className='intro-skip';
+  const language=document.createElement('button');language.type='button';language.className='intro-language';
+  const rows=INTRO_COPY[lang].map((_line,i)=>{
     const p=document.createElement('p');p.hidden=true;p.dataset.introLine=i;
-    // Only the two author-emphasised names receive emphasis.
-    const names=lang==='en'?['Wang Churen','Snowley']:['王楚人','雪梨镇'];
-    const name=names.find(name=>line.includes(name));
-    if(name && [1,4].includes(i)) { const [before,after]=line.split(name);p.append(before);const strong=document.createElement('strong');strong.textContent=name;p.append(strong,after); }
-    else p.textContent=line;
     column.append(p);return p;
   });
-  overlay.append(column,skip);document.body.append(overlay);
+  overlay.append(column,language,skip);document.body.append(overlay);
   let timer,finished=false,index=0;
   // Center short memories; move a long accumulated text block up to keep its new line visible.
   function place(){column.style.transform=`translate(-50%, ${column.offsetHeight<=window.innerHeight-120 ? (window.innerHeight-column.offsetHeight)/2 : window.innerHeight-72-column.offsetHeight}px)`;}
+  function setLanguage(next) {
+    lang=next;overlay.lang=lang==='en'?'en':'zh-CN';
+    overlay.setAttribute('aria-label',lang==='en'?'Opening memory':'开场回忆');
+    skip.textContent=lang==='en'?'Skip':'跳过';
+    language.textContent=lang==='en'?'中文':'English';language.lang=lang==='en'?'zh-CN':'en';
+    language.setAttribute('aria-label',lang==='en'?'切换为中文':'Switch to English');
+    rows.forEach((p,i)=>{
+      const line=INTRO_COPY[lang][i];p.replaceChildren();
+      // Only the two author-emphasised names receive emphasis.
+      const names=lang==='en'?['Wang Churen','Snowley']:['王楚人','雪梨镇'];
+      const name=names.find(name=>line.includes(name));
+      if(name && [1,4].includes(i)) { const [before,after]=line.split(name);p.append(before);const strong=document.createElement('strong');strong.textContent=name;p.append(strong,after); }
+      else p.textContent=line;
+    });
+    if(index)place();
+  }
   function finish() {
-    if(finished)return;finished=true;clearTimeout(timer);skip.disabled=true;
+    if(finished)return;finished=true;clearTimeout(timer);skip.disabled=true;language.disabled=true;
     overlay.classList.add('intro-fading');
     timer=setTimeout(()=>{window.removeEventListener('resize',place);overlay.remove();onFinish();},700);
   }
@@ -57,7 +68,8 @@ export function playIntro({lang='zh',onFinish,onFirstText=()=>{}}) {
     requestAnimationFrame(()=>{row.classList.add('intro-visible');if(current===0)onFirstText();});
     timer=setTimeout(index<rows.length?reveal:finish,index===rows.length?INTRO_HOLD_MS+800:[0,5].includes(current)?3300:2600);
   }
-  skip.addEventListener('click',finish);window.addEventListener('resize',place);
+  language.addEventListener('click',()=>{if(!finished){setLanguage(lang==='en'?'zh':'en');onLanguageChange(lang);}});
+  skip.addEventListener('click',finish);window.addEventListener('resize',place);setLanguage(lang);
   // Load these two local fonts before starting; the black screen remains the same.
   Promise.allSettled([document.fonts.load('24px Xiaolai'),document.fonts.load('24px "Patrick Hand"')]).then(()=>{if(!finished)reveal();});
   skip.focus({preventScroll:true});

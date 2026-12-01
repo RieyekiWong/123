@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-akGSdLp4z37M0HuTV3afIa6GsDYqIEiDKQZpW5ujgB8='; style-src 'sha256-bmS6LxwtH8fs26j12Og1LgLB8ur6/L3PhTaujb7Dd+c=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H35Oe1+HjjrAkKs5lVuZCKeMDhIs74JX01bgtTG+4Pc='; style-src 'sha256-OP5YfpenAoTt+qElbfh9dfsxWmrI/wE3SZKuNejdJc0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -1062,11 +1062,13 @@ svg,img {
 .intro-copy p {margin:0 0 17px;opacity:0;transition:opacity .8s ease;}
 .intro-copy p.intro-visible {opacity:1;}
 .intro-copy strong {font-weight:700;color:inherit;}
-.opening-intro .intro-skip {position:absolute;right:30px;bottom:22px;font-family:Xiaolai,'Patrick Hand',cursive;font-size:18px;color:#bbb;background:transparent;box-shadow:none;border:1px solid #555;padding:6px 18px;transition:opacity .7s ease;}
-.opening-intro .intro-skip:hover {background:#181818;color:#fff;}
-.opening-intro:lang(en) .intro-skip {font-family:'Patrick Hand',cursive;}
+.opening-intro .intro-skip,.opening-intro .intro-language {position:absolute;bottom:22px;font-family:Xiaolai,'Patrick Hand',cursive;font-size:18px;color:#bbb;background:transparent;box-shadow:none;border:1px solid #555;padding:6px 18px;transition:opacity .7s ease;}
+.opening-intro .intro-skip {right:30px;}
+.opening-intro .intro-language {left:30px;min-width:94px;}
+.opening-intro .intro-skip:hover,.opening-intro .intro-language:hover {background:#181818;color:#fff;}
+.opening-intro:lang(en) .intro-skip,.opening-intro .intro-language:lang(en) {font-family:'Patrick Hand',cursive;}
 .opening-intro.intro-fading {pointer-events:none;}
-.opening-intro.intro-fading .intro-copy,.opening-intro.intro-fading .intro-skip {opacity:0;}
+.opening-intro.intro-fading .intro-copy,.opening-intro.intro-fading .intro-skip,.opening-intro.intro-fading .intro-language {opacity:0;}
 .reader[data-document="local-investigation-note"] .article-body p {white-space:pre-line;}
 @media(prefers-reduced-motion:reduce){.intro-copy{transition:none;}.intro-copy p{transition-duration:.1s;}}
 
@@ -1365,7 +1367,7 @@ body[data-site=xueli] #root .desktop-icons {
 .global-music-controls input[type=range] {width:82px;min-width:0;max-width:82px;padding:0;border:0;accent-color:#8cafb2;}
 .global-music-controls output {min-width:32px;text-align:right;}
 .global-music-controls .music-status {max-width:140px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#c8cbd0;}
-.global-music-controls.intro-music-controls {position:fixed;left:30px;bottom:22px;z-index:10001;display:flex;align-items:center;gap:10px;color:#bbb;font:14px/1.4 "Microsoft YaHei",Arial,sans-serif;}
+.global-music-controls.intro-music-controls {position:fixed;left:140px;bottom:22px;z-index:10001;display:flex;align-items:center;gap:10px;color:#bbb;font:14px/1.4 "Microsoft YaHei",Arial,sans-serif;}
 .intro-music-controls button {min-width:94px;border:1px solid #555;background:transparent;color:#bbb;box-shadow:none;font:inherit;padding:6px 12px;}
 .intro-music-controls .music-status {max-width:180px;color:#999;}
 </style>
@@ -3080,27 +3082,38 @@ const INTRO_COPY = {
   ],
 };
 const INTRO_HOLD_MS=4000;
-function playIntro({lang='zh',onFinish,onFirstText=()=>{}}) {
-  const copy=INTRO_COPY[lang] || INTRO_COPY.zh;
-  const overlay=document.createElement('section');overlay.className='opening-intro';overlay.lang=lang==='en'?'en':'zh-CN';
-  overlay.setAttribute('aria-label',lang==='en'?'Opening memory':'开场回忆');
+function playIntro({lang='zh',onFinish,onFirstText=()=>{},onLanguageChange=()=>{}}) {
+  lang=lang==='en'?'en':'zh';
+  const overlay=document.createElement('section');overlay.className='opening-intro';
   const column=document.createElement('div');column.className='intro-copy';column.setAttribute('aria-live','polite');
-  const skip=document.createElement('button');skip.className='intro-skip';skip.textContent=lang==='en'?'Skip':'跳过';
-  const rows=copy.map((line,i)=>{
+  const skip=document.createElement('button');skip.type='button';skip.className='intro-skip';
+  const language=document.createElement('button');language.type='button';language.className='intro-language';
+  const rows=INTRO_COPY[lang].map((_line,i)=>{
     const p=document.createElement('p');p.hidden=true;p.dataset.introLine=i;
-    // Only the two author-emphasised names receive emphasis.
-    const names=lang==='en'?['Wang Churen','Snowley']:['王楚人','雪梨镇'];
-    const name=names.find(name=>line.includes(name));
-    if(name && [1,4].includes(i)) { const [before,after]=line.split(name);p.append(before);const strong=document.createElement('strong');strong.textContent=name;p.append(strong,after); }
-    else p.textContent=line;
     column.append(p);return p;
   });
-  overlay.append(column,skip);document.body.append(overlay);
+  overlay.append(column,language,skip);document.body.append(overlay);
   let timer,finished=false,index=0;
   // Center short memories; move a long accumulated text block up to keep its new line visible.
   function place(){column.style.transform=`translate(-50%, ${column.offsetHeight<=window.innerHeight-120 ? (window.innerHeight-column.offsetHeight)/2 : window.innerHeight-72-column.offsetHeight}px)`;}
+  function setLanguage(next) {
+    lang=next;overlay.lang=lang==='en'?'en':'zh-CN';
+    overlay.setAttribute('aria-label',lang==='en'?'Opening memory':'开场回忆');
+    skip.textContent=lang==='en'?'Skip':'跳过';
+    language.textContent=lang==='en'?'中文':'English';language.lang=lang==='en'?'zh-CN':'en';
+    language.setAttribute('aria-label',lang==='en'?'切换为中文':'Switch to English');
+    rows.forEach((p,i)=>{
+      const line=INTRO_COPY[lang][i];p.replaceChildren();
+      // Only the two author-emphasised names receive emphasis.
+      const names=lang==='en'?['Wang Churen','Snowley']:['王楚人','雪梨镇'];
+      const name=names.find(name=>line.includes(name));
+      if(name && [1,4].includes(i)) { const [before,after]=line.split(name);p.append(before);const strong=document.createElement('strong');strong.textContent=name;p.append(strong,after); }
+      else p.textContent=line;
+    });
+    if(index)place();
+  }
   function finish() {
-    if(finished)return;finished=true;clearTimeout(timer);skip.disabled=true;
+    if(finished)return;finished=true;clearTimeout(timer);skip.disabled=true;language.disabled=true;
     overlay.classList.add('intro-fading');
     timer=setTimeout(()=>{window.removeEventListener('resize',place);overlay.remove();onFinish();},700);
   }
@@ -3111,7 +3124,8 @@ function playIntro({lang='zh',onFinish,onFirstText=()=>{}}) {
     requestAnimationFrame(()=>{row.classList.add('intro-visible');if(current===0)onFirstText();});
     timer=setTimeout(index<rows.length?reveal:finish,index===rows.length?INTRO_HOLD_MS+800:[0,5].includes(current)?3300:2600);
   }
-  skip.addEventListener('click',finish);window.addEventListener('resize',place);
+  language.addEventListener('click',()=>{if(!finished){setLanguage(lang==='en'?'zh':'en');onLanguageChange(lang);}});
+  skip.addEventListener('click',finish);window.addEventListener('resize',place);setLanguage(lang);
   // Load these two local fonts before starting; the black screen remains the same.
   Promise.allSettled([document.fonts.load('24px Xiaolai'),document.fonts.load('24px "Patrick Hand"')]).then(()=>{if(!finished)reveal();});
   skip.focus({preventScroll:true});
@@ -5798,7 +5812,7 @@ function startIntro() {
   document.querySelector('#workspace-tabs').hidden=true;
   document.querySelector('#chapter-mail-notice')?.setAttribute('hidden','');
   announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';musicControls.sync();
-  playIntro({lang:state.lang,onFirstText:()=>music.restart(),onFinish(){desktopClick.notify();startWorkspace();}});
+  playIntro({lang:state.lang,onFirstText:()=>music.restart(),onLanguageChange(lang){state.lang=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';persist();musicControls.sync();},onFinish(){desktopClick.notify();startWorkspace();}});
 }
 if(state.introSeen) startWorkspace();
 else startIntro();

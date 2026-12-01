@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v14-tired-on-every-start",
+  "version": "chapters-01-02-v15-intro-language-toggle",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -69,6 +69,9 @@
     "no-plan-arrival-disclaimer",
     "tired-at-zero-on-every-page-entry",
     "confirmed-restart-resets-music-sequence",
-    "no-opening-quiet-gap"
+    "no-opening-quiet-gap",
+    "intro-bottom-left-language-toggle",
+    "intro-language-change-without-replay",
+    "intro-language-persists-into-game"
   ]
 }
