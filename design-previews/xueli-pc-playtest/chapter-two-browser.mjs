@@ -1,4 +1,4 @@
-import {enterRemote} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote} from './playtest-helpers.mjs';
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
 const base=process.env.SNOWLEY_BASE || 'http://127.0.0.1:3139';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -11,7 +11,7 @@ try {
   await page.clock.install();await page.goto(base+path);
   if(lang==='en')await page.locator('[data-case-language]').click();
   await enterRemote(page);
-  await page.locator('.desktop-icon[data-app=files]').click();
+  await openPersonalNote(page);
   await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
   await expect(page.locator('.article-end .primary')).toHaveCount(0);
   await expect(page.locator('.article-body')).not.toContainText('背面');
@@ -25,12 +25,17 @@ try {
   await page.locator('.desktop-icon[data-app=files]').click();
   await expect(page.locator('[data-folder=mail]')).toHaveCount(1);
   await page.locator('.desktop-icon[data-app=browser]').click();
+  await expect(page.locator('.local-favorites')).toBeVisible();
+  await expect(page.locator('[data-action=toggle-favorites]')).toHaveAttribute('aria-expanded','true');
   await page.locator('[data-action=toggle-favorites]').click();
   await expect(page.locator('.local-favorites')).toBeVisible();
   await expect(page.locator('.local-favorites')).not.toContainText('Lucy');
   await expect(page.locator('.local-favorites [data-open=NEWS-007]')).toBeDisabled();
   const query=async q=>{await page.locator('#query').fill(q);await page.locator('#search-form button').click();};
   for(const q of ['露西·沃克','Lucy Walker','1996','2007','记忆星期日','news-018.html','June_Ward_reply_2023-10-15.eml','王楚人','W.C.']){await query(q);await expect(page.locator('.search-result [data-open^="NEWS-"]')).toHaveCount(0);if(q!=='2007')await expect(page.locator('.search-result')).toHaveCount(0);}
+  await page.locator('[data-action=browser-home]').click();
+  await expect(page.locator('.local-favorites')).toBeVisible();
+  await expect(page.locator('.local-favorites [data-open=NEWS-007]')).toBeDisabled();
   // An injected direct click still passes through the model gate.
   await page.locator('.local-favorites [data-open=NEWS-007]').evaluate(el=>el.disabled=false);
   await page.locator('.local-favorites [data-open=NEWS-007]').click();await expect(page.locator('.reader')).toHaveCount(0);

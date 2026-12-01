@@ -52,3 +52,11 @@ test('legacy browser/private state is rerouted and old notes, choices and origin
  assert.equal(canRead(s,'reply'),true);
  const result=submitChoices(s);assert.equal(result.ok,true);assert.equal(result.state.completed,true);
 });
+
+test('opening Files exposes only existing personal files without reading them or unlocking web sources',()=>{
+ const s=fresh(),before=JSON.stringify(s),docs=fileDocuments(s);
+ assert.deepEqual(docs.map(d=>d.id).sort(),['diary','note']);
+ assert.ok(docs.every(d=>d.folderId==='personal'&&d.sourceType==='local_file'));
+ assert.equal(JSON.stringify(s),before);assert.deepEqual(search(s,'静水旅馆'),[]);
+ assert.equal(canRead(s,'NEWS-007'),false);assert.equal(canRead(s,'reply'),false);
+});

@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-all-choices-v5-inline-photos",
+  "version": "chapters-01-02-v6-files-and-favorites",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -15,7 +15,6 @@
     "user-supplied-october-03-photo",
     "body-width-article-photos",
     "diary-photo-after-text",
-    "first-files-click-opens-photo-notes",
     "appointment-without-back-scan",
     "local-appointment-mail",
     "old-lake-local-favorites",
@@ -36,6 +35,9 @@
     "user-supplied-news-004-ice-fishing-photo",
     "user-supplied-news-012-burger-date-photo",
     "paragraph-aware-news-photos",
-    "slightly-expanded-mystery-guidance"
+    "slightly-expanded-mystery-guidance",
+    "files-opens-personal-folder",
+    "favorites-on-browser-home",
+    "visible-local-favorites-navigation"
   ]
 }

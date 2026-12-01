@@ -1053,3 +1053,6 @@ svg,img {
 .reader[data-document="NEWS-017"] .article-body p:nth-child(2) { font-weight:bold; }
 .reader[data-document="NEWS-018"] .article-body p:first-child { font-weight:bold; font-size:1.12em; }
 .local-mail .file-row { align-items:center; }
+
+.favorites-toggle.text-button { display:inline-block; margin:0 0 12px 12px; padding:8px 14px; background:#f5d67e; border:2px solid var(--ink); color:var(--ink); font-weight:bold; text-decoration:none; }
+.browser-home { margin-bottom:12px; }

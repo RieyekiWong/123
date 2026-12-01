@@ -1,4 +1,4 @@
-import {enterRemote} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote} from './playtest-helpers.mjs';
 import { chromium, expect } from '../../node_modules/@playwright/test/index.mjs';
 const browser = await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
 try {
@@ -9,7 +9,7 @@ await page.clock.install();await page.goto(process.env.SNOWLEY_URL || 'http://12
 await expect(page.locator('#chat-title')).toHaveText('GGbond');
 await enterRemote(page);
 await expect(page.locator('.desktop-rest')).not.toContainText('机器很旧');
-await page.locator('.desktop-icon[data-app=files]').click();
+await openPersonalNote(page);
 await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
 await expect(page.locator('.reader h1')).toHaveText('拍照备忘.txt');
 await expect(page.locator('.folder-card')).toHaveCount(0);

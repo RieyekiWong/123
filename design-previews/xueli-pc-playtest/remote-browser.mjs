@@ -1,5 +1,5 @@
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
-import {enterRemote} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote} from './playtest-helpers.mjs';
 const base=process.env.SNOWLEY_BASE||'http://127.0.0.1:3139';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
 try{
@@ -9,7 +9,7 @@ try{
   await page.clock.install();await page.goto(base+path);await expect(page.locator('[data-workspace=computer]')).toBeDisabled();
   await expect(page.locator('#root')).toBeHidden();
   await enterRemote(page);await expect(page.locator('.desktop-rest')).toBeVisible();
-  await page.locator('.desktop-icon[data-app=files]').click();await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
+  await openPersonalNote(page);await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
   await page.locator('.desktop-icon[data-app=casebook]').click();
   for(const[field,value]of Object.entries({surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}))await page.locator('#'+field).selectOption(value);
   await page.locator('#case-form button[type=submit]').click();

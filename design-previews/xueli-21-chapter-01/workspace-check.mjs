@@ -89,6 +89,9 @@ await page.locator('#search-form button').click();
 await expect(page.locator('.search-result')).toHaveCount(0);
 // The original note remains the archive unlock; opening an icon alone unlocks no reports.
 await page.locator('.desktop-icon[data-app=files]').click();
+await expect(page.locator('.reader')).toHaveCount(0);
+await page.locator('[data-folder=personal]').click();
+await page.locator('[data-file=note]').click();
 await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
 await page.locator('.desktop-icon[data-app=browser]').click();
 await page.locator('#query').fill('静水旅馆');

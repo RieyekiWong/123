@@ -35,7 +35,6 @@ export function publicSearchDocuments(state) {
   return PUBLIC_WEB_DOCUMENTS.filter(doc => sourceUnlocked(state, doc));
 }
 export function fileDocuments(state) {
-  if (!state.read.length && !state.completed) return [];
   return [...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc) && (doc.entryPoint !== 'mail' || state.read.includes(doc.id))),
     ...PUBLIC_WEB_DOCUMENTS.filter(doc => state.read.includes(doc.id) && sourceUnlocked(state, doc))];
 }
