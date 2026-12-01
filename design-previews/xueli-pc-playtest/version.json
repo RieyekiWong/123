@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-all-choices-v2",
+  "version": "chapters-01-02-all-choices-v3-school-photo",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -31,6 +31,7 @@
     "annie-all-nine-choice-questions",
     "separate-officer-name-selectors",
     "legacy-free-text-preserved",
-    "four-user-supplied-chapter-two-photos"
+    "four-user-supplied-chapter-two-photos",
+    "user-supplied-news-011-school-photo"
   ]
 }

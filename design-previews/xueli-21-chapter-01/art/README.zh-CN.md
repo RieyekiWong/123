@@ -23,5 +23,6 @@ PNG 为上传 ZIP 中的原图，未重新绘制、压缩或裁切。新闻页�
 | `portrait-lucy` | NEWS-018 | `luxi.png.zip` | 500 × 500 | `6c3e15eb62040383d61983ba293e391c1dee74fcc0610bb3b306767c0297a4a0` |
 | `photo-lucy-red-sweater` | NEWS-024 | `sasas.png.zip` | 2048 × 1366 | `4b23e2ca08a0bfc465350d26b6be29f876c86a01c05908b878bd7b1c9bd75c73` |
 | `photo-closed-bakery` | NEWS-034 | `mianbao.png.zip` | 853 × 640 | `4cfa67bbc3f44ceb4272d809e919c46a4de563ba9c3b2e7ced06b0c2f4e3b3b6` |
+| `photo-pupils-after-school` | NEWS-011 | `xiaohai.png.zip / xiaohai.png` | 2048 × 1365 | `033700dc53f4b0047d7496d0ed2ace96fa90bcbb30841f8ecd8f02b4e9b6ba4f` |
 
 第二章配图直接使用上传ZIP内的PNG，未重绘、压缩或裁切；忽略ZIP中的macOS元数据。显示在各自新闻正文前，沿用最多800px的配图宽度和800%放大查看，不新增图注或剧情文字。

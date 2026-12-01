@@ -354,6 +354,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-011",
+    "figure": "photo-pupils-after-school",
     "contentId": "NEWS-011",
     "chapter": 2,
     "sourceType": "public_web",

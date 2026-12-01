@@ -9,7 +9,7 @@ try {
  const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.clock.install();await page.goto(base+path);await enterRemote(page);await page.locator('.desktop-icon[data-app=files]').click();await expect(page.locator('.reader')).toHaveAttribute('data-document','note');
  await page.locator('.desktop-icon[data-app=browser]').click();await page.locator('#query').fill('静水旅馆');await page.locator('#search-form button').click();
- for(const [id,file,asset] of [['weekly',new URL('../xueli-21-chapter-01/art/hotel-staff.png', import.meta.url),'photo-anniversary'],['profile',new URL('../xueli-21-chapter-01/art/june-at-work.png', import.meta.url),'portrait-june'],['diary',new URL('../xueli-21-chapter-01/art/diary-october-03.png', import.meta.url),'photo-diary-rain'],['NEWS-007',new URL('../xueli-21-chapter-01/art/recruitment-bus.png', import.meta.url),'photo-recruitment-bus'],['NEWS-018',new URL('../xueli-21-chapter-01/art/lucy-portrait.png', import.meta.url),'portrait-lucy'],['NEWS-024',new URL('../xueli-21-chapter-01/art/lucy-red-sweater.png', import.meta.url),'photo-lucy-red-sweater'],['NEWS-034',new URL('../xueli-21-chapter-01/art/closed-bakery.png', import.meta.url),'photo-closed-bakery']]) {
+ for(const [id,file,asset] of [['weekly',new URL('../xueli-21-chapter-01/art/hotel-staff.png', import.meta.url),'photo-anniversary'],['profile',new URL('../xueli-21-chapter-01/art/june-at-work.png', import.meta.url),'portrait-june'],['diary',new URL('../xueli-21-chapter-01/art/diary-october-03.png', import.meta.url),'photo-diary-rain'],['NEWS-007',new URL('../xueli-21-chapter-01/art/recruitment-bus.png', import.meta.url),'photo-recruitment-bus'],['NEWS-018',new URL('../xueli-21-chapter-01/art/lucy-portrait.png', import.meta.url),'portrait-lucy'],['NEWS-024',new URL('../xueli-21-chapter-01/art/lucy-red-sweater.png', import.meta.url),'photo-lucy-red-sweater'],['NEWS-034',new URL('../xueli-21-chapter-01/art/closed-bakery.png', import.meta.url),'photo-closed-bakery'],['NEWS-011',new URL('../xueli-21-chapter-01/art/pupils-after-school.png', import.meta.url),'photo-pupils-after-school']]) {
   if(id==='NEWS-007'){
    await page.locator('.desktop-icon[data-app=casebook]').click();
    for(const[field,value]of Object.entries({surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}))await page.locator('#'+field).selectOption(value);
@@ -54,7 +54,7 @@ try {
   expect(after.save).toBe(before.save);expect(after.scroll).toBe(before.scroll);await expect(page.locator(`button[data-photo=${id}]`)).toBeFocused();
   if(path.includes('pc-playtest'))await page.screenshot({path:`/tmp/snowley-${id}-uploaded.png`});
  }
- await page.locator('[data-action=language]').click();await page.locator('button[data-photo=NEWS-034]').click();await expect(page.locator('[data-photo-zoom=fit]')).toHaveText('Fit to window');await page.locator('[data-photo-close]').click();await expect(page.locator('.photo-dialog')).toHaveCount(0);
+ await page.locator('[data-action=language]').click();await page.locator('button[data-photo=NEWS-011]').click();await expect(page.locator('[data-photo-zoom=fit]')).toHaveText('Fit to window');await page.locator('[data-photo-close]').click();await expect(page.locator('.photo-dialog')).toHaveCount(0);
  if(errors.length)throw Error(errors.join('\n'));
  console.log('PASS original uploads, full-size articles, 800% zoom, native size, panning, Escape, focus/scroll/save preservation, bilingual controls',path);await page.close();
  }
