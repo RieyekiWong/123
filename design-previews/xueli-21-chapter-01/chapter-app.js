@@ -64,6 +64,31 @@ function chatView() {
   return `<button data-app="chat">${t('返回微信','Return to WeChat')}</button>`;
 }
 const FOLDERS = { personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'] };
+// Filing is already recorded by openDocument; this is a transient receipt only.
+const filingNotice=document.createElement('aside');
+filingNotice.id='file-added-notice';filingNotice.hidden=true;
+filingNotice.setAttribute('role','status');filingNotice.setAttribute('aria-live','polite');filingNotice.setAttribute('aria-atomic','true');
+document.body.append(filingNotice);
+let filingTimer;
+function filingMessage(folder) {
+  const name=FOLDERS[folder]?.[state.lang==='en'?1:0];
+  return name ? t(`已加入「${name}」文件夹`,`Added to “${name}” folder`) : '';
+}
+function hideFilingNotice() {
+  clearTimeout(filingTimer);filingNotice.hidden=true;
+  for(const animation of filingNotice.getAnimations())animation.cancel();
+  filingNotice.textContent='';delete filingNotice.dataset.folder;
+}
+function showFilingNotice(folder) {
+  const message=filingMessage(folder);
+  if(!message || state.workspace!=='computer')return;
+  hideFilingNotice();filingNotice.dataset.folder=folder;filingNotice.textContent=message;filingNotice.hidden=false;
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)filingNotice.animate([
+    {opacity:0,transform:'translateY(-6px)'},{opacity:1,transform:'none',offset:.06},
+    {opacity:1,transform:'none',offset:.88},{opacity:0,transform:'none'}
+  ],{duration:3200,fill:'forwards'});
+  filingTimer=setTimeout(hideFilingNotice,3200);
+}
 function folderCard(id,count) {
   return `<button class="folder-card" data-folder="${id}">${art('app-files')}<strong>${escape(FOLDERS[id][state.lang==='en'?1:0])}</strong><small>${count}</small></button>`;
 }
@@ -75,13 +100,8 @@ function filesView() {
   const nested=state.folder==='personal' && available.some(doc=>doc.folderId==='unsorted');
   return `<button class="text-button" data-action="folder-home">${state.folder==='unsorted'?t('← 我的文档','← My Documents'):t('← 所有文件夹','← All folders')}</button><h1>${escape(FOLDERS[state.folder][state.lang==='en'?1:0])}</h1>${nested?`<div class="folder-grid">${folderCard('unsorted',available.filter(doc=>doc.folderId==='unsorted').length)}</div>`:''}<div class="file-list">${documents.map(doc=>`<div class="file-row"><h2>${escape(local(doc.title))}</h2><button data-file="${doc.id}">${t('打开','Open')}</button></div>`).join('') || `<p>${t('没有可显示的文件。','No files to show.')}</p>`}</div>`;
 }
-function favoritesVisible() { return state.favoritesOpen; }
 function searchToolbar() {
-  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><button class="text-button favorites-toggle" data-action="toggle-favorites" aria-expanded="${favoritesVisible()}">${t('收藏夹', 'Favorites')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入人名、店名或文章里的词…', 'A name, a shop, a phrase from an article…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
-}
-function favoritesView() {
-  const saved=state.read.filter(id=>isInternetDocument(BY_ID[id])&&canRead(state,id));
-  return `<section class="local-favorites" aria-label="${t('本机浏览器收藏夹','Local browser favorites')}"><h2 tabindex="-1">${t('读过的网页','Read web pages')}</h2>${saved.length?`<ul>${saved.map(id=>`<li><button class="text-button" data-open="${id}">${escape(local(BY_ID[id].title))}</button></li>`).join('')}</ul>`:`<p>${t('还没有读过的网页。','No web pages read yet.')}</p>`}</section>`;
+  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入人名、店名或文章里的词…', 'A name, a shop, a phrase from an article…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
 }
 function mailView() {
   if(state.doc) return readerView(BY_ID[state.doc]);
@@ -128,13 +148,8 @@ function readerView(doc) {
   const captionMarkup = doc.caption ? `<p class="article-caption">${searchableText(local(doc.caption))}</p>` : '';
   return `${['files','mail'].includes(state.app) ? `<button class="notebook-shortcut" data-action="toggle-notebook">${t('打开调查笔记', 'Open investigation notes')}</button>` : ''}<nav class="browser-nav" aria-label="${t('阅读工具', 'Reading tools')}"><button class="text-button" data-action="back-to-index">${state.app === 'files' ? t('← 文件夹', '← Files') : state.app === 'mail' ? t('← 邮件列表', '← Mail') : t('← 返回检索', '← Search')}</button><button data-app="notebook">${t("笔记本", "Notebook")}</button><div class="reading-controls"><span>${t('字号', 'Text')}</span><button data-size="-2" aria-label="${t('缩小正文', 'Smaller text')}" ${state.readerSize === 18 ? 'disabled' : ''}>A−</button><button data-size="2" aria-label="${t('放大正文', 'Larger text')}" ${state.readerSize === 24 ? 'disabled' : ''}>A+</button></div></nav><article class="reader" data-document="${doc.id}" data-kind="${doc.kind}">${isWeekly ? `<div class="masthead"><strong>${escape(sourceName(doc).split(' / ')[0])}</strong><small>${doc.kind === 'news' ? '' : t('周末慢一点，镇上也一样。', 'A little time for the town.') + '<br>'}${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</small></div>` : ''}<header class="article-header"><p class="article-kicker">${escape(sourceName(doc))}</p><div class="article-heading ${storyImages[doc.figure] ? 'article-heading-with-photo' : ''}">${doc.figure && !storyImages[doc.figure] ? art(doc.figure) : ''}<div><h1 tabindex="-1">${escape(local(doc.title))}</h1>${doc.deck ? `<p class="deck">${searchableText(local(doc.deck))}</p>` : ''}<p class="byline">${escape(local(doc.author))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</p></div></div>${!photoBelowBody && !photoInline ? photoMarkup : ''}${!photoInline ? captionMarkup : ''}</header>${doc.mail ? `<dl class="mail-headers"><div><dt>${t('发件人', 'From')}</dt><dd>${escape(doc.mail.from)}</dd></div><div><dt>${t('收件人', 'To')}</dt><dd>${escape(doc.mail.to)}</dd></div><div><dt>${t('日期', 'Date')}</dt><dd>${escape(doc.mail.sent)}   ${t('星期日', 'Sunday')}</dd></div><div><dt>${t('主题', 'Subject')}</dt><dd>${escape(local(doc.title))}</dd></div></dl>` : ''}<div class="article-body">${paragraphs.map((p,i) => `<p>${searchableText(p)}</p>${photoInline && i+1 === doc.photoAfterParagraph ? photoMarkup + captionMarkup : ''}`).join('')}</div>${photoBelowBody && storyImages[doc.figure] ? articlePhoto(doc) : ''}${doc.status ? `<aside class="mail-status" aria-label="${t('本机邮件查看器状态', 'Local mail viewer status')}"><small>${t('本机留存状态', 'LOCAL COPY STATUS')}</small><p>${escape(local(doc.status))}</p></aside>` : ''}<footer class="article-end"><p>${escape(doc.file)}</p>${doc.id === INTRO_ID ? `<button class="text-button" data-action="minimize">${t('返回桌面','Return to desktop')}</button>` : ''}${doc.id === 'weekly' ? `<div class="related-reading"><p>${local(UI_COPY.optional)}</p><button class="text-button" data-open="letter">${escape(local(BY_ID.letter.title))}</button></div>` : ''}</footer></article>`;
 }
-function savedReadings() {
-  const read = state.read.filter(id => isInternetDocument(BY_ID[id]) && canRead(state, id));
-  if (!read.length) return '';
-  return `<details class="saved-readings"><summary>${t('读过的资料', 'Reading history')}   ${read.length}</summary><ul>${read.map(id => `<li><button class="text-button" data-open="${id}">${escape(local(BY_ID[id].title))}</button></li>`).join('')}</ul></details>`;
-}
 function browserView() {
-  return `${searchToolbar()}${favoritesVisible() ? favoritesView() : ''}${state.doc ? readerView(BY_ID[state.doc]) : state.searchShown ? resultsView() : searchHome()}`;
+  return `${searchToolbar()}${state.doc ? readerView(BY_ID[state.doc]) : state.searchShown ? resultsView() : searchHome()}`;
 }
 function clippingsView() {
   return `<section class="clipping-notebook"><h2>${t('摘录笔记本', 'Clipping notebook')}</h2><label for="note-draft">${t('粘贴文章摘录或写下笔记', 'Paste an excerpt or write a note')}</label><textarea id="note-draft" maxlength="10000">${escape(state.noteDraft)}</textarea><button data-action="save-clipping">${t('保存笔记', 'Save note')}</button>${state.clippings.map((n, i) => `<article class="clipping"><p>${escape(n.text)}</p>${sourceById(n.source)?.retired ? `<span>${t('来源：', 'Source: ')}${escape(local(sourceById(n.source).title))} ${t('（资料已移除）', '(source removed)')}</span>` : `<button class="text-button" data-open="${n.source}">${t('来源：', 'Source: ')}${escape(local(sourceById(n.source).title))}</button>`}<button data-remove-clipping="${i}" aria-label="${t('删除这条笔记', 'Delete this note')}">×</button></article>`).join('')}</section>`;
@@ -197,6 +212,8 @@ function render({ focus = false, restore = true } = {}) {
     root.querySelector('.desktop-layout').append(panel);
   }
   workspace?.sync();
+  if(state.workspace!=='computer')hideFilingNotice();
+  else if(!filingNotice.hidden)filingNotice.textContent=filingMessage(filingNotice.dataset.folder);
   if(state.workspace==='computer') {
     if(pane && state.doc && restore) pane.scrollTop=state.scroll[state.doc] || 0;
     const notes=root.querySelector('.notebook-panel');if(notes && state.notebookOpen)notes.scrollTop=state.notebookScroll;
@@ -220,12 +237,14 @@ function switchApp(app) {
 }
 function goDocument(id, app) {
   rememberScroll();
+  const newlyFiled=isInternetDocument(BY_ID[id]) && !state.read.includes(id);
   const next = openDocument(state, id);
   if (next === state) return;
   state = next;
   if (app === 'files') state.app = 'files';
   persist(); render({ focus: true });
   announce(t('已打开：', 'Opened: ') + local(BY_ID[id]?.title));
+  if(newlyFiled)showFilingNotice(BY_ID[id].folderId);
 }
 function doSearch(query) {
   rememberScroll();
@@ -264,8 +283,7 @@ root.addEventListener('click', event => {
     state.clippings.push({ text: state.noteDraft.trim().slice(0, 10000), source });
     state.clippings = state.clippings.slice(-200); state.noteDraft = ''; state.noteSource = null; persist(); render(); return;
   }
-  if (action === 'browser-home') { rememberScroll(); state.doc = null; state.searchShown = false; state.favoritesOpen = false; state.query = ''; state.app = 'browser'; persist(); render({restore:false}); return; }
-  if (action === 'toggle-favorites') { state.favoritesOpen = !state.favoritesOpen; persist(); render(); root.querySelector('.local-favorites h2')?.focus({preventScroll:true}); return; }
+  if (action === 'browser-home') { rememberScroll(); state.doc = null; state.searchShown = false; state.query = ''; state.app = 'browser'; persist(); render({restore:false}); return; }
   if (action === 'toggle-notebook') { rememberScroll(); state.notebookOpen = !state.notebookOpen; state.clippingsOpen = false; persist(); render(); return; }
   if (action === 'language') { rememberScroll(); state.lang = state.lang === 'zh' ? 'en' : 'zh'; persist(); render(); }
   if (action === 'minimize') { rememberScroll(); state.app = 'desktop'; persist(); render(); }

@@ -198,7 +198,7 @@ await expect(page.locator('[data-sample-file=back]')).toHaveCount(0);
 await page.locator('[data-workspace=computer]').click();
 await page.clock.runFor(500);
 await page.locator('.desktop-icon[data-app=browser]').click();
-await page.locator('[data-action=toggle-favorites]').click();
+await expect(page.locator('[data-action=toggle-favorites]')).toHaveCount(0);
 await expect(page.locator('.local-favorites [data-open=NEWS-007]')).toHaveCount(0);
 await expect(page.locator('[data-case-chapter="2"]')).toHaveCount(0);
 // Simulate an older completed save: retain its received GG line, repair the

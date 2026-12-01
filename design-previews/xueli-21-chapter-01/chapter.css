@@ -1038,12 +1038,7 @@ svg,img {
 /* Shared local-browser and chapter-two controls. Text remains selectable. */
 .chapter-tabs { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 24px; }
 .chapter-tabs [aria-pressed="true"] { background:var(--violet); }
-.chapter-tabs button:disabled, .local-favorites button:disabled { opacity:.62; cursor:default; }
-.local-favorites { border:2px solid var(--ink); padding:18px 24px; margin:16px 0 28px; background:#f1ead7; }
-.local-favorites h2 { margin:0 0 8px; }
-.local-favorites ul { list-style:none; margin:12px 0 0; padding:0; }
-.local-favorites li { display:flex; align-items:baseline; flex-wrap:wrap; gap:8px 16px; padding:12px 0; border-top:1px solid #c7b8a8; }
-.local-favorites small { color:var(--muted); }
+.chapter-tabs button:disabled { opacity:.62; cursor:default; }
 .annie-question { border:1px solid #b9a8a9; padding:18px; margin:24px 0; }
 .annie-question legend { padding:0 8px; font-weight:bold; }
 .annie-question select { display:block; width:100%; box-sizing:border-box; min-height:48px; }
@@ -1054,7 +1049,6 @@ svg,img {
 .reader[data-document="NEWS-018"] .article-body p:first-child { font-weight:bold; font-size:1.12em; }
 .local-mail .file-row { align-items:center; }
 
-.favorites-toggle.text-button { display:inline-block; margin:0 0 12px 12px; padding:8px 14px; background:#f5d67e; border:2px solid var(--ink); color:var(--ink); font-weight:bold; text-decoration:none; }
 .browser-home { margin-bottom:12px; }
 
 /* A single black surface for the author's accumulating personal memory. */
@@ -1074,3 +1068,6 @@ svg,img {
 .opening-intro.intro-fading .intro-copy,.opening-intro.intro-fading .intro-skip {opacity:0;}
 .reader[data-document="local-investigation-note"] .article-body p {white-space:pre-line;}
 @media(prefers-reduced-motion:reduce){.intro-copy{transition:none;}.intro-copy p{transition-duration:.1s;}}
+
+/* Quiet filing receipt, independent of the message reminder at the lower left. */
+#file-added-notice {position:fixed;top:70px;right:24px;z-index:40;max-width:380px;padding:14px 20px;border:var(--edge);background:#e7f0dc;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:18px/1.5 Fusion,system-ui,sans-serif;pointer-events:none;overflow-wrap:anywhere;}

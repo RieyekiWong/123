@@ -1,5 +1,7 @@
 # 章节检索与新版 Intro 修复报告
 
+> 此报告记录 c89be55 的章节修复。后续版已按作者要求移除收藏夹，改为首次阅读公开文章时在右上角显示约3秒的实际归档文件夹提示。章节门槛、新闻正文与 Intro 保留。
+
 基线：已发布试玩 `1c91b74`。隔离开发分支：`preview/progressive-discovery`。发布目标：`preview/xueli-pc-playtest`。main、正式版及其他草稿不变。本报告对应版本 `chapters-01-02-v7-progressive-search-and-memory-intro`。
 
 ## 查明的原因

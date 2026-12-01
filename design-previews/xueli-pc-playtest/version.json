@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v7-progressive-search-and-memory-intro",
+  "version": "chapters-01-02-v8-folder-filing-notices",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -43,6 +43,10 @@
     "author-approved-cumulative-memory-intro",
     "xiaolai-and-patrick-hand-fonts",
     "four-second-final-hold",
-    "explicit-intro-replay-preserves-progress"
+    "explicit-intro-replay-preserves-progress",
+    "no-favorites-ui-or-save-state",
+    "first-read-folder-notice",
+    "quiet-top-right-filing-receipt",
+    "no-repeat-notice-on-refresh-or-reconnect"
   ]
 }

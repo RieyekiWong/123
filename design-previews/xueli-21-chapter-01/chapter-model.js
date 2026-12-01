@@ -13,7 +13,7 @@ export function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
     lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
-    annie: freshAnnie(), casebookChapter: 1, favoritesOpen: false, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
+    annie: freshAnnie(), casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
 
 export function unlockedApps(state) {
@@ -45,7 +45,7 @@ export function openDocument(state, id) {
   if (!canRead(state, id)) return state;
   const next = { ...state, app: isInternetDocument(BY_ID[id]) ? 'browser' : BY_ID[id].entryPoint === 'mail' ? 'mail' : 'files', previousDoc: state.doc, doc: id,
     read: [...new Set([...state.read, id])], trail: [...state.trail, state.doc].filter(Boolean).slice(-20) };
-  if (id === INTRO_ID && !state.read.includes(id)) { next.query = ''; next.searchShown = false; next.favoritesOpen = false; }
+  if (id === INTRO_ID && !state.read.includes(id)) { next.query = ''; next.searchShown = false; }
   return restoreDeferred(next);
 }
 
@@ -180,7 +180,6 @@ export function hydrate(value) {
   const reviews={...value.deferredAnnieReviews,...value.annie?.reviews};
   state.deferredAnnieReviews=Object.fromEntries(Object.entries(reviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.annie.reviews[id]).map(([id,draft])=>[id,sanitizeAnnieDraft(draft)]));
   state.casebookChapter = [1,2,3].includes(value.casebookChapter) && value.casebookChapter<=unlockedChapter(state) ? value.casebookChapter : 1;
-  state.favoritesOpen = value.favoritesOpen === true;
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
   state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth'].includes(value.folder) ? value.folder : '';
   if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder))state.folder='';

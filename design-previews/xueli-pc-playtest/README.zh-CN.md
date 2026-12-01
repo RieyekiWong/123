@@ -1,12 +1,12 @@
 # 雪梨镇 PC 试玩
 
-第一章《约好的下午》、第二章《安妮 沃克》。本版修复章节泄露和新闻一次性开放，并采用作者最新的个人回忆 Intro。新闻正文、人物关系、第一章选项、安妮九题选择题及用户原图均保留。
+第一章《约好的下午》、第二章《安妮 沃克》。本版移除收藏夹，首次阅读公开文章后在右上角显示约3秒归档提示，直接显示对应文件夹的名称。保留章节泄露修复、逐步检索及作者最新的个人回忆 Intro。新闻正文、人物关系、第一章选项、安妮九题选择题及用户原图均保留。
 
 入口为 `notebook-v1.html`，`index.html` 内容完全相同。加 `?intro=1` 可重看最新开场，原调查进度保留；播放或跳过后自动移除此参数，刷新不会反复播放。新存档自动播放。静态包内置字体、代码与原有图片，不依赖素材外链。
 
 第一章三个逻辑答案全部提交核对正确后，玩家自行打开 **文件 → 我的文档 → 未整理 → 留给找人的人.txt**。它是旧电脑里的既存文本，作者未知，只标注署名；不是微信临时发来的附件。阅读后回到桌面，自己打开浏览器输入关键词。没有默认文章列表、预填检索词或三篇文章收藏链接。
 
-搜索池按实际阅读依次开放：线索文件 → 可搜索007；读007 → 可搜索017/018；读018 → 可搜索004/024/034及011/012。允许在当前池里自由调查。空查询无结果，本地备忘、日记和邮件始终不进互联网索引。公开文章读后才归入对应文件夹。
+搜索池按实际阅读依次开放：线索文件 → 可搜索007；读007 → 可搜索017/018；读018 → 可搜索004/024/034及011/012。允许在当前池里自由调查。空查询无结果，本地备忘、日记和邮件始终不进互联网索引。公开文章读后才归入对应文件夹，并提示“已加入「文件夹名」文件夹”。同一篇重读、刷新或微信重连不重复提示；本地原有文件不触发新增归档提示。
 
 安妮笔记在读过本地线索后才出现，01—09均为选择题，01与08各拆分姓和名，共11个选择控件。前三题须有已读证据并统一提交，才开放第三章“待续”。后期题允许跨章保存，10—11及终局档案不提供入口。
 
@@ -17,9 +17,10 @@
 ```sh
 node design-previews/xueli-21-chapter-01/build-playtest.mjs
 node --test design-previews/xueli-21-chapter-01/*test.mjs design-previews/xueli-21-chapter-01/reuse/reuse.test.mjs
+node design-previews/xueli-pc-playtest/filing-browser.mjs
 node design-previews/xueli-pc-playtest/progressive-browser.mjs
 node design-previews/xueli-pc-playtest/intro-browser.mjs
 node design-previews/xueli-pc-playtest/chapter-two-browser.mjs
 ```
 
-源目录是 `../xueli-21-chapter-01/`。开发隔离在 `preview/progressive-discovery`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。
+源目录是 `../xueli-21-chapter-01/`。开发隔离在 `preview/article-filing-notice`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。

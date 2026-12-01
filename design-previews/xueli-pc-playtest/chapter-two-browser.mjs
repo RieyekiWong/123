@@ -42,10 +42,12 @@ try {
   await expect(page.locator('.search-result [data-open^="NEWS-"]')).toHaveCount(1);
   await page.locator('.search-result [data-open=NEWS-007]').click();
   await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-007');
+  await expect(page.locator('#file-added-notice')).toHaveText(lang==='zh'?'已加入「北岸观察」文件夹':'Added to “North Shore Observer” folder');
   await query(lang==='zh'?'露西 沃克':'Lucy Walker');
   await expect(page.locator('[data-open=NEWS-018]').first()).toBeVisible();
   await page.locator('.search-result [data-open=NEWS-018]').click();
   await expect(page.locator('.article-body')).toContainText(lang==='zh'?'星期日都到我家来吃晚饭':'dinner every Sunday');
+  await expect(page.locator('#file-added-notice')).toHaveText(lang==='zh'?'已加入「河湾公告」文件夹':'Added to “Riverbend Bulletin” folder');
   await query('2500');await page.locator('.search-result [data-open=NEWS-017]').click();
   await expect(page.locator('.article-body')).toContainText(lang==='zh'?'湖区设施管理公司':'Lake District Facilities Management Company');
   if(!await page.locator('[data-case-chapter="2"]').count()) await page.locator('.desktop-icon[data-app=casebook]').click();
