@@ -3,6 +3,8 @@ import { CHAPTER_TWO_DOCUMENTS } from './chapter-two-data.js';
 export const CONTENT_REVISION = 'snowley-chapters-01-02-20261130';
 
 export const ASSETS = {
+  "photo-burger-date": {"zh":"汉堡店约会照片","en":"Burger restaurant date"},
+  "photo-ice-fishing": {"zh":"冰上钓鱼","en":"Ice fishing"},
   "photo-pupils-after-school": {"zh":"开心的小学生放学","en":"Happy pupils after school"},
   "photo-lucy-red-sweater": {"zh":"红毛衣生活照","en":"Red-sweater family photograph"},
   "photo-closed-bakery": {"zh":"关闭的面包店","en":"Closed bakery"},

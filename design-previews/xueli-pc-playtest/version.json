@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-all-choices-v3-school-photo",
+  "version": "chapters-01-02-all-choices-v5-inline-photos",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -32,6 +32,10 @@
     "separate-officer-name-selectors",
     "legacy-free-text-preserved",
     "four-user-supplied-chapter-two-photos",
-    "user-supplied-news-011-school-photo"
+    "user-supplied-news-011-school-photo",
+    "user-supplied-news-004-ice-fishing-photo",
+    "user-supplied-news-012-burger-date-photo",
+    "paragraph-aware-news-photos",
+    "slightly-expanded-mystery-guidance"
   ]
 }

@@ -2,6 +2,7 @@
 export const CHAPTER_TWO_DOCUMENTS = [
   {
     "id": "NEWS-007",
+    "photoAfterParagraph": 1,
     "figure": "photo-recruitment-bus",
     "contentId": "NEWS-007",
     "chapter": 2,
@@ -126,6 +127,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-018",
+    "photoAfterParagraph": 2,
     "figure": "portrait-lucy",
     "contentId": "NEWS-018",
     "chapter": 2,
@@ -185,6 +187,8 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-004",
+    "photoAfterParagraph": 1,
+    "figure": "photo-ice-fishing",
     "contentId": "NEWS-004",
     "chapter": 2,
     "sourceType": "public_web",
@@ -237,6 +241,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-024",
+    "photoAfterParagraph": 8,
     "figure": "photo-lucy-red-sweater",
     "contentId": "NEWS-024",
     "chapter": 2,
@@ -303,6 +308,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-034",
+    "photoAfterParagraph": 1,
     "figure": "photo-closed-bakery",
     "contentId": "NEWS-034",
     "chapter": 2,
@@ -354,6 +360,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-011",
+    "photoAfterParagraph": 3,
     "figure": "photo-pupils-after-school",
     "contentId": "NEWS-011",
     "chapter": 2,
@@ -414,6 +421,8 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-012",
+    "photoAfterParagraph": 5,
+    "figure": "photo-burger-date",
     "contentId": "NEWS-012",
     "chapter": 2,
     "sourceType": "public_web",
