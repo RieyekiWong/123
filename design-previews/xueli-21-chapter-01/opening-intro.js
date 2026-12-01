@@ -26,7 +26,7 @@ export const INTRO_COPY = {
   ],
 };
 export const INTRO_HOLD_MS=4000;
-export function playIntro({lang='zh',onFinish}) {
+export function playIntro({lang='zh',onFinish,onFirstText=()=>{}}) {
   const copy=INTRO_COPY[lang] || INTRO_COPY.zh;
   const overlay=document.createElement('section');overlay.className='opening-intro';overlay.lang=lang==='en'?'en':'zh-CN';
   overlay.setAttribute('aria-label',lang==='en'?'Opening memory':'开场回忆');
@@ -53,8 +53,8 @@ export function playIntro({lang='zh',onFinish}) {
   function reveal() {
     if(finished)return;
     const row=rows[index];row.hidden=false;place();
-    requestAnimationFrame(()=>row.classList.add('intro-visible'));
     const current=index++;
+    requestAnimationFrame(()=>{row.classList.add('intro-visible');if(current===0)onFirstText();});
     timer=setTimeout(index<rows.length?reveal:finish,index===rows.length?INTRO_HOLD_MS+800:[0,5].includes(current)?3300:2600);
   }
   skip.addEventListener('click',finish);window.addEventListener('resize',place);

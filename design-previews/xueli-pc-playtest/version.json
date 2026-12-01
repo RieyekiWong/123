@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v9-restart-replays-intro",
+  "version": "chapters-01-02-v10-global-jazz-manager",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -50,6 +50,14 @@
     "no-repeat-notice-on-refresh-or-reconnect",
     "confirmed-restart-replays-intro",
     "single-chat-workspace-across-restarts",
-    "restart-preserves-language-and-mute"
+    "restart-preserves-language-and-mute",
+    "global-singleton-background-music",
+    "tired-first-at-intro-text",
+    "random-45-120-second-silence",
+    "no-consecutive-track-repeat",
+    "persistent-music-controls-25-percent-default",
+    "pause-resume-track-and-gap",
+    "story-music-override-hooks",
+    "local-mp3-library-pending-files"
   ]
 }

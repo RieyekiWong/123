@@ -1,3 +1,7 @@
+import { MUSIC_LIBRARY } from './music-library.js';
+import { AVAILABLE_MUSIC } from './music-files.js';
+import { getGlobalMusic } from './global-music.js';
+import { createMusicControls } from './music-controls.js';
 import { INTRO_ID, chapter2Started } from './chapter-access.js';
 import { playIntro } from './opening-intro.js';
 import { visibleAnnieQuestions, annieAnswerOptions, annieChoiceId, unmappedAnnieDraft, submitAnnie, annieComplete, unlockedChapter } from './annie-model.js';
@@ -34,6 +38,8 @@ try {
 // Explicit preview replay changes presentation only; chapter access still comes from saved reviews and reads.
 const introReplay = new URLSearchParams(location.search).get('intro') === '1';
 if(introReplay){state.introSeen=false;state.workspace='chat';}
+const music=getGlobalMusic({tracks:MUSIC_LIBRARY,available:AVAILABLE_MUSIC});
+const musicControls=createMusicControls({manager:music,getLanguage:()=>state.lang,host:document.querySelector('#workspace-tabs')});
 let workspace;
 let photoViewer;
 const desktopClick = createDesktopClick({ enabled: () => state.workspace === 'computer' && state.clickSound, notificationsEnabled: () => state.clickSound });
@@ -211,7 +217,7 @@ function render({ focus = false, restore = true } = {}) {
     panel.innerHTML = `<header><strong>${t('笔记本', 'Notebook')}</strong><button data-app="notebook" aria-label="${t('关闭笔记本', 'Close notebook')}">×</button></header>${clippingsView()}`;
     root.querySelector('.desktop-layout').append(panel);
   }
-  workspace?.sync();
+  workspace?.sync();musicControls.sync();
   if(state.workspace!=='computer')hideFilingNotice();
   else if(!filingNotice.hidden)filingNotice.textContent=filingMessage(filingNotice.dataset.folder);
   if(state.workspace==='computer') {
@@ -356,6 +362,7 @@ photoViewer = createPhotoViewer({ root, t, escape, getPhoto(id) {
   return { title: local(doc.title), markup: art(doc.figure), width: image.width, height: image.height };
 } });
 function startWorkspace() {
+  music.start();
   state.introSeen = true; persist();
   if(introReplay){const url=new URL(location.href);url.searchParams.delete('intro');history.replaceState(null,'',url.pathname+url.search+url.hash);}
   document.querySelector('#workspace-tabs').hidden=false;
@@ -369,8 +376,8 @@ function startIntro() {
   const host=document.querySelector('#wechat-host');host.hidden=true;host.replaceChildren();
   document.querySelector('#workspace-tabs').hidden=true;
   document.querySelector('#chapter-mail-notice')?.setAttribute('hidden','');
-  announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';
-  playIntro({lang:state.lang,onFinish(){desktopClick.notify();startWorkspace();}});
+  announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';musicControls.sync();
+  playIntro({lang:state.lang,onFirstText:()=>music.start(),onFinish(){desktopClick.notify();startWorkspace();}});
 }
 if(state.introSeen) startWorkspace();
 else startIntro();
