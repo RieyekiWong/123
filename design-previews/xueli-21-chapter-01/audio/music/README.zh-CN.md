@@ -1,6 +1,6 @@
 # 爵士背景音乐文件
 
-当前四首原始 MP3 尚未提供。请将文件放在本目录，使用以下名称：
+四首原始 MP3 已由用户提供并原样接入本目录，仅按播放器路径重命名。源文件与发布副本的SHA-256一致。
 
 | 文件名 | 曲目 | 作者 | 原始页面 |
 |---|---|---|---|
@@ -9,7 +9,7 @@
 | `hope.mp3` | Hope | SergeQuadrado | https://pixabay.com/music/traditional-jazz-hope-312668/ |
 | `twilight-blur.mp3` | Twilight Blur | SergeQuadrado | https://pixabay.com/music/traditional-jazz-twilight-blur-312669/ |
 
-放入后，从仓库根目录执行：
+以后更新音频时，从仓库根目录执行：
 
 ```sh
 node design-previews/xueli-21-chapter-01/build-playtest.mjs

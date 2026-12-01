@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v10-global-jazz-manager",
+  "version": "chapters-01-02-v11-original-jazz-recordings",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -58,6 +58,8 @@
     "persistent-music-controls-25-percent-default",
     "pause-resume-track-and-gap",
     "story-music-override-hooks",
-    "local-mp3-library-pending-files"
+    "four-user-supplied-sergequadrado-recordings",
+    "original-mp3-bytes-preserved",
+    "four-local-music-files-available"
   ]
 }

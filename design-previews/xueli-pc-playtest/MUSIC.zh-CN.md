@@ -1,10 +1,10 @@
 # 全局随机背景音乐
 
-当前版本已实现播放系统，四首作者原始 MP3 尚未下载。下载页未能通过当前网络访问；播放器使用本地文件路径。缺少音频时显示“音乐暂不可用”，不会反复请求不存在的文件。测试中使用的静音 MP3 只在 `/tmp` 的独立测试目录，未作为这四首作品发布。
+四首 SergeQuadrado 原始MP3已由用户上传并接入。仅按曲库路径重命名，保持原始音频字节；源文件、发布副本与上传文件的SHA-256一致。本版使用真实录音，不再处于待补文件状态。
 
 ## 音频放置
 
-将作者指定的 MP3 放在 `design-previews/xueli-21-chapter-01/audio/music/`：
+四个MP3已放在 `design-previews/xueli-21-chapter-01/audio/music/`：
 
 - `tired.mp3` — Tired — SergeQuadrado，https://pixabay.com/music/modern-jazz-tired-239098/
 - `loaded.mp3` — Loaded — SergeQuadrado，https://pixabay.com/music/traditional-jazz-loaded-312667/
@@ -42,7 +42,7 @@ SnowleyMusic.getState();        // 当前曲目、状态、位置、剩余间隔
 
 源目录新增 `global-music.js`、`music-library.js`、`music-files.js`、`music-controls.js`；只在 `chapter-app.js` 初始化一次。`opening-intro.js` 仅增加首行显现回调，文字和动画时序不变。构建加入本地音乐复制及媒体CSP规则。没有修改主分支或正式版音乐系统。
 
-15项音乐逻辑测试、94项试玩单元与复用测试、156项正式工程测试及3项1440宽开场检查通过。浏览器同时验证现有Intro、重开、微信及逐步搜索流程。测试包含首曲、随机区间与不连播、Tired 再入池、淡入、暂停/恢复位置与计时、自动播放被拒绝、重复调用、剧情覆盖、存档及缺文件情况。真实媒体检查使用独立生成的静音 MP3 验证解码、自然结束、界面切换和音量控件；不表示四首原作已经具备或已验证听感。
+15项音乐逻辑测试、94项试玩单元与复用测试、156项正式工程测试及3项1440宽开场检查通过。浏览器同时验证现有Intro、重开、微信及逐步搜索流程。测试包含首曲、随机区间与不连播、Tired 再入池、淡入、暂停/恢复位置与计时、自动播放被拒绝、重复调用、剧情覆盖、存档及缺文件情况。本版还使用上传的真实MP3验证完整解码、浏览器实际播放、自然结束、首曲、曲间等待、暂停恢复、界面切换、单一播放器及四首音频时长。原作时长约为Tired 2:53、Loaded 2:33、Hope 2:40、Twilight Blur 2:48。临时静音文件仅保留为独立测试选项。
 
 ```sh
 node --test design-previews/xueli-21-chapter-01/global-music.test.mjs
