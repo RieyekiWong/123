@@ -3,6 +3,10 @@ import { CHAPTER_TWO_DOCUMENTS } from './chapter-two-data.js';
 export const CONTENT_REVISION = 'snowley-chapters-01-02-20261130';
 
 export const ASSETS = {
+  "photo-lucy-red-sweater": {"zh":"红毛衣生活照","en":"Red-sweater family photograph"},
+  "photo-closed-bakery": {"zh":"关闭的面包店","en":"Closed bakery"},
+  "photo-recruitment-bus": {"zh":"招聘巴士","en":"Recruitment bus"},
+  "portrait-lucy": {"zh":"露西肖像","en":"Lucy’s portrait"},
   "app-chat": {
     "zh": "微信",
     "en": "WeChat"

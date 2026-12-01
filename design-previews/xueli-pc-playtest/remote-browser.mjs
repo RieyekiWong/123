@@ -27,7 +27,7 @@ try{
   await page.locator('#note-draft').fill('保留寻人启事摘录');await page.locator('[data-action=save-clipping]').click();
   await page.locator('.desktop-icon[data-app=casebook]').click();await page.locator('[data-case-chapter="2"]').first().click();
   await page.locator('#annie-surname').selectOption('walker');await page.locator('#annie-given').selectOption('lucy');
-  await page.locator('#annie-dormitory').fill('之后回填');
+  await page.locator('#annie-dormitory').selectOption('雪梨镇旧湖区');
   await page.locator('.window-content').evaluate(el=>{el.scrollTop=480;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
   const before=await page.evaluate(()=>({s:JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1')),scroll:document.querySelector('.window-content').scrollTop}));
   await page.locator('[data-workspace=chat]').click();await page.locator('[data-chat-room=gg]').click();await page.clock.runFor(350);
@@ -36,7 +36,7 @@ try{
   await expect(page.locator('.remote-connection-card')).toBeVisible();
   await page.locator('.remote-connection-card [data-connect-remote]').click();await page.clock.runFor(500);
   await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-018');await expect(page.locator('#query')).toHaveValue('露西 沃克');
-  await expect(page.locator('#annie-dormitory')).toHaveValue('之后回填');
+  await expect(page.locator('#annie-dormitory')).toHaveValue('雪梨镇旧湖区');
   const after=await page.evaluate(()=>({s:JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1')),scroll:document.querySelector('.window-content').scrollTop}));
   for(const key of ['app','doc','query','read','clippings','annie','readerSize','casebookChapter'])expect(after.s[key]).toEqual(before.s[key]);
   expect(after.scroll).toBe(before.scroll);expect(after.s.clippings[0].source).toBe('NEWS-018');
@@ -49,7 +49,7 @@ try{
   await page.reload();await expect(page.locator('#chat-input')).toHaveValue('回头再聊');
   await expect(page.locator('.remote-connection-card')).toBeVisible();
   await page.locator('.remote-connection-card [data-connect-remote]').click();await page.clock.runFor(500);
-  await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-018');await expect(page.locator('#annie-dormitory')).toHaveValue('之后回填');
+  await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-018');await expect(page.locator('#annie-dormitory')).toHaveValue('雪梨镇旧湖区');
   await expect(page.locator('[data-sample-file=back]')).toHaveCount(0);expect(errors).toEqual([]);
   console.log('PASS remote card, reconnect, NEWS-018 window/query/scroll, sourced clippings, Annie drafts, real WeChat draft, refresh, optional notification, no forced jump',path);
   await context.close();

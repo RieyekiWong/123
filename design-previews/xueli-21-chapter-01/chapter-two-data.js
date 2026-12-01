@@ -2,6 +2,7 @@
 export const CHAPTER_TWO_DOCUMENTS = [
   {
     "id": "NEWS-007",
+    "figure": "photo-recruitment-bus",
     "contentId": "NEWS-007",
     "chapter": 2,
     "sourceType": "public_web",
@@ -125,6 +126,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-018",
+    "figure": "portrait-lucy",
     "contentId": "NEWS-018",
     "chapter": 2,
     "sourceType": "public_web",
@@ -235,6 +237,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-024",
+    "figure": "photo-lucy-red-sweater",
     "contentId": "NEWS-024",
     "chapter": 2,
     "sourceType": "public_web",
@@ -300,6 +303,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
   },
   {
     "id": "NEWS-034",
+    "figure": "photo-closed-bakery",
     "contentId": "NEWS-034",
     "chapter": 2,
     "sourceType": "public_web",

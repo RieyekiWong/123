@@ -53,6 +53,9 @@ try {
   if(!await page.locator('[data-case-chapter="2"]').count()) await page.locator('.desktop-icon[data-app=casebook]').click();
   await page.locator('[data-case-chapter="2"]').first().click();
   await expect(page.locator('.annie-question')).toHaveCount(9);
+  await expect(page.locator('#annie-form select')).toHaveCount(11);
+  await expect(page.locator('#annie-form textarea,#annie-form input')).toHaveCount(0);
+  await expect(page.locator('[data-question="8"] select')).toHaveCount(2);
   await expect(page.locator('[data-question="10"],[data-question="11"]')).toHaveCount(0);
   await page.locator('#annie-surname').selectOption('walker');await page.locator('#annie-given').selectOption('lucy');
   await expect(page.locator('#annie-feedback')).toHaveCount(0);
@@ -61,17 +64,17 @@ try {
   await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1')));
   expect(Object.keys(saved.annie.reviews)).toEqual(['1']);expect(saved.annie.draft.company).toBe('');
-  await page.locator('#annie-company').fill(lang==='zh'?'湖区设施管理公司':'Lake District Facilities Management Company');
-  await page.locator('#annie-tenure').fill(lang==='zh'?'约半年':'about six months');
-  await page.locator('#annie-dormitory').fill('玩家暂记，之后核实');
+  await page.locator('#annie-company').selectOption('湖区设施管理公司');
+  await page.locator('#annie-tenure').selectOption('约半年');
+  await page.locator('#annie-dormitory').selectOption('雪梨镇旧湖区');
   await expect(page.locator('#annie-feedback')).toHaveCount(0);await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
-  await page.reload();await expect(page.locator('#annie-dormitory')).toHaveValue('玩家暂记，之后核实');
+  await page.reload();await expect(page.locator('#annie-dormitory')).toHaveValue('雪梨镇旧湖区');
   await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
   await page.locator('#annie-form button[type=submit]').click();
   await expect(page.locator('[data-case-chapter="3"]').first()).toBeEnabled();
   await page.locator('[data-case-chapter="3"]').first().click();await expect(page.locator('.chapter-continuation')).toBeVisible();
   await page.locator('.chapter-continuation [data-case-chapter="2"]').click();
-  await expect(page.locator('#annie-dormitory')).toHaveValue('玩家暂记，之后核实');
+  await expect(page.locator('#annie-dormitory')).toHaveValue('雪梨镇旧湖区');
   await expect(page.locator('[data-question="10"],[data-question="11"]')).toHaveCount(0);
   await page.locator('.desktop-icon[data-app=browser]').click();
   for(const q of ['NEWS-085','NEWS-102','人体资源档案','Nora Bell','NULL','photo-notes.txt','June_Ward_reply_2023-10-15.eml']){await query(q);await expect(page.locator('.search-result')).toHaveCount(0);}
@@ -81,6 +84,15 @@ try {
     await expect(page.locator('body')).not.toContainText('·');
   }
   await page.locator('.desktop-icon[data-app=files]').click();await expect(page.locator('[data-folder=scan]')).toHaveCount(0);await expect(page.locator('[data-file=back]')).toHaveCount(0);
+  const legacy=await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1'));s.app='casebook';s.casebookChapter=2;s.annie.draft.company='Lake District Facilities Management Company';s.annie.draft.tenure='about six months';s.annie.draft.dormitory='旧版留下的待查记录';s.annie.draft.officer='旧版警员姓名推测';return s;});
+  await page.addInitScript(s=>{if(!localStorage.getItem('annie-choice-migration-tested')){localStorage.setItem('stillwater-xueli-sample:v1',JSON.stringify(s));localStorage.setItem('annie-choice-migration-tested','1');}},legacy);
+  await page.reload();await expect(page.locator('#annie-form select')).toHaveCount(11);
+  await expect(page.locator('#annie-company')).toHaveValue('Lake District Facilities Management Company');
+  await expect(page.locator('#annie-tenure')).toHaveValue('about six months');
+  await expect(page.locator('.legacy-annie-draft')).toContainText('旧版留下的待查记录');
+  await expect(page.locator('.legacy-annie-draft')).toContainText('旧版警员姓名推测');
+  await expect(page.locator('#annie-form textarea,#annie-form input')).toHaveCount(0);
+  await expect(page.locator('[data-case-chapter="3"]').first()).toBeEnabled();
   expect(errors).toEqual([]);reports.push({path,lang,firstChapter:true,localMail:true,bookmarkGate:true,searchGate:true,nineQuestions:true,formalReview:true,firstThreeOnly:true,thirdChapterEntry:true,laterDrafts:true,lateArchivesLocked:true});
   if(lang==='zh'&&path.includes('pc-playtest'))await page.screenshot({path:'/tmp/snowley-annie-archive.png'});
   await context.close();

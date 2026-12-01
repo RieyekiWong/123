@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-remote-v1",
+  "version": "chapters-01-02-all-choices-v2",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -27,6 +27,10 @@
     "gg-owned-remote-desktop",
     "wechat-connection-card",
     "optional-message-notifications",
-    "return-with-reader-scroll"
+    "return-with-reader-scroll",
+    "annie-all-nine-choice-questions",
+    "separate-officer-name-selectors",
+    "legacy-free-text-preserved",
+    "four-user-supplied-chapter-two-photos"
   ]
 }

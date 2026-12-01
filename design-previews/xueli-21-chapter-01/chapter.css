@@ -1046,7 +1046,7 @@ svg,img {
 .local-favorites small { color:var(--muted); }
 .annie-question { border:1px solid #b9a8a9; padding:18px; margin:24px 0; }
 .annie-question legend { padding:0 8px; font-weight:bold; }
-.annie-question textarea { display:block; width:100%; box-sizing:border-box; resize:vertical; min-height:70px; }
+.annie-question select { display:block; width:100%; box-sizing:border-box; min-height:48px; }
 #annie-feedback { margin-top:20px; border-left:4px solid var(--violet); padding:4px 16px; }
 .reader[data-kind="news"] .masthead strong { font-size:clamp(28px,3vw,46px); }
 .reader[data-document="NEWS-017"] .article-body { padding:24px 32px; border:2px solid #a38d65; background:#fbf0cf; }

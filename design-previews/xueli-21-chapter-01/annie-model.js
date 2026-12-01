@@ -9,13 +9,13 @@ export const ANNIE_QUESTIONS = [
   {id:5,fields:['dormitory'],prompt:text('员工宿舍的准确地点在哪里？','What is the exact location of the staff dormitory?')},
   {id:6,fields:['controller'],prompt:text('招聘公司的实际控制方是谁？','Who actually controls the recruitment company?')},
   {id:7,fields:['destination'],prompt:text('招聘巴士最终停在哪里？','Where does the recruitment bus finally stop?')},
-  {id:8,fields:['officer'],prompt:text('当年处理招聘现场的警员是谁？','Which police officer dealt with the recruitment incident?')},
+  {id:8,fields:['officerSurname','officerGiven'],prompt:text('当年处理招聘现场的警员是谁？','Which police officer dealt with the recruitment incident?')},
   {id:9,fields:['records'],prompt:text('安妮在2019年调查什么记录而受到关注？','What records was Annie investigating in 2019 that drew attention?')},
   // Reserved design slots only. No unapproved final questions or answers ship.
   {id:10,fields:[],requiresPrerequisites:54},
   {id:11,fields:[],requiresPrerequisites:54},
 ];
-const fields = ANNIE_QUESTIONS.flatMap(q=>q.fields);
+const fields = [...ANNIE_QUESTIONS.flatMap(q=>q.fields),'officer'];
 export function freshAnnie() { return {draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}}; }
 export function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
@@ -68,7 +68,54 @@ export function annieNameOptions(state,field) {
   const options=new Map();
   for(const [surname,sz,se,given,gz,ge,sources]of discoveredNames)if(sources.some(id=>state.read.includes(id))){
     const id=field==='surname'?surname:given,label=field==='surname'?text(sz,se):text(gz,ge);
-    options.set(id,{id,label});
+    options.set(id,{id,label,aliases:[label.zh,label.en]});
   }
   return [...options.values()];
+}
+
+// Answer choices cite encountered material. They are hypotheses, not new facts.
+// Later correct answers are intentionally absent until their sources are authored.
+const option = (id,zh,en,seen,aliases=[],all=[]) => ({id,label:text(zh,en),seen,aliases:[zh,en,...aliases],all});
+const lakeCompany=option('湖区设施管理公司','湖区设施管理公司','Lake District Facilities Management Company',['NEWS-007','NEWS-017','NEWS-018','NEWS-024']);
+const bluebird=option('青鸟照相馆','青鸟照相馆','Bluebird Photo',['profile','directory','reply'],['Bluebird Photo Studio']);
+const riverbend=option('河湾社区中心','河湾社区中心','Riverbend Community Centre',['NEWS-007','NEWS-017']);
+const oldLake=option('雪梨镇旧湖区','雪梨镇旧湖区','Snowley Old Lake District',['NEWS-017','NEWS-018'],['旧湖区','Old Lake District']);
+const viety=option('位体教','位体教','Viety Church',['NEWS-004','NEWS-011','NEWS-012']);
+const birch=option('桦树街6号','桦树街6号','6 Birch Street',['directory','reply'],['桦树街 6 号']);
+const answerChoices={
+  company:[lakeCompany,bluebird,riverbend,viety],
+  tenure:[
+    option('约一个月','约一个月','About one month',['NEWS-018'],['一个月','onemonth']),
+    option('约半年','约半年','About six months',['NEWS-007','NEWS-018','NEWS-024'],['半年','约六个月','六个月','约6个月','6个月','halfayear','abouthalfayear','sixmonths','aboutsixmonths','6months','about6months']),
+    option('约十一年','约十一年','About eleven years',['NEWS-007'],['十一年','elevenyears']),
+    option('约十六年','约十六年','About sixteen years',['NEWS-024'],['十六年','sixteenyears']),
+  ],
+  occupation:[
+    option('面包店经营者','面包店经营者','Bakery owner',['NEWS-034'],['面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'],['NEWS-024']),
+    option('照相馆经营者','照相馆经营者','Photography shop owner',['profile','directory','reply']),
+    option('新闻记者','新闻记者','News reporter',['weekly','profile','NEWS-007','NEWS-011','NEWS-012','NEWS-034']),
+    option('设施维护助理','设施维护助理','Facilities maintenance assistant',['NEWS-017']),
+  ],
+  dormitory:[oldLake,birch,riverbend],
+  controller:[lakeCompany,viety,riverbend],
+  destination:[riverbend,oldLake,bluebird],
+  records:[
+    option('招聘广告','招聘广告','Recruitment adverts',['NEWS-017','NEWS-024']),
+    option('寻人启事','寻人启事','Missing-person notices',['NEWS-018','NEWS-024']),
+    option('失踪者家属来信','失踪者家属来信','Letters from missing people’s families',['NEWS-024']),
+    option('录像带','录像带','Videotapes',['NEWS-004']),
+  ],
+};
+export function annieAnswerOptions(state,field) {
+  if(!state.completed)return [];
+  if(['surname','officerSurname'].includes(field))return annieNameOptions(state,'surname');
+  if(['given','officerGiven'].includes(field))return annieNameOptions(state,'given');
+  return (answerChoices[field] || []).filter(o=>o.seen.some(id=>state.read.includes(id))&&o.all.every(id=>state.read.includes(id)));
+}
+export function annieChoiceId(state,field,raw=state.annie?.draft?.[field]) {
+  if(!norm(raw))return '';
+  return annieAnswerOptions(state,field).find(o=>[o.id,...o.aliases].some(alias=>norm(alias)===norm(raw)))?.id || '';
+}
+export function unmappedAnnieDraft(state) {
+  return Object.entries(state.annie?.draft || {}).filter(([field,value])=>value && !annieChoiceId(state,field,value));
 }

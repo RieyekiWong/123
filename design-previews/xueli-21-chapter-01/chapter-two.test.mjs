@@ -5,7 +5,7 @@ import {BY_ID,DOCUMENTS,ASSETS,ENDING} from './chapter-data.js';
 import {CHAPTER_TWO_DOCUMENTS} from './chapter-two-data.js';
 import {OLD_LAKE_BOOKMARKS} from './local-bookmarks.js';
 import {fresh,openDocument,search,canRead,sourceUnlocked,fileDocuments,hydrate,submitChoices} from './chapter-model.js';
-import {ANNIE_QUESTIONS,visibleAnnieQuestions,annieNameOptions,submitAnnie,annieQuestionVerified,annieComplete,unlockedChapter} from './annie-model.js';
+import {ANNIE_QUESTIONS,visibleAnnieQuestions,annieNameOptions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft,submitAnnie,annieQuestionVerified,annieComplete,unlockedChapter} from './annie-model.js';
 import {announceChapter} from './chapter-mail.js';
 const first=()=>openDocument(fresh(),'note');
 const second=()=>submitChoices({...first(),choices:{surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}}).state;
@@ -94,4 +94,41 @@ test('sixth-chapter and final archives remain inaccessible even after chapter tw
  assert.equal(sourceUnlocked(done,{id:'NEWS-085',sourceType:'public_web',chapter:6,unlockRule:'always'}),false);
  assert.equal(sourceUnlocked(done,{id:'NEWS-102',sourceType:'public_web',chapter:8,unlockRule:'always'}),false);
  assert.equal(sourceUnlocked(done,{id:'unknown',sourceType:'public_web',unlockRule:'always'}),false);
+});
+
+test('all nine Annie questions have selectable fields and both name questions split surname and given name',()=>{
+ const s=evidence(),questions=visibleAnnieQuestions(s);
+ assert.equal(questions.flatMap(q=>q.fields).length,11);
+ assert.deepEqual(questions.find(q=>q.id===8).fields,['officerSurname','officerGiven']);
+ assert.ok(questions.flatMap(q=>q.fields).every(f=>Array.isArray(annieAnswerOptions(s,f))));
+ assert.deepEqual(annieAnswerOptions(first(),'company'),[]);
+ assert.deepEqual(annieAnswerOptions(second(),'company'),[]);
+ assert.ok(annieAnswerOptions(s,'company').some(o=>o.id==='湖区设施管理公司'));
+ assert.ok(annieAnswerOptions(s,'tenure').some(o=>o.id==='约半年'));
+});
+test('choice options require encountered evidence and exclude later identities, addresses and records',()=>{
+ const s=evidence();assert.ok(!annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
+ const more=openDocument(openDocument(s,'NEWS-034'),'NEWS-024');
+ assert.ok(annieAnswerOptions(more,'occupation').some(o=>o.id==='面包店经营者'));
+ const options=JSON.stringify(visibleAnnieQuestions(more).flatMap(q=>q.fields.flatMap(f=>annieAnswerOptions(more,f))));
+ assert.doesNotMatch(options,/马修|Matthew|Nora|诺拉|NULL|人体资源/);
+ assert.ok(annieAnswerOptions(s,'officerGiven').some(o=>o.id==='lucy'));
+});
+test('previous English answers and custom writing are retained without silently selecting a new answer',()=>{
+ let s=evidence();s.annie.draft={...s.annie.draft,...answers};s=submitAnnie(s).state;
+ Object.assign(s.annie.draft,{company:'Lake District Facilities Management Company',tenure:'about six months',dormitory:'旧版待查记录',officer:'此前写下的推测'});
+ const before=JSON.stringify(s.annie),r=hydrate(JSON.parse(JSON.stringify(s)));
+ assert.equal(annieChoiceId(r,'company'),'湖区设施管理公司');assert.equal(annieChoiceId(r,'tenure'),'约半年');
+ assert.equal(annieChoiceId(r,'dormitory'),'');
+ assert.ok(unmappedAnnieDraft(r).some(([field,value])=>field==='dormitory'&&value==='旧版待查记录'));
+ assert.ok(unmappedAnnieDraft(r).some(([field,value])=>field==='officer'&&value==='此前写下的推测'));
+ assert.equal(JSON.stringify(s.annie),before);assert.equal(unlockedChapter(r),3);
+ assert.equal(r.annie.draft.company,'Lake District Facilities Management Company');assert.equal(r.annie.draft.tenure,'about six months');
+});
+test('choosing dropdown answers saves a draft but only submitting the first three can unlock chapter three',()=>{
+ let s=evidence();Object.assign(s.annie.draft,answers,{dormitory:'雪梨镇旧湖区',controller:'湖区设施管理公司',destination:'河湾社区中心',officerSurname:'walker',officerGiven:'lucy',records:'招聘广告'});
+ assert.equal(unlockedChapter(s),2);assert.equal(unlockedChapter(hydrate(s)),2);
+ const r=submitAnnie(s);assert.equal(r.ok,true);assert.equal(unlockedChapter(r.state),3);
+ for(const id of [5,6,7,8,9])assert.equal(annieQuestionVerified(r.state,id),false);
+ assert.deepEqual(r.state.annie.draft,s.annie.draft);
 });
