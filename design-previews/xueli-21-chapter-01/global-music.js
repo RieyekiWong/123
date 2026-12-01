@@ -22,20 +22,12 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
   const active=()=>mode==='specific'?specific:base;
   const allowed=()=>started && enabled && !disposed && (mode==='specific' || !randomPaused);
   const draw=()=>clamp(finite(random()),0,1);
-  function record(raw) {
-    if(!raw || !['track','gap','ended'].includes(raw.phase))return null;
-    if(raw.phase!=='gap'&&!library.has(raw.id))return null;
-    return {phase:raw.phase,id:raw.phase==='gap'?null:raw.id,position:Math.max(0,finite(raw.position)),remaining:clamp(finite(raw.remaining),0,MUSIC_MAX_GAP_MS)};
-  }
   try {
     const raw=JSON.parse(storage?.getItem(MUSIC_SAVE_KEY) || 'null');
     if(raw?.schema===1) {
       enabled=raw.enabled!==false;volume=clamp(finite(raw.volume,MUSIC_DEFAULT_VOLUME),0,1);
-      firstCompleted=raw.firstCompleted===true;lastId=library.has(raw.lastId)?raw.lastId:null;
-      if(firstCompleted)base=record(raw.random) || base;
-      else if(raw.random?.id===first.id)base.position=Math.max(0,finite(raw.random.position));
-      randomPaused=raw.randomPaused===true;
-      if(raw.mode==='specific' && record(raw.specific)?.phase!=='gap' && record(raw.specific)) {specific=record(raw.specific);mode='specific';}
+      // A new visit starts a new playlist at Tired. Only the player's music
+      // preferences carry over; old tracks, story overrides and gaps do not.
     }
   } catch { /* Music storage is independent of the investigation save. */ }
   function position(a=active()) {
@@ -140,6 +132,13 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
   audio.addEventListener('ended',ended);audio.addEventListener('error',mediaError);audio.addEventListener('loadedmetadata',seek);audio.addEventListener('timeupdate',timeUpdate);
   const api={
     start(){if(!started && !disposed){started=true;kick();changed();}return getState();},
+    restart(){
+      if(disposed)return getState();
+      freeze();base={phase:'track',id:first.id,position:0,remaining:0};
+      specific=null;mode='random';randomPaused=false;firstCompleted=false;lastId=null;
+      loadedRecord=null;pendingSeek=null;blocked=false;failed=false;started=true;
+      kick();changed();return getState();
+    },
     unlock(){if(allowed() && active().phase==='track' && files.has(active().id) && !playing && !pending && !failed){blocked=false;kick();}return getState();},
     setEnabled(value){
       const next=Boolean(value);if(disposed || enabled===next)return;

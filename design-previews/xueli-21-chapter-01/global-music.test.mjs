@@ -70,11 +70,41 @@ test('story overrides preserve a suspended random gap and never bypass a manual 
  music.setEnabled(false);music.resumeRandom();assert.equal(music.getState().status,'paused');assert.equal(music.getState().gapRemainingMs,93000);
  clock.advance(500000);music.setEnabled(true);clock.advance(93000);await flush();assert.equal(music.getState().currentId,'loaded');
 });
-test('saved volume, mute, track position and quiet-gap remainder restore independently of game saves',async()=>{
+test('new visits retain volume and off preferences but start the playlist at Tired from zero',async()=>{
  const first=setup();first.music.start();await flush();first.audio.currentTime=52;first.music.setVolume(.18);first.music.setEnabled(false);
- const restored=setup({saved:JSON.parse(first.savedValues.get(MUSIC_SAVE_KEY))});restored.music.start();assert.equal(restored.audio.plays.length,0);assert.equal(restored.music.getState().volume,.18);
- restored.music.setEnabled(true);await flush();assert.equal(restored.audio.currentTime,52);restored.audio.end();restored.clock.advance(12345);restored.music.persist();
- const waiting=setup({saved:JSON.parse(restored.savedValues.get(MUSIC_SAVE_KEY))});waiting.music.start();assert.equal(waiting.music.getState().gapRemainingMs,87655);assert.equal(waiting.audio.plays.length,0);
+ const restored=setup({saved:JSON.parse(first.savedValues.get(MUSIC_SAVE_KEY))});restored.music.start();
+ assert.equal(restored.audio.plays.length,0);assert.equal(restored.music.getState().volume,.18);assert.equal(restored.music.getState().position,0);
+ restored.music.setEnabled(true);await flush();assert.equal(restored.music.getState().currentId,'tired');assert.equal(restored.audio.currentTime,0);
+});
+const savedGap=(extra={})=>({schema:1,enabled:true,volume:.25,firstCompleted:true,lastId:'tired',mode:'random',randomPaused:false,random:{phase:'gap',id:null,position:0,remaining:170000},...extra});
+test('saved gaps and previously played songs cannot delay or replace the first Tired in a new visit',async()=>{
+ for(const saved of [savedGap(),savedGap({random:{phase:'track',id:'loaded',position:43,remaining:0}}),savedGap({mode:'specific',randomPaused:true,specific:{phase:'track',id:'hope',position:22}})]) {
+  const {music,audio}=setup({saved});music.start();assert.equal(audio.plays.length,1);await flush();
+  assert.equal(music.getState().currentId,'tired');assert.equal(audio.currentTime,0);assert.equal(music.getState().gapRemainingMs,0);
+  assert.equal(music.getState().firstCompleted,false);assert.equal(music.getState().lastId,null);assert.equal(music.getState().status,'playing');
+ }
+});
+test('ordinary starts keep the current gap; restarting cancels it and begins a new Tired from zero',async()=>{
+ const {music,audio,clock}=setup();music.start();await flush();audio.end();clock.advance(12000);
+ music.start();music.start();assert.equal(music.getState().gapRemainingMs,88000);assert.equal(audio.plays.length,1);
+ music.restart();await flush();assert.equal(music.getState().currentId,'tired');assert.equal(audio.currentTime,0);assert.equal(audio.plays.length,2);
+ assert.equal(music.getState().firstCompleted,false);assert.equal(music.getState().lastId,null);
+ clock.advance(88000);assert.equal(audio.plays.length,2);assert.equal(music.getState().currentId,'tired');
+ audio.currentTime=23;music.start();assert.equal(audio.currentTime,23);assert.equal(audio.srcWrites,2);
+ music.restart();await flush();assert.equal(audio.currentTime,0);assert.equal(audio.srcWrites,3);
+ audio.end();assert.equal(music.getState().gapRemainingMs,MUSIC_MIN_GAP_MS);
+});
+test('a confirmed restart clears music overrides while preserving manual off and volume',async()=>{
+ const {music,audio}=setup();music.start();await flush();music.playTrack('hope');await flush();
+ music.setVolume(.38);music.setEnabled(false);const plays=audio.plays.length;music.restart();
+ assert.equal(music.getState().status,'paused');assert.equal(music.getState().mode,'random');assert.equal(music.getState().randomPaused,false);
+ assert.equal(music.getState().currentId,'tired');assert.equal(music.getState().position,0);assert.equal(music.getState().volume,.38);assert.equal(audio.plays.length,plays);
+ music.setEnabled(true);await flush();assert.equal(audio.currentTime,0);assert.equal(music.getState().currentId,'tired');
+});
+test('a restored music save waits only for autoplay unlock, with no scheduled silence before Tired',async()=>{
+ const {music,audio}=setup({saved:savedGap()});audio.denied=true;music.start();await flush();
+ assert.equal(music.getState().status,'blocked');assert.equal(music.getState().gapRemainingMs,0);
+ music.unlock();await flush();assert.equal(music.getState().status,'playing');assert.equal(audio.plays.length,2);assert.equal(music.getState().currentId,'tired');
 });
 test('missing files stay silent, keep Tired selected and never load a webpage or run a retry loop',()=>{
  const {music,audio,clock}=setup({available:[]});music.start();clock.advance(1000000);music.unlock();assert.equal(music.getState().status,'unavailable');assert.equal(music.getState().currentId,'tired');assert.equal(audio.plays.length,0);assert.equal(audio.srcWrites,0);assert.equal(music.playTrack('unknown'),false);

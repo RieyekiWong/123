@@ -3,6 +3,7 @@
 - Keep the existing mouse-click sound in `desktop-audio.js` as the standard for future old-computer controls. Do not replace its timbre unless the user asks.
 - Typing uses the separate keycap sound, only in editable old-computer text fields. Avoid extra sounds on IME commits, navigation keys, shortcuts and programmatic input.
 - Reuse the existing interaction-sound switch and persisted `clickSound` preference. Preserve prior mute settings and the investigation/chat saves.
+- Each page entry and confirmed sample restart starts background music at Tired from zero, without an opening quiet interval. Keep the music volume and switch preferences, the 100–190 second gaps after songs end, and uninterrupted playback across in-game window switches.
 
 # Chapter messages
 

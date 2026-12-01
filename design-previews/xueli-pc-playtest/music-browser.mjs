@@ -34,6 +34,7 @@ try {
  });
  await page.clock.install();await page.goto(fixture);await expect(page.locator('.intro-copy .intro-visible')).toHaveCount(1);
  expect(await page.evaluate(()=>SnowleyMusic.getState().currentId)).toBe('tired');
+ expect(await page.evaluate(()=>SnowleyMusic.getState().gapRemainingMs)).toBe(0);
  await page.locator('.intro-copy').click(); // Real trusted interaction unlocks audible playback.
  await expect.poll(()=>page.evaluate(()=>SnowleyMusic.getState().status)).toBe('playing');
  await expect.poll(()=>page.locator('#global-music-player').evaluate(a=>a.currentTime)).toBeGreaterThan(.05);
@@ -65,11 +66,45 @@ try {
  await expect(page.locator('#global-music-player')).toHaveCount(1);
  const restartCounters=await page.evaluate(()=>({src:musicSrcWrites,plays:musicPlayCalls}));
  await page.locator('[data-action=reset]').click();await page.locator('[data-action=confirm-reset]').click();await expect(page.locator('.opening-intro')).toBeVisible();
+ await page.clock.runFor(50);await expect.poll(()=>page.evaluate(()=>SnowleyMusic.getState().status)).toBe('playing');
  expect(await page.evaluate(()=>SnowleyMusic===originalMusic&&document.querySelector('#global-music-player')===originalPlayer)).toBe(true);
- expect(await page.evaluate(()=>({src:musicSrcWrites,plays:musicPlayCalls}))).toEqual(restartCounters);
+ expect(await page.evaluate(()=>({src:musicSrcWrites,plays:musicPlayCalls}))).toEqual({src:restartCounters.src+1,plays:restartCounters.plays+1});
+ expect(await page.evaluate(()=>SnowleyMusic.getState().currentId)).toBe('tired');
+ expect(await page.locator('#global-music-player').evaluate(a=>a.currentTime)).toBeLessThan(2);
  await page.locator('.intro-skip').click();await page.clock.runFor(750);
  await page.locator('[data-music-toggle]').click();await page.reload();
  expect(await page.evaluate(()=>SnowleyMusic.getState().enabled)).toBe(false);await expect(page.locator('#music-volume')).toHaveValue('60');expect(errors).toEqual([]);
- console.log('PASS real local MP3 decoding, autoplay unlock, Tired first, fade, uninterrupted Intro/WeChat/files/news, one manager, pause/resume position, frozen random gap, no consecutive repeat, story hooks, persistent volume and off');
+ console.log('PASS real local MP3 decoding, autoplay unlock, Tired first and again from zero after restart, fade, uninterrupted Intro/WeChat/files/news, one manager, pause/resume position, frozen random gap, no consecutive repeat, story hooks, persistent volume and off');
  await page.close();
+ for(const path of ['/design-previews/xueli-pc-playtest/notebook-v1.html','/design-previews/xueli-21-chapter-01/'])for(const enabled of [true,false]) {
+  const probe=await browser.newPage({viewport:{width:1440,height:1000}});probe.setDefaultTimeout(10000);
+  await probe.addInitScript(enabled=>{
+   localStorage.setItem('snowley-music:v1',JSON.stringify({schema:1,enabled,volume:.25,firstCompleted:true,lastId:'loaded',mode:'random',randomPaused:false,random:{phase:'gap',id:null,position:0,remaining:170000}}));
+   window.startupPlays=0;const play=HTMLMediaElement.prototype.play;
+   HTMLMediaElement.prototype.play=function(){if(this.id==='global-music-player')window.startupPlays++;return play.call(this);};
+  },enabled);
+  await probe.clock.install();await probe.goto(base+path);await expect(probe.locator('.intro-copy .intro-visible')).toHaveCount(1);
+  expect(await probe.evaluate(()=>SnowleyMusic.getState().currentId)).toBe('tired');
+  expect(await probe.evaluate(()=>SnowleyMusic.getState().gapRemainingMs)).toBe(0);
+  if(!enabled) {
+   await probe.locator('.intro-copy').click();expect(await probe.evaluate(()=>startupPlays)).toBe(0);
+   expect(await probe.evaluate(()=>SnowleyMusic.getState().status)).toBe('paused');
+  } else {
+   expect(await probe.evaluate(()=>startupPlays)).toBeGreaterThan(0);await probe.locator('.intro-copy').click();
+   await expect.poll(()=>probe.evaluate(()=>SnowleyMusic.getState().status)).toBe('playing');
+   await expect.poll(()=>probe.locator('#global-music-player').evaluate(a=>a.currentTime)).toBeGreaterThan(.05);
+   await enterRemote(probe);
+   await probe.locator('#global-music-player').evaluate(a=>a.currentTime=a.duration-.05);
+   await expect.poll(()=>probe.evaluate(()=>SnowleyMusic.getState().status)).toBe('waiting');
+   const gap=await probe.evaluate(()=>SnowleyMusic.getState().gapRemainingMs);expect(gap).toBeGreaterThan(99000);expect(gap).toBeLessThanOrEqual(190000);
+   await probe.locator('[data-action=reset]').click();await probe.locator('[data-action=confirm-reset]').click();await probe.clock.runFor(50);
+   await expect.poll(()=>probe.evaluate(()=>SnowleyMusic.getState().status)).toBe('playing');
+   expect(await probe.evaluate(()=>SnowleyMusic.getState().currentId)).toBe('tired');
+   expect(await probe.evaluate(()=>SnowleyMusic.getState().gapRemainingMs)).toBe(0);
+   expect(await probe.locator('#global-music-player').evaluate(a=>a.currentTime)).toBeLessThan(2);
+   await expect(probe.locator('#global-music-player')).toHaveCount(1);
+  }
+  console.log('PASS saved gap cannot delay opening Tired, restart during silence resets Tired, manual off respected',path,enabled);
+  await probe.close();
+ }
 }finally{await browser.close();}

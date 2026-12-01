@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v13-clean-casebook-copy",
+  "version": "chapters-01-02-v14-tired-on-every-start",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -66,6 +66,9 @@
     "retro-close-and-minimize-controls",
     "hidden-later-drafts-preserved",
     "no-decorative-english-chapter-lines",
-    "no-plan-arrival-disclaimer"
+    "no-plan-arrival-disclaimer",
+    "tired-at-zero-on-every-page-entry",
+    "confirmed-restart-resets-music-sequence",
+    "no-opening-quiet-gap"
   ]
 }

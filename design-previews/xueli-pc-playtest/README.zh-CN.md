@@ -2,7 +2,7 @@
 
 调查笔记已移除顶部额外的英文章节行和计划到场说明。保留标题、题目及必要的操作提示。
 
-已接入用户提供的四首原始爵士MP3，首次从Tired开始，之后按100–190秒静默间隔随机播放。[放置路径、播放规则与剧情接口](MUSIC.zh-CN.md)。
+已接入用户提供的四首原始爵士MP3。每次进入试玩和确认重开都从Tired的0秒开始，开场不等待；歌曲播完后再按100–190秒静默间隔随机播放。[放置路径、播放规则与剧情接口](MUSIC.zh-CN.md)。
 
 第一章《约好的下午》、第二章《安妮 沃克》。本版移除收藏夹，首次阅读公开文章后在右上角显示约3秒归档提示，直接显示对应文件夹的名称。保留章节泄露修复、逐步检索及作者最新的个人回忆 Intro。新闻正文、人物关系、第一章选项、安妮九题选择题及用户原图均保留。
 
@@ -29,4 +29,4 @@ node design-previews/xueli-pc-playtest/chapter-two-browser.mjs
 node design-previews/xueli-pc-playtest/reading-memory-browser.mjs
 ```
 
-源目录是 `../xueli-21-chapter-01/`。开发隔离在 `preview/clean-casebook-copy`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。
+源目录是 `../xueli-21-chapter-01/`。开发隔离在 `preview/immediate-opening-music`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。
