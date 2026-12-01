@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v8-folder-filing-notices",
+  "version": "chapters-01-02-v9-restart-replays-intro",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -47,6 +47,9 @@
     "no-favorites-ui-or-save-state",
     "first-read-folder-notice",
     "quiet-top-right-filing-receipt",
-    "no-repeat-notice-on-refresh-or-reconnect"
+    "no-repeat-notice-on-refresh-or-reconnect",
+    "confirmed-restart-replays-intro",
+    "single-chat-workspace-across-restarts",
+    "restart-preserves-language-and-mute"
   ]
 }

@@ -40,7 +40,7 @@ try {
   const after=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);for(const k of ['read','doc','query','annie','clippings'])expect(after[k]).toEqual(before[k]);
   await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-024');
   await page.locator('[data-action=reset]').click();await page.locator('[data-action=confirm-reset]').click();
-  await noSecond();await expect(page.locator('#wechat-host')).toBeVisible();
+  await noSecond();await expect(page.locator('.opening-intro')).toBeVisible();await skipIntro(page);await expect(page.locator('#wechat-host')).toBeVisible();
   expect(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).read,key)).toEqual([]);
   expect(errors).toEqual([]);await context.close();console.log('PASS fresh/two answers/unsubmitted/URL/hash/four discovery stages/refresh/WeChat/reconnect/reset',path);
  }

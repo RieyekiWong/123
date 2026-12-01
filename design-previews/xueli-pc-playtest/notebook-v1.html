@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A+GM91utyFBXuy75El6Zs82W8HK2N9mDYbViTS2xBiA='; style-src 'sha256-OO9QtkGMR+V85aLSW/hRw1SfL7Ezt7TAIWKVIBJrvnU=' 'unsafe-hashes'; font-src data:; img-src data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-47wwTZ8xLOtIjnS4ToqJB9scBoSVhKLX6Lkuvq2thDo='; style-src 'sha256-OO9QtkGMR+V85aLSW/hRw1SfL7Ezt7TAIWKVIBJrvnU=' 'unsafe-hashes'; font-src data:; img-src data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -5427,10 +5427,10 @@ root.addEventListener('click', event => {
   if (action === 'reset') root.querySelector('dialog').showModal();
   if (action === 'cancel-reset') root.querySelector('dialog').close();
   if (action === 'confirm-reset') {
-    const lang = state.lang;
+    const {lang,clickSound} = state;
     try { localStorage.removeItem(SAVE_KEY); saveBlocked = false; storageWarning = ''; }
     catch { saveBlocked = true; storageWarning = 'write'; }
-    state = fresh(); state.lang = lang; errors = []; annieFeedback = null; workspace.reset(); state.introSeen=true; persist(); render();
+    state = fresh(); Object.assign(state,{lang,clickSound}); errors = []; annieFeedback = null; workspace.reset(); persist(); startIntro();
   }
 });
 root.addEventListener('keydown', desktopClick.keydown);
@@ -5488,11 +5488,21 @@ function startWorkspace() {
   state.introSeen = true; persist();
   if(introReplay){const url=new URL(location.href);url.searchParams.delete('intro');history.replaceState(null,'',url.pathname+url.search+url.hash);}
   document.querySelector('#workspace-tabs').hidden=false;
-  workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, notify: desktopClick.notify });
+  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, notify: desktopClick.notify });
   render();
 }
+function startIntro() {
+  photoViewer?.close();hideFilingNotice();
+  root.querySelector('dialog[open]')?.close();
+  root.hidden=true;root.replaceChildren();
+  const host=document.querySelector('#wechat-host');host.hidden=true;host.replaceChildren();
+  document.querySelector('#workspace-tabs').hidden=true;
+  document.querySelector('#chapter-mail-notice')?.setAttribute('hidden','');
+  announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';
+  playIntro({lang:state.lang,onFinish(){desktopClick.notify();startWorkspace();}});
+}
 if(state.introSeen) startWorkspace();
-else playIntro({lang:state.lang, onFinish(){desktopClick.notify();startWorkspace();}});
+else startIntro();
 
 return {};
 })();

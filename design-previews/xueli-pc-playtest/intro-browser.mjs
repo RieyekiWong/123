@@ -10,7 +10,7 @@ try {
     if(lang==='en' && !localStorage.getItem('stillwater-xueli-sample:v1'))localStorage.setItem('stillwater-xueli-sample:v1',JSON.stringify({schema:1,lang:'en',introSeen:false}));
   },lang);
   await page.clock.install();await page.goto(base+path);await expect(page.locator('.opening-intro')).toBeVisible();
-  await page.evaluate(()=>document.fonts.ready);await expect(page.locator('.intro-copy .intro-visible')).toHaveCount(1);
+  await page.evaluate(()=>document.fonts.ready);await expect(page.locator('.intro-copy .intro-visible')).toHaveCount(1);await page.clock.pauseAt(await page.evaluate(()=>Date.now()+100));
   const overlay=await page.locator('.opening-intro').evaluate(el=>{window.initialIntro=el;window.firstIntroLine=el.querySelector('p');return {bg:getComputedStyle(el).backgroundColor,font:getComputedStyle(el.querySelector('.intro-copy')).fontFamily,align:getComputedStyle(el.querySelector('.intro-copy')).textAlign};});
   expect(overlay.bg).toBe('rgb(0, 0, 0)');expect(overlay.align).toBe('left');expect(overlay.font).toContain(lang==='en'?'Patrick Hand':'Xiaolai');
   const cdp=await context.newCDPSession(page);await cdp.send('DOM.enable');await cdp.send('CSS.enable');const {root}=await cdp.send('DOM.getDocument');const {nodeId}=await cdp.send('DOM.querySelector',{nodeId:root.nodeId,selector:'.intro-copy p'});const {fonts}=await cdp.send('CSS.getPlatformFontsForNode',{nodeId});expect(fonts.length).toBeGreaterThan(0);expect(fonts.every(font=>font.isCustomFont && font.familyName.includes(lang==='en'?'Patrick Hand':'Xiaolai'))).toBe(true);await cdp.detach();
@@ -22,8 +22,8 @@ try {
   expect(await page.locator('.intro-copy p').allTextContents()).toEqual(INTRO_COPY[lang]);
   expect(await page.locator('.intro-copy strong').allTextContents()).toEqual(lang==='zh'?['王楚人','雪梨镇']:['Wang Churen','Snowley']);
   await page.clock.runFor(1200);
-  const layout=await page.locator('.intro-copy').evaluate(el=>{const p=el.querySelector('p:last-child'),r=p.getBoundingClientRect();return {bottom:r.bottom,height:innerHeight};});
-  expect(layout.bottom).toBeLessThanOrEqual(layout.height-40);
+  // CSS transforms settle on the compositor clock, independent of the paused story timers.
+  await expect.poll(()=>page.locator('.intro-copy p:last-child').evaluate(el=>el.getBoundingClientRect().bottom-innerHeight),{timeout:2500}).toBeLessThanOrEqual(-40);
   await expect(page.locator('.opening-intro')).not.toHaveClass(/intro-fading/);
   if(path.includes('pc-playtest')){await page.screenshot({path:`/tmp/snowley-intro-${lang}.png`,animations:'disabled'});}
   await page.clock.runFor(2300);await expect(page.locator('.opening-intro')).not.toHaveClass(/intro-fading/);

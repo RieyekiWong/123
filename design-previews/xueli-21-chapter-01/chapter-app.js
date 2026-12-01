@@ -298,10 +298,10 @@ root.addEventListener('click', event => {
   if (action === 'reset') root.querySelector('dialog').showModal();
   if (action === 'cancel-reset') root.querySelector('dialog').close();
   if (action === 'confirm-reset') {
-    const lang = state.lang;
+    const {lang,clickSound} = state;
     try { localStorage.removeItem(SAVE_KEY); saveBlocked = false; storageWarning = ''; }
     catch { saveBlocked = true; storageWarning = 'write'; }
-    state = fresh(); state.lang = lang; errors = []; annieFeedback = null; workspace.reset(); state.introSeen=true; persist(); render();
+    state = fresh(); Object.assign(state,{lang,clickSound}); errors = []; annieFeedback = null; workspace.reset(); persist(); startIntro();
   }
 });
 root.addEventListener('keydown', desktopClick.keydown);
@@ -359,8 +359,18 @@ function startWorkspace() {
   state.introSeen = true; persist();
   if(introReplay){const url=new URL(location.href);url.searchParams.delete('intro');history.replaceState(null,'',url.pathname+url.search+url.hash);}
   document.querySelector('#workspace-tabs').hidden=false;
-  workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, notify: desktopClick.notify });
+  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, notify: desktopClick.notify });
   render();
 }
+function startIntro() {
+  photoViewer?.close();hideFilingNotice();
+  root.querySelector('dialog[open]')?.close();
+  root.hidden=true;root.replaceChildren();
+  const host=document.querySelector('#wechat-host');host.hidden=true;host.replaceChildren();
+  document.querySelector('#workspace-tabs').hidden=true;
+  document.querySelector('#chapter-mail-notice')?.setAttribute('hidden','');
+  announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';
+  playIntro({lang:state.lang,onFinish(){desktopClick.notify();startWorkspace();}});
+}
 if(state.introSeen) startWorkspace();
-else playIntro({lang:state.lang, onFinish(){desktopClick.notify();startWorkspace();}});
+else startIntro();
