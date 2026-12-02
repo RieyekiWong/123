@@ -215,7 +215,7 @@ export function hydrate(value) {
   state.read=[];
   // Reach a fixed point so restoration does not depend on array ordering.
   // Revalidate reviews between discovery passes: chapter-three reads depend on
-  // Annie's reviews, and the blog and contest depend on Nora's sourced reviews.
+  // Annie's formal reviews, and the blog and contest depend on Nora's formal reviews.
   // This restores a genuine save regardless of its read-array ordering.
   for(let pass=0;pass<12;pass++) {
     state.annie=restoreAnnie(value.annie,state);

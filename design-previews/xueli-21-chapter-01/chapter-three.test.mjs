@@ -18,9 +18,9 @@ function ready(){
 }
 const hotel=()=>['hotel-open-day','hotel-fifth-floor','hotel-cleared-room','hotel-free-stay'].reduce((s,id)=>openDocument(s,id),ready());
 const answers={employeeSurname:'bell',employeeGiven:'nora',position:'night-receptionist',observation:'cleared-early',authorSurname:'parker',authorGiven:'noel'};
-function three(){const s=hotel();Object.assign(s.nora.draft,answers);return submitNora(s).state;}
+function three(){const s=hotel();Object.assign(s.nora.draft,{...answers,authorSurname:'',authorGiven:''});return submitNora(s).state;}
 function contest(){return openDocument(openDocument(three(),'BLOG-04'),'NEWS-016');}
-const done=()=>submitNora(contest()).state;
+const done=()=>{const s=contest();Object.assign(s.nora.draft,answers);return submitNora(s).state;};
 const found=(s,q)=>search(s,q).map(d=>d.id);
 
 test('Issue #2 Chinese articles, all four blog texts and comments are preserved exactly',()=>{
@@ -65,7 +65,7 @@ test('chapter three reveals its staff programme first, then exactly two Nora rep
  assert.equal(canRead(after,'hotel-cleared-room'),true);
 });
 
-test('chapter three needs all four sourced Annie reviews; drafts and the old three-answer save do not unlock it',()=>{
+test('chapter three needs all four formal Annie reviews; drafts and the old three-answer save do not unlock it',()=>{
  const s=ready();assert.equal(noraStarted(s),true);
  for(const id of [1,2,3,4]){
   const old=structuredClone(s);delete old.annie.reviews[id];old.casebookChapter=3;
@@ -157,7 +157,7 @@ test('competition discovery requires reading the contest post and manually using
 });
 
 test('Q4 checks the author selection rather than mandatory document reads',()=>{
- const s=contest();assert.equal(noraComplete(s),false);assert.equal(noraComplete(roundtrip(s)),false);
+ const s=contest();Object.assign(s.nora.draft,answers);assert.equal(noraComplete(s),false);assert.equal(noraComplete(roundtrip(s)),false);
  for(const id of ['BLOG-04','NEWS-016']){
   const missing=structuredClone(s);missing.read=missing.read.filter(read=>read!==id);
   assert.equal(submitNora(missing).ok,true,id);

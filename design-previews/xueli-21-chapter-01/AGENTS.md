@@ -21,7 +21,7 @@
 
 - Keep the localized notebook title and questions. Do not add a separate decorative English `CHAPTER` line above them.
 - Do not add narrative disclaimers to investigation notebooks, including explanations that reviewing a plan does not prove arrival. Keep necessary operating instructions concise.
-- Chapter two shows Annie questions 1–4 and unlocks chapter three only after all four have been formally verified against their read sources. Questions 5–9 appear after that unlock; preserve earned reviews and drafts when updating older saves.
+- Chapter two shows Annie questions 1–4 and unlocks chapter three only after all four correct answers have been formally submitted, without individual article-read requirements. Questions 5–9 appear after that unlock; preserve earned reviews and drafts when updating older saves.
 
 # Public search specificity
 
@@ -32,8 +32,8 @@
 # Chapter three (GitHub Issue #2)
 
 - Chinese chapter-three articles, four blog posts/comments, staff programme and four mystery-contact lines are the author’s final text. Preserve `handoff/chapter-03/issue-2.md` and the approved-copy fixture. Translate faithfully without extra story facts. Never reuse NEWS-031 for these articles.
-- Nora questions 1–4 are choices. Questions 1 and 4 split surname/given name, reuse encountered name pools and sort by English alphabetical order. Drafts never review themselves. Q1 needs programme + fifth-floor report, Q2 the fifth-floor report, Q3 the cleared-room report, Q4 both BLOG-04 and NEWS-016.
-- Only the first three sourced, formal Nora reviews enable the four-line `xueli.nora-blog` batch from ？？？. Use the existing messenger queue, acceptance and once-only unread/chime mechanism. Never open the blog, change workspace, search the competition or fill an answer automatically.
+- Nora questions 1–4 are choices. Questions 1 and 4 split surname/given name, use the full fixed candidate pools immediately and sort by English alphabetical order. Drafts never review themselves. Correct answers pass without individual document-read conditions. Preserve the chapter entry requirements independently.
+- Only the first three correct, formal Nora reviews enable the four-line `xueli.nora-blog` batch from ？？？. Use the existing messenger queue, acceptance and once-only unread/chime mechanism. Never open the blog, change workspace, search the competition or fill an answer automatically.
 - The blog is an actual simulated website inside the old-computer browser: internal `outside-window.blog.test` routes, home, archive, about, links, four details and comments. No real network navigation to .test. About me must not disclose the author.
 - NEWS-016 becomes searchable after BLOG-04 is read and still needs a specific manual query. Bare names/surnames, hotel fragments, generic competition words, internal IDs, private filenames and later archives remain excluded.
 - Nora 5–9 stay hidden until authored future chapters; all six people’s 10–11 remain closed until 54 real reviews exist. Completing Nora’s four questions shows continuation only. Preserve all prior chapter drafts, reviews, app scroll, chat, language, sound and music preferences.
@@ -41,7 +41,7 @@
 # Existing shop directory and Annie's interview
 
 - Keep the one directory with ID `directory`, content ID `P0-SHOP-01` and its legacy filename. The author-approved Birch/Oak Street directory and interview are from commits `d281cef` and `9de7d8d`. Preserve the four Birch Street businesses and six Oak Street businesses, including three closed shops. Do not add a directory page, history archive or Oak Street search shortcut.
-- NEWS-024 ends with the author's Oak Street shop/helping sentence in both languages. Do not add bread or occupation hints to the interview. The player revisits the existing directory through Bluebird Photo, then searches Walker Bakery for NEWS-034. Annie Q4 still requires the two read articles; no new review or unlock requirement.
+- NEWS-024 ends with the author's Oak Street shop/helping sentence in both languages. Do not add bread or occupation hints to the interview. The player revisits the existing directory through Bluebird Photo, then searches Walker Bakery for NEWS-034. The two articles provide the Q4 clues; correct answers must pass even without reading them. Do not make choice availability or answer verification depend on article-read history.
 - Preserve authored middle dots inside personal names. Remove non-name separators at their source; do not globally strip personal-name punctuation during display or packaging. Static search highlights must still recognise full personal names.
 - The author's latest correction to `hotel-cleared-room` ends the apology with “对不起。” and “I'm sorry.” in place of the former claim that the matter was resolved. Retain the historical Issue #2 handoff while keeping the current copy fixture up to date.
 

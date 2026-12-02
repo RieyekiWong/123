@@ -19,7 +19,7 @@ export const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),rev
 export const sanitizeNoraDraft=raw=>Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 export const visibleNoraQuestions=state=>noraStarted(state)?NORA_QUESTIONS.filter(q=>q.id<=4):[];
 function matches(state,id,draft) {
-  if(!draft||typeof draft!=='object')return false;
+  if(!noraStarted(state)||!draft||typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
   if(id===1)return ['bell','贝尔'].includes(d.employeeSurname)&&['nora','诺拉'].includes(d.employeeGiven);
   if(id===2)return ['nightreceptionist','nightfrontdesk','夜班前台'].includes(d.position);
@@ -56,7 +56,7 @@ const names=[
   ['parker','帕克','Parker','noel','诺尔','Noel',['NEWS-016']],
   ['long','龙','Long','vin-diesel','范迪塞尔','Vin Diesel',['NEWS-016','baking-dragon-profile']],
 ];
-// Reuse the shared pools, then add only names encountered in this chapter.
+// Reuse the shared pools and include every candidate from this chapter immediately.
 // English labels define a stable alphabetic order in both interface languages.
 export function noraNameOptions(state,field) {
   if(!noraStarted(state))return [];

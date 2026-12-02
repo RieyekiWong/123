@@ -24,7 +24,7 @@ export function sanitizeAnnieDraft(raw) {
 }
 export function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=(annieComplete(state)?9:ANNIE_REQUIRED_IDS.length)) : []; }
 function matches(state,id,draft) {
-  if(!draft || typeof draft!=='object')return false;
+  if(!chapter2Started(state) || !draft || typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
   if(id===1)return ['walker','沃克'].includes(d.surname) && ['lucy','露西'].includes(d.given);
   if(id===2)return ['湖区设施管理公司','lakedistrictfacilitiesmanagementcompany'].includes(d.company);

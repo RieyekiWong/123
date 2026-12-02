@@ -1,74 +1,40 @@
 {
-  "version": "chapters-01-03-v22-guided-nora-oak-street",
-  "entrySha256": "7ad8fd56b5be721b3c17bdcc2f37e34a2b14d61fc51b269a4a870f5f424b45b7",
-  "entryBytes": 9500031,
+  "version": "chapters-01-03-v23-fixed-choice-pools",
+  "sourceBaseline": "3266de7",
+  "entrySha256": "1bfe1a530368f7009dd7cff8ddcb0c9c1bc8bc91801034fc4df8ad7abd6f3fa2",
+  "entryBytes": 9500533,
   "identicalEntries": 3,
   "inlineCspHashesVerified": true,
-  "sourceBaseline": "9be9025",
-  "copyComparison": {
-    "baselineSourceCommit": "9be9025",
-    "authorContentCommits": [
-      "d281cef",
-      "9de7d8d"
-    ],
-    "authorGuidanceCommits": [
-      "db50410",
-      "87011d4",
-      "eed0c13",
-      "4840b6b",
-      "21371c6",
-      "9b0ef77",
-      "46053c4",
-      "d4a5647",
-      "9be9025"
-    ],
-    "directoryExactlyAsSubmitted": true,
-    "interviewExactlyAsSubmitted": true,
-    "guidedSearchAndMessageCodeUnchanged": true,
-    "allSaveAnswerAndAudioRulesPreserved": true,
-    "approvedAdditionalEdits": [
-      "non-name punctuation cleanup only",
-      "author requested apology correction in both languages",
-      "blog list and archive oldest to newest, contest last",
-      "NEWS-004 exact full Annie name aliases, same original gates",
-      "three user-supplied chapter-three photos, blue-sign crop requested on the third"
-    ],
-    "middleDotsInBuild": 26,
-    "allMiddleDotsInsideKnownPersonalNames": true,
-    "news004BodyAndUnlockUnchanged": true,
-    "userProvidedPhotos": [
-      {
-        "file": "hotel-open-day.png",
-        "dimensions": [
-          800,
-          533
-        ],
-        "sha256": "c41c95edb0afd79782aafdfa91ef05f68ddf407a019ec62612ac63161b33cde3",
-        "croppedAtUserRequest": false
-      },
-      {
-        "file": "hotel-fifth-floor.png",
-        "dimensions": [
-          2048,
-          1536
-        ],
-        "sha256": "da412f73e9eccfbb915ce623271d44675ddaedaf1e9d63567d47d8c09d686be1",
-        "croppedAtUserRequest": false
-      },
-      {
-        "file": "hotel-cleared-room.png",
-        "dimensions": [
-          1198,
-          1313
-        ],
-        "sha256": "f8d1536320d66b96bd636f750d3c546f9e719a53fb61a88c8d19a93dcf65557f",
-        "croppedAtUserRequest": true
-      }
-    ],
-    "latestAnonymousVoicePreserved": true,
-    "anonymousDialogueExactlyMatchesLatestGithub": true,
-    "anonymousDialogueSha256": "6cd01e4c46a077434a44b44d3381af92c3d4b6b59f9b06a1776904a92c624628"
+  "preservedSourceSha256": {
+    "messenger-story.js": "6cd01e4c46a077434a44b44d3381af92c3d4b6b59f9b06a1776904a92c624628",
+    "chapter-data.js": "a54032c4c04f33469046da0635543c5d5912ff98a1f4a3aeffda81ac3430756a",
+    "chapter-two-data.js": "753e6ebc3d0f937c999b858be9d7d5e68503a22b5d75361059b74b2108b0b321",
+    "chapter-three-data.js": "94a16a3ee16507e20990c1a738bcf6ac78f55f7d21146527fef911a206ae14e6",
+    "search-rules.js": "aad0e3fcd9f7067dec23e3d1512a5700359e06ce86f8446af323c89016c6a642",
+    "chapter-access.js": "b71132b779e779e28848597c7e9e0588d8b690229ccf5bf7ad85f62577319789",
+    "desktop-audio.js": "a5bfc221207c874f476e5c37e47b9ff577de20fa0a3de3fbbbbcd178bf387f62",
+    "global-music.js": "0935a238b1899badf7349326794932b83b80d2f1abe6b81858394a965967546e",
+    "music-library.js": "15aa64f92c05ca205c8adc5987fb4e25aea8910420dc23166084d811c081c48c",
+    "music-controls.js": "8cdb874d6e49a7a84928014025ddae76c558796d78dc103171ab9a8312e4f3c9",
+    "opening-intro.js": "148a546b0df59cadf80cdf2edd80b7d3198991a47ac59057e9249541dae312dd",
+    "audio/music/twilight-blur.mp3": "0b7c79539622f0eb78915383083ed70fd7696bed3dc7e116f8e1d01cd0110de1",
+    "audio/music/tired.mp3": "0ed548d5fc750f8bbd8d58bbc30916cfb6cb8ff8257ab33c7683582bdd1d3bab",
+    "audio/music/loaded.mp3": "a24ef251f3e6808ca797f3857adbec40666e60d5c00c5d8fb6346fc34c73e5d5",
+    "audio/music/hope.mp3": "15f21d023d8d7da380f7948244dc5ed6423d627a98c08944a14060b1820ce6b7"
   },
+  "previewUnitTests": {
+    "passed": 130,
+    "failed": 0
+  },
+  "productionTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "productionOpeningDesktopTests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "productionBuild": "passed",
   "functionalScenarios": [
     {
       "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
@@ -189,6 +155,72 @@
       "copiedWechatUrlSearch": true,
       "singleSearchFieldWithoutAddressBar": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
+    }
+  ],
+  "fixedChoicePoolScenarios": [
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "fullFixedAnniePoolsAtChapterEntry": true,
+      "fullFixedNoraPoolsAtChapterEntry": true,
+      "bakeryOwnerPassesWithoutNewsReads": true,
+      "wrongAnswersRejected": true,
+      "explicitSubmissionStillRequired": true,
+      "noraFourAnswersPassWithoutNewsReads": true,
+      "chapterAndSearchGatesRetained": true,
+      "poolsStableAfterReading": true,
+      "refreshAndWechatReconnect": true,
+      "savedClippingsAndMuteRetained": true,
+      "exactAuthorMessagesOnce": true,
+      "noExternalBlogRequests": true
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "fullFixedAnniePoolsAtChapterEntry": true,
+      "fullFixedNoraPoolsAtChapterEntry": true,
+      "bakeryOwnerPassesWithoutNewsReads": true,
+      "wrongAnswersRejected": true,
+      "explicitSubmissionStillRequired": true,
+      "noraFourAnswersPassWithoutNewsReads": true,
+      "chapterAndSearchGatesRetained": true,
+      "poolsStableAfterReading": true,
+      "refreshAndWechatReconnect": true,
+      "savedClippingsAndMuteRetained": true,
+      "exactAuthorMessagesOnce": true,
+      "noExternalBlogRequests": true
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "fullFixedAnniePoolsAtChapterEntry": true,
+      "fullFixedNoraPoolsAtChapterEntry": true,
+      "bakeryOwnerPassesWithoutNewsReads": true,
+      "wrongAnswersRejected": true,
+      "explicitSubmissionStillRequired": true,
+      "noraFourAnswersPassWithoutNewsReads": true,
+      "chapterAndSearchGatesRetained": true,
+      "poolsStableAfterReading": true,
+      "refreshAndWechatReconnect": true,
+      "savedClippingsAndMuteRetained": true,
+      "exactAuthorMessagesOnce": true,
+      "noExternalBlogRequests": true
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "fullFixedAnniePoolsAtChapterEntry": true,
+      "fullFixedNoraPoolsAtChapterEntry": true,
+      "bakeryOwnerPassesWithoutNewsReads": true,
+      "wrongAnswersRejected": true,
+      "explicitSubmissionStillRequired": true,
+      "noraFourAnswersPassWithoutNewsReads": true,
+      "chapterAndSearchGatesRetained": true,
+      "poolsStableAfterReading": true,
+      "refreshAndWechatReconnect": true,
+      "savedClippingsAndMuteRetained": true,
+      "exactAuthorMessagesOnce": true,
+      "noExternalBlogRequests": true
     }
   ],
   "renderedCopy": {
@@ -1181,17 +1213,6 @@
       "noTestDomainRequests": true
     }
   ],
-  "previewUnitTests": {
-    "passed": 130,
-    "failed": 0
-  },
-  "productionTests": {
-    "passed": 156,
-    "failed": 0
-  },
-  "productionOpeningDesktopTests": {
-    "passed": 3,
-    "failed": 0
-  },
-  "productionBuild": "passed"
+  "guidedSearchAndMessagesUnchanged": true,
+  "individualArticleReadRequirementsRemovedFromAnswerReview": true
 }

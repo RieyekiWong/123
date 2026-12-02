@@ -114,13 +114,14 @@ test('all nine Annie questions have selectable fields and both name questions sp
  assert.deepEqual(questions.find(q=>q.id===8).fields,['officerSurname','officerGiven']);
  assert.ok(questions.flatMap(q=>q.fields).every(f=>Array.isArray(annieAnswerOptions(s,f))));
  assert.deepEqual(annieAnswerOptions(first(),'company'),[]);
- assert.deepEqual(annieAnswerOptions(second(),'company'),[]);
+ assert.ok(annieAnswerOptions(second(),'company').some(o=>o.id==='湖区设施管理公司'));
  assert.ok(annieAnswerOptions(s,'company').some(o=>o.id==='湖区设施管理公司'));
  assert.ok(annieAnswerOptions(s,'tenure').some(o=>o.id==='约半年'));
 });
 test('choice options stay available without opening evidence while excluding future identities',()=>{
- const s=evidence();assert.ok(annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
- const more=openDocument(openDocument(s,'NEWS-034'),'NEWS-024');
+ const s=second();assert.ok(annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
+ const more=['NEWS-007','NEWS-018','NEWS-034','NEWS-024'].reduce((state,id)=>openDocument(state,id),s);
+ for(const field of ['surname','given','company','tenure','occupation'])assert.deepEqual(annieAnswerOptions(s,field),annieAnswerOptions(more,field));
  assert.ok(annieAnswerOptions(more,'occupation').some(o=>o.id==='面包店经营者'));
  assert.ok(annieAnswerOptions(s,'occupation').length>=10);
  const options=JSON.stringify(visibleAnnieQuestions(more).flatMap(q=>q.fields.flatMap(f=>annieAnswerOptions(more,f))));

@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-03-v22-guided-nora-oak-street",
+  "version": "chapters-01-03-v23-fixed-choice-pools",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -81,7 +81,7 @@
     "curated-public-search-topics",
     "full-name-static-search-highlights",
     "no-source-id-or-filename-search-shortcuts",
-    "nora-four-sourced-choice-questions",
+    "nora-four-correctness-only-choice-questions",
     "nora-split-name-selectors-shared-alphabetical-pools",
     "nora-first-three-formal-review-blog-gate",
     "author-approved-issue-2-chinese-copy",
@@ -124,6 +124,10 @@
     "news-004-full-annie-name-search-with-original-gates",
     "user-open-day-original-photo-inline-and-zoom",
     "user-fifth-floor-original-photo-inline-and-zoom",
-    "user-cleared-room-photo-cropped-blue-sign-and-zoom"
+    "user-cleared-room-photo-cropped-blue-sign-and-zoom",
+    "full-fixed-choice-pools-at-chapter-entry",
+    "no-article-read-requirements-for-answer-review",
+    "chapter-gates-retained-during-save-restoration",
+    "author-mystery-dialogue-verbatim-9be9025"
   ]
 }
