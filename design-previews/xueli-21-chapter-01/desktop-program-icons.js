@@ -4,6 +4,7 @@
 // Original PNG files are unmodified. Full credits and hashes are local.
 const icon=(file,palette,zh,en)=>({file:'desktop-icons/star-pixel/'+file,palette,label:{zh,en},nativeSize:32});
 export const DESKTOP_PROGRAM_ICONS={
+  'app-viety':{file:'art/viety-app.png',palette:'mint',label:{zh:'VIETY',en:'VIETY'},nativeSize:32},
   'app-files':icon('folder.png','amber','文件','Files'),
   'app-mail':icon('applications-mail.png','coral','邮件','Mail'),
   'app-browser':icon('applications-internet.png','sky','资料搜索','Source search'),
@@ -19,5 +20,5 @@ export const FOLDER_ICON_IDS={
   personal:'folder-documents',unsorted:'folder-unsorted',weekly:'folder-bookmark',
   directory:'folder-search',interview:'folder-interviews',mail:'app-mail',
   'north-shore':'folder-bookmark',riverbend:'folder-bookmark',youth:'folder-bookmark',
-  hotel:'folder-documents','riverbend-weekly':'folder-bookmark','outside-window':'folder-bookmark',
+  hotel:'folder-documents','riverbend-weekly':'folder-bookmark','outside-window':'folder-bookmark',viety:'folder-bookmark','ohio-life':'folder-bookmark','snowley-evening':'folder-bookmark',
 };

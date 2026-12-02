@@ -16,7 +16,7 @@ export function advanceVietyInstall(state) {
   install.progress=Math.min(100,install.progress+5);return true;
 }
 
-export function createVietyInstaller({root,getState,persist,t,escape}) {
+export function createVietyInstaller({root,getState,persist,t,escape,onInstalled=()=>{}}) {
   const panel=document.createElement('section');panel.className='viety-installer';panel.hidden=true;
   panel.setAttribute('role','dialog');panel.setAttribute('aria-labelledby','viety-install-title');panel.setAttribute('aria-modal','false');
   const icon=globalThis.XueliAssets?.[VIETY_ICON_FILE]||VIETY_ICON_FILE;
@@ -40,7 +40,7 @@ export function createVietyInstaller({root,getState,persist,t,escape}) {
   }
   closeButton.addEventListener('click',close);
   panel.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();event.stopPropagation();close();}});
-  const timer=setInterval(()=>{if(!document.hidden&&advanceVietyInstall(getState())){persist();sync();}},400);
+  const timer=setInterval(()=>{if(!document.hidden&&advanceVietyInstall(getState())){const completed=getState().vietyInstall.progress===100;if(completed)getState().vietyInstall.open=false;persist();sync();if(completed)onInstalled();}},400);
   return {
     sync,
     open() {

@@ -65,6 +65,8 @@ body[data-site=chat] #wechat-host .chat-mobile-back { display:none; }
 
 #workspace-tabs { position:sticky; top:0; z-index:12; }
 #chapter-mail-notice { top:auto; bottom:78px; right:auto; left:24px; }
+/* The installed sixth desktop icon needs the left column to remain clickable. */
+body[data-site=xueli]:has(.desktop-icon[data-app=viety]) #chapter-mail-notice {left:auto;right:24px;}
 #chapter-mail-notice [data-dismiss-chapter-mail] { background:#fff9e9; color:#3e304c; }
 
 /* The supplied wallpaper belongs only to the old-computer workspace. */
@@ -115,6 +117,10 @@ body[data-site=xueli] #root .taskbar {
 body[data-site=xueli] #root .desktop-icons {
   gap:14px;
 }
+body[data-site=xueli] #root:has(.desktop-icon[data-app=viety]) .desktop-layout {grid-template-columns:234px minmax(0,1fr);}
+body[data-site=xueli] #root .desktop-icons:has([data-app=viety]) {width:234px;grid-template-columns:repeat(2,110px);}
+body[data-site=xueli] #root .desktop-icons:has([data-app=viety])>.desktop-icon {grid-column:1;}
+body[data-site=xueli] #root .desktop-icons:has([data-app=viety])>.desktop-icon[data-app=viety] {grid-column:2;grid-row:1;}
 
 #workspace-tabs button:disabled { opacity:.45; cursor:default; }
 .remote-connection-card { width:min(360px,100%); box-sizing:border-box; margin:20px 0 20px 48px; padding:18px 22px; background:#fff; border:1px solid #b8c6c4; border-radius:6px; color:#263631; font:15px/1.6 "Microsoft YaHei",sans-serif; }

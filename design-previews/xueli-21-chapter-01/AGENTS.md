@@ -51,6 +51,15 @@
 - Preserve authored middle dots inside personal names. Remove non-name separators at their source; do not globally strip personal-name punctuation during display or packaging. Static search highlights must still recognise full personal names.
 - The author's latest correction to `hotel-cleared-room` ends the apology with “对不起。” and “I'm sorry.” in place of the former claim that the matter was resolved. Retain the historical Issue #2 handoff while keeping the current copy fixture up to date.
 
+# Chapter four (GitHub Issue #5 and author PDF)
+
+- Implement only the thirteen public sources and five questions in Issue #5. The author supplied the complete first eleven articles in `第四章1.pdf`; its extracted text and SHA256 are recorded in `handoff/chapter-04/`. That PDF supersedes the incomplete recovery notes. Articles twelve and thirteen remain the exact Issue #5 Chinese copy. Preserve wording and punctuation, including apparent typos; English must match the same paragraphs without added story facts.
+- Keep the deletion from `939b21d` in Annie's 2012 interview in both languages. Do not restore the claim about contacting Paul Miller's mother. Do not change chapter-two/three questions, answers, chapter gates or mystery-contact dialogue.
+- Four formally reviewed Nora questions open the existing pixel download window. Only completed installation enables VIETY and chapter four. Put the installed VIETY icon immediately to the right of Files, leaving the remaining icons in their original vertical column. Preserve the approved original icon, pixel fonts, separate app readers, scrolling, sound and music.
+- VIETY initially lists only the first six official introductions. The other seven require a manual full-name or clue search. Official sources and independent newspaper reports have distinct provenance and readers. The first Thomas Hudson article never names the New Life Programme; search his full name to find the independent report, then the programme and Paul Miller.
+- All five questions are fixed-pool choices from chapter entry. The fifth splits surname and given name and shares the existing name pools sorted by English. Correct answers pass without source-read conditions; drafts alone never certify reviews. All thirteen public sources are searchable after chapter entry without question or individual read prerequisites. Private files, partial names, internal IDs and future archives remain excluded.
+- End chapter four with Paul Miller's homicide and the next person, Matthew Reed. No chapter-five content, secret internal files, supernatural notices or new mystery-contact messages are authorised by this task.
+
 # Guided chapter-three lookup
 
 - Use the author's implementation from `21371c6`: after Annie's four reviews, the persistent mystery-contact batch asks the player to search Stillwater Hotel again. The exact full hotel name returns only the anniversary programme in chapter three. The programme includes the award winner after its staff list; its read record unlocks the two incident reports, which full Nora Bell queries return together.

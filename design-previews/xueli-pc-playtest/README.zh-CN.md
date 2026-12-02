@@ -1,5 +1,7 @@
 # 雪梨镇 PC 试玩
 
+现已接入第四章 **位体教**，同一入口连续游玩第1—4章。第三章四题正式核对后下载 VIETY，完成后打开公开资料软件；安装后的图标位于“文件”右边。前6篇为软件首页的公开介绍，其余资料通过手动检索发现。13篇中文均来自作者 PDF 与 Issue #5，附对应英文；五道选择题从入章起提供完整选项，正确答案无需隐藏阅读标记。第四章以保罗命案和马修接棒结束，不制作第五章。[第四章修改、来源与测试](CHAPTER-04.zh-CN.md)。
+
 第四章入口已接入 **VIETY 像素下载窗口**。第三章四题正式提交核对后首次打开；窗口使用用户选定的原生32像素“相连人形”图标，放大为128像素，保留原配色与透明背景；内容只有图标、VIETY、下载状态和分段进度条，采用现有像素字体及老式窗口边框。关闭或返回微信会暂停，点击已完成调查笔记里的 VIETY 可续传。[实现与测试](VIETY-INSTALLER.zh-CN.md)。
 
 已同步 `feature/snowley-chapter-three` 的 `3266de7`。第二、三章已开放题目从一开始显示完整固定选项池；正确答案提交即可通过，不要求读过特定新闻。安妮“面包店经营者”已加入初始职业选项。章节仍须正式核对，新闻仍按原线索阅读顺序开放；最新？？？对白逐字保留。第三章前三题填对即自动发送博客消息，无需提交；收到后修改草稿或刷新不会收回或重复发送。[本次选项池与核对更新](CHOICE-POOL-UPDATE.zh-CN.md)。
@@ -26,7 +28,7 @@
 
 第一章《约好的下午》、第二章《安妮 沃克》。本版移除收藏夹，首次阅读公开文章后在右上角显示约3秒归档提示，直接显示对应文件夹的名称。保留章节泄露修复、逐步检索及作者最新的个人回忆 Intro。新闻正文、人物关系、第一章选项、安妮九题选择题及用户原图均保留。
 
-完整第1—3章共用入口 `notebook-v1.html`，可以连续游玩并沿用现有存档；`index.html`、`chapter-03.html` 是完全相同的副本。第二章前四题正式核对后进入第三章。加 `?intro=1` 可重看最新开场，原调查进度保留；播放或跳过后自动移除此参数，刷新不会反复播放。新存档自动播放；确认“重开样本”后也会重新播放完整Intro，再进入微信开场。取消重开保留当前调查，重开保留语言与静音设置。静态包内置字体、代码与原有图片，不依赖素材外链。
+完整第1—4章共用入口 `notebook-v1.html`，可以连续游玩并沿用现有存档；`index.html`、`chapter-03.html` 是完全相同的副本。第二章前四题正式核对后进入第三章。加 `?intro=1` 可重看最新开场，原调查进度保留；播放或跳过后自动移除此参数，刷新不会反复播放。新存档自动播放；确认“重开样本”后也会重新播放完整Intro，再进入微信开场。取消重开保留当前调查，重开保留语言与静音设置。静态包内置字体、代码与原有图片，不依赖素材外链。
 
 第一章三个逻辑答案全部提交核对正确后，玩家自行打开 **文件 → 我的文档 → 未整理 → 留给找人的人.txt**。它是旧电脑里的既存文本，作者未知，只标注署名；不是微信临时发来的附件。阅读后回到桌面，自己打开浏览器输入关键词。没有默认文章列表、预填检索词或三篇文章收藏链接。
 
@@ -48,6 +50,7 @@ node design-previews/xueli-pc-playtest/restart-intro-browser.mjs
 node design-previews/xueli-pc-playtest/chapter-two-browser.mjs
 node design-previews/xueli-pc-playtest/reading-memory-browser.mjs
 node design-previews/xueli-pc-playtest/viety-installer-browser.mjs
+node design-previews/xueli-pc-playtest/chapter-four-browser.mjs
 node design-previews/xueli-pc-playtest/choice-pools-browser.mjs
 node design-previews/xueli-pc-playtest/chapter-three-browser.mjs
 node design-previews/xueli-pc-playtest/english-copy-browser.mjs

@@ -1,0 +1,12 @@
+{
+  "authorFile": "第四章1.pdf",
+  "authorFileSHA256": "5cdf754a4b9289a35fb9a013a8d38e0d7c17114767bbfd26e41bc728e3607f7b",
+  "documents1to11": "author-1-11.txt",
+  "documents12to13": "issue-5.md",
+  "normalization": [
+    "PDF line and page wrapping removed; paragraph boundaries retained.",
+    "List zero-width characters removed; literal Markdown bold markers rendered as formatting.",
+    "Chinese wording and punctuation retained, including author typos."
+  ],
+  "missingApprovedCopy": []
+}
