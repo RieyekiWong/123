@@ -284,7 +284,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
       "zh": [
         "十六年前，安妮·沃克向妹妹露西推荐了一份高薪工作。半年后，露西失踪了。如今，安妮家中的餐桌上堆着招聘广告、寻人启事和其他失踪者家属寄来的信。",
         "记者： 你是什么时候发现，可能不止露西一个人失踪的？",
-        "安妮： 2007年，我曾经去那边阻止过一辆招聘巴士。当时有个叫保罗·米勒的年轻人，坚持要上车。他说自己从俄亥俄州过来，已经辞掉了原来的工作。我后来一直记得他。两年后，有记者帮我联系上他的母亲。她也在找儿子。",
+        "安妮： 2007年，我曾经去那边阻止过一辆招聘巴士。当时有个叫保罗·米勒的年轻人，坚持要上车。他说自己从俄亥俄州过来，已经辞掉了原来的工作。我后来一直记得他。",
         "记者： 你觉得这两件事有关吗？",
         "安妮： 我不知道。但他们都来过雪梨镇，都相信湖区设施管理公司能给自己一份好工作。公司说露西是自己辞职的，但我怎么都觉得不对劲。",
         "记者： 你现在还在做什么？",
@@ -296,7 +296,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
       "en": [
         "Sixteen years ago, Annie Walker recommended a well-paying job to her younger sister, Lucy. Six months later, Lucy disappeared. Today, Annie's kitchen table is covered with job ads, missing-person flyers, and letters from families looking for their own loved ones.",
         "Reporter: When did you start to think Lucy might not be the only one?",
-        "Annie: Back in 2007, I tried to stop a recruitment bus. A young man named Paul Miller insisted on getting on. He'd come all the way from Ohio and said he'd already quit his old job. I never forgot him. Two years later, a reporter helped me get in touch with his mother. She was looking for him, too.",
+        "Annie: Back in 2007, I tried to stop a recruitment bus. A young man named Paul Miller insisted on getting on. He'd come all the way from Ohio and said he'd already quit his old job. I never forgot him.",
         "Reporter: Do you think the two cases are connected?",
         "Annie: I don't know. But they both came to Snowley, and they both trusted Lake District Facilities Management Company to give them a decent job. The company told me Lucy had quit. Something about that has never felt right.",
         "Reporter: What are you doing now?",
