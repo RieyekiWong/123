@@ -139,15 +139,15 @@ export const UI_COPY = {
   },
   "afterNote": {
     "zh": "周刊里那张合影，谁拍的？",
-    "en": "Who took the photograph in the Weekly?"
+    "en": "Who took the group photo in the Weekly?"
   },
   "afterProfile": {
     "zh": "对照本地备忘、摄影署名、商户目录和约见邮件。",
-    "en": "Compare the local notes, photo credit, business directory and appointment email."
+    "en": "Compare the notes, photo credit, business listings, and appointment email."
   },
   "afterEmail": {
     "zh": "他原本约了谁、去哪儿、看什么？",
-    "en": "Who was he going to meet, where, and for what?"
+    "en": "Who was he meeting, where, and what did he want to see?"
   },
   "prompt": {
     "zh": "楚人原本的计划",
@@ -163,15 +163,15 @@ export const UI_COPY = {
   },
   "purpose": {
     "zh": "看什么？",
-    "en": "What was he looking for?"
+    "en": "What did he want to see?"
   },
   "submit": {
     "zh": "记下来",
-    "en": "Write it down"
+    "en": "Save notes"
   },
   "empty": {
     "zh": "先写上你查到的内容，可以只用几个字。",
-    "en": "Write down what you've found. A few words will do."
+    "en": "Write down what you've found. Just a few words is fine."
   },
   "noResults": {
     "zh": "公开资料中没有找到。私人文件请到文件夹中查看。",
@@ -179,7 +179,7 @@ export const UI_COPY = {
   },
   "success": {
     "zh": "记下这条调查推断了，仍不能证明他实际到访。",
-    "en": "Saved as an investigative inference. We still don't know whether he went."
+    "en": "Noted. But we still can't say for sure whether he actually went."
   },
   "newMessage": {
     "zh": "调查记录已保存。可以到我的文档中继续查找。",
@@ -195,7 +195,7 @@ export const UI_COPY = {
   },
   "personError": {
     "zh": "人名似乎不对。去看看照片是谁拍的、店是谁开的。",
-    "en": "That name doesn't match yet. Check the photo credit and the shop profile."
+    "en": "That doesn't look like the right name. Check who took the photo and who owns the shop."
   },
   "placeError": {
     "zh": "要写具体那家店，不能只写“雪梨镇”。",
@@ -203,53 +203,53 @@ export const UI_COPY = {
   },
   "purposeError": {
     "zh": "要具体一点，他找的是哪一张照片或什么原件？",
-    "en": "Be more specific. Which photograph or original did he want?"
+    "en": "Be more specific. Which photo or original item was he looking for?"
   }
 };
 
 export const OPENING = [
   {
     "zh": "在吗？",
-    "en": "You there?"
+    "en": "Hey, you around?"
   },
   {
     "zh": "我在闲鱼买的那台旧电脑到了。",
-    "en": "The old computer I bought on Xianyu has arrived."
+    "en": "That old PC I bought on Xianyu finally arrived."
   },
   {
     "zh": "雪梨镇寄来的，现在放在我家。",
-    "en": "It came from Snowley. It is at my place now."
+    "en": "It came from Snowley. It's at my place now."
   },
   {
     "zh": "大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。",
-    "en": "It is a model from around 2008, but the hard drive was replaced later. There are files from 2023 on it."
+    "en": "Looks like a model from around 2008, though someone replaced the hard drive. There are files on it from 2023."
   },
   {
     "zh": "我把那台电脑开起来了。",
-    "en": "I have started that computer up."
+    "en": "I got it running."
   },
   {
     "zh": "里面东西还挺多的，好像还有楚人以前存的资料。",
-    "en": "There is quite a lot on it. Some of it looks like things Churen saved."
+    "en": "There's a ton of stuff on it. I think some of it might be Churen's old files."
   },
   {
     "zh": "不过我也不敢确定是不是他的。",
-    "en": "But I cannot be sure it is his."
+    "en": "Not totally sure they're his, though."
   },
   {
     "zh": "我弄了个远程连接，你自己进去看看吧。",
-    "en": "I have set up a remote connection. Go in and take a look yourself."
+    "en": "I set up remote access. Go have a look yourself."
   },
   {
     "zh": "对了，里面的文件我没动，别给我全删了啊。",
-    "en": "By the way, I have left the files alone. Do not go deleting everything."
+    "en": "Oh, and I haven't touched any of the files. Don't go deleting everything, okay?"
   }
 ];
 
 export const ENDING = [
   {
     "zh": "所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。",
-    "en": "So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went."
+    "en": "So he'd planned to meet someone at Bluebird Photo at 3 p.m. on October 16 to look at that group photo. Let's write that down. We still don't know if he actually showed up."
   }
 ];
 
@@ -291,10 +291,10 @@ export const FIRST_CHAPTER_DOCUMENTS = [
         "W.C."
       ],
       "en": [
-        "10/15, Sunday",
-        "Last class, the tutor said my topic was getting too broad and unfocused again. She criticised me for saying just last week that I would only photograph old shop signs, when today's PowerPoint suddenly included all sorts of things—maps, hotels and tourist ads from thirty years ago. After class, she told me to choose one photograph first and at least find out who took it before talking about “local memory.”",
-        "So I chose the staff group photograph from Stillwater Hotel's nineteenth anniversary. The version online is too small, and many faces are unclear. It would be good to find the paper photograph and original negative; at least I could establish what this group photograph originally looked like.",
-        "Tomorrow I absolutely, absolutely, absolutely have to remember to charge the camera battery. And don't forget the card reader. When I get back to Chicago, remember to buy Bond a coffee and take him out for a meal.",
+        "Sunday, 10/15",
+        "My professor said my project was getting way too broad again. Last week I said I was just going to photograph old storefront signs. Then today's PowerPoint somehow had everything in it: maps, hotels, tourist ads from thirty years ago... After class she told me to pick one photo and at least figure out who took it before I started talking about “local memory.”",
+        "So I picked the staff photo from Stillwater Hotel's nineteenth anniversary. The copy online is tiny, and you can barely make out half the faces. If I could find the actual print and the original negative, at least I'd know what the photo looked like before it got shrunk down.",
+        "Tomorrow: CHARGE THE CAMERA BATTERY. Seriously. And bring the card reader. When I'm back in Chicago, buy Bond some coffee and take him out to eat.",
         "W.C."
       ]
     },
@@ -311,7 +311,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2006-09-24",
     "title": {
       "zh": "静水旅馆举办十九周年聚会",
-      "en": "Stillwater Hotel holds its nineteenth-anniversary gathering"
+      "en": "Stillwater Hotel Celebrates 19 Years"
     },
     "author": {
       "zh": "艾达 里德",
@@ -335,7 +335,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     ],
     "deck": {
       "zh": "部分员工与老顾客周六在旅馆合影，照片将留作纪念",
-      "en": "Some staff members and regular guests posed for a group photograph at the hotel on Saturday, to be kept as a memento."
+      "en": "Staff, former employees, and longtime guests gathered for an anniversary photo on Saturday."
     },
     "figure": "photo-anniversary",
     "paragraphs": {
@@ -349,18 +349,18 @@ export const FIRST_CHAPTER_DOCUMENTS = [
         "聚会结束后，餐厅照常接待晚餐客人。酒店说，周年合影预计下周送到，届时也会给已经离职、当天回来看望同事的几个人寄去复印件。"
       ],
       "en": [
-        "Stillwater Hotel held a gathering on Saturday afternoon to celebrate its nineteenth anniversary. The hotel invited not only current employees, but also several former employees and some regular holiday guests. It had rained that afternoon, so the refreshments originally planned for the courtyard were moved to the porch, and the group photograph was taken more than half an hour later than planned.",
-        "The hotel opened in 1987 and is on the western side of Snowley's old lake district. There is no large conference centre here; most guests are weekend visitors or people who like to fish by the lake.",
-        "The hotel restaurant began preparing food at noon. Ruth, the supervisor, said weekends were always busy, so several staff members working shifts could only join the gathering once they had more or less finished their work. This delayed the photographs for a long time.",
-        "“We'd arranged to take the photograph at half past three, but we couldn't get everyone together. Still, there was nothing we could do. For something this important, of course it's better to wait until everyone is here,” Ruth said.",
-        "Regular guest Robert Walsh and his wife also attended. They said there had not been nearly as many signs pointing to the lake near the hotel when they first visited in the early 1990s. Although they visited less often after their children grew up, they still tried to arrange a visit every summer.",
-        "After four o'clock that afternoon, the weather cleared, and staff and guests stood in groups on the steps in front of the hotel to have their photographs taken. Bluebird Photo on Birch Street was responsible for the group photograph. The photographer first took a picture of everyone together, then took additional photographs of a few staff members who had missed the first one.",
-        "After the gathering, the restaurant served dinner guests as usual. The hotel said the anniversary photograph was expected to arrive the following week, and copies would also be mailed to several former employees who had returned that day to see their colleagues."
+        "Stillwater Hotel celebrated its nineteenth anniversary on Saturday afternoon, welcoming current and former staff along with longtime guests. Rain pushed the refreshments from the courtyard to the covered porch, and the group photo ended up running more than half an hour late.",
+        "The hotel opened in 1987 on the west side of Snowley's old lake district. With no major convention center nearby, most guests come for weekend getaways or a bit of fishing by the lake.",
+        "The hotel kitchen had been preparing food since noon. Restaurant supervisor Ruth said weekends were always hectic, and several employees couldn't step away from their shifts until the rush was over. The photo had to wait.",
+        "“We were supposed to take it at three-thirty, but we couldn't get everyone together,” Ruth said. “What can you do? For something this important, you want everybody in the picture.”",
+        "Regular guests Robert Walsh and his wife were there, too. They remembered visiting in the early 1990s, back when there were hardly any signs pointing toward the lake. They don't come as often now that their children are grown, but they still try to make it back every summer.",
+        "The skies cleared after four, and staff and guests took turns posing on the front steps. Bluebird Photo on Birch Street handled the shoot, taking one big group portrait followed by a few extra shots of employees who'd missed the first one.",
+        "After the celebration, the restaurant opened for dinner as usual. The hotel expects the anniversary photo to be ready next week and plans to mail copies to several former employees who came back for the occasion."
       ]
     },
     "caption": {
       "zh": "静水旅馆员工与部分来宾在 9 月 23 日周年聚会中合影。摄影：J.W. / 青鸟照相馆（Bluebird Photo）。本页为缩印件，照片将在旅馆餐厅展示，底片由照相馆保留。",
-      "en": "Stillwater Hotel staff and some guests pose at the anniversary gathering on September 23. Photograph: J.W. / Bluebird Photo. This page shows a reduced-size reproduction. The photograph will be displayed in the hotel restaurant, and the negative will be kept by the photography shop."
+      "en": "Staff and guests at Stillwater Hotel's anniversary gathering on September 23. Photo: J.W. / Bluebird Photo. This is a reduced copy; the full print will hang in the hotel restaurant, and Bluebird Photo will keep the original negative."
     },
     "chapter": 1
   },
@@ -375,7 +375,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2019-04-13",
     "title": {
       "zh": "青鸟照相馆还在替镇上的人洗旧照片",
-      "en": "Bluebird Photo still prints old photographs for local residents"
+      "en": "Bluebird Photo Is Still Developing the Town's Old Pictures"
     },
     "author": {
       "zh": "艾达 里德",
@@ -396,7 +396,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     ],
     "deck": {
       "zh": "朱恩 沃德经营桦树街小店三十多年，越来越多的客人带着旧相册上门",
-      "en": "June Ward has run the small shop on Birch Street for more than thirty years, and more and more customers are bringing in old albums."
+      "en": "After more than thirty years at the shop, June Ward is seeing more customers bring in their old photo albums."
     },
     "figure": "portrait-june",
     "paragraphs": {
@@ -409,17 +409,17 @@ export const FIRST_CHAPTER_DOCUMENTS = [
         "青鸟照相馆的营业时间没有因为这次采访而改变。记者离开时，柜台上仍堆着几只待领取的纸袋；有位顾客打电话来，问照片能不能下周再拿。朱恩在登记本上记下姓名，让对方有空再来。"
       ],
       "en": [
-        "Bluebird Photo on Birch Street is still open. It is now the only shop in town that develops film and takes ID photographs, so more and more people are coming in to ask about old photographs.",
-        "The owner, June Ward, has worked here since the late 1980s. She said that although far fewer people buy film now than before, customers often come in to have photographs restored.",
-        "June used to supply photographs to the Weekly, usually credited simply as J.W. When asked why she did not use her full name, she said there had not been much space under the photographs, and the town was small, so the newspaper knew how to contact her.",
-        "Her albums include group photographs from weddings, school teams and shop openings, as well as the staff photograph taken at Stillwater Hotel's nineteenth-anniversary gathering in 2006. After the hotel closed in 2007, a former restaurant employee brought the paper group photograph that had hung in the restaurant to the shop and asked her to look after it for a while. They still have not come back to collect it.",
-        "Students have also been coming to the shop recently to look for old photographs. June said she was very willing and happy to let people look through the old photographs still kept in the shop, but hoped they would say in advance which year and which photograph they wanted, so no one spent an afternoon searching the wrong box. Next month she will take part in an event at the library to explain how these old photographs were made.",
-        "The shop's opening hours have not changed because of the interview. When the reporter left, several paper bags were still waiting to be collected on the counter. A customer called to ask whether they could pick up their photographs the following week instead. June wrote down the customer's name in her register and told them to come when they had time."
+        "Bluebird Photo on Birch Street is still in business. It's now the only place in town that develops film or takes passport photos, and more people are stopping by with old pictures they want to track down.",
+        "Owner June Ward has worked there since the late 1980s. Film sales aren't what they used to be, she said, but there's still plenty of demand for photo restoration.",
+        "June used to send pictures to the Snowley Weekly, where the credit usually read simply “J.W.” Asked why she never used her full name, she laughed it off: there wasn't much room under the photos, and in a town this small, the paper knew where to find her.",
+        "Her albums hold wedding portraits, school-team photos, and grand-opening snapshots, along with the staff picture from Stillwater Hotel's nineteenth-anniversary party in 2006. After the hotel closed in 2007, a former restaurant employee brought in the print that had hung in the dining room and asked June to keep it for a while. No one's come back for it.",
+        "Lately, students have been coming in to research old photos, too. June is happy to let them look through what she's kept, as long as they can tell her the year and the picture they're after. Otherwise, she says, everyone can spend an entire afternoon digging through the wrong box. Next month she'll be speaking at the library about how those older photographs were made.",
+        "For the record, Bluebird Photo's hours haven't changed because of this interview. When our reporter left, several pickup envelopes were still on the counter. One customer called to ask if next week would be okay instead. June wrote down their name and told them to stop by whenever they had time."
       ]
     },
     "caption": {
       "zh": "朱恩 沃德在青鸟照相馆整理取件袋。她为早期报刊照片使用过 J.W. 的署名。",
-      "en": "June Ward sorts collection envelopes at Bluebird Photo. She used the credit J.W. on her early newspaper photographs."
+      "en": "June Ward sorts pickup envelopes at Bluebird Photo. Her early newspaper photographs were credited to J.W."
     },
     "chapter": 1
   },
@@ -434,7 +434,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2023-10-01",
     "title": {
       "zh": "桦树街商户目录（2023 年秋季）",
-      "en": "Birch Street business directory — Autumn 2023"
+      "en": "Birch Street Business Directory — Fall 2023"
     },
     "author": {
       "zh": "雪梨镇商户通讯编辑组",
@@ -466,12 +466,12 @@ export const FIRST_CHAPTER_DOCUMENTS = [
         "编辑说明：本版信息于九月底收集；价格、预约与库存不在目录核实范围内。"
       ],
       "en": [
-        "The businesses listed here checked their own hours and contact details for the autumn edition. Holiday hours and temporary closures may be posted at the shop. The following listings cover selected Birch Street businesses in the town centre.",
-        "Bluebird Photo  \nOwner: June Ward  \nAddress: 6 Birch Street  \nMonday–Saturday, 1:00–6:00 p.m.; closed Sundays. Film processing, reproduction of older prints, passport photographs, camera accessories. Please arrange a time with the owner before asking to inspect negatives from previous years.",
-        "Maggie's Diner  \n2 Birch Street. Breakfast from 7:00 a.m.; closed Wednesdays. Pancakes, eggs, coffee and freshly made pies. There may be a short wait at weekend lunchtimes.",
-        "Al's Bicycle Repair  \nRear of 11 Birch Street. Weekday afternoon puncture repairs, chains and brake adjustments. Enter by the small gate to the right of the building; the front door belongs to a different resident.",
-        "Second Turn Books  \n14 Birch Street. Used books, maps and old magazines. Small quantities of books accepted for exchange on Saturday afternoons. Please do not bring unsorted boxes of magazines.",
-        "Editor's note: Information was collected in late September. Prices, appointments and stock availability are not verified by this directory."
+        "Businesses verified their own hours and contact information for this fall's directory. Check posted notices for holiday hours or temporary closures. Here are a few of the shops along Birch Street in downtown Snowley.",
+        "Bluebird Photo\nOwner: June Ward\n6 Birch Street\nMonday–Saturday, 1–6 p.m.; closed Sunday. Film developing, copies of old prints, passport photos, and camera supplies. Please make an appointment before asking to see older negatives.",
+        "Maggie's Diner\n2 Birch Street. Breakfast starts at 7 a.m.; closed Wednesdays. Pancakes, eggs, coffee, and fresh-baked pie. Expect a possible wait at lunchtime on weekends.",
+        "Al's Bicycle Repair\nBehind 11 Birch Street. Afternoon repairs on weekdays: flat tires, chains, and brakes. Use the small gate on the building's right. The front door belongs to the neighbor.",
+        "Second Turn Books\n14 Birch Street. Used books, maps, and old magazines. Small book trades accepted Saturday afternoons. Please don't bring entire unsorted boxes of magazines.",
+        "Editor's note: Information was collected in late September. Prices, appointments, and inventory have not been independently verified."
       ]
     },
     "chapter": 1
@@ -487,7 +487,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2023-09-08",
     "title": {
       "zh": "读者来信：关于河边长椅搬迁的意见",
-      "en": "Letter: Please keep the riverside bench where it is"
+      "en": "Letter to the Editor: Please Don't Move the Riverside Bench"
     },
     "author": {
       "zh": "安妮 贝克（Annie Baker），河湾路居民",
@@ -518,12 +518,12 @@ export const FIRST_CHAPTER_DOCUMENTS = [
       ],
       "en": [
         "Dear Editor,",
-        "I'm writing about the council's proposed work on the riverside path, announced last week. The notice says the bench by the willow tree may be moved to the car park entrance. I understand that the path needs repairing and there must be room for the work, but I hope the bench won't stay in that new location afterwards.",
-        "It gets more use than people might think. Walkers stop there, and parents sometimes sit and wait for their children's lift after school. It is in the shade during the summer, unlike the entrance to the car park. My neighbour has trouble walking long distances and usually rests there before coming back along the path. Without it, he may simply walk a shorter route.",
-        "I know the bench itself needs attention. One of the boards on the right is lifting at the edge and much of the paint has come off the armrest. If the council is repairing the path, I would like these problems fixed as part of the work. The suggested new position might be wider, but it's very close to cars turning into the car park.",
-        "The notice does not say whether the bench would eventually return. I rang the town office and was told the final arrangement depends on the work schedule. I hope somebody will ask the people who regularly use this path before making that decision, and explain the difference between moving the bench temporarily and removing it for good.",
-        "I'm happy to help clear leaves beside the path on a weekend if volunteers are needed. I will leave moving the bench to somebody with the right equipment.",
-        "Annie Baker  \nRiverbend Road"
+        "I'm writing about the riverside path repairs the town council announced last week. The notice says the old bench by the willow tree might be moved to the parking lot entrance. I know they need room to fix the path. I just hope the bench doesn't end up staying there.",
+        "More people use that bench than you might think. Walkers stop to rest, and parents sometimes wait there for their kids to get picked up after school. It's shaded in the summer, unlike the parking lot. My neighbor has trouble walking very far and counts on that spot for a break. If it goes, he may have to cut his walks short.",
+        "The bench does need some work. One of the boards on the right is sticking up, and the paint on the armrest is peeling. If the town is fixing the path anyway, I hope they'll repair the bench while they're at it. There may be more room by the parking lot, but it's awfully close to where cars turn in.",
+        "The notice doesn't say whether the bench will be moved back afterward. I called the town office, and they told me it depends on the construction schedule. Before anyone decides, I hope they'll talk to the people who actually use the path and explain whether this is a temporary move or a permanent one.",
+        "If they need volunteers to rake leaves along the path, I'm happy to help on a weekend. I'll leave moving the bench itself to someone with the right tools.",
+        "Annie Baker\nRiverbend Road"
       ]
     },
     "chapter": 1
@@ -569,12 +569,12 @@ export const FIRST_CHAPTER_DOCUMENTS = [
         "明天先把作业的图片按日期重命名。现在文件夹里有 final2、final-new 和 final-new-really，我自己都不知道真正的final在哪。还有不要再把相机包放到厨房椅子上晾，都晾不干。"
       ],
       "en": [
-        "The camera bag is still wet today. I forgot to open it up to dry when I got home yesterday. It stinks.",
-        "We went over the scope of the project again in class. The tutor said my idea of photographing old shop signs was good, but I shouldn't try to add another topic every time I found an old photograph.",
-        "GG sent me a picture of his lunch at noon and said the fried chicken from this place finally wasn't half raw. Bond asked how many coffees I still owed him. I told him that was beyond my maths skills.",
-        "Mum called in the evening, asking whether it was cold, whether I still had my thick coat, and reminding me to put on more layers. My younger sister grabbed the phone to show me the cardboard dog she had made that day. I said it was actually really cute, but she thought I'd answered too quickly and held the dog up to the camera again so I could take a proper look.",
-        "She sent me a photograph of it afterwards. One of the dog's ears was folded over, which made it even cuter, so I took a screenshot and saved it on my computer, thinking I could make a little charm for my camera bag later. She'd probably be happy all day if I actually hung it on there and she found out.",
-        "Tomorrow I'll start by renaming the assignment images by date. Right now the folder has final2, final-new and final-new-really, and I don't even know where the real final version is. Also, stop leaving the camera bag on the kitchen chair to dry. It never dries there."
+        "My camera bag is still wet. Forgot to open it up to dry when I got home yesterday. It smells awful.",
+        "We went over the project scope again in class. My professor said the old storefront signs were a good idea, but I can't keep adding a whole new topic every time I find another old photo.",
+        "GG sent me a picture of his lunch. Apparently that fried chicken place finally learned how to cook it all the way through. Bond asked how many coffees I still owe him. I told him the number's beyond my math skills.",
+        "Mom called tonight to ask if it's getting cold, whether I still have my heavy coat, and if I'm dressing warmly enough. Then my little sister grabbed the phone to show me a cardboard puppy she made. I said it was actually pretty cute, but apparently I answered too fast, because she held it right up to the camera and made me look again.",
+        "She sent a picture afterward. One of the puppy's ears is bent, which somehow makes it even cuter. I saved a screenshot on my computer. Maybe I'll make a little charm of it for my camera bag. She'd be happy all day if I really put it on there.",
+        "Tomorrow: rename the assignment photos by date. Right now I've got final2, final-new, and final-new-really, and I couldn't tell you which one is actually final. Also, stop trying to dry the camera bag on the kitchen chair. It never works."
       ]
     },
     "figure": "photo-diary-rain",
@@ -591,7 +591,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2023-10-15",
     "title": {
       "zh": "Re: 关于旅馆的那张合影",
-      "en": "Re: the hotel group photograph"
+      "en": "Re: That Hotel Group Photo"
     },
     "author": {
       "zh": "J. Ward → W. Churen",
@@ -621,11 +621,11 @@ export const FIRST_CHAPTER_DOCUMENTS = [
       ],
       "en": [
         "Hi Churen,",
-        "I've found the photograph you wanted. It is the staff group photograph that matches the thumbnail you sent me. Both the paper photograph and the original negative are still here. The version online is too small; you can come and see a clear print yourself.",
-        "Come at three in the afternoon tomorrow (Monday). I'll be at Bluebird Photo, 6 Birch Street. My shop has a sky-blue door, so it shouldn't be hard to find.",
-        "I also have to collect some photographs for a customer that afternoon, so I may have to keep you waiting a few minutes.",
-        "If the time changes, or if you have any particular requests, just reply to this email.",
-        "Best wishes,\nJune"
+        "I found the picture you asked about. It's the staff group photo that matches the tiny image you sent. I still have the original print and negative, so you can see a proper copy instead of squinting at the one online.",
+        "How about tomorrow (Monday) at 3 p.m.? I'll be at Bluebird Photo, 6 Birch Street. Look for the sky-blue door.",
+        "I have to pick up some photos for another customer that afternoon, so I might keep you waiting a few minutes.",
+        "If your plans change or you need anything else, just reply to this email.",
+        "Best,\nJune"
       ]
     },
     "mail": {
@@ -635,7 +635,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     },
     "status": {
       "zh": "这是一封已留存的约见邮件；副本中没有 10 月 16 日的到访确认、后来回信或现场照片。",
-      "en": "This is a saved appointment email. This local copy includes no October 16 check-in, subsequent reply or photograph documenting an actual visit."
+      "en": "This is a saved appointment email. There's no record here of Churen actually visiting on October 16: no check-in, later reply, or photo from the meeting."
     },
     "chapter": 1
   }
@@ -648,9 +648,9 @@ export const HINTS = {
     "对照备忘中想找的照片，再查看本地邮件中的约见安排。"
   ],
   "en": [
-    "There's a photograph in the anniversary article. Check the credit.",
-    "Search the photography shop's name. Who runs it?",
-    "Compare the photograph described in the notes with the appointment in the local mail."
+    "There's a photo in the anniversary article. Check the credit beneath it.",
+    "Look up the photo studio. Who owns it?",
+    "Compare the photo Churen mentions in his notes with the appointment email saved on the computer."
   ]
 };
 

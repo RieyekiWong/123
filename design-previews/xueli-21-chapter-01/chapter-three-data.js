@@ -12,7 +12,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-06-17",
     "title": {
       "zh": "静水旅馆周年纪念开放日",
-      "en": "Stillwater Hotel anniversary open day"
+      "en": "Stillwater Hotel Anniversary Open House"
     },
     "author": {
       "zh": "静水旅馆",
@@ -44,23 +44,23 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "感谢大家多年来的支持！"
       ],
       "en": [
-        "Welcome to Stillwater Hotel, friends from around town!",
-        "Event schedule",
-        "10:00 — Hotel open for tours",
-        "11:30 — Staff photograph",
+        "Come celebrate with us at Stillwater Hotel!",
+        "Schedule",
+        "10:00 — Hotel tours begin",
+        "11:30 — Staff group photo",
         "12:00 — Free lunch",
-        "14:00 — Community volunteer gathering",
-        "16:30 — Lucky draw",
+        "14:00 — Meet our community volunteers",
+        "16:30 — Prize drawing",
         "18:00 — Event ends",
-        "Staff on duty",
+        "Today's Staff",
         "Margaret Hill",
         "Ruth",
         "James Porter",
         "Nora Bell",
         "Daniel Brooks",
-        "A friendly reminder",
-        "Residents attending the event should enter through the main entrance. The service passage behind the hotel is for staff and delivery vehicles only.",
-        "Thank you for your support over the years!"
+        "Please Note",
+        "Please use the main entrance when attending the event. The rear service entrance is for staff and deliveries only.",
+        "Thanks for all your support over the years!"
       ]
     },
     "heading": {
@@ -95,7 +95,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-06-24",
     "title": {
       "zh": "百公里抓奸扑空！丈夫疑从五楼跳窗逃跑？",
-      "en": "A hundred-kilometre trip to catch a cheating husband comes up empty! Did he escape through a fifth-floor window?"
+      "en": "Wife Drives 60 Miles to Catch Cheating Husband. Did He Escape Through a Fifth-Floor Window?"
     },
     "author": {
       "zh": "河湾周刊",
@@ -117,13 +117,13 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "看来静水旅馆的五楼，可能比正门更方便退房！"
       ],
       "en": [
-        "Last Wednesday, a woman from out of town suspected her husband had checked into Stillwater Hotel with a young lover and drove more than a hundred kilometres through the night to catch them!",
-        "The woman rushed to a fifth-floor guest room and hammered on the door, but nobody answered. The duty manager had to ask night receptionist Nora Bell to open it.",
-        "To everyone’s surprise, the room was empty! Clothes were scattered across the bed, and both suitcases were still there. Only the window stood wide open.",
-        "The woman immediately decided that her husband and his lover had escaped through the window. But this was the fifth floor! The hotel checked and found no sign of anyone having fallen.",
-        "“If he could really jump down from the fifth floor, I’d have sent him to the Olympics long ago!” the woman said angrily.",
-        "At the time of writing, neither guest had returned to collect their luggage.",
-        "It seems the fifth floor of Stillwater Hotel might offer a more convenient checkout than the front door!"
+        "A woman from out of town drove more than 60 miles overnight to Stillwater Hotel last Wednesday, convinced her husband had checked in with a younger woman!",
+        "She marched straight up to a fifth-floor room and pounded on the door. No answer. Eventually, the manager on duty asked night receptionist Nora Bell to unlock it.",
+        "But there was nobody inside! Clothes were strewn across the bed, both suitcases were still there, and the window was wide open.",
+        "The woman insisted her husband and his lover must have jumped out the window. From the fifth floor?! Hotel staff checked the area below and found no sign that anyone had fallen.",
+        "“If he can jump five stories and walk away, he should be in the Olympics!” the furious wife said.",
+        "As of press time, neither guest had returned for their luggage.",
+        "At Stillwater Hotel, apparently the fifth floor is a faster way to check out than the front desk!"
       ]
     }
   },
@@ -139,7 +139,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-07-07",
     "title": {
       "zh": "女友行李不翼而飞！暴怒男友险打旅馆前台！",
-      "en": "Girlfriend’s luggage vanishes! Furious boyfriend nearly hits hotel receptionist!"
+      "en": "Girlfriend's Bags Gone! Furious Boyfriend Nearly Attacks Hotel Receptionist"
     },
     "author": {
       "zh": "河湾周刊",
@@ -163,15 +163,15 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "至于那名女游客究竟去了哪里，旅馆并未进一步说明。"
       ],
       "en": [
-        "Less than two weeks after the fifth-floor cheating fiasco, Stillwater Hotel has run into trouble again!",
-        "Last week, a man from out of town stormed into the hotel and demanded that night receptionist Nora Bell explain why his girlfriend’s luggage, jewellery and valuables had all disappeared.",
-        "The man said they had only recently started dating. His girlfriend had booked through Sunday and had told him the day before that she was on holiday. But when he arrived on Friday, the room had already been cleared!",
-        "The hotel manager explained that the guest had unexpectedly checked out early and taken her belongings herself.",
-        "The man insisted that his girlfriend would never leave without telling him. He became so agitated that he nearly struck Nora.",
-        "The manager immediately called the police, who then escorted the man away.",
-        "Strangely, nothing more came of it. The man did not return to cause trouble. Nora received only a brief apology bearing his name:",
-        "“I’m very sorry I frightened you that day. I was mistaken. The matter has been resolved.”",
-        "As for where the female tourist had actually gone, the hotel offered no further explanation."
+        "Not even two weeks after the fifth-floor cheating scandal, Stillwater Hotel is back in the headlines!",
+        "Last week, a man from out of town stormed into the hotel and demanded that night receptionist Nora Bell explain where his girlfriend's bags, jewelry, and other valuables had gone.",
+        "The couple had only recently started dating, he said. His girlfriend was booked through Sunday and had told him just the day before that she was enjoying her vacation. But when he showed up on Friday, the room had already been cleared out!",
+        "The manager said the woman had checked out early and taken everything with her.",
+        "The man insisted she would never leave without telling him. He got so worked up that he nearly hit Nora.",
+        "The manager called the police, who escorted the man away.",
+        "Strangely, that was the end of it. He never came back to complain. Instead, Nora received a short apology letter signed with his name:",
+        "“I'm sorry I scared you that day. I got it wrong. It's all been sorted out.”",
+        "The hotel gave no further explanation of where the woman had gone."
       ]
     }
   },
@@ -187,7 +187,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-05-20",
     "title": {
       "zh": "免费住三晚！静水旅馆夏季幸运游客招募中！",
-      "en": "Three nights free! Stillwater Hotel is seeking lucky summer visitors!"
+      "en": "Stay Three Nights FREE! Stillwater Hotel's Summer Giveaway"
     },
     "author": {
       "zh": "河湾公告",
@@ -212,16 +212,16 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "静水旅馆——让每一次旅行，都成为难忘的回忆！"
       ],
       "en": [
-        "Want to spend an unforgettable summer in Snowley?",
-        "Stillwater Hotel is launching its lucky summer visitor promotion! Apply now for a chance to receive three nights of free accommodation, with a lake-view room, free breakfast and a personal photography service.",
-        "Promotion benefits:",
-        "Three nights in a lake-view guest room",
+        "Looking for a summer getaway you'll never forget?",
+        "Stillwater Hotel is giving lucky visitors a chance to win three free nights, including a lake-view room, complimentary breakfast, and a personal photography session!",
+        "Your prize includes:",
+        "Three nights in a lake-view room",
         "Free breakfast every day",
-        "Free souvenir photograph",
-        "Travel subsidies available for visitors from out of town",
-        "The promotion is primarily for first-time visitors to Snowley. Places are limited.",
-        "Lucky visitors will receive an invitation from the hotel after applications close. The hotel will arrange the specific dates of their stay.",
-        "Stillwater Hotel—making every trip an unforgettable memory!"
+        "A free souvenir photo",
+        "Travel assistance available for out-of-town visitors",
+        "This offer is mainly for first-time visitors to Snowley. Spaces are limited.",
+        "Winners will receive an invitation from the hotel after the application period closes. Stay dates will be arranged by the hotel.",
+        "Stillwater Hotel — Make Every Trip One to Remember!"
       ]
     },
     "sectionHeadings": [
@@ -246,7 +246,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-07-24",
     "title": {
       "zh": "金苹果派大赛闹乌龙！搬桌子的竟被叫上台领奖？",
-      "en": "Golden Apple Pie contest mix-up! The volunteer moving tables was called up to collect a prize?"
+      "en": "Golden Apple Pie Contest Mix-Up! Table Mover Called Up to Claim First Prize?"
     },
     "author": {
       "zh": "河湾周刊",
@@ -267,12 +267,12 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "至于诺尔，他表示自己以后还是只负责吃蛋糕比较好。"
       ],
       "en": [
-        "The Twelfth Snowley Golden Apple Pie Baking Competition, held last Saturday, saw a mix-up that had the whole audience roaring with laughter.",
-        "After staff mistakenly mixed the volunteer list into the contestant list, the host called Noel Parker, who was there to move tables, up to collect a prize! First prize, no less!!!",
-        "Noel was wearing a T-shirt with a yellow duck on it and holding a half-eaten piece of apple pie.",
-        "“I never thought I’d lose to a glutton wearing such a stupid outfit.” The previously arrogant first-place contestant, baking god Vin Diesel Long, stormed off angrily.",
-        "The organisers immediately spotted the mistake and announced the winners again.",
-        "As for Noel, he said he had better stick to eating cake in future."
+        "The 12th Annual Snowley Golden Apple Pie Baking Competition took a hilarious turn last Saturday.",
+        "Organizers accidentally mixed up the volunteer list and the contestant list. The host called Noel Parker, who was only there to move tables, up to accept a prize. FIRST PLACE, no less!!!",
+        "Noel was wearing a T-shirt with a yellow duck on it and holding a half-eaten slice of apple pie.",
+        "“I can't believe I lost to some idiot in a stupid shirt who just came here to eat!” fumed self-proclaimed baking legend Vin Diesel Long, the original first-place contestant, before storming off.",
+        "Organizers quickly realized the mistake and announced the actual winners.",
+        "As for Noel, he said he'd better stick to eating cake from now on."
       ]
     }
   },
@@ -288,7 +288,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-08-03",
     "title": {
       "zh": "烘焙厨神范迪塞尔·龙：我做的蛋糕，连狗都不敢吃！",
-      "en": "Baking god Vin Diesel Long: Even dogs dare not eat my cakes!"
+      "en": "Baking Legend Vin Diesel Long: Even Dogs Won't Touch My Cakes!"
     },
     "author": {
       "zh": "河湾周刊",
@@ -314,17 +314,17 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "至于到底有谁愿意见证，他可不管。"
       ],
       "en": [
-        "In Snowley, if you see a loaf of bread bigger than a car, or a cake that looks like a real person, do not call the police. It is probably Vin Diesel Long working on a new dish.",
-        "The self-proclaimed “number-one baking artist in Snowley” has been unusually passionate about making food since childhood. His mother recalls that, at seven, he tried using thirty-six eggs to make breakfast. The family spent a whole week eating it, and the whole family ended up in hospital. But Vin Diesel Long refused to give up.",
-        "As an adult, Vin Diesel Long began taking on all kinds of outrageous dishes.",
-        "He once made a giant hamburger two metres thirty high. Nobody could reach the top bun. But he did not care.",
-        "He also made a life-sized cream cake that looked just like a real person. When it stood outside the restaurant, one customer poured out their troubles to it for ten minutes. But he did not care.",
-        "His proudest creation, though, was a singing pizza. To make it perform automatically when served, he installed a music box in its base. Whether it sounded good, he did not care.",
-        "Unfortunately, the pizza sang just one note after going into the oven, then exploded. But he did not care.",
-        "Asked about the future, Vin Diesel Long said he was working on two great inventions at once: a giant doughnut that a person could sit inside, and a toilet made entirely of chocolate.",
-        "He stressed that the latter would work perfectly. What would happen after using it, he did not care.",
-        "What he did care about was creating works on a cosmic scale.",
-        "As for who would actually be willing to witness them, he did not care."
+        "In Snowley, if you spot a loaf of bread bigger than a car or a cake that looks suspiciously human, don't call the cops. It's probably just Vin Diesel Long experimenting with another recipe.",
+        "The self-proclaimed “greatest baking artist in Snowley” has been obsessed with food since childhood. His mother remembers him trying to make breakfast with 36 eggs when he was seven. It took the family a week to finish it, and they all ended up in the hospital. But Vin Diesel Long never gave up.",
+        "As an adult, he turned his attention to increasingly ridiculous creations.",
+        "He once made a burger seven and a half feet tall. Nobody could reach the top bun. But did he care? Nope.",
+        "Then there was the life-size cream cake, so realistic that a customer spent ten minutes telling it all about their problems. But did he care? Nope.",
+        "His proudest invention, though, was a singing pizza. He put a music box underneath it so it would play a tune when served. Was it any good? He didn't care.",
+        "Unfortunately, it sang exactly one note in the oven before exploding. But did he care? Nope.",
+        "Now he's working on two more masterpieces: a giant donut big enough to sit inside and a toilet made entirely of chocolate.",
+        "He insists the chocolate toilet will actually work. What happens after you use it? He couldn't care less.",
+        "The only thing he cares about is creating something worthy of the entire universe.",
+        "Whether anyone actually wants to witness it? He doesn't care."
       ]
     },
     "optional": true
@@ -348,7 +348,7 @@ export const BLOG_DOCUMENTS = [
     "date": "2006-06-18",
     "title": {
       "zh": "垃圾兼职，避雷",
-      "en": "Lousy part-time job. Avoid."
+      "en": "Terrible Volunteer Gig. Avoid."
     },
     "category": {
       "zh": "日常、倒霉事",
@@ -374,14 +374,14 @@ export const BLOG_DOCUMENTS = [
         "下次还有免费午餐记得叫我，但搬椅子啥的就别喊我了"
       ],
       "en": [
-        "Yesterday I volunteered at Stillwater Hotel. I heard there was free lunch, so I did not eat any breakfast at all.",
-        "But I had barely walked in, before anyone even said hello, when they put me to work moving chairs.",
-        "Over a hundred chairs!! Stainless-steel ones, too!",
-        "I have never moved so many chairs in my life.",
-        "The most annoying part was that the person running the event complained I had not lined them up neatly enough.",
-        "Mate, I came here to eat, not to renovate the place.",
-        "Their apple pie was pretty good, though.",
-        "Call me next time there is free lunch, but leave me out of the chair-moving part"
+        "Volunteered at Stillwater Hotel yesterday. Heard there was a free lunch, so I skipped breakfast.",
+        "I barely walked through the door before someone put me to work moving chairs. Didn't even say hello.",
+        "OVER A HUNDRED CHAIRS!! And they were STAINLESS STEEL!",
+        "I have never moved that many chairs in my life.",
+        "And then the person running the event complained that I hadn't lined them up properly.",
+        "DUDE. I came here for lunch, not to renovate your hotel.",
+        "The apple pie was pretty good, though.",
+        "If there's free lunch next time, count me in. Just don't call me when you need chairs moved."
       ]
     },
     "comments": [
@@ -392,7 +392,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "你到底是去当义工还是蹭饭的？",
-          "en": "Were you there to volunteer or to get a free meal?"
+          "en": "Did you volunteer or just show up for free food?"
         }
       },
       {
@@ -402,7 +402,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "下次让你搬多点。",
-          "en": "Next time they will make you move even more."
+          "en": "Next time they'll make you move twice as many."
         }
       }
     ]
@@ -423,7 +423,7 @@ export const BLOG_DOCUMENTS = [
     "date": "2006-06-24",
     "title": {
       "zh": "垃圾旅馆，避雷",
-      "en": "Lousy hotel. Avoid."
+      "en": "Terrible Hotel. Avoid."
     },
     "category": {
       "zh": "摄影、雪梨镇",
@@ -450,15 +450,15 @@ export const BLOG_DOCUMENTS = [
         "我发现自己最近真的也太倒霉了。"
       ],
       "en": [
-        "Last night, a bit after ten, I walked past the back of Stillwater Hotel. Just out for an ordinary walk",
-        "I saw a light-coloured van parked beside the service entrance. The lighting around it would have made a nice photograph.",
-        "But the second I took my camera out, a man in a dark coat rushed over and told me not to take pictures.",
-        "I said I was standing on the road, so why couldn’t I?",
+        "Walked past the back of Stillwater Hotel a little after ten last night. Literally just out for a walk.",
+        "There was a light-colored van parked by the service entrance. The lights on it looked pretty cool, actually. Thought it'd make a nice photo.",
+        "The second I pulled out my camera, some guy in a dark coat came running over and told me to stop.",
+        "I was standing on the street! Why can't I take a picture?",
         "He said it was private property.",
-        "Mate, I had not even stepped inside your place!",
-        "I still sneaked a photograph.",
-        "It came out so blurred that I could not even read the number plate. A wasted frame of film.",
-        "I really have been having terrible luck lately."
+        "DUDE. I'M NOT EVEN ON YOUR PROPERTY!",
+        "Anyway, I managed to sneak a photo.",
+        "It came out so blurry I couldn't even read the license plate. Wasted a perfectly good frame of film.",
+        "Why does this stuff always happen to me?"
       ]
     },
     "comments": [
@@ -469,7 +469,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "你能不能别老在半夜乱跑？",
-          "en": "Could you stop wandering around in the middle of the night?"
+          "en": "Can you stop wandering around at midnight?"
         }
       },
       {
@@ -479,7 +479,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "那条路本来就没什么好拍的。",
-          "en": "There is nothing worth photographing on that road anyway."
+          "en": "There's nothing worth photographing on that road anyway."
         }
       },
       {
@@ -489,7 +489,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "那辆车是不是经常停在那里？",
-          "en": "Is that van parked there often?"
+          "en": "Does that van park there a lot?"
         }
       }
     ]
@@ -510,7 +510,7 @@ export const BLOG_DOCUMENTS = [
     "date": "2006-07-08",
     "title": {
       "zh": "垃圾冰箱，避雷",
-      "en": "Lousy fridge. Avoid."
+      "en": "Terrible Fridge. Avoid."
     },
     "category": {
       "zh": "生活、抱怨",
@@ -534,12 +534,12 @@ export const BLOG_DOCUMENTS = [
         "谁能告诉我为什么雪梨镇的便利店晚上九点就关门？我要去买药啊。。。"
       ],
       "en": [
-        "Wonderful news: today the fridge finally broke.",
-        "I worked on it from morning to afternoon, then afternoon to evening, only to discover...",
+        "Great news! My fridge finally broke today.",
+        "Spent all morning trying to fix it. Then all afternoon. Then all evening. And guess what...",
         "The plug was loose.",
-        "To celebrate this magnificent discovery, I decided to eat all the almost-melted ice cream inside.",
+        "To celebrate this incredible breakthrough, I ate all the ice cream that was about to melt.",
         "Now my stomach hurts.",
-        "Can someone tell me why Snowley’s convenience stores close at nine at night? I need to buy medicine..."
+        "WHY do the convenience stores in Snowley close at 9 p.m.? I need medicine..."
       ]
     },
     "comments": [
@@ -550,7 +550,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "你是不是该去医院？",
-          "en": "Shouldn’t you go to hospital?"
+          "en": "Shouldn't you go to the hospital?"
         }
       },
       {
@@ -560,7 +560,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "建议你下次先检查插头。",
-          "en": "Next time I suggest checking the plug first."
+          "en": "Maybe check the plug first next time."
         }
       }
     ]
@@ -581,7 +581,7 @@ export const BLOG_DOCUMENTS = [
     "date": "2006-07-23",
     "title": {
       "zh": "垃圾大赛，避雷",
-      "en": "Lousy contest. Avoid."
+      "en": "Terrible Baking Contest. Avoid."
     },
     "category": {
       "zh": "倒霉事、镇上活动",
@@ -606,13 +606,13 @@ export const BLOG_DOCUMENTS = [
         "拜托拜托，千万别让我明天在报纸上看到自己。"
       ],
       "en": [
-        "Yesterday I went to the Twelfth Snowley Golden Apple Pie Baking Competition. Not to compete, but to help move tables, because there was free cake.",
-        "Somehow the organisers put my name on the contestant list! Worse still, I was actually first!",
-        "During the prize-giving the host suddenly called me up.",
-        "Mate, I was still holding half a piece of apple pie! I had not even finished what was in my mouth!!",
-        "Most ridiculously of all, a reporter even took a photograph.",
-        "If I had known, I would not have worn that T-shirt with the yellow duck on it.",
-        "Please, please, do not let me see myself in tomorrow’s paper."
+        "Went to the 12th Annual Snowley Golden Apple Pie Baking Competition yesterday. Not to compete. I was just moving tables because they promised me free cake.",
+        "Somehow they put my name on the contestant list! And it gets worse. APPARENTLY I WON FIRST PLACE!",
+        "The host suddenly called me up onstage during the awards.",
+        "DUDE. I WAS HOLDING HALF A SLICE OF APPLE PIE! I STILL HAD FOOD IN MY MOUTH!!",
+        "And of course there was a reporter taking pictures.",
+        "If I'd known, I wouldn't have worn that T-shirt with the yellow duck on it.",
+        "Please. PLEASE. Don't let me see myself in tomorrow's paper."
       ]
     },
     "comments": [
@@ -623,7 +623,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "哈哈哈哈哈我要去买报纸！",
-          "en": "Hahahahaha I am buying the paper!"
+          "en": "HAHAHAHA I'm buying tomorrow's paper!"
         }
       },
       {
@@ -633,7 +633,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "鸭子衣服终于派上用场了。",
-          "en": "The duck shirt has finally come in handy."
+          "en": "Finally, a purpose for the duck shirt."
         }
       },
       {
@@ -643,7 +643,7 @@ export const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "请问你最后真的拿到奖品了吗？",
-          "en": "Did you actually get the prize in the end?"
+          "en": "So did you actually get the prize?"
         }
       }
     ]
@@ -679,7 +679,7 @@ export const BLOG_DOCUMENTS = [
         "一个雪梨镇普通人的无聊生活。"
       ],
       "en": [
-        "The boring life of an ordinary person in Snowley."
+        "The incredibly boring life of an ordinary person in Snowley."
       ]
     }
   },
@@ -720,11 +720,11 @@ export const BLOG_DOCUMENTS = [
       ],
       "en": [
         "July 2006",
-        "Lousy contest. Avoid.",
-        "Lousy fridge. Avoid.",
+        "Terrible Baking Contest. Avoid.",
+        "Terrible Fridge. Avoid.",
         "June 2006",
-        "Lousy hotel. Avoid.",
-        "Lousy part-time job. Avoid."
+        "Terrible Hotel. Avoid.",
+        "Terrible Volunteer Gig. Avoid."
       ]
     }
   },
@@ -759,7 +759,7 @@ export const BLOG_DOCUMENTS = [
         "我是神秘人"
       ],
       "en": [
-        "I am a mystery person"
+        "I'm a mystery."
       ]
     }
   },
@@ -797,7 +797,7 @@ export const BLOG_DOCUMENTS = [
         "雪梨镇天气预报"
       ],
       "en": [
-        "Snowley Community Noticeboard",
+        "Snowley Community Bulletin Board",
         "Bluebird Photo",
         "Riverbend Weekly",
         "Snowley Weather Forecast"

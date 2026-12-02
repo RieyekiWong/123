@@ -15,7 +15,7 @@ export const INTRO_DOCUMENT = {
   },
   "title": {
     "zh": "留给找人的人.txt",
-    "en": "For the person looking.txt"
+    "en": "For Whoever's Looking.txt"
   },
   "author": {
     "zh": "署名：？？？",
@@ -37,11 +37,11 @@ export const INTRO_DOCUMENT = {
       "——？？？"
     ],
     "en": [
-      "Good. But before that, please investigate someone else for me.",
+      "Good. But first, I need you to look into someone else.",
       "April 2007.",
-      "I will tell you only this: Riverbend Community Centre.",
-      "Find the report from that day.",
-      "Go and see her.\nGet to know her.\nLearn about her.",
+      "Here's all I'm giving you: Riverbend Community Center.",
+      "Find the news report from that day.",
+      "Find her.\nGet to know her.\nFind out who she was.",
       "—？？？"
     ]
   }
