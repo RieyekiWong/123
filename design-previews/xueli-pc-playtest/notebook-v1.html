@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N/iXZe7ZW00j9ICFYBqyRkmpT7OiGLOIqcUdlKo50og='; style-src 'sha256-tazGSKYCWQkToXz5lJcqS42U+FawIoj5C7HfVtmwqf0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GPLBK3ceFwTt0RNHSHX8ungrwDpwHaTgqqIGboMXB4='; style-src 'sha256-tazGSKYCWQkToXz5lJcqS42U+FawIoj5C7HfVtmwqf0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -3373,14 +3373,13 @@ function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 }
 function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=(annieComplete(state)?9:ANNIE_REQUIRED_IDS.length)) : []; }
-const has = (s,...sources) => chapter2Started(s) && sources.every(id=>s.read.includes(id));
 function matches(state,id,draft) {
-  if(!draft || typeof draft!=='object')return false;
+  if(!chapter2Started(state) || !draft || typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
-  if(id===1)return has(state,'NEWS-018') && ['walker','沃克'].includes(d.surname) && ['lucy','露西'].includes(d.given);
-  if(id===2)return has(state,'NEWS-007','NEWS-017') && ['湖区设施管理公司','lakedistrictfacilitiesmanagementcompany'].includes(d.company);
-  if(id===3)return has(state,'NEWS-018') && ['约半年','半年','约六个月','六个月','约6个月','6个月','halfa year','halfayear','abouthalfayear','sixmonths','aboutsixmonths','6months','about6months'].map(norm).includes(d.tenure);
-  if(id===4)return has(state,'NEWS-034','NEWS-024') && ['面包店经营者','面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'].includes(d.occupation);
+  if(id===1)return ['walker','沃克'].includes(d.surname) && ['lucy','露西'].includes(d.given);
+  if(id===2)return ['湖区设施管理公司','lakedistrictfacilitiesmanagementcompany'].includes(d.company);
+  if(id===3)return ['约半年','半年','约六个月','六个月','约6个月','6个月','halfa year','halfayear','abouthalfayear','sixmonths','aboutsixmonths','6months','about6months'].map(norm).includes(d.tenure);
+  if(id===4)return ['面包店经营者','面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'].includes(d.occupation);
   // Later evidence has not been authored. Drafts never become verified answers.
   return false;
 }
@@ -3405,7 +3404,7 @@ function submitAnnie(state) {
   const next={...state,annie};
   return {state:next,ok:annieComplete(next),errors,milestones};
 }
-// Only names already encountered in readable articles enter the selectors.
+// The full candidate pool is available immediately; research determines the answer, not unlocks.
 const discoveredNames=[
   ['walker','沃克','Walker','annie','安妮','Annie',['NEWS-007','NEWS-018','NEWS-024']],
   ['walker','沃克','Walker','lucy','露西','Lucy',['NEWS-007','NEWS-018','NEWS-024']],
@@ -3418,15 +3417,14 @@ const discoveredNames=[
 function annieNameOptions(state,field) {
   if(!chapter2Started(state))return [];
   const options=new Map();
-  for(const [surname,sz,se,given,gz,ge,sources]of discoveredNames)if(sources.some(id=>state.read.includes(id))){
+  for(const [surname,sz,se,given,gz,ge,sources]of discoveredNames){
     const id=field==='surname'?surname:given,label=field==='surname'?text(sz,se):text(gz,ge);
     options.set(id,{id,label,aliases:[label.zh,label.en]});
   }
-  return [...options.values()];
+  return [...options.values()].sort((a,b)=>a.label.en.localeCompare(b.label.en,'en',{sensitivity:'base'}));
 }
 
-// Answer choices cite encountered material. They are hypotheses, not new facts.
-// Later correct answers are intentionally absent until their sources are authored.
+// Stable answer choices never reveal which sources were read; later unanswered questions remain unverified.
 const option = (id,zh,en,seen,aliases=[],all=[]) => ({id,label:text(zh,en),seen,aliases:[zh,en,...aliases],all});
 const lakeCompany=option('湖区设施管理公司','湖区设施管理公司','Lake District Facilities Management Company',['NEWS-007','NEWS-017','NEWS-018','NEWS-024']);
 const bluebird=option('青鸟照相馆','青鸟照相馆','Bluebird Photo',['profile','directory','reply'],['Bluebird Photo Studio']);
@@ -3435,14 +3433,27 @@ const oldLake=option('雪梨镇旧湖区','雪梨镇旧湖区','Snowley Old Lake
 const viety=option('位体教','位体教','Viety Church',['NEWS-004','NEWS-011','NEWS-012']);
 const birch=option('桦树街6号','桦树街6号','6 Birch Street',['directory','reply'],['桦树街 6 号']);
 const answerChoices={
-  company:[lakeCompany,bluebird,riverbend,viety],
+  company:[lakeCompany,bluebird,riverbend,viety,
+    option('湖区就业援助基金会','湖区就业援助基金会','Lake District Employment Assistance Foundation',[]),
+    option('雪梨镇图书馆','雪梨镇图书馆','Snowley Town Library',[]),
+    option('沃克面包店','沃克面包店','Walker Bakery',[])],
   tenure:[
     option('约一个月','约一个月','About one month',['NEWS-018'],['一个月','onemonth']),
     option('约半年','约半年','About six months',['NEWS-007','NEWS-018','NEWS-024'],['半年','约六个月','六个月','约6个月','6个月','halfayear','abouthalfayear','sixmonths','aboutsixmonths','6months','about6months']),
     option('约十一年','约十一年','About eleven years',['NEWS-007'],['十一年','elevenyears']),
     option('约十六年','约十六年','About sixteen years',['NEWS-024'],['十六年','sixteenyears']),
+    option('约三个月','约三个月','About three months',[]),
+    option('约一年','约一年','About one year',[]),
+    option('约两年','约两年','About two years',[]),
   ],
   occupation:[
+    option('餐馆经营者','餐馆经营者','Restaurant owner',[]),
+    option('学校教师','学校教师','School teacher',[]),
+    option('医院护士','医院护士','Hospital nurse',[]),
+    option('图书馆管理员','图书馆管理员','Librarian',[]),
+    option('社区志愿者','社区志愿者','Community volunteer',[]),
+    option('旅馆员工','旅馆员工','Hotel employee',[]),
+    option('杂货店经营者','杂货店经营者','Grocery shop owner',[]),
     option('面包店经营者','面包店经营者','Bakery owner',['NEWS-034'],['面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'],['NEWS-024']),
     option('照相馆经营者','照相馆经营者','Photography shop owner',['profile','directory','reply']),
     option('新闻记者','新闻记者','News reporter',['weekly','profile','NEWS-007','NEWS-011','NEWS-012','NEWS-034']),
@@ -3462,7 +3473,7 @@ function annieAnswerOptions(state,field) {
   if(!visibleAnnieQuestions(state).some(q=>q.fields.includes(field)))return [];
   if(['surname','officerSurname'].includes(field))return annieNameOptions(state,'surname');
   if(['given','officerGiven'].includes(field))return annieNameOptions(state,'given');
-  return (answerChoices[field] || []).filter(o=>o.seen.some(id=>state.read.includes(id))&&o.all.every(id=>state.read.includes(id)));
+  return answerChoices[field] || [];
 }
 function annieChoiceId(state,field,raw=state.annie?.draft?.[field]) {
   if(!norm(raw))return '';
@@ -5609,14 +5620,13 @@ const noraStarted=state=>chapter2Started(state)&&annieComplete(state);
 const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}});
 const sanitizeNoraDraft=raw=>Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 const visibleNoraQuestions=state=>noraStarted(state)?NORA_QUESTIONS.filter(q=>q.id<=4):[];
-const has=(state,...ids)=>noraStarted(state)&&ids.every(id=>state.read.includes(id));
 function matches(state,id,draft) {
-  if(!draft||typeof draft!=='object')return false;
+  if(!noraStarted(state)||!draft||typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
-  if(id===1)return has(state,'hotel-open-day','hotel-fifth-floor')&&['bell','贝尔'].includes(d.employeeSurname)&&['nora','诺拉'].includes(d.employeeGiven);
-  if(id===2)return has(state,'hotel-fifth-floor')&&['nightreceptionist','nightfrontdesk','夜班前台'].includes(d.position);
-  if(id===3)return has(state,'hotel-cleared-room')&&['clearedearly','房间被提前清空','b','b房间被提前清空','broomswereclearedearly'].includes(d.observation);
-  if(id===4)return noraOpeningVerified(state)&&has(state,'BLOG-04','NEWS-016')&&['parker','帕克'].includes(d.authorSurname)&&['noel','诺尔'].includes(d.authorGiven);
+  if(id===1)return ['bell','贝尔'].includes(d.employeeSurname)&&['nora','诺拉'].includes(d.employeeGiven);
+  if(id===2)return ['nightreceptionist','nightfrontdesk','夜班前台'].includes(d.position);
+  if(id===3)return ['clearedearly','房间被提前清空','b','b房间被提前清空','broomswereclearedearly'].includes(d.observation);
+  if(id===4)return ['parker','帕克'].includes(d.authorSurname)&&['noel','诺尔'].includes(d.authorGiven);
   return false;
 }
 const noraQuestionVerified=(state,id)=>matches(state,id,state.nora?.reviews?.[id]);
@@ -5648,13 +5658,13 @@ const names=[
   ['parker','帕克','Parker','noel','诺尔','Noel',['NEWS-016']],
   ['long','龙','Long','vin-diesel','范迪塞尔','Vin Diesel',['NEWS-016','baking-dragon-profile']],
 ];
-// Reuse the shared pools, then add only names encountered in this chapter.
+// Reuse the shared pools and include every candidate from this chapter immediately.
 // English labels define a stable alphabetic order in both interface languages.
 function noraNameOptions(state,field) {
   if(!noraStarted(state))return [];
   const surname=field.endsWith('Surname'),pool=surname?'surname':'given';
   const options=new Map([...CHOICE_OPTIONS[pool],...annieNameOptions(state,pool)].map(o=>[o.id,o]));
-  for(const [sid,sz,se,gid,gz,ge,sources] of names)if(sources.some(id=>state.read.includes(id))) {
+  for(const [sid,sz,se,gid,gz,ge] of names) {
     const id=surname?sid:gid,label=surname?text(sz,se):text(gz,ge);
     if(id)options.set(id,{id,label,aliases:[label.zh,label.en]});
   }
@@ -5666,6 +5676,10 @@ const positions=[
   option('day-receptionist','日班前台','Day receptionist'),
   option('housekeeper','客房清洁员','Housekeeper'),
   option('manager','值班经理','Duty manager'),
+  option('maintenance','设施维护人员','Maintenance worker'),
+  option('restaurant','餐厅领班','Restaurant supervisor'),
+  option('security','保安','Security guard'),
+  option('concierge','礼宾员','Concierge'),
 ];
 const observations=[
   option('locked-rooms','A. 客房经常被锁','A. Guest rooms were often locked'),
@@ -5989,7 +6003,7 @@ function hydrate(value) {
   state.read=[];
   // Reach a fixed point so restoration does not depend on array ordering.
   // Revalidate reviews between discovery passes: chapter-three reads depend on
-  // Annie's reviews, and the blog and contest depend on Nora's sourced reviews.
+  // Annie's formal reviews, and the blog and contest depend on Nora's formal reviews.
   // This restores a genuine save regardless of its read-array ordering.
   for(let pass=0;pass<12;pass++) {
     state.annie=restoreAnnie(value.annie,state);
@@ -6935,7 +6949,7 @@ function casebookView() {
     const label=isSurname?t('姓氏','Surname'):isGiven?t('名字','Given name'):local(question.prompt);
     return `<div><label ${isSurname||isGiven?'':'class="sr-only"'} for="annie-${field}">${escape(label)}</label><select id="annie-${field}" data-annie-field="${field}"><option value="">${question.id>=5?t('待查证','To investigate'):t('请选择','Choose…')}</option>${annieAnswerOptions(state,field).map(o=>`<option value="${escape(selected===o.id?raw:o.id)}" ${selected===o.id?'selected':''}>${escape(local(o.label))}</option>`).join('')}</select></div>`;
   };
-  return nav + `<section class="casebook annie-casebook"><h1 tabindex="-1">${t('安妮 沃克','Annie Walker')}</h1><p>${t('从选项中选择，提交时统一核对。选项随已读资料增加，尚无把握的题目可保留“待查证”。第二章先显示前四题。第三章解锁后，第5—9题才会显示，可以跨章节补选。','Choose from the options and submit them together. Options grow with the sources you have read. Leave uncertain questions as “To investigate”. Chapter two initially shows four questions. Questions 5–9 appear after chapter three unlocks and can be completed across chapters.')}</p>${retained.length?`<details class="legacy-annie-draft"><summary>${t('此前填写的文字（已保留）','Earlier writing (retained)')}</summary>${retained.map(([field,value])=>{const q=visibleAnnieQuestions(state).find(q=>q.fields.includes(field)||(field==='officer'&&q.id===8));return `<p><strong>${escape(q?local(q.prompt):field)}</strong> ${escape(value)}</p>`;}).join('')}</details>`:''}<form id="annie-form" novalidate>${visibleAnnieQuestions(state).map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.fields.length>1?`<div class="name-choice-fields">${q.fields.map(field=>select(field,q)).join('')}</div>`:select(q.fields[0],q)}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${annieFeedback?`<div id="annie-feedback" role="status"><p>${annieFeedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+annieFeedback.errors.map(id=>String(id).padStart(2,'0')).join(t('、',', ')):t('前四题已核对。','The first four questions have been reviewed.')}</p><p>${t('其他记录已保存，可以之后补完。','Your other notes are saved and can be completed later.')}</p></div>`:''}</form>${annieComplete(state)?`<div class="complete-note">${t('可以继续下一章了。','You can continue to the next chapter.')} <button data-case-chapter="3">${t('进入第三章','Enter chapter three')}</button></div>`:''}</section>`;
+  return nav + `<section class="casebook annie-casebook"><h1 tabindex="-1">${t('安妮 沃克','Annie Walker')}</h1><p>${t('从完整选项中选择，提交时统一核对。尚无把握的题目可留空。第二章先显示前四题。第三章解锁后，第5—9题才会显示，可以跨章节补选。','Choose from the full option pool and submit for review. Leave uncertain answers blank. Chapter two initially shows four questions. Questions 5–9 appear after chapter three unlocks and can be completed across chapters.')}</p>${retained.length?`<details class="legacy-annie-draft"><summary>${t('此前填写的文字（已保留）','Earlier writing (retained)')}</summary>${retained.map(([field,value])=>{const q=visibleAnnieQuestions(state).find(q=>q.fields.includes(field)||(field==='officer'&&q.id===8));return `<p><strong>${escape(q?local(q.prompt):field)}</strong> ${escape(value)}</p>`;}).join('')}</details>`:''}<form id="annie-form" novalidate>${visibleAnnieQuestions(state).map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.fields.length>1?`<div class="name-choice-fields">${q.fields.map(field=>select(field,q)).join('')}</div>`:select(q.fields[0],q)}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${annieFeedback?`<div id="annie-feedback" role="status"><p>${annieFeedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+annieFeedback.errors.map(id=>String(id).padStart(2,'0')).join(t('、',', ')):t('前四题已核对。','The first four questions have been reviewed.')}</p><p>${t('其他记录已保存，可以之后补完。','Your other notes are saved and can be completed later.')}</p></div>`:''}</form>${annieComplete(state)?`<div class="complete-note">${t('可以继续下一章了。','You can continue to the next chapter.')} <button data-case-chapter="3">${t('进入第三章','Enter chapter three')}</button></div>`:''}</section>`;
 }
 function render({ focus = false, restore = true } = {}) {
   photoViewer?.close();

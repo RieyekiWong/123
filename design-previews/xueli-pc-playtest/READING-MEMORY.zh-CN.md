@@ -1,5 +1,7 @@
 # 阅读状态、安妮题目与音乐间隔调整
 
+本文为此前修复记录。现行题目显示、完整选项池与核对规则见 [本次更新](CHOICE-POOL-UPDATE.zh-CN.md)：第二章先显示四题，正确答案正式提交即可通过，不设逐篇新闻阅读条件。
+
 本次发布版本：`chapters-01-02-v12-reading-memory-and-staged-questions`。
 
 ## 实际改动

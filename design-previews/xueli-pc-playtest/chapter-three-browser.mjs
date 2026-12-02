@@ -48,7 +48,7 @@ try{
   await expect(page.locator('.article-body')).toContainText(lang==='zh'?'经营者：安妮·沃克':'Owner: Annie Walker');
   await expect(page.locator('.article-body')).toContainText(lang==='zh'?'沃克面包店':'Walker Bakery');
   if(lang==='zh')await expect(page.locator('.article-body .search-term').filter({hasText:'安妮·沃克'})).toHaveCount(1);
-  await notes(2);await expect(page.locator('#annie-occupation option[value="面包店经营者"]')).toHaveCount(0);
+  await notes(2);await expect(page.locator('#annie-occupation option[value="面包店经营者"]')).toHaveCount(1);
   await read(lang==='zh'?'沃克面包店':'Walker Bakery','NEWS-034');
   await notes(2);
   for(const [field,value]of Object.entries({surname:'walker',given:'lucy',company:'湖区设施管理公司',tenure:'约半年'}))await page.locator('#annie-'+field).selectOption(value);
@@ -65,7 +65,7 @@ try{
   await page.locator('.chat-heading [data-connect-remote]').click();await page.clock.runFor(500);
   console.log('Chapter three opened',lang);await expect(page.locator('.nora-casebook h1')).not.toContainText(lang==='zh'?'诺拉 贝尔':'Nora Bell');await expect(page.locator('.nora-question')).toHaveCount(4);await expect(page.locator('#nora-form select')).toHaveCount(6);
   await expect(page.locator('.nora-question[data-question="5"],[data-question="10"],[data-question="11"]')).toHaveCount(0);
-  await expect(page.locator('#nora-authorGiven option[value=noel]')).toHaveCount(0);
+  await expect(page.locator('#nora-authorGiven option[value=noel]')).toHaveCount(1);
   await page.locator('.desktop-icon[data-app=browser]').click();
   for(const term of ['静水','旅馆','诺拉','贝尔','Nora','Bell','Noel','Parker','朱恩','沃德','June','Ward','NEWS-016','金苹果派烘焙大赛','王楚人','photo-notes.txt','June_Ward_reply_2023-10-15.eml']){await query(term);await expect(page.locator('.search-result')).toHaveCount(0);}
   for(const blogUrl of ['http://laowang.blog.test/','http://outside-window.blog.test/']){await query(blogUrl);await expect(page.locator('.search-result')).toHaveCount(0);await expect(page.locator('.outside-blog')).toHaveCount(0);}
