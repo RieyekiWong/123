@@ -343,7 +343,7 @@ export const BLOG_DOCUMENTS = [
     "unlockRule": "nora-blog",
     "kind": "blog",
     "blogPage": "post",
-    "url": "http://outside-window.blog.test/2006/06/18/lousy-job/",
+    "url": "http://laowang.blog.test/2006/06/18/lousy-job/",
     "file": "outside-window-post-01.html",
     "date": "2006-06-18",
     "title": {
@@ -355,12 +355,12 @@ export const BLOG_DOCUMENTS = [
       "en": "Daily life, bad luck"
     },
     "author": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "origin": {
-      "zh": "隔壁窗外 / 个人博客",
-      "en": "Outside the Window Next Door / Personal blog"
+      "zh": "隔壁老王 / 个人博客",
+      "en": "The Wang Next Door / Personal blog"
     },
     "paragraphs": {
       "zh": [
@@ -418,7 +418,7 @@ export const BLOG_DOCUMENTS = [
     "unlockRule": "nora-blog",
     "kind": "blog",
     "blogPage": "post",
-    "url": "http://outside-window.blog.test/2006/06/24/lousy-hotel/",
+    "url": "http://laowang.blog.test/2006/06/24/lousy-hotel/",
     "file": "outside-window-post-02.html",
     "date": "2006-06-24",
     "title": {
@@ -430,12 +430,12 @@ export const BLOG_DOCUMENTS = [
       "en": "Photography, Snowley"
     },
     "author": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "origin": {
-      "zh": "隔壁窗外 / 个人博客",
-      "en": "Outside the Window Next Door / Personal blog"
+      "zh": "隔壁老王 / 个人博客",
+      "en": "The Wang Next Door / Personal blog"
     },
     "paragraphs": {
       "zh": [
@@ -505,7 +505,7 @@ export const BLOG_DOCUMENTS = [
     "unlockRule": "nora-blog",
     "kind": "blog",
     "blogPage": "post",
-    "url": "http://outside-window.blog.test/2006/07/08/lousy-fridge/",
+    "url": "http://laowang.blog.test/2006/07/08/lousy-fridge/",
     "file": "outside-window-post-03.html",
     "date": "2006-07-08",
     "title": {
@@ -517,12 +517,12 @@ export const BLOG_DOCUMENTS = [
       "en": "Life, complaints"
     },
     "author": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "origin": {
-      "zh": "隔壁窗外 / 个人博客",
-      "en": "Outside the Window Next Door / Personal blog"
+      "zh": "隔壁老王 / 个人博客",
+      "en": "The Wang Next Door / Personal blog"
     },
     "paragraphs": {
       "zh": [
@@ -576,7 +576,7 @@ export const BLOG_DOCUMENTS = [
     "unlockRule": "nora-blog",
     "kind": "blog",
     "blogPage": "post",
-    "url": "http://outside-window.blog.test/2006/07/23/lousy-contest/",
+    "url": "http://laowang.blog.test/2006/07/23/lousy-contest/",
     "file": "outside-window-post-04.html",
     "date": "2006-07-23",
     "title": {
@@ -588,12 +588,12 @@ export const BLOG_DOCUMENTS = [
       "en": "Bad luck, town events"
     },
     "author": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "origin": {
-      "zh": "隔壁窗外 / 个人博客",
-      "en": "Outside the Window Next Door / Personal blog"
+      "zh": "隔壁老王 / 个人博客",
+      "en": "The Wang Next Door / Personal blog"
     },
     "paragraphs": {
       "zh": [
@@ -659,20 +659,20 @@ export const BLOG_DOCUMENTS = [
     "unlockRule": "nora-blog",
     "kind": "blog",
     "blogPage": "home",
-    "url": "http://outside-window.blog.test/",
+    "url": "http://laowang.blog.test/",
     "file": "blog-home.html",
     "date": "2006-07-23",
     "title": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "author": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "origin": {
-      "zh": "隔壁窗外 / 个人博客",
-      "en": "Outside the Window Next Door / Personal blog"
+      "zh": "隔壁老王 / 个人博客",
+      "en": "The Wang Next Door / Personal blog"
     },
     "paragraphs": {
       "zh": [
@@ -694,7 +694,7 @@ export const BLOG_DOCUMENTS = [
     "unlockRule": "nora-blog",
     "kind": "blog",
     "blogPage": "archive",
-    "url": "http://outside-window.blog.test/archive/",
+    "url": "http://laowang.blog.test/archive/",
     "file": "blog-archive.html",
     "date": "2006-07-23",
     "title": {
@@ -702,12 +702,12 @@ export const BLOG_DOCUMENTS = [
       "en": "Article archive"
     },
     "author": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "origin": {
-      "zh": "隔壁窗外 / 个人博客",
-      "en": "Outside the Window Next Door / Personal blog"
+      "zh": "隔壁老王 / 个人博客",
+      "en": "The Wang Next Door / Personal blog"
     },
     "paragraphs": {
       "zh": [
@@ -739,7 +739,7 @@ export const BLOG_DOCUMENTS = [
     "unlockRule": "nora-blog",
     "kind": "blog",
     "blogPage": "about",
-    "url": "http://outside-window.blog.test/about/",
+    "url": "http://laowang.blog.test/about/",
     "file": "blog-about.html",
     "date": "2006-07-23",
     "title": {
@@ -747,12 +747,12 @@ export const BLOG_DOCUMENTS = [
       "en": "About me"
     },
     "author": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "origin": {
-      "zh": "隔壁窗外 / 个人博客",
-      "en": "Outside the Window Next Door / Personal blog"
+      "zh": "隔壁老王 / 个人博客",
+      "en": "The Wang Next Door / Personal blog"
     },
     "paragraphs": {
       "zh": [
@@ -774,7 +774,7 @@ export const BLOG_DOCUMENTS = [
     "unlockRule": "nora-blog",
     "kind": "blog",
     "blogPage": "links",
-    "url": "http://outside-window.blog.test/links/",
+    "url": "http://laowang.blog.test/links/",
     "file": "blog-links.html",
     "date": "2006-07-23",
     "title": {
@@ -782,12 +782,12 @@ export const BLOG_DOCUMENTS = [
       "en": "Links"
     },
     "author": {
-      "zh": "隔壁窗外",
-      "en": "Outside the Window Next Door"
+      "zh": "隔壁老王",
+      "en": "The Wang Next Door"
     },
     "origin": {
-      "zh": "隔壁窗外 / 个人博客",
-      "en": "Outside the Window Next Door / Personal blog"
+      "zh": "隔壁老王 / 个人博客",
+      "en": "The Wang Next Door / Personal blog"
     },
     "paragraphs": {
       "zh": [
@@ -805,4 +805,5 @@ export const BLOG_DOCUMENTS = [
     }
   }
 ];
-export const BLOG_URL = 'http://outside-window.blog.test/';
+export const BLOG_URL = 'http://laowang.blog.test/';
+export const BLOG_LEGACY_URL = 'http://outside-window.blog.test/';

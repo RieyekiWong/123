@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-03-v19-pr04-english-reading-gutters",
+  "version": "chapters-01-03-v20-pixel-icons-laowang-blog",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -96,6 +96,18 @@
     "approved-pr-04-english-across-three-chapters",
     "shared-blog-introduction-and-about-copy",
     "comfortable-old-computer-window-gutters",
-    "all-document-and-message-copy-browser-check"
+    "all-document-and-message-copy-browser-check",
+    "distinct-native-32px-desktop-and-folder-icons",
+    "different-casebook-and-notebook-objects-and-colours",
+    "frameless-72px-pixel-icons",
+    "localized-window-titles-without-decorative-separators",
+    "full-name-only-search-placeholder",
+    "slightly-larger-16px-desktop-labels",
+    "laowang-blog-localized-name-and-canonical-host",
+    "legacy-blog-host-and-save-compatibility",
+    "exact-full-url-blog-search-after-formal-review",
+    "copy-only-wechat-blog-url",
+    "first-blog-entry-through-manual-search",
+    "original-pixel-blog-style-preserved"
   ]
 }

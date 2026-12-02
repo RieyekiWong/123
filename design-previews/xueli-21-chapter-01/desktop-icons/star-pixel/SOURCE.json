@@ -1,0 +1,101 @@
+{
+  "name": "Star Pixel Icons Theme",
+  "author": "Starciad",
+  "url": "https://github.com/Starciad/star-pixel-icon-theme",
+  "commit": "44625afc5ee831f1513d6687c601d4805892129c",
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "changes": "None. Original 32x32 PNG files displayed at 72x72 with pixelated CSS, without outer frames or background tiles.",
+  "files": [
+    {
+      "file": "folder.png",
+      "upstreamPath": "src/SPI/places/32/folder.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "60b88a1ef582cb523bdf98488824a7ffde1b478cef7b0b3b7f783c762c5f3ee1"
+    },
+    {
+      "file": "folder-documents.png",
+      "upstreamPath": "src/SPI/places/32/folder-documents.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "e1f95291fceec9b702cf9c5f590838408ff4aa3228725a51b26d64438f462168"
+    },
+    {
+      "file": "folder-saved-search.png",
+      "upstreamPath": "src/SPI/places/32/folder-saved-search.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "6b3f7fa5335e10bceb9b7a9b89ae0c079e6ebc2282d4f8c65e2105b70638abcd"
+    },
+    {
+      "file": "folder-bookmark.png",
+      "upstreamPath": "src/SPI/places/32/folder-bookmark.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "916d361a960c3c2ccd326cdc36ba943ccedba6d54429fc23d536bdf7997505f0"
+    },
+    {
+      "file": "folder-temp.png",
+      "upstreamPath": "src/SPI/places/32/folder-temp.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "2d15c9b7dbddb8cb07e5ca8e4a4e057f4dc746de286b63f86e750956a5547492"
+    },
+    {
+      "file": "folder-image-people.png",
+      "upstreamPath": "src/SPI/places/32/folder-image-people.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "563c41f696ac34e65a212830be2a104e6ba1fbf43d3abd0e3050f7054a46e9d8"
+    },
+    {
+      "file": "applications-mail.png",
+      "upstreamPath": "src/SPI/categories/32/applications-mail.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "9ead5c42fcda928fd5af4ac18d5664d1bc0c405fe68708f747ccb7fe80d8e324"
+    },
+    {
+      "file": "applications-internet.png",
+      "upstreamPath": "src/SPI/categories/32/applications-internet.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "1fc90f3e89d9d5b58c7098bf88573382b206916ddb9c5e6609e32b9a6d034845"
+    },
+    {
+      "file": "applications-office.png",
+      "upstreamPath": "src/SPI/categories/32/applications-office.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "6f5c8f600fe27ad835ecb827010c81e7d2c47c6ac5cceba0f73dcf0a8537f7c3"
+    },
+    {
+      "file": "applications-libraries.png",
+      "upstreamPath": "src/SPI/categories/32/applications-libraries.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "026d07d336cb27beb2a39f398df7288380c3e6e478940f8e272523e8dc2f6f07"
+    }
+  ]
+}

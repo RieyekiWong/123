@@ -3,6 +3,7 @@ import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, unlockedChapter } from '.
 import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraOpeningVerified } from './nora-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
 import { publicQueryScore } from './search-rules.js';
+import { blogDocumentForUrl } from './blog-address.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
 import { ANSWER_ALIASES, BY_ID, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
 
@@ -112,6 +113,10 @@ function restoreDeferred(state) {
 export function search(state, rawQuery) {
   const query=limited(rawQuery,120).trim();
   if(!normalize(query)||!unlockedApps(state).includes('browser'))return [];
+  if(/^https?:\/\//i.test(query)) {
+    const page=blogDocumentForUrl(query);
+    return page&&isInternetDocument(page)&&canRead(state,page.id)?[page]:[];
+  }
   // Apply source and discovery gates before matching any curated search rule.
   return publicSearchDocuments(state).map(doc=>({doc,score:publicQueryScore(doc,query)}))
     .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {DOCUMENTS,BY_ID} from './chapter-data.js';
-import {CHAPTER_THREE_DOCUMENTS,BLOG_DOCUMENTS,BLOG_URL} from './chapter-three-data.js';
+import {CHAPTER_THREE_DOCUMENTS,BLOG_DOCUMENTS,BLOG_URL,BLOG_LEGACY_URL} from './chapter-three-data.js';
 import {fresh,hydrate,openDocument,search,canRead,fileDocuments,submitChoices,rememberReadingView,readingPosition,switchReadingApp} from './chapter-model.js';
 import {submitAnnie,annieComplete,unlockedChapter} from './annie-model.js';
 import {freshNora,visibleNoraQuestions,noraStarted,noraQuestionVerified,noraOpeningVerified,noraComplete,noraAnswerOptions,submitNora} from './nora-model.js';
@@ -26,7 +26,8 @@ const found=(s,q)=>search(s,q).map(d=>d.id);
 test('Issue #2 Chinese articles, all four blog texts and comments are preserved exactly',()=>{
  const approved=JSON.parse(fs.readFileSync(new URL('handoff/chapter-03/approved-copy.zh.json',import.meta.url)));
  for(const doc of [...CHAPTER_THREE_DOCUMENTS,...BLOG_DOCUMENTS]){
-  assert.equal(doc.title.zh,approved[doc.id].title,doc.id);
+  // The site was explicitly renamed after Issue #2; every post remains final.
+  assert.equal(doc.title.zh,doc.id==='blog-home'?'隔壁老王':approved[doc.id].title,doc.id);
   assert.deepEqual(doc.paragraphs.zh,approved[doc.id].paragraphs,doc.id);
   if(doc.comments)assert.deepEqual(doc.comments.map(c=>({name:c.name.zh,text:c.text.zh})),approved[doc.id].comments,doc.id);
   assert.equal(doc.paragraphs.zh.length,doc.paragraphs.en.length,doc.id);
@@ -91,18 +92,32 @@ test('one or two reviews cannot expose the blog, while the third formal review e
  assert.equal(announceChapter(s,'chapter-03-blog'),true);assert.equal(announceChapter(s,'chapter-03-blog'),false);
  assert.equal(submitNora(s).milestones.length,0);
  assert.equal(roundtrip(s).chapterMail['chapter-03-blog'].read,false);
- assert.equal(openBrowserUrl(s,BLOG_URL).doc,'blog-home');
+ assert.equal(openBrowserUrl(s,BLOG_URL),s);
+ assert.equal(openDocument(s,search(s,BLOG_URL)[0].id,'browser').doc,'blog-home');
 });
 
 test('blog routes are internal, locked before review, and expose every approved page and post after review',()=>{
  for(const doc of BLOG_DOCUMENTS){
   assert.equal(blogSourceForUrl(doc.url)?.id,doc.id);
+  const legacy=doc.url.replace(BLOG_URL,BLOG_LEGACY_URL);
+  assert.equal(blogSourceForUrl(legacy)?.id,doc.id);
+  assert.equal(openBrowserUrl(ready(),legacy).doc,ready().doc);
+  assert.equal(openBrowserUrl(three(),legacy).doc,three().doc);
+  assert.equal(openBrowserUrl(openDocument(three(),'blog-home'),legacy).doc,doc.id);
+  for(const url of [doc.url,legacy]){
+   assert.deepEqual(found(ready(),url),[]);
+   assert.deepEqual(found(three(),url),[doc.id]);
+  }
   assert.equal(openBrowserUrl(ready(),doc.url).doc,ready().doc);
-  const opened=openBrowserUrl(three(),doc.url);assert.equal(opened.doc,doc.id);assert.equal(opened.app,'browser');assert.ok(opened.read.includes(doc.id));
+  assert.equal(openBrowserUrl(three(),doc.url).doc,three().doc);
+  const opened=openBrowserUrl(openDocument(three(),'blog-home'),doc.url);assert.equal(opened.doc,doc.id);assert.equal(opened.app,'browser');assert.ok(opened.read.includes(doc.id));
  }
- for(const url of ['https://example.org/','javascript:alert(1)','http://outside-window.blog.test.evil/','http://user@outside-window.blog.test/','http://outside-window.blog.test:444/','http://outside-window.blog.test/future/'])assert.equal(blogSourceForUrl(url),null,url);
+ for(const url of ['https://example.org/','javascript:alert(1)','http://outside-window.blog.test.evil/','http://user@outside-window.blog.test/','http://outside-window.blog.test:444/','http://outside-window.blog.test/future/','http://laowang.blog.test.evil/','http://user@laowang.blog.test/','http://laowang.blog.test:444/','http://laowang.blog.test/future/'])assert.equal(blogSourceForUrl(url),null,url);
  assert.equal(blogSourceForUrl('/about/')?.id,'blog-about');
  assert.equal(blogSourceForUrl('https://outside-window.blog.test/archive/#july')?.id,'blog-archive');
+ assert.equal(blogSourceForUrl('https://laowang.blog.test/archive/#july')?.id,'blog-archive');
+ assert.equal(BLOG_URL,'http://laowang.blog.test/');
+ assert.deepEqual(BY_ID['blog-home'].title,{zh:'隔壁老王',en:'The Wang Next Door'});
  assert.deepEqual(BY_ID['blog-about'].paragraphs.zh,['我是神秘人']);
  assert.ok(!BLOG_DOCUMENTS.some(d=>/诺尔|Noel|帕克|Parker/.test(JSON.stringify(d))));
 });
@@ -149,7 +164,7 @@ test('refresh and shuffled read order restore the full chapter dependency chain 
 });
 
 test('blog reader, scroll, source clippings and old program views survive language and workspace changes',()=>{
- let s=openBrowserUrl(three(),BY_ID['BLOG-04'].url);s=rememberReadingView(s,550);
+ let s=openDocument(three(),search(three(),BLOG_URL)[0].id,'browser');s=openBrowserUrl(s,BY_ID['BLOG-04'].url);s=rememberReadingView(s,550);
  s.clippings.push({source:'BLOG-04',text:'第十二届雪梨镇金苹果派烘焙大赛'});s.noteDraft='未写完';s.noteSource='BLOG-04';s.clickSound=false;
  s=openDocument(s,'reply');s=rememberReadingView(s,120);s.workspace='chat';s.lang='en';s=roundtrip(s);
  s=switchReadingApp(s,'browser');assert.equal(s.doc,'BLOG-04');assert.equal(readingPosition(s),550);assert.equal(s.query,'');

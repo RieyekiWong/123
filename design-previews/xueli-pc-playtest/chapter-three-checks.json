@@ -1,10 +1,13 @@
 {
-  "version": "chapters-01-03-v19-pr04-english-reading-gutters",
+  "version": "chapters-01-03-v20-pixel-icons-laowang-blog",
+  "entrySha256": "4c967a88cf38c0f9013849d9df341bb450ce368aebcbf2e1476ad1c2306dd9e9",
+  "entryBytes": 7495246,
+  "identicalEntries": 3,
+  "inlineCspHashesVerified": true,
   "issue": "https://github.com/RieyekiWong/123/issues/2",
   "translationPR": "https://github.com/RieyekiWong/123/pull/4",
-  "allChineseOriginalsIdenticalToPreTranslation": true,
-  "entrySha256": "69a4e6cc4ca618bf27a2393dbe9f4e8dff2034f0e5f5faa3619312671aa253fc",
-  "entryBytes": 7485225,
+  "allChineseArticleBodiesAndCommentsUnchanged": true,
+  "approvedBlogMetadataRename": true,
   "previewUnitTests": {
     "passed": 127,
     "failed": 0
@@ -38,6 +41,9 @@
       "crossSourceIdentity": true,
       "futureLocked": true,
       "noExternalBlogRequest": true,
+      "newBlogNameAndCanonicalUrl": true,
+      "legacyBlogRoutes": true,
+      "copiedWechatUrlSearch": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
     },
     {
@@ -56,6 +62,9 @@
       "crossSourceIdentity": true,
       "futureLocked": true,
       "noExternalBlogRequest": true,
+      "newBlogNameAndCanonicalUrl": true,
+      "legacyBlogRoutes": true,
+      "copiedWechatUrlSearch": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
     },
     {
@@ -74,6 +83,9 @@
       "crossSourceIdentity": true,
       "futureLocked": true,
       "noExternalBlogRequest": true,
+      "newBlogNameAndCanonicalUrl": true,
+      "legacyBlogRoutes": true,
+      "copiedWechatUrlSearch": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
     },
     {
@@ -92,6 +104,9 @@
       "crossSourceIdentity": true,
       "futureLocked": true,
       "noExternalBlogRequest": true,
+      "newBlogNameAndCanonicalUrl": true,
+      "legacyBlogRoutes": true,
+      "copiedWechatUrlSearch": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
     }
   ]

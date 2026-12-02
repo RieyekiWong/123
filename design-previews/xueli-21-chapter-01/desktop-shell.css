@@ -94,6 +94,8 @@ body[data-site=xueli] #root .desktop-icon[data-app=casebook] {
   margin-bottom:0;
 }
 body[data-site=xueli] #root .desktop-icon .icon-label {
+  font-size:16px;
+  line-height:1.35;
   background:transparent;
   color:#fff;
   text-shadow:1px 1px 2px #102843, -1px -1px 1px #102843;
@@ -155,3 +157,7 @@ body[data-site=xueli] #root .desktop-icons {
 #root .reader.outside-blog {width:calc(100% - var(--window-gutter) - var(--window-gutter));}
 #root:has(.notebook-panel) .blog-layout {grid-template-columns:1fr;}
 #root:has(.notebook-panel) .blog-sidebar {border-left:0;border-top:1px solid #b8a8be;}
+
+/* Keep each original, coloured pixel object free of tiles or outer frames. */
+#root .native-desktop-art {width:72px;height:72px;border:0;background:transparent;box-shadow:none;}
+#root .native-desktop-art img {display:block;width:72px;height:72px;max-width:none;flex:none;image-rendering:pixelated;}

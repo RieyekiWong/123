@@ -51,7 +51,7 @@
   lines('xueli.nora-blog', 'wcr_new', [
     ['有没有发现你一直在看新闻', 'Ever notice how you\'ve been reading nothing but news articles?'],
     ['但其实不是所有人都喜欢让事情出现在报纸上', 'Not everybody wants their story in the papers.'],
-    ['http://outside-window.blog.test/', 'http://outside-window.blog.test/'],
+    ['http://laowang.blog.test/', 'http://laowang.blog.test/'],
     ['这里面有些东西，你应该会感兴趣', 'There\'s something here you might find interesting.'],
   ]);
   lines('xueli.chapter-03', 'wcr_new', [

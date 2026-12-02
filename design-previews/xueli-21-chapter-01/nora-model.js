@@ -8,7 +8,7 @@ export const NORA_QUESTIONS=[
   {id:1,fields:['employeeSurname','employeeGiven'],prompt:text('2006年静水旅馆五楼事件中，负责开门的员工是谁？','Who opened the room in the 2006 fifth-floor incident at Stillwater Hotel?')},
   {id:2,fields:['position'],prompt:text('诺拉在静水旅馆担任什么职位？','What was Nora’s position at Stillwater Hotel?')},
   {id:3,fields:['observation'],prompt:text('诺拉一开始发现了旅馆有什么奇怪的地方？','What did Nora initially find strange about the hotel?')},
-  {id:4,fields:['authorSurname','authorGiven'],prompt:text('谁是《隔壁窗外》博客的真正作者？','Who is the real author of the blog Outside the Window Next Door?')},
+  {id:4,fields:['authorSurname','authorGiven'],prompt:text('谁是《隔壁老王》博客的真正作者？','Who is the real author of the blog The Wang Next Door?')},
   // No later questions or answers have been authored for this playtest.
   ...[5,6,7,8,9].map(id=>({id,fields:[],futureChapter:true})),
   ...[10,11].map(id=>({id,fields:[],requiresPrerequisites:54})),

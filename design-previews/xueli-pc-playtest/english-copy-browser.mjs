@@ -33,6 +33,9 @@ try{
  const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({key,seed,chatSeed})=>{localStorage.setItem(key,JSON.stringify(seed));localStorage.setItem('stillwater-xueli-chat:v1',JSON.stringify(chatSeed));},{key,seed,chatSeed});
  await page.goto(base+path);await expect(page.locator('#root')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
+ const icons=await page.locator('.desktop-icon .native-desktop-art').evaluateAll(nodes=>nodes.map(el=>({app:el.closest('[data-app]').dataset.app,src:el.querySelector('img').src,width:el.querySelector('img').naturalWidth,height:el.querySelector('img').naturalHeight,displayWidth:el.querySelector('img').getBoundingClientRect().width,background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderWidth,shadow:getComputedStyle(el).boxShadow,labelSize:getComputedStyle(el.closest('[data-app]').querySelector('.icon-label')).fontSize})));
+ expect(icons).toHaveLength(5);expect(new Set(icons.map(i=>i.src)).size).toBe(5);expect(icons.every(i=>i.width===32&&i.height===32&&i.displayWidth===72&&i.labelSize==='16px'&&i.border==='0px'&&i.shadow==='none'&&i.background==='rgba(0, 0, 0, 0)')).toBe(true);report.desktopIcons=icons.map(({src,...icon})=>icon);
+
  const snapshot=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
  async function filesHome(){
   await page.locator('.desktop-icon[data-app=files]').click();
@@ -90,7 +93,7 @@ try{
  };
  for(const width of [1280,1440,2048]){
   await page.setViewportSize({width,height:1100});await page.locator('.desktop-icon[data-app=browser]').click();await page.locator('[data-action=browser-home]').click();
-  await layout('browser-home-'+width,'.browser-home');await layout('address-'+width,'.browser-address');await layout('search-'+width,'.search-form');
+  await expect(page.locator('.window-title p')).toHaveText('Source search');await expect(page.locator('#query')).toHaveAttribute('placeholder','Enter a full name');await expect(page.locator('#root')).not.toContainText('WEB INDEX');await layout('browser-home-'+width,'.browser-home');await layout('address-'+width,'.browser-address');await layout('search-'+width,'.search-form');
   const right=await page.locator('.notebook-shortcut').evaluate(el=>el.closest('.window-content').getBoundingClientRect().right-el.getBoundingClientRect().right);expect(right).toBeGreaterThanOrEqual(23);
   await page.screenshot({path:output+'/browser-'+width+'.png'});
  }
