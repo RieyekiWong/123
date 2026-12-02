@@ -1,5 +1,7 @@
 # 雪梨镇 PC 试玩
 
+第四章入口已接入 **VIETY 像素下载窗口**。第三章四题正式提交核对后首次打开；窗口只有64像素图标、VIETY、下载状态和分段进度条，采用现有像素字体及老式窗口边框。关闭或返回微信会暂停，点击已完成调查笔记里的 VIETY 可续传。[实现与测试](VIETY-INSTALLER.zh-CN.md)。
+
 已同步 `feature/snowley-chapter-three` 的 `3266de7`。第二、三章已开放题目从一开始显示完整固定选项池；正确答案提交即可通过，不要求读过特定新闻。安妮“面包店经营者”已加入初始职业选项。章节仍须正式核对，新闻仍按原线索阅读顺序开放；最新？？？对白逐字保留。第三章前三题填对即自动发送博客消息，无需提交；收到后修改草稿或刷新不会收回或重复发送。[本次选项池与核对更新](CHOICE-POOL-UPDATE.zh-CN.md)。
 
 已同步作者最新商户目录、采访和第三章搜索引导。第二章四题核对后，？？？提示再次搜索静水旅馆；仅返回周年节目单。读过节目单后搜索诺拉全名，才能找到两篇事件报道。商户目录保留一个入口，采访的橡树街线索可引导玩家回查目录，再搜索沃克面包店。当前试玩仅在人名内部使用中点，博客列表从旧到新、比赛篇排最后，旅馆道歉句按作者要求修订。[本次同步内容与验收](GUIDED-UPDATE.zh-CN.md)。
@@ -45,6 +47,7 @@ node design-previews/xueli-pc-playtest/intro-browser.mjs
 node design-previews/xueli-pc-playtest/restart-intro-browser.mjs
 node design-previews/xueli-pc-playtest/chapter-two-browser.mjs
 node design-previews/xueli-pc-playtest/reading-memory-browser.mjs
+node design-previews/xueli-pc-playtest/viety-installer-browser.mjs
 node design-previews/xueli-pc-playtest/choice-pools-browser.mjs
 node design-previews/xueli-pc-playtest/chapter-three-browser.mjs
 node design-previews/xueli-pc-playtest/english-copy-browser.mjs

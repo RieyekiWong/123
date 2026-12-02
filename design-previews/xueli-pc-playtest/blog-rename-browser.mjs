@@ -40,7 +40,7 @@ try{
   const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),external=[],errors=[];
   page.on('request',request=>{if(new URL(request.url()).hostname.endsWith('.test'))external.push(request.url());});page.on('pageerror',e=>errors.push(e.message));
   await page.addInitScript(({key,chatKey,seed,chatSeed,lang})=>{if(!localStorage.getItem(key)){localStorage.setItem(key,JSON.stringify({...seed,lang}));localStorage.setItem(chatKey,JSON.stringify(chatSeed));}},{key,chatKey,seed,chatSeed,lang});
-  await page.clock.install();await page.goto(base+path);await expect(page.locator('.reader')).toHaveAttribute('data-document','BLOG-04');
+  await page.clock.install();await page.goto(base+path);await expect(page.locator('.reader')).toHaveAttribute('data-document','BLOG-04');await expect(page.locator('.viety-installer')).toBeVisible();await page.locator('[data-viety-close]').click();
   await expect(page.locator('#address-form,#web-address,.browser-address')).toHaveCount(0);await expect(page.locator('.window-content input[type=search]')).toHaveCount(1);await expect.poll(()=>page.locator('.window-content').evaluate(el=>el.scrollTop)).toBe(215);
   const state=()=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);const before=await state();
   for(const field of ['read','choices','annie','nora','clippings','noteDraft','noteSource','query'])expect(before[field]).toEqual(seed[field]);

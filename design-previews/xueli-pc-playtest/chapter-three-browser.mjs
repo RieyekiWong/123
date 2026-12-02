@@ -128,7 +128,7 @@ try{
   await expect(page.locator('.article-body')).toContainText(lang==='zh'?'黄色鸭子':'yellow duck');
   await notes(3);await page.locator('#nora-authorSurname').selectOption('parker');await page.locator('#nora-authorGiven').selectOption('noel');
   await expect(page.locator('.chapter-continuation')).toHaveCount(0);await page.reload();await expect(page.locator('#nora-authorGiven')).toHaveValue('noel');await expect(page.locator('.chapter-continuation')).toHaveCount(0);
-  await page.locator('#nora-form button[type=submit]').click();await expect(page.locator('.chapter-continuation')).toBeVisible();
+  await page.locator('#nora-form button[type=submit]').click();await expect(page.locator('.chapter-continuation')).toBeVisible();await expect(page.locator('.viety-installer')).toBeVisible();await page.locator('[data-viety-close]').click();
   await page.reload();await expect(page.locator('.chapter-continuation')).toBeVisible();await expect(page.locator('.reviewed-answer')).toHaveCount(4);
   await page.locator('#nora-form button[type=submit]').click();await page.clock.runFor(12000);
   expect((await chat()).messages.filter(m=>m.key==='xueli.nora-blog.2')).toHaveLength(1);
