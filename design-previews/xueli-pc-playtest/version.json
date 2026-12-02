@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v17-balanced-public-search",
+  "version": "chapters-01-03-v18-nora-blog",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -80,6 +80,18 @@
     "no-bare-subject-or-name-fragment-results",
     "curated-public-search-topics",
     "full-name-static-search-highlights",
-    "no-source-id-or-filename-search-shortcuts"
+    "no-source-id-or-filename-search-shortcuts",
+    "nora-four-sourced-choice-questions",
+    "nora-split-name-selectors-shared-alphabetical-pools",
+    "nora-first-three-formal-review-blog-gate",
+    "author-approved-issue-2-chinese-copy",
+    "persistent-mystery-contact-blog-message-batch",
+    "internal-outside-window-website",
+    "blog-home-archive-about-links-posts-comments",
+    "manual-golden-apple-pie-search",
+    "blog-and-news-cross-source-author-review",
+    "nora-future-questions-and-final-archives-locked",
+    "chapter-three-completion-and-continuation",
+    "dependency-aware-three-chapter-save-restoration"
   ]
 }
