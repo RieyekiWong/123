@@ -28,7 +28,11 @@ test('Issue #2 Chinese articles, all four blog texts and comments are preserved 
  for(const doc of [...CHAPTER_THREE_DOCUMENTS,...BLOG_DOCUMENTS]){
   // The site was explicitly renamed after Issue #2; every post remains final.
   assert.equal(doc.title.zh,doc.id==='blog-home'?'隔壁老王':approved[doc.id].title,doc.id);
-  assert.deepEqual(doc.paragraphs.zh,approved[doc.id].paragraphs,doc.id);
+  // The anniversary prize was explicitly added by the author after Issue #2.
+  const approvedParagraphs=doc.id==='hotel-open-day'
+    ? [...approved[doc.id].paragraphs.slice(0,14),'员工周年大奖获得者：诺拉 贝尔',...approved[doc.id].paragraphs.slice(14)]
+    : approved[doc.id].paragraphs;
+  assert.deepEqual(doc.paragraphs.zh,approvedParagraphs,doc.id);
   if(doc.comments)assert.deepEqual(doc.comments.map(c=>({name:c.name.zh,text:c.text.zh})),approved[doc.id].comments,doc.id);
   assert.equal(doc.paragraphs.zh.length,doc.paragraphs.en.length,doc.id);
   assert.ok(doc.paragraphs.en.every(p=>p&&!/[\p{Script=Han}]/u.test(p)),doc.id);
@@ -40,6 +44,25 @@ test('Issue #2 Chinese articles, all four blog texts and comments are preserved 
  assert.match(BY_ID['NEWS-016'].paragraphs.zh[3],/烘培厨神范迪塞尔 龙/);
  assert.equal(BY_ID['NEWS-031'],undefined);
  assert.equal(new Set(DOCUMENTS.map(d=>d.id)).size,DOCUMENTS.length);
+});
+
+test('chapter three reveals its staff programme first, then exactly two Nora reports from the full name',()=>{
+ const s=ready();
+ assert.deepEqual(found(s,'静水旅馆'),['hotel-open-day']);
+ assert.deepEqual(found(s,'Stillwater Hotel'),['hotel-open-day']);
+ for(const q of ['诺拉 贝尔','诺拉·贝尔','Nora Bell','Bell Nora'])assert.deepEqual(found(s,q),[],q);
+ assert.equal(canRead(s,'hotel-fifth-floor'),false);
+ assert.equal(canRead(s,'hotel-cleared-room'),false);
+ const after=openDocument(s,'hotel-open-day');
+ assert.equal(after.read.includes('hotel-open-day'),true);
+ assert.equal(BY_ID['hotel-open-day'].paragraphs.zh[14],'员工周年大奖获得者：诺拉 贝尔');
+ assert.equal(BY_ID['hotel-open-day'].paragraphs.en[14],'Anniversary Staff Award Winner: Nora Bell');
+ assert.deepEqual(found(after,'静水旅馆'),['hotel-open-day']);
+ assert.deepEqual(found(after,'Stillwater Hotel'),['hotel-open-day']);
+ for(const q of ['诺拉 贝尔','诺拉·贝尔','Nora Bell','Bell Nora'])
+  assert.deepEqual(found(after,q),['hotel-fifth-floor','hotel-cleared-room'],q);
+ assert.equal(canRead(after,'hotel-fifth-floor'),true);
+ assert.equal(canRead(after,'hotel-cleared-room'),true);
 });
 
 test('chapter three needs all four sourced Annie reviews; drafts and the old three-answer save do not unlock it',()=>{
