@@ -23,14 +23,13 @@ export function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 }
 export function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=(annieComplete(state)?9:ANNIE_REQUIRED_IDS.length)) : []; }
-const has = (s,...sources) => chapter2Started(s) && sources.every(id=>s.read.includes(id));
 function matches(state,id,draft) {
   if(!draft || typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
-  if(id===1)return has(state,'NEWS-018') && ['walker','沃克'].includes(d.surname) && ['lucy','露西'].includes(d.given);
-  if(id===2)return has(state,'NEWS-007','NEWS-017') && ['湖区设施管理公司','lakedistrictfacilitiesmanagementcompany'].includes(d.company);
-  if(id===3)return has(state,'NEWS-018') && ['约半年','半年','约六个月','六个月','约6个月','6个月','halfa year','halfayear','abouthalfayear','sixmonths','aboutsixmonths','6months','about6months'].map(norm).includes(d.tenure);
-  if(id===4)return has(state,'NEWS-034','NEWS-024') && ['面包店经营者','面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'].includes(d.occupation);
+  if(id===1)return ['walker','沃克'].includes(d.surname) && ['lucy','露西'].includes(d.given);
+  if(id===2)return ['湖区设施管理公司','lakedistrictfacilitiesmanagementcompany'].includes(d.company);
+  if(id===3)return ['约半年','半年','约六个月','六个月','约6个月','6个月','halfa year','halfayear','abouthalfayear','sixmonths','aboutsixmonths','6months','about6months'].map(norm).includes(d.tenure);
+  if(id===4)return ['面包店经营者','面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'].includes(d.occupation);
   // Later evidence has not been authored. Drafts never become verified answers.
   return false;
 }
@@ -55,7 +54,7 @@ export function submitAnnie(state) {
   const next={...state,annie};
   return {state:next,ok:annieComplete(next),errors,milestones};
 }
-// Only names already encountered in readable articles enter the selectors.
+// The full candidate pool is available immediately; research determines the answer, not unlocks.
 const discoveredNames=[
   ['walker','沃克','Walker','annie','安妮','Annie',['NEWS-007','NEWS-018','NEWS-024']],
   ['walker','沃克','Walker','lucy','露西','Lucy',['NEWS-007','NEWS-018','NEWS-024']],
@@ -68,15 +67,14 @@ const discoveredNames=[
 export function annieNameOptions(state,field) {
   if(!chapter2Started(state))return [];
   const options=new Map();
-  for(const [surname,sz,se,given,gz,ge,sources]of discoveredNames)if(sources.some(id=>state.read.includes(id))){
+  for(const [surname,sz,se,given,gz,ge,sources]of discoveredNames){
     const id=field==='surname'?surname:given,label=field==='surname'?text(sz,se):text(gz,ge);
     options.set(id,{id,label,aliases:[label.zh,label.en]});
   }
-  return [...options.values()];
+  return [...options.values()].sort((a,b)=>a.label.en.localeCompare(b.label.en,'en',{sensitivity:'base'}));
 }
 
-// Answer choices cite encountered material. They are hypotheses, not new facts.
-// Later correct answers are intentionally absent until their sources are authored.
+// Stable answer choices never reveal which sources were read; later unanswered questions remain unverified.
 const option = (id,zh,en,seen,aliases=[],all=[]) => ({id,label:text(zh,en),seen,aliases:[zh,en,...aliases],all});
 const lakeCompany=option('湖区设施管理公司','湖区设施管理公司','Lake District Facilities Management Company',['NEWS-007','NEWS-017','NEWS-018','NEWS-024']);
 const bluebird=option('青鸟照相馆','青鸟照相馆','Bluebird Photo',['profile','directory','reply'],['Bluebird Photo Studio']);
@@ -85,14 +83,27 @@ const oldLake=option('雪梨镇旧湖区','雪梨镇旧湖区','Snowley Old Lake
 const viety=option('位体教','位体教','Viety Church',['NEWS-004','NEWS-011','NEWS-012']);
 const birch=option('桦树街6号','桦树街6号','6 Birch Street',['directory','reply'],['桦树街 6 号']);
 const answerChoices={
-  company:[lakeCompany,bluebird,riverbend,viety],
+  company:[lakeCompany,bluebird,riverbend,viety,
+    option('湖区就业援助基金会','湖区就业援助基金会','Lake District Employment Assistance Foundation',[]),
+    option('雪梨镇图书馆','雪梨镇图书馆','Snowley Town Library',[]),
+    option('沃克面包店','沃克面包店','Walker Bakery',[])],
   tenure:[
     option('约一个月','约一个月','About one month',['NEWS-018'],['一个月','onemonth']),
     option('约半年','约半年','About six months',['NEWS-007','NEWS-018','NEWS-024'],['半年','约六个月','六个月','约6个月','6个月','halfayear','abouthalfayear','sixmonths','aboutsixmonths','6months','about6months']),
     option('约十一年','约十一年','About eleven years',['NEWS-007'],['十一年','elevenyears']),
     option('约十六年','约十六年','About sixteen years',['NEWS-024'],['十六年','sixteenyears']),
+    option('约三个月','约三个月','About three months',[]),
+    option('约一年','约一年','About one year',[]),
+    option('约两年','约两年','About two years',[]),
   ],
   occupation:[
+    option('餐馆经营者','餐馆经营者','Restaurant owner',[]),
+    option('学校教师','学校教师','School teacher',[]),
+    option('医院护士','医院护士','Hospital nurse',[]),
+    option('图书馆管理员','图书馆管理员','Librarian',[]),
+    option('社区志愿者','社区志愿者','Community volunteer',[]),
+    option('旅馆员工','旅馆员工','Hotel employee',[]),
+    option('杂货店经营者','杂货店经营者','Grocery shop owner',[]),
     option('面包店经营者','面包店经营者','Bakery owner',['NEWS-034'],['面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'],['NEWS-024']),
     option('照相馆经营者','照相馆经营者','Photography shop owner',['profile','directory','reply']),
     option('新闻记者','新闻记者','News reporter',['weekly','profile','NEWS-007','NEWS-011','NEWS-012','NEWS-034']),
@@ -112,7 +123,7 @@ export function annieAnswerOptions(state,field) {
   if(!visibleAnnieQuestions(state).some(q=>q.fields.includes(field)))return [];
   if(['surname','officerSurname'].includes(field))return annieNameOptions(state,'surname');
   if(['given','officerGiven'].includes(field))return annieNameOptions(state,'given');
-  return (answerChoices[field] || []).filter(o=>o.seen.some(id=>state.read.includes(id))&&o.all.every(id=>state.read.includes(id)));
+  return answerChoices[field] || [];
 }
 export function annieChoiceId(state,field,raw=state.annie?.draft?.[field]) {
   if(!norm(raw))return '';
