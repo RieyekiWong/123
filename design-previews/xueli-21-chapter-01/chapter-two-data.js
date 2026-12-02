@@ -53,7 +53,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "尽管现场一片混乱，但来自俄亥俄州的保罗·米勒最终还是上了大巴。他告诉记者，自己为了这份工作已经辞掉了原来的“破差事”，连搬家的钱都花了。"
       ],
       "en": [
-        "Job seekers gathered outside Riverbend Community Center yesterday morning, waiting for a bus to take them to a training session run by Lake District Facilities Management Company. Just as the bus was about to arrive, a woman carrying a missing-person flyer rushed into the crowd and shouted, “Eleven years ago, my sister got on a bus just like this. She disappeared!”",
+        "Job seekers gathered outside Riverbend Community Center yesterday morning, waiting for a bus to take them to a training session run by Lake District Facilities Management Company. Just as the bus was about to arrive, a woman carrying a missing-person flyer rushed into the crowd and shouted, “Eleven years ago, this is how they lured my sister away. She disappeared!”",
         "The woman was Annie Walker. Her younger sister, Lucy, came to Snowley in 1996 after taking a job with the same company. Six months later, her family lost all contact with her. Annie has been looking for her ever since. When she heard the company was still recruiting, she went to confront its staff. “You said she quit on her own,” she demanded. “Then tell me where she went!”",
         "Despite the commotion, Paul Miller from Ohio got on the bus anyway. He told our reporter he'd already quit his “crappy old job” for this opportunity and spent what he had on moving."
       ]
