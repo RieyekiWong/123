@@ -40,7 +40,7 @@ for(const term of ['苹果派','大赛','比赛','金苹果派','烘焙','博客
 
 export const PUBLIC_SEARCH_RULES = {
   'hotel-open-day':{
-    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','hotel'],['周年','开放日','anniversary','open day']],...nora],
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','hotel'],['周年','开放日','anniversary','open day']]],
     marks:[...hotel,'静水旅馆周年纪念开放日','Stillwater Hotel anniversary open day','诺拉贝尔','Nora Bell'],
   },
   'hotel-fifth-floor':{
