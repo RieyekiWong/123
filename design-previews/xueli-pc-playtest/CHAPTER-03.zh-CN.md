@@ -1,0 +1,53 @@
+# 第三章：静水旅馆／诺拉线
+
+开发基线为 `preview/xueli-pc-playtest` 的 b8a1582。源代码继续使用 `../xueli-21-chapter-01/`，第三章开发分支为 `feature/snowley-chapter-three`；不改 main 或归档游戏。
+
+中文定稿来自 [Issue #2](https://github.com/RieyekiWong/123/issues/2)，完整原稿、来源元数据及核对副本保存在 `handoff/chapter-03/`。程序按原段落呈现，保留原句、名单、时间和评论，英文按段对应翻译。沿用现有姓名中点的显示处理。未生成新图片或改写第一、二章文章。
+
+第三章单独试玩入口为同目录 `chapter-03.html`；`notebook-v1.html` 和 `index.html` 与其相同，构建时同步生成。沿用存档；安妮前四题均正式核对后可在调查笔记进入第三章。第三章没有自动新闻列表，需自行搜索静水旅馆等完整名称，再打开报道；初次阅读才归档并提示对应文件夹。
+
+| 资料 | 来源及访问 | 正文用途 |
+| --- | --- | --- |
+| hotel-open-day | 静水旅馆公开周年活动节目单，浏览器检索 | 五名当日工作人员，中文名单不附职位，露丝不补全名 |
+| hotel-fifth-floor | 河湾周刊公开八卦报道，浏览器检索 | 开门员工及夜班前台职位 |
+| hotel-cleared-room | 河湾周刊公开新闻，浏览器检索 | 男友发现房间被提前清空；与抓奸是不同事件 |
+| hotel-free-stay | 河湾公告公开旅游广告，浏览器检索 | 三晚免费住宿活动环境资料 |
+| BLOG-01—04 / blog-* | ？？？微信链接或浏览器内网址路由；前三题正式核对后可读 | 博客首页、归档、关于我、友情链接、四篇全文及全部评论 |
+| NEWS-016 | BLOG-04 读后，手动搜索具体比赛名 | 诺尔 帕克、黄色鸭子T恤、半块苹果派、误获第一名 |
+| baking-dragon-profile | 河湾周刊公开人物专题，可按完整姓名独立检索 | 作者确认的搞怪支线，不强制解题 |
+
+博客页面属于公开网页，但不参加全局关键词索引。即使提前输入网址、标题、准确比赛名或姓名，也不能绕过阶段限制。网页打开不改变资料来源。私人日记、课程、邮件和内部文件始终不进互联网检索。
+
+## 四题与正式验证
+
+| 题 | 答案 | 必需已读证据 |
+| --- | --- | --- |
+| 01 开门员工 | 诺拉 贝尔，姓／名两个下拉框 | 节目单 + 抓奸新闻 |
+| 02 职位 | 夜班前台 | 抓奸新闻 |
+| 03 最初的异常 | B. 房间被提前清空 | 男友大闹旅馆报道 |
+| 04 博客作者 | 诺尔 帕克，姓／名两个下拉框 | 博客第四篇 + NEWS-016，且前三题已核对 |
+
+选择只保存草稿。已有核对不因更改语言或切换窗口丢失；旧存档按实际证据和核对依赖分阶段恢复，不能单靠章节数字或提前缓存的阅读标记抢跑。
+
+01—03 正式核对后，登记持久未读提醒，由 `xueli.nora-blog` 在真实微信 `wcr_new` 会话逐句送达四条原文，接受好友前保留提醒。队列与每条消息键都持久保存；中途刷新、继续调查和切换语言不重发，不自动退出电脑。点击链接只进入模拟浏览器，不对 .test 发起网络请求。
+
+博客含普通网页导航；首页和归档按文章日期链接至详情。关于我只有“我是神秘人”。第四篇里的比赛词仅蓝色／加粗标记，没有检索链接和自动搜索按钮。支持“第十二届雪梨镇金苹果派烘焙大赛”“金苹果派烘焙大赛”“雪梨镇 烘焙大赛”等具体查询，泛词“苹果派”“大赛”“静水”“旅馆”和单独名／姓无结果。
+
+第四题正式核对后登记第三章完成消息并显示“待续”，不添加第四章剧情或入口。诺拉05—09及所有人物10—11不开放，也不加入终局人体资源档案。
+
+## 验证命令
+
+从仓库根目录运行静态 HTTP 服务后，设置 `SNOWLEY_BASE` 指向该服务。浏览器检查使用系统 Chromium，默认测试源码入口与打包入口、中英文各一次；`SNOWLEY_TEST_OUTPUT` 可以指定截图与结果目录。
+
+```sh
+node design-previews/xueli-21-chapter-01/build-playtest.mjs
+node --test design-previews/xueli-21-chapter-01/*test.mjs design-previews/xueli-21-chapter-01/reuse/reuse.test.mjs
+SNOWLEY_BASE=http://127.0.0.1:3144 node design-previews/xueli-pc-playtest/chapter-three-browser.mjs
+SNOWLEY_BASE=http://127.0.0.1:3144 node design-previews/xueli-pc-playtest/progressive-browser.mjs
+SNOWLEY_BASE=http://127.0.0.1:3144 node design-previews/xueli-pc-playtest/reading-memory-browser.mjs
+npm test
+npm run build
+npx playwright test --project=v2 tests/v2-opening.spec.mjs --grep 1440
+```
+
+新增实现为 `chapter-three-data.js`、`nora-model.js`、`nora-view.js`、`blog-router.js`、`blog-view.js`，接入既有 `chapter-model.js`、`chapter-app.js`、`chapter-mail.js`、`desktop-shell.js`、`messenger-story.js`、`search-rules.js` 和 `chapter.css`。对应单元测试在 `chapter-three.test.mjs`，完整试玩流程在 `chapter-three-browser.mjs`。
