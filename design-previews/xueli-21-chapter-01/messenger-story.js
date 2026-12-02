@@ -47,6 +47,8 @@
   ]);
   lines('xueli.chapter-02', 'wcr_new', [
     ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Write down what you\'ve found so far. If you find anything new, you can always go back and update your notes.'],
+    ['你之前查过静水旅馆吧？', 'You looked up Stillwater Hotel before, right?'],
+    ['现在，再搜一次它的名字。', 'Try searching for its name again.'],
   ]);
   lines('xueli.nora-blog', 'wcr_new', [
     ['有没有发现你一直在看新闻', 'Ever notice how you\'ve been reading nothing but news articles?'],
