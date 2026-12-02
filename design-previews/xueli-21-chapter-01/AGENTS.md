@@ -22,3 +22,9 @@
 - Keep the localized notebook title and questions. Do not add a separate decorative English `CHAPTER` line above them.
 - Do not add narrative disclaimers to investigation notebooks, including explanations that reviewing a plan does not prove arrival. Keep necessary operating instructions concise.
 - Chapter two shows Annie questions 1–4 and unlocks chapter three only after all four have been formally verified against their read sources. Questions 5–9 appear after that unlock; preserve earned reviews and drafts when updating older saves.
+
+# Public search specificity
+
+- Search complete names or meaningful clue combinations. Bare name fragments such as 静水 / 旅馆, a given name, or a surname must return no results in either language. Keep spacing, punctuation, word-order and common alias tolerance.
+- Match explicit public search topics after the existing chapter/read gates; never fall back to scanning every article body, filenames or internal IDs. Keep private files and future sources out of results and highlights.
+- Searchable terms remain static blue/bold text. Never add clickable search shortcuts or expose undiscovered query suggestions.

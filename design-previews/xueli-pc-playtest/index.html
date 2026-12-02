@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-58Glfs0jTLnEPKxE/94zPD5cReMISF7EC9m1KSno6HM='; style-src 'sha256-OP5YfpenAoTt+qElbfh9dfsxWmrI/wE3SZKuNejdJc0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P/czMnLl9/XyXYgxUiedYsVj4XKCFE3T5lKS4E4sFhs='; style-src 'sha256-OP5YfpenAoTt+qElbfh9dfsxWmrI/wE3SZKuNejdJc0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -3135,6 +3135,114 @@ function playIntro({lang='zh',onFinish,onFirstText=()=>{},onLanguageChange=()=>{
 return {INTRO_COPY,INTRO_HOLD_MS,playIntro};
 })();
 const xueliModule7=(()=>{
+// Public search recognises complete subjects and meaningful clue combinations.
+// Article bodies, internal IDs and filenames are not a catch-all search index.
+const compact=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
+const escape=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const compiled=new Map();
+const incompleteNames=new Set();
+const broadTerms=new Set(['静水','旅馆','酒店','青鸟','照相馆','照片','旧照片','招聘','巴士','大巴','公司','湖区','面包店','学校','校长','录像','星期日','Stillwater','hotel','Bluebird','photo','photography','recruitment','bus','company','bakery','school','headteacher','principal','video','Sunday','Birch','Maggie','阿尔','Al'].map(compact));
+function aliasMatches(query,alias) {
+  if(/[\p{Script=Han}]/u.test(alias))return compact(query).includes(compact(alias));
+  if(!compiled.has(alias)) {
+    const words=alias.normalize('NFKC').toLowerCase().match(/[a-z0-9]+/g)||[];
+    compiled.set(alias,words.length?new RegExp(`(^|[^a-z0-9])${words.map(escape).join('[\\s\\p{P}\\p{S}]*')}(?![a-z0-9])`,'iu'):null);
+  }
+  return compiled.get(alias)?.test(query.normalize('NFKC'))||false;
+}
+const person=(given,surname,first,last)=>{
+  for(const part of [given,surname,first,last])incompleteNames.add(compact(part));
+  return [[[given+surname,`${first} ${last}`,`${last} ${first}`]],[[given,first],[surname,last]]];
+};
+const withContext=(names,context)=>names.map(parts=>[...parts,context]);
+const hotel=['静水旅馆','Stillwater Hotel'];
+const bluebird=['青鸟照相馆','青鸟摄影店','Bluebird Photo','Bluebird Photo Studio'];
+const company=['湖区设施管理公司','湖区设施管理','Lake District Facilities Management Company','Lake District Facilities Management'];
+const centre=['河湾社区中心','Riverbend Community Centre','Riverbend Community Center'];
+const church=['位体教','Viety Church'];
+const june=person('朱恩','沃德','June','Ward');
+const annie=person('安妮','沃克','Annie','Walker');
+const lucy=person('露西','沃克','Lucy','Walker');
+const paul=person('保罗','米勒','Paul','Miller');
+const ada=person('艾达','里德','Ada','Reed');
+const voss=person('玛格丽特','沃斯','Margaret','Voss');
+const photos=['旧照片','老照片','照片','冲印','摄影','照相','店主','old photos','old photographs','photography','photo','owner','prints'];
+const recruitment=['招聘','招工','招募','就业','recruitment','recruiting','hiring','jobs'];
+const missing=['失踪','寻人','寻妹','missing','disappearance','missing person'];
+
+const PUBLIC_SEARCH_RULES = {
+  weekly:{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','酒店','hotel']],[['静水','旅馆','酒店','Stillwater','hotel'],['十九周年','19周年','nineteenth anniversary','19th anniversary']],...ada],
+    marks:[...hotel,'静水旅馆十九周年','静水旅馆19周年','艾达里德','Ada Reed'],
+  },
+  profile:{
+    alternatives:[[bluebird],[['青鸟','Bluebird'],photos],...june,...ada],
+    marks:[...bluebird,'朱恩沃德','June Ward','艾达里德','Ada Reed'],
+  },
+  directory:{
+    alternatives:[[bluebird],[['青鸟','Bluebird'],['照相','相馆','摄影','地址','营业','photo','photography','address','opening hours']],[['桦树街','Birch Street']],[['阿尔自行车修理','Al’s Bicycle Repair','Maggie’s Diner','Maggies Diner','Second Turn Books']],...june],
+    marks:[...bluebird,'朱恩沃德','June Ward','桦树街','Birch Street','阿尔自行车修理','Al’s Bicycle Repair','Maggie’s Diner','Second Turn Books'],
+  },
+  letter:{
+    alternatives:[[['长椅','bench'],['搬迁','移走','维修','河边','河湾路','riverside','riverbank','relocation','move','repair','Riverbend Road']],...person('安妮','贝克','Annie','Baker')],
+    marks:['河边长椅搬迁','长椅搬迁','河边长椅','riverside bench','bench relocation','安妮贝克','Annie Baker'],
+  },
+  'NEWS-007':{
+    alternatives:[[centre],[['河湾','Riverbend'],['社区中心','community centre','community center']],[['社区中心','community centre','community center'],['巴士','大巴','bus','2007']],[recruitment,['巴士','大巴','争执','冲突','bus','dispute','confrontation']],[company,['2007','巴士','大巴','bus']],...withContext(annie,['2007','招聘','巴士','recruitment','bus']),...person('娜迪娅','克拉克','Nadia','Clarke')],
+    marks:[...centre,'招聘巴士','recruitment bus','娜迪娅克拉克','Nadia Clarke'],
+  },
+  'NEWS-017':{
+    alternatives:[[company],[['旧湖区','Old Lake District'],recruitment],[['1996'],recruitment,['2500','包吃包住','room and board']]],
+    marks:[...company,'旧湖区招聘','Old Lake District recruitment'],
+  },
+  'NEWS-018':{
+    alternatives:[...lucy,...annie,[company,missing]],
+    marks:['露西沃克','Lucy Walker','安妮沃克','Annie Walker'],
+  },
+  'NEWS-024':{
+    alternatives:[...annie,...paul,...withContext(lucy,['姐姐','寻亲','采访','专访','sister','interview'])],
+    marks:['安妮沃克','Annie Walker','保罗米勒','Paul Miller'],
+  },
+  'NEWS-034':{
+    alternatives:[[['沃克面包店','沃克家族','Walker Bakery','Walker family']],[['沃克','Walker'],['面包店','家族','经营','店铺','生意','bakery','family','business','shop']],...ada],
+    marks:['沃克面包店','沃克家族','Walker Bakery','Walker family','艾达里德','Ada Reed'],
+  },
+  'NEWS-004':{
+    alternatives:[[['记忆星期日','Memory Sunday']],...withContext(annie,['录像','磁带','录像带','经历','寻妹','video','videotape','footage','search for her sister','search history']),[church,['录像','记忆','活动','video','memory','event']],...person('玛格丽特','科尔','Margaret','Cole')],
+    marks:['记忆星期日','Memory Sunday','玛格丽特科尔','Margaret Cole'],
+  },
+  'NEWS-011':{
+    alternatives:[[['雪梨镇小学','Snowley Primary School']],[church],...voss,...person('琳达','奎因','Linda','Quinn')],
+    marks:['雪梨镇小学','Snowley Primary School',...church,'玛格丽特沃斯','Margaret Voss','琳达奎因','Linda Quinn'],
+  },
+  'NEWS-012':{
+    alternatives:[...voss,...withContext(voss,['校长','约会','headteacher','principal','date']),[['雪梨镇中学','Snowley Secondary School']],[['校长','headteacher','principal'],['约会','女伴','亲吻','date','companion','kiss']],...person('丽贝卡','摩尔','Rebecca','Moore')],
+    marks:['玛格丽特沃斯','Margaret Voss','雪梨镇中学','Snowley Secondary School','校长约会','headteacher date','丽贝卡摩尔','Rebecca Moore'],
+  },
+};
+
+function publicQueryScore(doc,raw) {
+  if(doc?.sourceType!=='public_web'||!PUBLIC_SEARCH_RULES[doc.id])return 0;
+  const query=String(raw??'').normalize('NFKC').trim(),key=compact(query);
+  if(!key||incompleteNames.has(key)||broadTerms.has(key))return 0;
+  if(/\bNEWS[-_\s]?\d{3}\b/iu.test(query)||/(?:^|[\s/\\])[^\s/\\]+\.(?:txt|eml|msg|json|html?|png|jpe?g|pdf|zip|mp3)(?:$|[\s?])/iu.test(query))return 0;
+  if([doc.title?.zh,doc.title?.en].some(title=>title&&aliasMatches(query,title)))return 8;
+  let score=0;
+  for(const groups of PUBLIC_SEARCH_RULES[doc.id].alternatives) {
+    if(groups.every(aliases=>aliases.some(alias=>aliasMatches(query,alias))))score=Math.max(score,2+groups.length);
+  }
+  return score;
+}
+function publicSearchMarks(id) {return PUBLIC_SEARCH_RULES[id]?.marks||[];}
+function searchMarkPattern(term) {
+  if(/[\p{Script=Han}]/u.test(term))return [...compact(term)].map(escape).join('\\s*');
+  const words=term.normalize('NFKC').match(/[a-z0-9]+/gi)||[];
+  return `\\b${words.map(escape).join('[\\s\\p{P}\\p{S}]*')}\\b`;
+}
+
+return {PUBLIC_SEARCH_RULES,publicQueryScore,publicSearchMarks,searchMarkPattern};
+})();
+const xueliModule8=(()=>{
 const {chapter2Started}=xueliModule5;
 // Chapter two reviews are separate from Churen's appointment deductions.
 const text = (zh,en) => ({zh,en});
@@ -3262,7 +3370,7 @@ function unmappedAnnieDraft(state) {
 
 return {ANNIE_QUESTIONS,ANNIE_REQUIRED_IDS,freshAnnie,sanitizeAnnieDraft,visibleAnnieQuestions,annieQuestionVerified,annieComplete,unlockedChapter,restoreAnnie,submitAnnie,annieNameOptions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft};
 })();
-const xueliModule8=(()=>{
+const xueliModule9=(()=>{
 // Uploaded originals. Their aspect ratios are independent of the old placeholder tiles.
 const storyImages = Object.freeze({
   'photo-burger-date': { file: 'art/burger-date.png', width: 1440, height: 960 },
@@ -3372,7 +3480,7 @@ function createPhotoViewer({ root, getPhoto, t, escape }) {
 
 return {storyImages,createPhotoViewer};
 })();
-const xueliModule11=(()=>{
+const xueliModule12=(()=>{
 // Author-supplied local text; its signature does not establish authorship.
 const INTRO_DOCUMENT = {
   "id": "local-investigation-note",
@@ -3424,7 +3532,7 @@ const INTRO_DOCUMENT = {
 
 return {INTRO_DOCUMENT};
 })();
-const xueliModule12=(()=>{
+const xueliModule13=(()=>{
 // Author-confirmed articles. Six core texts: uploaded PDF; optional texts: handoff Markdown.
 const CHAPTER_TWO_DOCUMENTS = [
   {
@@ -3920,9 +4028,9 @@ const CHAPTER_TWO_DOCUMENTS = [
 
 return {CHAPTER_TWO_DOCUMENTS};
 })();
-const xueliModule10=(()=>{
-const {INTRO_DOCUMENT}=xueliModule11;
-const {CHAPTER_TWO_DOCUMENTS}=xueliModule12;
+const xueliModule11=(()=>{
+const {INTRO_DOCUMENT}=xueliModule12;
+const {CHAPTER_TWO_DOCUMENTS}=xueliModule13;
 // Only player-facing copy is imported. Production instructions remain in handoff/.
 const CONTENT_REVISION = 'snowley-chapters-01-02-20261130';
 
@@ -4586,10 +4694,10 @@ const sourceById = id => BY_ID[id];
 
 return {CONTENT_REVISION,ASSETS,ANSWER_ALIASES,UI_COPY,OPENING,ENDING,FIRST_CHAPTER_DOCUMENTS,HINTS,DOCUMENTS,BY_ID,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,RETIRED_SOURCES,sourceById};
 })();
-const xueliModule9=(()=>{
+const xueliModule10=(()=>{
 /* First-chapter options drawn from the existing cast, places and files.
    Later-chapter identities do not enter the appointment choices. */
-const {ANSWER_ALIASES}=xueliModule10;
+const {ANSWER_ALIASES}=xueliModule11;
 const option = (id, zh, en, aliases = []) => ({ id, label: { zh, en }, aliases: [zh, en, ...aliases] });
 const CHOICE_OPTIONS = {
   surname: [option('baker', '贝克', 'Baker'), option('reed', '里德', 'Reed'), option('walsh', '沃尔什', 'Walsh'), option('ward', '沃德', 'Ward'), option('wang', '王', 'Wang')],
@@ -4642,8 +4750,8 @@ function isSelectedName(draft) {
 
 return {CHOICE_OPTIONS,freshChoices,sanitizeChoices,choicesFromDraft,draftFromChoices,unmappedDraft,isSelectedName};
 })();
-const xueliModule14=(()=>{
-const {annieComplete}=xueliModule7;
+const xueliModule15=(()=>{
+const {annieComplete}=xueliModule8;
 /* Register actual completed chapters here; never infer progress from a message. */
 const CHAPTER_MAIL = {
   'chapter-01': { batch: 'xueli.local-file', title: { zh: '第一章调查已完成', en: 'Chapter one reviewed' } },
@@ -4669,12 +4777,13 @@ function restoreChapterMail(raw, state) {
 
 return {CHAPTER_MAIL,chapterVerified,announceChapter,restoreChapterMail};
 })();
-const xueliModule13=(()=>{
+const xueliModule14=(()=>{
 const {ACCESS_REVISION,INTRO_ID,chapter1Verified,chapter2Started,discoveredWebSource,discoveryStage}=xueliModule5;
-const {freshAnnie,restoreAnnie,sanitizeAnnieDraft,unlockedChapter}=xueliModule7;
-const {restoreChapterMail}=xueliModule14;
-const {freshChoices,sanitizeChoices,choicesFromDraft,draftFromChoices,isSelectedName}=xueliModule9;
-const {ANSWER_ALIASES,BY_ID,RETIRED_SOURCES,sourceById,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,UI_COPY,CONTENT_REVISION}=xueliModule10;
+const {freshAnnie,restoreAnnie,sanitizeAnnieDraft,unlockedChapter}=xueliModule8;
+const {restoreChapterMail}=xueliModule15;
+const {publicQueryScore}=xueliModule7;
+const {freshChoices,sanitizeChoices,choicesFromDraft,draftFromChoices,isSelectedName}=xueliModule10;
+const {ANSWER_ALIASES,BY_ID,RETIRED_SOURCES,sourceById,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,UI_COPY,CONTENT_REVISION}=xueliModule11;
 
 const SAVE_KEY = 'stillwater-xueli-sample:v1';
 const APPS = ['chat', 'files', 'mail', 'browser', 'casebook', 'notebook'];
@@ -4774,25 +4883,11 @@ function restoreDeferred(state) {
 }
 
 function search(state, rawQuery) {
-  const query = normalize(limited(rawQuery, 120));
-  if (!query || !unlockedApps(state).includes('browser')) return [];
-  const terms = String(rawQuery).trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
-  return publicSearchDocuments(state).map(doc => {
-    const title = normalize(`${doc.title.zh} ${doc.title.en} ${doc.file}`);
-    const dateParts = doc.date?.split('-') || [];
-    const dateAlias = dateParts.length === 3 ? `${dateParts[0]}年${Number(dateParts[1])}月${Number(dateParts[2])}日` : '';
-    const meta = normalize(`${doc.id} ${doc.keywords.join(' ')} ${dateAlias} ${doc.date} ${doc.origin.zh} ${doc.origin.en} ${doc.author.zh} ${doc.author.en}`);
-    // Only the physically separate public registry reaches this index.
-    const content = normalize(`${doc.paragraphs.zh.join(' ')} ${doc.paragraphs.en.join(' ')} ${doc.caption?.zh || ''} ${doc.caption?.en || ''}`);
-    const haystack = `${title}${meta}${content}`;
-    // An initial is part of the name, not a one-letter full-text keyword.
-    // Otherwise "J. Ward" also matches the j and "afterwards" in a diary.
-    const separateWords = terms.length > 1 && terms.every(term => term.length > 1 && haystack.includes(term));
-    const shortInitials = /^[a-z]{1,2}$/.test(query);
-    const matches = shortInitials ? doc.keywords.some(term=>normalize(term)===query) : haystack.includes(query) || separateWords;
-    const score = matches ? (title.includes(query) ? 5 : meta.includes(query) ? 4 : 1) : 0;
-    return { doc, score };
-  }).filter(item => item.score).sort((a, b) => b.score - a.score || a.doc.date.localeCompare(b.doc.date)).map(item => item.doc);
+  const query=limited(rawQuery,120).trim();
+  if(!normalize(query)||!unlockedApps(state).includes('browser'))return [];
+  // Apply source and discovery gates before matching any curated search rule.
+  return publicSearchDocuments(state).map(doc=>({doc,score:publicQueryScore(doc,query)}))
+    .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);
 }
 
 const FEEDBACK = {
@@ -4960,7 +5055,7 @@ function objective(state) {
 
 return {SAVE_KEY,APPS,READING_APPS,normalize,fresh,unlockedApps,sourceUnlocked,canRead,isInternetDocument,publicSearchDocuments,fileDocuments,rememberReadingView,readingPosition,switchReadingApp,openDocument,search,FEEDBACK,validate,submit,submitChoices,hydrate,objective};
 })();
-const xueliModule15=(()=>{
+const xueliModule16=(()=>{
 /* Stable old-computer sounds. Keep the original click; typing has a softer,
    lower keycap sound. Both are created only during real user interactions. */
 function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
@@ -5041,10 +5136,10 @@ function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
 
 return {createDesktopClick};
 })();
-const xueliModule16=(()=>{
+const xueliModule17=(()=>{
 const {chapter1Verified}=xueliModule5;
-const {CHAPTER_MAIL,announceChapter,chapterVerified}=xueliModule14;
-const {annieQuestionVerified}=xueliModule7;
+const {CHAPTER_MAIL,announceChapter,chapterVerified}=xueliModule15;
+const {annieQuestionVerified}=xueliModule8;
 const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
 function createWorkspace({ getState, persist, render, rememberScroll, openSource, notify = () => {} }) {
@@ -5286,7 +5381,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
 
 return {CHAT_KEY,createWorkspace};
 })();
-const xueliModule17=(()=>{
+const xueliModule18=(()=>{
 // Only generic icons are loaded by the chapter. No future story-art inventory.
 const reuseById = {
   "app-mail": {"status":"ready","file":"pixelarticons/message.svg","palette":"gold"},
@@ -5441,14 +5536,15 @@ const {getGlobalMusic}=xueliModule3;
 const {createMusicControls}=xueliModule4;
 const {INTRO_ID,chapter2Started}=xueliModule5;
 const {playIntro}=xueliModule6;
-const {visibleAnnieQuestions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft,submitAnnie,annieComplete,unlockedChapter}=xueliModule7;
-const {storyImages,createPhotoViewer}=xueliModule8;
-const {CHOICE_OPTIONS,unmappedDraft}=xueliModule9;
-const {ASSETS,BY_ID,HINTS,UI_COPY,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,sourceById}=xueliModule10;
-const {SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,canRead,fileDocuments,isInternetDocument,rememberReadingView,readingPosition,switchReadingApp,submitChoices,objective,FEEDBACK}=xueliModule13;
-const {createDesktopClick}=xueliModule15;
-const {createWorkspace}=xueliModule16;
-const {reuseById}=xueliModule17;
+const {publicSearchMarks,searchMarkPattern}=xueliModule7;
+const {visibleAnnieQuestions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft,submitAnnie,annieComplete,unlockedChapter}=xueliModule8;
+const {storyImages,createPhotoViewer}=xueliModule9;
+const {CHOICE_OPTIONS,unmappedDraft}=xueliModule10;
+const {ASSETS,BY_ID,HINTS,UI_COPY,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,sourceById}=xueliModule11;
+const {SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,canRead,fileDocuments,isInternetDocument,rememberReadingView,readingPosition,switchReadingApp,submitChoices,objective,FEEDBACK}=xueliModule14;
+const {createDesktopClick}=xueliModule16;
+const {createWorkspace}=xueliModule17;
+const {reuseById}=xueliModule18;
 
 const root = document.querySelector('#root');
 const announcement = document.querySelector('#announcement');
@@ -5545,7 +5641,7 @@ function filesView() {
   return `<button class="text-button" data-action="folder-home">${state.folder==='unsorted'?t('← 我的文档','← My Documents'):t('← 所有文件夹','← All folders')}</button><h1>${escape(FOLDERS[state.folder][state.lang==='en'?1:0])}</h1>${nested?`<div class="folder-grid">${folderCard('unsorted',available.filter(doc=>doc.folderId==='unsorted').length)}</div>`:''}<div class="file-list">${documents.map(doc=>`<div class="file-row"><h2>${escape(local(doc.title))}</h2><button data-file="${doc.id}">${t('打开','Open')}</button></div>`).join('') || `<p>${t('没有可显示的文件。','No files to show.')}</p>`}</div>`;
 }
 function searchToolbar() {
-  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入人名、店名或文章里的词…', 'A name, a shop, a phrase from an article…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
+  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入完整名称或组合线索…', 'A full name or combined clues…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
 }
 function mailView() {
   if(state.doc) return readerView(BY_ID[state.doc]);
@@ -5553,7 +5649,7 @@ function mailView() {
   return `<section class="local-mail"><p class="article-kicker">${t('旧电脑 / 本地邮件', 'Old computer / Local mail')}</p><h1>${t('邮件留存', 'Saved mail')}</h1>${mails.map(doc=>`<article class="file-row"><div><h2>${escape(local(doc.title))}</h2><p>${escape(doc.mail.from)} → ${escape(doc.mail.to)} / ${escape(doc.mail.sent)}</p></div><button data-open="${doc.id}">${t('打开','Open')}</button></article>`).join('')}</section>`;
 }
 function searchHome() {
-  return `<section class="search-home"><p class="pixel">SNOWLEY / WEB INDEX</p><h1>${t('从文章里的一个名字开始。', 'Start with a name in an article.')}</h1><p>${t('检索公开新闻、商户资料和已发表文章。私人文件请到文件夹中查看。', 'Search public news, business listings and published articles. Private files are in Files.')}</p></section>`;
+  return `<section class="search-home"><p class="pixel">SNOWLEY / WEB INDEX</p><h1>${t('从文章里的完整名称开始。', 'Start with a full name from an article.')}</h1><p>${t('检索公开新闻、商户资料和已发表文章。私人文件请到文件夹中查看。', 'Search public news, business listings and published articles. Private files are in Files.')}</p></section>`;
 }
 function resultsView() {
   const results = search(state, state.query);
@@ -5565,9 +5661,9 @@ function searchableText(value) {
   if (markedTermsKey !== key) {
     markedTermsKey = key;
     const docs = PUBLIC_WEB_DOCUMENTS.filter(doc => canRead(state, doc.id));
-    const candidates = [...new Set(docs.flatMap(doc => [...doc.keywords, local(doc.author), doc.date.slice(0, 4)]))]
+    const candidates = [...new Set(docs.flatMap(doc => publicSearchMarks(doc.id)))]
       .filter(term => term.length >= 2 && search(state, term).length > 0).sort((a, b) => b.length - a.length);
-    markedTermsPattern = candidates.length ? new RegExp(candidates.map(term => Array.from(term, c => '\\^$.*+?()[]{}|'.includes(c) ? '\\' + c : c).join('')).join('|'), 'giu') : null;
+    markedTermsPattern = candidates.length ? new RegExp(candidates.map(searchMarkPattern).join('|'), 'giu') : null;
   }
   const text = String(value ?? '').replace(/[   ]/g,' ');
   if (!markedTermsPattern) return escape(text);

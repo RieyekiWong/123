@@ -29,7 +29,7 @@ try {
   expect(box.top).toBeGreaterThanOrEqual(56);expect(box.top).toBeLessThan(100);expect(box.left).toBeGreaterThan(box.width/2);expect(box.right).toBeLessThanOrEqual(box.width-16);expect(box.pointer).toBe('none');
   if(path.includes('pc-playtest')&&lang==='zh'){await page.clock.runFor(300);await page.screenshot({path:'/tmp/snowley-file-added.png'});}
   await page.clock.runFor(1000);
-  await query('青鸟');await page.locator('.search-result [data-open=profile]').click();
+  await query('青鸟照相馆');await page.locator('.search-result [data-open=profile]').click();
   await expect(toast).toHaveText(filed(lang==='zh'?'采访文档':'Interviews'));
   await page.clock.runFor(2300);await expect(toast).toBeVisible();
   await page.clock.runFor(1000);await expect(toast).toBeHidden();
@@ -42,7 +42,7 @@ try {
   await expect(page.locator('[data-action=toggle-favorites],.local-favorites')).toHaveCount(0);
   const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1')));
   expect(saved.read).toEqual(['note','diary','weekly','profile','letter']);expect(saved.clickSound).toBe(false);expect(saved.favoritesOpen).toBeUndefined();
-  await query('青鸟');await page.locator('.search-result [data-open=directory]').click();await expect(toast).toHaveText(filed(lang==='zh'?'商户资料':'Business directory'));
+  await query('青鸟照相馆');await page.locator('.search-result [data-open=directory]').click();await expect(toast).toHaveText(filed(lang==='zh'?'商户资料':'Business directory'));
   await page.locator('[data-workspace=chat]').click();await expect(toast).toBeHidden();
   await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);await expect(toast).toBeHidden();await expect(page.locator('.reader')).toHaveAttribute('data-document','directory');
   expect(errors).toEqual([]);console.log('PASS no Favorites, matching folder receipt, top-right placement, no focus/click interception, rapid reads, 3.2s dismissal, new article in same folder, no repeats, refresh and WeChat',path,lang);

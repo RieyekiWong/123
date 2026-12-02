@@ -1,4 +1,4 @@
-import {enterRemote,openPersonalNote,skipIntro,discoverIntro} from './playtest-helpers.mjs';
+import {enterRemote,openPersonalNote,skipIntro,discoverIntro,filesHome} from './playtest-helpers.mjs';
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
 import{readFileSync}from'node:fs';import{createHash}from'node:crypto';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -15,9 +15,9 @@ try {
    for(const[field,value]of Object.entries({surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}))await page.locator('#'+field).selectOption(value);
    await page.locator('#case-form button[type=submit]').click();await discoverIntro(page);await page.locator('.desktop-icon[data-app=browser]').click();
   }
-  if(id.startsWith('NEWS-')){await page.locator('#query').fill(id);await page.locator('#search-form button').click();}
-  if(id==='profile'){await page.locator('#query').fill('青鸟');await page.locator('#search-form button').click();}
-  if(id==='diary'){await page.locator('.desktop-icon[data-app=files]').click();await page.locator('[data-folder=personal]').click();await page.locator('[data-file=diary]').click();await expect(page.locator('.article-caption')).toHaveCount(0);}
+  if(id.startsWith('NEWS-')){await page.locator('#query').fill({'NEWS-007':'河湾社区中心','NEWS-018':'露西沃克','NEWS-024':'安妮沃克','NEWS-034':'沃克家族','NEWS-011':'雪梨镇小学','NEWS-004':'记忆星期日','NEWS-012':'玛格丽特沃斯 校长'}[id]);await page.locator('#search-form button').click();}
+  if(id==='profile'){await page.locator('#query').fill('青鸟照相馆');await page.locator('#search-form button').click();}
+  if(id==='diary'){await filesHome(page);await page.locator('[data-folder=personal]').click();await page.locator('[data-file=diary]').click();await expect(page.locator('.article-caption')).toHaveCount(0);}
   else await page.locator(`.search-result [data-open=${id}]`).click();
   if(id.startsWith('NEWS-'))await expect(page.locator('.article-caption')).toHaveCount(0);
   const photo=page.locator(`.article-photo [data-asset=${asset}] img`);await expect(photo).toBeVisible();
@@ -58,7 +58,7 @@ try {
   expect(after.save).toBe(before.save);expect(after.scroll).toBe(before.scroll);await expect(page.locator(`button[data-photo=${id}]`)).toBeFocused();
   if(path.includes('pc-playtest'))await page.screenshot({path:`/tmp/snowley-${id}-uploaded.png`});
  }
- await page.locator('[data-action=language]').click();await page.locator('button[data-photo=NEWS-012]').click();await expect(page.locator('[data-photo-zoom=fit]')).toHaveText('Fit to window');await page.locator('[data-photo-close]').click();await expect(page.locator('.photo-dialog')).toHaveCount(0);
+ await page.locator('[data-workspace=chat]').click();await page.locator('[data-case-language]').click();await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);await page.locator('button[data-photo=NEWS-012]').click();await expect(page.locator('[data-photo-zoom=fit]')).toHaveText('Fit to window');await page.locator('[data-photo-close]').click();await expect(page.locator('.photo-dialog')).toHaveCount(0);
  if(errors.length)throw Error(errors.join('\n'));
  console.log('PASS original uploads, full-size articles, 800% zoom, native size, panning, Escape, focus/scroll/save preservation, bilingual controls',path);await page.close();
  }

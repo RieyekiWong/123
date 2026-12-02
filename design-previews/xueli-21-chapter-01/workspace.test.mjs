@@ -53,8 +53,9 @@ test('mystery lines arrive individually, survive interruption and refresh, and k
 test('searching by year or source respects the existing archive gate and never exposes the final scan', () => {
   assert.equal(search(fresh(), '2006').length, 0);
   const s = openDocument(fresh(), 'note');
-  assert.ok(search(s, '2006').some(d => d.id === 'weekly'));
-  assert.ok(search(s, '雪梨镇周刊').length);
+  assert.ok(search(s, '静水旅馆2006年合影').some(d => d.id === 'weekly'));
+  assert.deepEqual(search(s, '2006'),[]);
+  assert.deepEqual(search(s, '雪梨镇周刊'),[]);
   assert.equal(search(s, 'Nora').some(d => d.id === 'back'), false);
 });
 test('workspace, reading pane, notebook scroll, drafts and query survive one save without losing old fields', () => {

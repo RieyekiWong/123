@@ -24,7 +24,7 @@ test('optional diary does not unlock everything; the note unlocks the index', ()
 });
 test('Chinese and English queries follow the source chain', () => {
   const state = openDocument(fresh(), 'note');
-  for (const query of ['青鸟照相馆', 'BLUEBIRD PHOTO', 'bluebird']) {
+  for (const query of ['青鸟照相馆', 'BLUEBIRD PHOTO', 'bluebird photo studio']) {
     assert.ok(search(state, query).some(doc => doc.id === 'profile'));
     assert.ok(search(state, query).some(doc => doc.id === 'directory'));
     assert.ok(!search(state, query).some(doc => doc.id === 'reply'));
@@ -191,8 +191,8 @@ test('explicit corrections validate the final choice and retain the whole draft'
 test('new bilingual search terms return the same relevant sources in either interface language', () => {
   const state = openDocument(fresh(), 'note');
   for (const [zh, en, expected] of [
-    ['青鸟照相馆', 'Bluebird Photo', ['weekly', 'profile', 'directory']],
-    ['朱恩', 'June Ward', ['profile', 'directory']],
+    ['青鸟照相馆', 'Bluebird Photo', ['profile', 'directory']],
+    ['朱恩 沃德', 'June Ward', ['profile', 'directory']],
     ['朱恩沃德', 'June Ward', ['profile', 'directory']]
   ]) {
     for (const lang of ['zh', 'en']) {
@@ -290,7 +290,7 @@ test('visible documents provide all search steps, without exposing future materi
   }
   assert.deepEqual(doc('reply').mail, { from: 'J. Ward', to: 'W. Churen', sent: '2023-10-15 17:26' });
   const state = openDocument(fresh(), 'note');
-  for (const query of ['J.W.', 'j w', '青鸟', 'BLUEBIRD']) assert.ok(search(state, query).some(item => item.id === 'profile'));
+  for (const query of ['朱恩沃德', 'June Ward', '青鸟照相馆', 'BLUEBIRD PHOTO']) assert.ok(search(state, query).some(item => item.id === 'profile'));
   for (const query of ['June', 'June Ward', 'Ｊ． Ｗａｒｄ', '朱恩']) assert.ok(!search(state, query).some(item => item.id === 'reply'));
   for (const query of ['Nora Bell', 'NULL', '位体教']) assert.equal(search(state, query).length, 0);
   assert.ok(!doc('note').keywords.includes('王楚人'));

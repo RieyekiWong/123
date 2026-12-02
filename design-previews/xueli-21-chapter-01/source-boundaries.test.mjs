@@ -25,7 +25,7 @@ test('C/E: local notes unlock public news, preserving both origins through repea
  assert.ok(search(note,'静水旅馆').some(d=>d.id==='weekly'));
  const web=openDocument(note,'weekly');assert.equal(web.app,'browser');
  const local=openDocument(web,'diary');assert.equal(local.app,'files');
- assert.equal(BY_ID.diary.sourceType,'local_file');assert.ok(search(local,'青鸟').every(d=>d.sourceType==='public_web'));
+ assert.equal(BY_ID.diary.sourceType,'local_file');assert.ok(search(local,'青鸟照相馆').every(d=>d.sourceType==='public_web'));
  assert.ok(!fileDocuments(note).some(d=>d.id==='profile'));
  assert.ok(fileDocuments(web).some(d=>d.id==='weekly'));
 });

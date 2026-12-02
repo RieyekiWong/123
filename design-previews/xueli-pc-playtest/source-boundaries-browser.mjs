@@ -40,7 +40,7 @@ try {
    await query(q);await expect(page.locator('.search-result')).toHaveCount(0);
   }
   // C: real public articles remain searchable in either locale.
-  await query(lang==='zh'?'静水旅馆':'Stillwater');
+  await query(lang==='zh'?'静水旅馆':'Stillwater Hotel');
   await page.locator('.search-result [data-open=weekly]').click();
   await expect(page.locator('.reader')).toHaveAttribute('data-document','weekly');
   await query('June Ward');

@@ -27,14 +27,19 @@ try {
   await page.locator('.desktop-icon[data-app=browser]').click();
   await expect(page.locator('.local-favorites')).toHaveCount(0);
   const query=async q=>{await page.locator('#query').fill(q);await page.locator('#search-form button').click();};
-  for(const q of ['露西·沃克','Lucy Walker','1996','2007','记忆星期日','news-018.html','June_Ward_reply_2023-10-15.eml','王楚人','W.C.']){await query(q);await expect(page.locator('.search-result [data-open^="NEWS-"]')).toHaveCount(0);}
+  for(const q of ['静水','旅馆','青鸟','朱恩','沃德','Stillwater','hotel','June','Ward','露西·沃克','Lucy Walker','1996','2007','记忆星期日','news-018.html','June_Ward_reply_2023-10-15.eml','王楚人','W.C.']){await query(q);await expect(page.locator('.search-result [data-open^="NEWS-"]')).toHaveCount(0);}
+  for(const q of ['静水','旅馆','青鸟','朱恩','沃德','hotel','June','Ward']){await query(q);await expect(page.locator('.search-result')).toHaveCount(0);}
+  await query(lang==='zh'?'静水旅馆':'Stillwater Hotel');await expect(page.locator('.search-result')).toHaveCount(1);await page.locator('.search-result [data-open=weekly]').click();
+  await query(lang==='zh'?'青鸟照相馆':'Bluebird Photo');await expect(page.locator('.search-result [data-open=weekly]')).toHaveCount(0);await page.locator('.search-result [data-open=profile]').click();
+  expect(await page.locator('.article-body .search-term').allTextContents()).not.toContain('J.W.');
+  await query('青鸟照相馆');await page.locator('.search-result [data-open=directory]').click();
   await page.locator('.desktop-icon[data-app=casebook]').click();
   for(const [field,value]of Object.entries({surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}))await page.locator('#'+field).selectOption(value);
   await expect(page.locator('[data-case-chapter="2"]')).toHaveCount(0);
   await page.locator('#case-form button[type=submit]').click();
   await expect(page.locator('[data-case-chapter="2"]')).toHaveCount(0);
   await discoverIntro(page);
-  await page.locator('.desktop-icon[data-app=browser]').click();
+  await page.locator('.desktop-icon[data-app=browser]').click();await page.locator('[data-action=browser-home]').click();
   await expect(page.locator('.search-result')).toHaveCount(0);
   await expect(page.locator('.reader')).toHaveCount(0);
   await query('NEWS-018');await expect(page.locator('.search-result')).toHaveCount(0);
@@ -48,7 +53,7 @@ try {
   await page.locator('.search-result [data-open=NEWS-018]').click();
   await expect(page.locator('.article-body')).toContainText(lang==='zh'?'星期日都到我家来吃晚饭':'dinner every Sunday');
   await expect(page.locator('#file-added-notice')).toHaveText(lang==='zh'?'已加入「河湾公告」文件夹':'Added to “Riverbend Bulletin” folder');
-  await query('2500');await page.locator('.search-result [data-open=NEWS-017]').click();
+  await query('湖区设施管理公司');await page.locator('.search-result [data-open=NEWS-017]').click();
   await expect(page.locator('.article-body')).toContainText(lang==='zh'?'湖区设施管理公司':'Lake District Facilities Management Company');
   if(!await page.locator('[data-case-chapter="2"]').count()) await page.locator('.desktop-icon[data-app=casebook]').click();
   await page.locator('[data-case-chapter="2"]').first().click();
@@ -76,7 +81,7 @@ try {
   await page.locator('#annie-occupation').selectOption('新闻记者');await page.locator('#annie-form button[type=submit]').click();
   await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);await expect(page.locator('#annie-feedback')).toContainText('04');
   await page.locator('.desktop-icon[data-app=browser]').click();
-  for(const [term,id] of [['第16年','NEWS-024'],['苹果派','NEWS-034']]){await query(term);await page.locator(`.search-result [data-open=${id}]`).click();}
+  for(const [term,id] of [['安妮沃克','NEWS-024'],['沃克家族','NEWS-034']]){await query(term);await page.locator(`.search-result [data-open=${id}]`).click();}
   await page.locator('#annie-occupation').selectOption('面包店经营者');
   await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
   await page.reload();await expect(page.locator('#annie-occupation')).toHaveValue('面包店经营者');await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
@@ -91,7 +96,7 @@ try {
   await expect(page.locator('[data-question="10"],[data-question="11"]')).toHaveCount(0);
   await page.locator('.desktop-icon[data-app=browser]').click();
   for(const q of ['NEWS-085','NEWS-102','人体资源档案','Nora Bell','NULL','photo-notes.txt','June_Ward_reply_2023-10-15.eml']){await query(q);await expect(page.locator('.search-result')).toHaveCount(0);}
-  for(const [q,id] of [['记忆星期日','NEWS-004'],['第16年','NEWS-024'],['苹果派','NEWS-034'],['奇怪手册','NEWS-011'],['周末约会','NEWS-012']]) {
+  for(const [q,id] of [['记忆星期日','NEWS-004'],['安妮沃克','NEWS-024'],['沃克家族','NEWS-034'],['雪梨镇小学','NEWS-011'],['玛格丽特沃斯 校长','NEWS-012']]) {
     await query(q);await page.locator(`.search-result [data-open=${id}]`).click();await expect(page.locator('.reader')).toHaveAttribute('data-document',id);
     if(id==='NEWS-034')await expect(page.locator('.article-body')).not.toContainText('安妮');
     await expect(page.locator('body')).not.toContainText('·');

@@ -1,5 +1,7 @@
 # 雪梨镇 PC 试玩
 
+检索采用完整名称与组合线索：静水旅馆、青鸟照相馆、朱恩沃德等可以检索；静水、旅馆、单独名字或姓氏没有结果。支持空格、标点、大小写、词序及常见写法，不要求逐字输入标题。每份公开资料有独立检索主题，正文偶然提到的词不会把整篇带出来。[检索规则与示例](SEARCH.zh-CN.md)。
+
 开场左下角新增 English / 中文 按钮，可以原地切换语言，保留已出现的段落及音乐播放进度；微信与旧电脑继续沿用所选语言。
 
 调查笔记已移除顶部额外的英文章节行和计划到场说明。保留标题、题目及必要的操作提示。
@@ -31,4 +33,4 @@ node design-previews/xueli-pc-playtest/chapter-two-browser.mjs
 node design-previews/xueli-pc-playtest/reading-memory-browser.mjs
 ```
 
-源目录是 `../xueli-21-chapter-01/`。开发隔离在 `preview/annie-four-required`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。
+源目录是 `../xueli-21-chapter-01/`。开发隔离在 `preview/balanced-public-search`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。

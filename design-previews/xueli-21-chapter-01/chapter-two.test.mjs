@@ -32,7 +32,7 @@ test('chapter one verification exposes only the ordinary local file, then web di
  assert.equal(BY_ID[INTRO_ID].paragraphs.zh.join('\n\n'),readFileSync(new URL('handoff/progressive-discovery/author-note.txt',import.meta.url),'utf8').trim());
  for(const q of ['NEWS-007','2007 河湾社区中心','招聘'])assert.ok(!search(s,q).some(d=>d.chapter===2));
  const started=second();assert.equal(discoveryStage(started),2);assert.deepEqual(search(started,''),[]);
- for(const q of ['2007 河湾社区中心','招聘','社区中心 巴士','2007年4月 河湾社区中心'])assert.deepEqual(search(started,q).filter(d=>d.chapter===2).map(d=>d.id),['NEWS-007'],q);
+ for(const q of ['2007 河湾社区中心','招聘巴士','社区中心 巴士','2007年4月 河湾社区中心'])assert.deepEqual(search(started,q).filter(d=>d.chapter===2).map(d=>d.id),['NEWS-007'],q);
  for(const doc of CHAPTER_TWO_DOCUMENTS)assert.equal(canRead(started,doc.id),doc.id==='NEWS-007');
  const bus=openDocument(started,'NEWS-007');assert.equal(discoveryStage(bus),3);
  for(const id of ['NEWS-017','NEWS-018'])assert.equal(canRead(bus,id),true);

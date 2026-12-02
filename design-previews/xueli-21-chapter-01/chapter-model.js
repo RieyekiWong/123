@@ -1,6 +1,7 @@
 import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
 import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, unlockedChapter } from './annie-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
+import { publicQueryScore } from './search-rules.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
 import { ANSWER_ALIASES, BY_ID, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
 
@@ -102,25 +103,11 @@ function restoreDeferred(state) {
 }
 
 export function search(state, rawQuery) {
-  const query = normalize(limited(rawQuery, 120));
-  if (!query || !unlockedApps(state).includes('browser')) return [];
-  const terms = String(rawQuery).trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
-  return publicSearchDocuments(state).map(doc => {
-    const title = normalize(`${doc.title.zh} ${doc.title.en} ${doc.file}`);
-    const dateParts = doc.date?.split('-') || [];
-    const dateAlias = dateParts.length === 3 ? `${dateParts[0]}年${Number(dateParts[1])}月${Number(dateParts[2])}日` : '';
-    const meta = normalize(`${doc.id} ${doc.keywords.join(' ')} ${dateAlias} ${doc.date} ${doc.origin.zh} ${doc.origin.en} ${doc.author.zh} ${doc.author.en}`);
-    // Only the physically separate public registry reaches this index.
-    const content = normalize(`${doc.paragraphs.zh.join(' ')} ${doc.paragraphs.en.join(' ')} ${doc.caption?.zh || ''} ${doc.caption?.en || ''}`);
-    const haystack = `${title}${meta}${content}`;
-    // An initial is part of the name, not a one-letter full-text keyword.
-    // Otherwise "J. Ward" also matches the j and "afterwards" in a diary.
-    const separateWords = terms.length > 1 && terms.every(term => term.length > 1 && haystack.includes(term));
-    const shortInitials = /^[a-z]{1,2}$/.test(query);
-    const matches = shortInitials ? doc.keywords.some(term=>normalize(term)===query) : haystack.includes(query) || separateWords;
-    const score = matches ? (title.includes(query) ? 5 : meta.includes(query) ? 4 : 1) : 0;
-    return { doc, score };
-  }).filter(item => item.score).sort((a, b) => b.score - a.score || a.doc.date.localeCompare(b.doc.date)).map(item => item.doc);
+  const query=limited(rawQuery,120).trim();
+  if(!normalize(query)||!unlockedApps(state).includes('browser'))return [];
+  // Apply source and discovery gates before matching any curated search rule.
+  return publicSearchDocuments(state).map(doc=>({doc,score:publicQueryScore(doc,query)}))
+    .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);
 }
 
 export const FEEDBACK = {

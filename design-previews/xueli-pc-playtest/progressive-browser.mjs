@@ -26,14 +26,14 @@ try {
   // A forged clickable element still cannot bypass the shared source gate.
   await page.locator('#root').evaluate(root=>{const b=document.createElement('button');b.dataset.open='NEWS-018';b.id='test-forged-open';b.textContent='test';root.append(b);});
   await page.locator('#test-forged-open').dispatchEvent('click');await expect(page.locator('.reader')).toHaveCount(0);
-  for(const q of ['2007 河湾社区中心','招聘','社区中心 巴士','2007年4月 河湾社区中心']){await query(q);expect(await c2IDs()).toEqual(['NEWS-007']);}
+  for(const q of ['2007 河湾社区中心','招聘巴士','社区中心 巴士','2007年4月 河湾社区中心']){await query(q);expect(await c2IDs()).toEqual(['NEWS-007']);}
   for(const q of ['NEWS-018','news-018.html','NEWS-024','NEWS-034','NEWS-004']){await query(q);expect(await c2IDs()).toEqual([]);}
   await page.reload();expect(await c2IDs()).toEqual([]);
   await query('2007 河湾社区中心');await page.locator('.search-result [data-open=NEWS-007]').click();await expect(page.locator('.reader')).toHaveAttribute('data-document','NEWS-007');
   await expect(page.locator('.search-result')).toHaveCount(0);await query('湖区设施管理公司');const stage3=await c2IDs();expect(stage3).toContain('NEWS-017');expect(stage3.every(id=>['NEWS-007','NEWS-017','NEWS-018'].includes(id))).toBe(true);
   for(const q of ['NEWS-004','NEWS-024','NEWS-034']){await query(q);expect(await c2IDs()).toEqual([]);}
-  await query('NEWS-018');await page.locator('.search-result [data-open=NEWS-018]').click();await expect(page.locator('.search-result')).toHaveCount(0);
-  for(const [q,id]of [['面包店','NEWS-034'],['录像带','NEWS-004'],['沃克','NEWS-024']]){await query(q);await expect(page.locator(`.search-result [data-open=${id}]`)).toHaveCount(1);}
+  await query('露西沃克');await page.locator('.search-result [data-open=NEWS-018]').click();await expect(page.locator('.search-result')).toHaveCount(0);
+  for(const [q,id]of [['沃克家族','NEWS-034'],['记忆星期日','NEWS-004'],['安妮沃克','NEWS-024']]){await query(q);await expect(page.locator(`.search-result [data-open=${id}]`)).toHaveCount(1);}
   await page.locator('.search-result [data-open=NEWS-024]').click();
   const before=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
   await page.locator('[data-workspace=chat]').click();await page.reload();await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);

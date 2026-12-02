@@ -4,6 +4,7 @@ import { getGlobalMusic } from './global-music.js';
 import { createMusicControls } from './music-controls.js';
 import { INTRO_ID, chapter2Started } from './chapter-access.js';
 import { playIntro } from './opening-intro.js';
+import { publicSearchMarks, searchMarkPattern } from './search-rules.js';
 import { visibleAnnieQuestions, annieAnswerOptions, annieChoiceId, unmappedAnnieDraft, submitAnnie, annieComplete, unlockedChapter } from './annie-model.js';
 import { storyImages, createPhotoViewer } from './chapter-images.js';
 import { CHOICE_OPTIONS, unmappedDraft } from './notebook-choices.js';
@@ -108,7 +109,7 @@ function filesView() {
   return `<button class="text-button" data-action="folder-home">${state.folder==='unsorted'?t('← 我的文档','← My Documents'):t('← 所有文件夹','← All folders')}</button><h1>${escape(FOLDERS[state.folder][state.lang==='en'?1:0])}</h1>${nested?`<div class="folder-grid">${folderCard('unsorted',available.filter(doc=>doc.folderId==='unsorted').length)}</div>`:''}<div class="file-list">${documents.map(doc=>`<div class="file-row"><h2>${escape(local(doc.title))}</h2><button data-file="${doc.id}">${t('打开','Open')}</button></div>`).join('') || `<p>${t('没有可显示的文件。','No files to show.')}</p>`}</div>`;
 }
 function searchToolbar() {
-  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入人名、店名或文章里的词…', 'A name, a shop, a phrase from an article…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
+  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入完整名称或组合线索…', 'A full name or combined clues…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
 }
 function mailView() {
   if(state.doc) return readerView(BY_ID[state.doc]);
@@ -116,7 +117,7 @@ function mailView() {
   return `<section class="local-mail"><p class="article-kicker">${t('旧电脑 / 本地邮件', 'Old computer / Local mail')}</p><h1>${t('邮件留存', 'Saved mail')}</h1>${mails.map(doc=>`<article class="file-row"><div><h2>${escape(local(doc.title))}</h2><p>${escape(doc.mail.from)} → ${escape(doc.mail.to)} / ${escape(doc.mail.sent)}</p></div><button data-open="${doc.id}">${t('打开','Open')}</button></article>`).join('')}</section>`;
 }
 function searchHome() {
-  return `<section class="search-home"><p class="pixel">SNOWLEY / WEB INDEX</p><h1>${t('从文章里的一个名字开始。', 'Start with a name in an article.')}</h1><p>${t('检索公开新闻、商户资料和已发表文章。私人文件请到文件夹中查看。', 'Search public news, business listings and published articles. Private files are in Files.')}</p></section>`;
+  return `<section class="search-home"><p class="pixel">SNOWLEY / WEB INDEX</p><h1>${t('从文章里的完整名称开始。', 'Start with a full name from an article.')}</h1><p>${t('检索公开新闻、商户资料和已发表文章。私人文件请到文件夹中查看。', 'Search public news, business listings and published articles. Private files are in Files.')}</p></section>`;
 }
 function resultsView() {
   const results = search(state, state.query);
@@ -128,9 +129,9 @@ function searchableText(value) {
   if (markedTermsKey !== key) {
     markedTermsKey = key;
     const docs = PUBLIC_WEB_DOCUMENTS.filter(doc => canRead(state, doc.id));
-    const candidates = [...new Set(docs.flatMap(doc => [...doc.keywords, local(doc.author), doc.date.slice(0, 4)]))]
+    const candidates = [...new Set(docs.flatMap(doc => publicSearchMarks(doc.id)))]
       .filter(term => term.length >= 2 && search(state, term).length > 0).sort((a, b) => b.length - a.length);
-    markedTermsPattern = candidates.length ? new RegExp(candidates.map(term => Array.from(term, c => '\\^$.*+?()[]{}|'.includes(c) ? '\\' + c : c).join('')).join('|'), 'giu') : null;
+    markedTermsPattern = candidates.length ? new RegExp(candidates.map(searchMarkPattern).join('|'), 'giu') : null;
   }
   const text = String(value ?? '').replace(/[·•‧]/g,' ');
   if (!markedTermsPattern) return escape(text);

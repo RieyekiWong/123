@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-02-v16-annie-first-four-required",
+  "version": "chapters-01-02-v17-balanced-public-search",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -75,6 +75,11 @@
     "intro-language-persists-into-game",
     "occupation-required-for-chapter-three",
     "legacy-three-answer-progress-retained",
-    "chapter-two-four-questions-five-selectors"
+    "chapter-two-four-questions-five-selectors",
+    "balanced-full-name-and-combined-clue-search",
+    "no-bare-subject-or-name-fragment-results",
+    "curated-public-search-topics",
+    "full-name-static-search-highlights",
+    "no-source-id-or-filename-search-shortcuts"
   ]
 }

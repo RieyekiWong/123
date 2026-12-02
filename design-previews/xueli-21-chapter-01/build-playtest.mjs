@@ -80,10 +80,12 @@ const hash=string=>crypto.createHash('sha256').update(string).digest('base64');
 let html=read(path.join(base,'index.html'));
 html=html.replace(/  <link rel="stylesheet"[^>]+>\n/g,'').replace(/  <script[^>]*src="[^"]+"[^>]*><\/script>\n/g,'');
 html=html.replace(/<meta http-equiv="Content-Security-Policy" content="[^"]+">/,`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-${hash(js)}'; style-src 'sha256-${hash(css)}' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">`);
-html=html.replace('</head>',`<link rel="icon" href="data:,">\n<style>${css}</style>\n</head>`);
-html=html.replace('</body>',`<script>${js}</script>\n</body>`);
+// Function replacements preserve literal $&, $` and $' in embedded code/CSS.
+html=html.replace('</head>',()=>`<link rel="icon" href="data:,">\n<style>${css}</style>\n</head>`);
+html=html.replace('</body>',()=>`<script>${js}</script>\n</body>`);
 fs.mkdirSync(path.dirname(out), {recursive:true});
 html=html.replace(/[·•‧]/g, ' ');
+if(html.match(/<script>([\s\S]*?)<\/script>/)?.[1]!==js)throw new Error('Embedded script changed during HTML assembly');
 fs.writeFileSync(out,html);
 if (path.basename(out)==='index.html') fs.writeFileSync(path.join(path.dirname(out),'notebook-v1.html'),html);
 console.log(JSON.stringify({file:out,bytes:Buffer.byteLength(html),resources:embedded.size,musicFiles:availableMusic.length,sourceFilesChanged:musicManifestChanged}));
