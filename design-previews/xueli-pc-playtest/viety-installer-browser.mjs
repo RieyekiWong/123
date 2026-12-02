@@ -28,7 +28,7 @@ try {
   await expect(panel.locator('h2')).toHaveText(lang==='zh'?'软件下载安装':'Software installation');await expect(panel.locator('.viety-install-name')).toHaveText('VIETY');
   await expect(panel.locator('.viety-install-status')).toHaveText(lang==='zh'?'下载中...':'Downloading...');await expect(panel.locator('.viety-install-body > *')).toHaveCount(4);
   await expect(panel.locator('[role=progressbar]')).toHaveAttribute('aria-valuenow','0');await expect(panel.locator('button')).toHaveCount(1);
-  await expect.poll(()=>panel.locator('img').evaluate(img=>[img.naturalWidth,img.naturalHeight,img.width,img.height])).toEqual([64,64,128,128]);
+  await expect.poll(()=>panel.locator('img').evaluate(img=>[img.naturalWidth,img.naturalHeight,img.width,img.height])).toEqual([32,32,128,128]);
   expect(await panel.locator('img').evaluate(img=>getComputedStyle(img).imageRendering)).toMatch(/pixelated|crisp-edges/);
   for(const selector of ['.viety-installer','.viety-install-titlebar','.viety-install-progress']) {
    expect(await page.locator(selector).evaluate(el=>[getComputedStyle(el).borderRadius,getComputedStyle(el).backgroundImage,getComputedStyle(el).filter])).toEqual(['0px','none','none']);
@@ -57,7 +57,7 @@ try {
   await page.evaluate(early=>sessionStorage.setItem('viety-test-next-save',JSON.stringify(early)),early);await page.reload();await expect(panel).toBeHidden();await expect(page.locator('[data-viety-open]')).toHaveCount(0);
   await page.evaluate(()=>{const button=document.createElement('button');button.dataset.vietyOpen='';button.textContent='Test guarded entry';document.querySelector('#root').append(button);button.click();});await expect(panel).toBeHidden();expect((await snapshot()).vietyInstall.started).toBe(false);
   expect(errors).toEqual([]);expect(downloads).toEqual([]);expect(external).toEqual([]);
-  reports.push({path,lang,onlyFourFormalReviewsOpenInstaller:true,correctDraftAndThreeReviewsCannotOpen:true,pixel64IconAt128:true,flatClassicWindowAndSegmentedProgress:true,minimalFourBodyElements:true,closeAndEscapeWork:true,progressPauseAndResume:true,refreshAndWechatReconnect:true,languageSwitchPreservesProgress:true,repeatedSubmissionDoesNotReplay:true,completedLegacySaveSupported:true,earlyCachedInstallerBlocked:true,investigationAndAudioSettingsPreserved:true,noRealSoftwareDownload:true,layouts:[1280,1440,2048]});
+  reports.push({path,lang,onlyFourFormalReviewsOpenInstaller:true,correctDraftAndThreeReviewsCannotOpen:true,approvedOriginal32IconAt128:true,flatClassicWindowAndSegmentedProgress:true,minimalFourBodyElements:true,closeAndEscapeWork:true,progressPauseAndResume:true,refreshAndWechatReconnect:true,languageSwitchPreservesProgress:true,repeatedSubmissionDoesNotReplay:true,completedLegacySaveSupported:true,earlyCachedInstallerBlocked:true,investigationAndAudioSettingsPreserved:true,noRealSoftwareDownload:true,layouts:[1280,1440,2048]});
   console.log('PASS pixel VIETY installer',path,lang);await context.close();
  }
  await writeFile(output+'/results.json',JSON.stringify(reports,null,2)+'\n');

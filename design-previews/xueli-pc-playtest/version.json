@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-03-v25-pixel-viety-entry",
+  "version": "chapters-01-03-v26-approved-viety-app-icon",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -134,10 +134,11 @@
     "formal-chapter-completion-separate-from-blog-discovery",
     "chapter-four-viety-pixel-installer-entry",
     "four-formal-nora-reviews-required-for-download",
-    "64px-viety-icon-at-128px-crisp-edges",
+    "approved-32px-viety-community-icon-at-128px-crisp-edges",
     "minimal-classic-window-with-segmented-progress",
     "download-pauses-on-close-and-wechat",
     "persistent-download-resume-and-legacy-save-entry",
-    "no-real-software-download"
+    "no-real-software-download",
+    "original-user-selected-star-pixel-viety-app-mark"
   ]
 }

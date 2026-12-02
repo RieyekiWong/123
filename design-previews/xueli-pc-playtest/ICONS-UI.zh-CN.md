@@ -13,3 +13,5 @@
 ## 验证
 
 实际浏览器检查五个不同图案、72 像素尺寸、无外框和无底色块；中英文切换与 30 份资料、36 条消息的双语正文逐项比对。继续检查第一至第三章连玩、消息和博客解锁、手动新闻检索、阅读位置、旧存档与刷新重连。
+
+VIETY 的 app 标志已采用用户确认的 Star Pixel“相连人形”原图 `application-community.png`。文件保存为源码 `art/viety-app.png`，原生32×32，下载窗口按128×128显示，保留原色与透明背景。作者：Starciad；来源：https://github.com/Starciad/star-pixel-icon-theme/blob/main/src/SPI/categories/32/application-community.png ；CC BY-SA 4.0，许可副本为 `licenses/LICENSE-STAR-PIXEL.txt`。
