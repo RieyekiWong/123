@@ -1,12 +1,12 @@
 {
   "version": "chapters-01-03-v22-guided-nora-oak-street",
-  "entrySha256": "974093bec72177e776b719f297984e544788422479cb159cb81578692d9b2048",
-  "entryBytes": 9499821,
+  "entrySha256": "7ad8fd56b5be721b3c17bdcc2f37e34a2b14d61fc51b269a4a870f5f424b45b7",
+  "entryBytes": 9500031,
   "identicalEntries": 3,
   "inlineCspHashesVerified": true,
-  "sourceBaseline": "21371c6",
+  "sourceBaseline": "9be9025",
   "copyComparison": {
-    "baselineSourceCommit": "21371c6",
+    "baselineSourceCommit": "9be9025",
     "authorContentCommits": [
       "d281cef",
       "9de7d8d"
@@ -16,7 +16,11 @@
       "87011d4",
       "eed0c13",
       "4840b6b",
-      "21371c6"
+      "21371c6",
+      "9b0ef77",
+      "46053c4",
+      "d4a5647",
+      "9be9025"
     ],
     "directoryExactlyAsSubmitted": true,
     "interviewExactlyAsSubmitted": true,
@@ -60,7 +64,10 @@
         "sha256": "f8d1536320d66b96bd636f750d3c546f9e719a53fb61a88c8d19a93dcf65557f",
         "croppedAtUserRequest": true
       }
-    ]
+    ],
+    "latestAnonymousVoicePreserved": true,
+    "anonymousDialogueExactlyMatchesLatestGithub": true,
+    "anonymousDialogueSha256": "6cd01e4c46a077434a44b44d3381af92c3d4b6b59f9b06a1776904a92c624628"
   },
   "functionalScenarios": [
     {
@@ -687,7 +694,19 @@
         "bodyMatches": true
       },
       {
+        "id": "xueli.accepted.13",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
         "id": "xueli.local-file.0",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.local-file.1",
         "room": "wcr_new",
         "lang": "en",
         "bodyMatches": true
@@ -741,6 +760,12 @@
         "bodyMatches": true
       },
       {
+        "id": "xueli.chapter-03.1",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
         "id": "xueli.annie-01.0",
         "room": "wcr_new",
         "lang": "en",
@@ -766,12 +791,6 @@
       },
       {
         "id": "xueli.annie-01.4",
-        "room": "wcr_new",
-        "lang": "en",
-        "bodyMatches": true
-      },
-      {
-        "id": "xueli.annie-01.5",
         "room": "wcr_new",
         "lang": "en",
         "bodyMatches": true
@@ -915,7 +934,19 @@
         "bodyMatches": true
       },
       {
+        "id": "xueli.accepted.13",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
         "id": "xueli.local-file.0",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.local-file.1",
         "room": "wcr_new",
         "lang": "zh",
         "bodyMatches": true
@@ -969,6 +1000,12 @@
         "bodyMatches": true
       },
       {
+        "id": "xueli.chapter-03.1",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
         "id": "xueli.annie-01.0",
         "room": "wcr_new",
         "lang": "zh",
@@ -994,12 +1031,6 @@
       },
       {
         "id": "xueli.annie-01.4",
-        "room": "wcr_new",
-        "lang": "zh",
-        "bodyMatches": true
-      },
-      {
-        "id": "xueli.annie-01.5",
         "room": "wcr_new",
         "lang": "zh",
         "bodyMatches": true

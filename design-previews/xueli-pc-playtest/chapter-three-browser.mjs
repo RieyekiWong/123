@@ -56,11 +56,12 @@ try{
   await page.locator('#annie-occupation').selectOption('面包店经营者');await expect(page.locator('[data-case-chapter="3"]')).toHaveCount(0);
   await page.locator('#annie-form button[type=submit]').click();await notes(3);
   await page.clock.runFor(60000);await expect(page.locator('#root')).toBeVisible();
-  const guidance=(await chat()).messages.filter(m=>m.key?.startsWith('xueli.chapter-02.'));expect(guidance.map(m=>m.key)).toEqual(['xueli.chapter-02.0','xueli.chapter-02.1','xueli.chapter-02.2']);
+  const guideSpec=await page.evaluate(lang=>{const data=globalThis.StillwaterStoryData,keys=Array.from(data.batches['xueli.chapter-02'].keys);return {keys,texts:keys.map(key=>data.messages[key].text[lang==='en'?1:0])};},lang);
+  const guidance=(await chat()).messages.filter(m=>m.key?.startsWith('xueli.chapter-02.'));expect(guidance.map(m=>m.key)).toEqual(guideSpec.keys);
   await page.locator('[data-workspace=chat]').click();await page.locator('[data-chat-room=wcr_new]').first().click();
-  await expect(page.locator('.chat-messages')).toContainText(lang==='zh'?'你之前查过静水旅馆吧？':'You looked up Stillwater Hotel before, right?');
-  await expect(page.locator('.chat-messages')).toContainText(lang==='zh'?'现在，再搜一次它的名字。':'Try searching for its name again.');
-  await page.reload();await page.clock.runFor(15000);expect((await chat()).messages.filter(m=>m.key?.startsWith('xueli.chapter-02.'))).toHaveLength(3);
+  const guideBubbles=await page.locator('.chat-bubble').allTextContents();for(const text of guideSpec.texts)expect(guideBubbles).toContain(text);
+  await expect(page.locator('.chat-messages')).toContainText(lang==='zh'?'静水旅馆':'Stillwater Hotel');
+  await page.reload();await page.clock.runFor(15000);expect((await chat()).messages.filter(m=>m.key?.startsWith('xueli.chapter-02.'))).toHaveLength(guideSpec.keys.length);
   await page.locator('.chat-heading [data-connect-remote]').click();await page.clock.runFor(500);
   console.log('Chapter three opened',lang);await expect(page.locator('.nora-casebook h1')).not.toContainText(lang==='zh'?'诺拉 贝尔':'Nora Bell');await expect(page.locator('.nora-question')).toHaveCount(4);await expect(page.locator('#nora-form select')).toHaveCount(6);
   await expect(page.locator('.nora-question[data-question="5"],[data-question="10"],[data-question="11"]')).toHaveCount(0);

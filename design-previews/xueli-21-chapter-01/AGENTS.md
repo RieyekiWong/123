@@ -50,3 +50,5 @@
 - Use the author's implementation from `21371c6`: after Annie's four reviews, the persistent mystery-contact batch asks the player to search Stillwater Hotel again. The exact full hotel name returns only the anniversary programme in chapter three. The programme includes the award winner after its staff list; its read record unlocks the two incident reports, which full Nora Bell queries return together.
 - Preserve the author's source and search gates; do not restore broad pre-programme access or replay the guide batch on refresh or old saves.
 - Blog home and archive lists run from the oldest post to the newest: BLOG-01, BLOG-02, BLOG-03, BLOG-04. The contest post stays last; retain every article, comment and date.
+
+- The final user-authored mystery-contact dialogue is from `d4a5647` / `9be9025`. Preserve its complete Chinese and English text verbatim, including its punctuation, pauses and wording. Do not regenerate, polish, combine or paraphrase these messages. Validate delivery against each authored batch and its stable message keys.

@@ -1,7 +1,7 @@
 {
   "version": "chapters-01-03-v22-guided-nora-oak-street",
-  "entrySha256": "974093bec72177e776b719f297984e544788422479cb159cb81578692d9b2048",
-  "entryBytes": 9499821,
+  "entrySha256": "7ad8fd56b5be721b3c17bdcc2f37e34a2b14d61fc51b269a4a870f5f424b45b7",
+  "entryBytes": 9500031,
   "identicalEntries": 3,
   "inlineCspHashesVerified": true,
   "issue": "https://github.com/RieyekiWong/123/issues/2",
@@ -22,7 +22,7 @@
   "productionBuild": "passed",
   "independentReadersAndScroll": "passed",
   "approvedEnglishDocumentViews": 60,
-  "approvedMessageLanguageViews": 76,
+  "approvedMessageLanguageViews": 80,
   "browserScenarios": [
     {
       "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
