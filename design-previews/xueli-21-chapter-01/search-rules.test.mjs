@@ -20,7 +20,7 @@ test('complete subjects remain easy to search and do not collect every incidenta
  const s=allWeb();
  for(const [q,expected] of [
   ['静水旅馆',['weekly']],['STILLWATER HOTEL',['weekly']],['青鸟照相馆',['directory','profile']],['Bluebird Photo Studio',['directory','profile']],
-  ['朱恩沃德',['directory','profile']],['June Ward',['directory','profile']],['露西沃克',['NEWS-018']],['安妮沃克',['NEWS-018','NEWS-024']],
+  ['朱恩沃德',['directory','profile']],['June Ward',['directory','profile']],['露西沃克',['NEWS-018']],['安妮沃克',['NEWS-004','NEWS-018','NEWS-024']],
   ['河湾社区中心',['NEWS-007']],['湖区设施管理公司',['NEWS-017']],['沃克家族',['NEWS-034']],['沃克面包店',['NEWS-034']],
   ['记忆星期日',['NEWS-004']],['位体教',['NEWS-011']],['雪梨镇小学',['NEWS-011']],['雪梨镇中学',['NEWS-012']],
  ])assert.deepEqual(found(s,q),expected,q);
@@ -54,8 +54,8 @@ test('search rules cannot index local files, internal source IDs, hidden chapter
  for(const doc of PRIVATE_DOCUMENTS)for(const q of [doc.title.zh,doc.file,'静水旅馆'])assert.equal(publicQueryScore(doc,q),0);
 });
 test('all public sources have an explicit policy and their full titles remain usable after discovery',()=>{
- assert.deepEqual(Object.keys(PUBLIC_SEARCH_RULES).sort(),PUBLIC_WEB_DOCUMENTS.map(d=>d.id).sort());
- for(const d of PUBLIC_WEB_DOCUMENTS)for(const lang of ['zh','en'])assert.ok(found(allWeb(),d.title[lang]).includes(d.id),d.id+':'+lang);
+ assert.deepEqual(Object.keys(PUBLIC_SEARCH_RULES).sort(),PUBLIC_WEB_DOCUMENTS.filter(d=>d.searchable!==false).map(d=>d.id).sort());
+ for(const d of PUBLIC_WEB_DOCUMENTS.filter(d=>d.chapter<=2))for(const lang of ['zh','en'])assert.ok(found(allWeb(),d.title[lang]).includes(d.id),d.id+':'+lang);
 });
 test('searching preserves progress and behaves the same after refresh and in either interface language',()=>{
  const s=allWeb(),before=JSON.stringify(s);

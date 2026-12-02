@@ -1,0 +1,8 @@
+{
+  "version": "chapters-01-04-v27-viety-public-app",
+  "sourceBranch": "feature/snowley-chapter-three",
+  "sourceCommit": "6dd1d9481a28e4e00edaec11accbbc101493dedc",
+  "entry": "notebook-v1.html",
+  "report": "CHAPTER-04.zh-CN.md",
+  "checks": "chapter-four-checks.json"
+}

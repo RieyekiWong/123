@@ -12,6 +12,7 @@ const base=process.env.SNOWLEY_BASE||'http://127.0.0.1:3144';
 const path='/design-previews/xueli-pc-playtest/notebook-v1.html';
 const output=process.env.SNOWLEY_TEST_OUTPUT||'/tmp/snowley-english-checks';
 const key='stillwater-xueli-sample:v1';
+const COPY_DOCUMENTS=DOCUMENTS.filter(doc=>doc.chapter<=3);
 const clean=s=>String(s).replace(/\s+/g,' ').trim();
 let seed=openDocument(fresh(),'note');
 seed=submitChoices({...seed,choices:{surname:'ward',given:'june',place:'bluebird',purpose:'group-photo'}}).state;
@@ -20,7 +21,7 @@ Object.assign(seed.annie.draft,{surname:'walker',given:'lucy',company:'湖区设
 for(const id of ['hotel-open-day','hotel-fifth-floor','hotel-cleared-room'])seed=openDocument(seed,id);
 Object.assign(seed.nora.draft,{employeeSurname:'bell',employeeGiven:'nora',position:'night-receptionist',observation:'cleared-early'});seed=submitNora(seed).state;
 seed=openDocument(openDocument(seed,'BLOG-04'),'NEWS-016');Object.assign(seed.nora.draft,{authorSurname:'parker',authorGiven:'noel'});seed=submitNora(seed).state;
-for(const doc of DOCUMENTS)seed=openDocument(seed,doc.id);
+for(const doc of COPY_DOCUMENTS)seed=openDocument(seed,doc.id);
 Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,app:'files',doc:null,folder:'',lang:'en'});seed.appViews.files.doc=null;
 const storyContext=vm.createContext({});
 for(const file of ['../../site-media.js','../../chat-data.js','../../chat-personas.js','../../chat-protocol.js','../../chat-fallback.js','../../chat-model.js','../../chat-photos.js','../xueli-21-chapter-01/messenger-story.js'])vm.runInContext(readFileSync(new URL(file,import.meta.url),'utf8'),storyContext);
@@ -56,7 +57,7 @@ try{
  }
  for(const lang of ['en','zh']){
   if(lang==='zh')await language();
-  for(const doc of DOCUMENTS){
+  for(const doc of COPY_DOCUMENTS){
    await openFile(doc);
    if(doc.kind==='blog'){
     await expect(page.locator('.blog-main h1')).toHaveText(clean(doc.title[lang]));
@@ -112,7 +113,7 @@ try{
  await openFile(BY_ID['BLOG-04']);await layout('blog-frame','.outside-blog');await page.screenshot({path:output+'/blog.png'});
  await page.locator('.desktop-icon[data-app=casebook]').click();await expect(page.locator('.notebook-panel')).toBeVisible();await expect(page.locator('.blog-layout')).toHaveCSS('grid-template-columns',/^[\d.]+px$/);
  await expect(page.locator('.blog-sidebar')).toBeVisible();await page.screenshot({path:output+'/blog-with-notes.png'});
- expect(errors).toEqual([]);expect(report.documents).toHaveLength(DOCUMENTS.length*2);
+ expect(errors).toEqual([]);expect(report.documents).toHaveLength(COPY_DOCUMENTS.length*2);
  await writeFile(output+'/results.json',JSON.stringify(report,null,2)+'\n');console.log('PASS',report.documents.length,'document/language views and',report.chatMessages.length,'message/language views; real language switches preserve all progress; layouts checked at 1280/1440/2048.');
  await context.close();
 }finally{await browser.close();}

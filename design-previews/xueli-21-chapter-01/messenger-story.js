@@ -13,49 +13,67 @@
     return keys;
   };
   const opening = lines('xueli.opening', 'gg', [
-    ['在吗？', 'You there?'],
-    ['我在闲鱼买的那台旧电脑到了。', 'The old computer I bought on Xianyu has arrived.'],
-    ['雪梨镇寄来的，现在放在我家。', 'It came from Snowley. It is at my place now.'],
-    ['大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。', 'It is a model from around 2008, but the hard drive was replaced later. There are files from 2023 on it.'],
-    ['我把那台电脑开起来了。', 'I have started that computer up.'],
-    ['里面东西还挺多的，好像还有楚人以前存的资料。', 'There is quite a lot on it. Some of it looks like things Churen saved.'],
-    ['不过我也不敢确定是不是他的。', 'But I cannot be sure it is his.'],
-    ['我弄了个远程连接，你自己进去看看吧。', 'I have set up a remote connection. Go in and take a look yourself.'],
-    ['对了，里面的文件我没动，别给我全删了啊。', 'By the way, I have left the files alone. Do not go deleting everything.'],
+    ['在吗？', 'Hey, you around?'],
+    ['我在闲鱼买的那台旧电脑到了。', 'That old PC I bought on Xianyu finally arrived.'],
+    ['雪梨镇寄来的，现在放在我家。', 'It came from Snowley. It\'s at my place now.'],
+    ['大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。', 'Looks like a model from around 2008, though someone replaced the hard drive. There are files on it from 2023.'],
+    ['我把那台电脑开起来了。', 'I got it running.'],
+    ['里面东西还挺多的，好像还有楚人以前存的资料。', 'There\'s a ton of stuff on it. I think some of it might be Churen\'s old files.'],
+    ['不过我也不敢确定是不是他的。', 'Not totally sure they\'re his, though.'],
+    ['我弄了个远程连接，你自己进去看看吧。', 'I set up remote access. Go have a look yourself.'],
+    ['对了，里面的文件我没动，别给我全删了啊。', 'Oh, and I haven\'t touched any of the files. Don\'t go deleting everything, okay?'],
   ]);
   batches['xueli.remote-ready'] = {room:'gg',keys:[]};
   lines('xueli.accepted', 'wcr_new', [
-    ['你好。', 'Hello.'],
-    ['你应该已经连上那台旧电脑了吧？', 'You should have connected to that old computer by now.'],
-    ['我知道你一直在找你的那位“好朋友”。', 'I know you have been looking for that “good friend” of yours.'],
-    ['电脑里有些东西，或许能帮你找到他。先看看本地留下的文件，再把里面提到的人名、地点拿去查一查。', 'Some things on that computer might help you find him. Start with the files left on it, then look up the people and places they mention.'],
-    ['不过，在告诉你更多事情之前，我得先确认一件事。', 'Before I tell you more, I need to establish something.'],
-    ['你到底有没有能力查清这些东西。', 'Whether you can actually investigate these things.'],
-    ['先打开那台电脑，找到「调查笔记」。', 'Open that computer and find “Investigation notes”.'],
-    ['完成里面的第一道问题。', 'Complete the first question.'],
-    ['如果你能找到正确答案，我会再给你一些线索。', 'If you find the right answer, I will give you more leads.'],
-    ['还有一件事。', 'One more thing.'],
-    ['不要把我们的对话告诉任何人。', 'Do not tell anyone about this conversation.'],
-    ['尤其不要让别人知道我的存在。', 'Especially do not let anyone know I exist.'],
-    ['去吧。查到什么以后再来找我。', 'Go. Come back when you have found something.'],
+    ['你好', 'Hello'],
+    ['我想你已经连上那台旧电脑了吧？', 'I suppose you\'ve connected to that old computer by now?'],
+    ['我知道你一直在找你的那位“好朋友”', 'I know you\'ve been looking for that "good friend" of yours'],
+    ['电脑里有些东西，或许能帮你找到他', 'There might be something on that computer that can help you find him'],
+    ['我建议先看看本地留下的文件，再把里面提到的人名、地点拿去查一查', 'I\'d start with the files saved on it, then look up the names and places they mention'],
+    ['不过，在告诉你更多事情之前，我得先确认一件事', 'But before I tell you more, I need to make sure of one thing'],
+    ['你到底有没有能力查清这些东西', 'Can you actually get to the bottom of all this'],
+    ['先打开那台电脑，找到「调查笔记」', 'First, open that computer and find “Investigation Notes”'],
+    ['完成里面的几个小问题', 'Answer a few of the little questions in there'],
+    ['如果你能找到正确答案，我会再给你一些线索', 'If you find the right answers, I\'ll give you more clues'],
+    ['还有一件事', 'One more thing'],
+    ['不要把我们的对话告诉任何人', 'Don\'t tell anyone about our conversation'],
+    ['尤其不要让别人知道我的存在', 'Especially don\'t let anyone know I exist'],
+    ['去吧 查到什么以后再来找我', 'Go on, come back when you\'ve found something'],
   ]);
   lines('xueli.appointment-confirmed', 'gg', [
-    ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went.'],
+    ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he\'d planned to meet someone at Bluebird Photo at 3 p.m. on October 16 to look at that group photo. Let\'s write that down. We still don\'t know if he actually showed up.'],
   ]);
+  // A warmer, more conversational voice than the guarded opening.
   lines('xueli.local-file', 'wcr_new', [
-    ['入门调查已经核对过了。接下来，去旧电脑的“我的文档”里看看未整理的文件。', 'The opening investigation has been reviewed. Next, look through the unsorted files in My Documents on the old computer.'],
+    ['哎，第一题过了哦！不错的， 挺好！', 'Hey, you passed the first question! Not bad, really nice!'],
+    ['旧电脑的「我的文档」里还有几份没整理的文件 ，你去看看哦！', 'There are still a few unsorted files in “My Documents” on the old computer, go take a look!'],
   ]);
+  // More reflective, speaking as though a half-remembered detail has resurfaced.
   lines('xueli.chapter-02', 'wcr_new', [
-    ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Record what you have found so far. New sources you find later can also be added to earlier notes.'],
+    ['你还记得刚开始查静水旅馆的时候吗？', 'Do you remember when you first started looking into Stillwater Hotel?'],
+    ['那时候我们是不是只看到了几篇旧报道', 'Didn\'t we only find a few old news reports back then'],
+    ['现在再搜一次「静水旅馆」吧', 'Try searching for “Stillwater Hotel” again now'],
+  ]);
+  // An impatient, lightly sarcastic voice; the lead and exact URL stay intact.
+  lines('xueli.nora-blog', 'wcr_new', [
+    ['你是不是快把镇上的报纸翻烂了？', 'Have you nearly worn out every newspaper in town?'],
+    ['有些事可没登在报纸上', 'Some things never made it into the papers'],
+    ['http://laowang.blog.test/', 'http://laowang.blog.test/'],
+    ['这人屁话真多', 'This guy talks so much crap'],
+  ]);
+  // Suddenly quiet and protective. Do not explain the conflicting voices yet.
+  lines('xueli.chapter-03', 'wcr_new', [
+    ['谢谢你，但。。', 'Thank you, but..'],
+    ['谢谢你', 'Thank you'],
   ]);
   // Sent only after the first Annie answer is formally verified.
+  // Terse and task-focused, unlike the warmer message before it.
   lines('xueli.annie-01', 'wcr_new', [
-    ['看来你确实找到了一点东西。', 'You did find something after all.'],
-    ['不过这只是开始。', 'But this is only the beginning.'],
-    ['你看到的那些新闻，可能比你想象中更有用。', 'Those reports may be more useful than you think.'],
-    ['接下来，我建议你去看看1996年的招聘广告。', 'Next, look at the recruitment advert from 1996.'],
-    ['还有2007年发生在河湾社区中心的那件事。', 'And what happened at Riverbend Community Centre in 2007.'],
-    ['找出它们之间的联系。', 'Find the connection.'],
+    ['露西，露西.....先记住这个名字吧', 'Lucy, Lucy..... just remember that name'],
+    ['我......', 'I......'],
+    ['你去找1996年的招聘广告', 'Go find the job ad from 1996'],
+    ['再看2007年河湾社区中心的招聘事件', 'Then look at the recruitment incident at Riverbend Community Center in 2007'],
+    ['看看两次招聘有没有什么相同的地方', 'See if the two recruitment drives have anything in common'],
   ]);
   D.people.wcr_new = { name: ['？？？', '？？？'] };
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };

@@ -1,9 +1,10 @@
 import { chapter1Verified } from './chapter-access.js';
 import { CHAPTER_MAIL, announceChapter, chapterVerified } from './chapter-mail.js';
 import { annieQuestionVerified } from './annie-model.js';
+import { noraBlogAvailable, noraComplete } from './nora-model.js';
 export const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
-export function createWorkspace({ getState, persist, render, rememberScroll, openSource, notify = () => {} }) {
+export function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, notify = () => {} }) {
   const host = document.querySelector('#wechat-host');
   const root = document.querySelector('#root');
   const tabs = document.querySelector('#workspace-tabs');
@@ -17,7 +18,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -110,6 +111,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
     }
     connectionCard();
+
     const people = host.querySelector('[data-chat-action="people"]');
     if (people) {
       people.setAttribute('aria-label', t('通讯录', 'Contacts') + (pending ? t('   新的朋友 1', '   1 new friend') : ''));
@@ -233,6 +235,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     completeChapter, openMessages,
     // A formal Annie review and retained evidence are both required.
     verifiedMilestone(result) {
+      if(result?.id==='nora-blog'&&result.verified===true&&noraBlogAvailable(getState()))return completeChapter('chapter-03-blog');
       if (result?.id !== 'annie-01' || result?.verified !== true || result?.source !== 'NEWS-018' || !annieQuestionVerified(getState(),1) || chat.storyState().request !== 'accepted') return false;
       chat.deliverStory('xueli.annie-01'); updateBadge(); return true;
     },

@@ -14,11 +14,12 @@ const evidence=()=>['NEWS-007','NEWS-017','NEWS-018'].reduce((s,id)=>openDocumen
 const fullEvidence=()=>['NEWS-034','NEWS-024'].reduce((s,id)=>openDocument(s,id),evidence());
 const answers={surname:'walker',given:'lucy',company:'湖区设施管理公司',tenure:'约半年',occupation:'面包店经营者'};
 const third=()=>{const s=fullEvidence();Object.assign(s.annie.draft,answers);return submitAnnie(s).state;};
-test('core Chinese body text exactly matches the confirmed PDF extraction, including revised differences',()=>{
+test('core Chinese body matches the confirmed PDF and latest author-approved interview',()=>{
  const approved=JSON.parse(readFileSync(new URL('handoff/chapter-02/approved-core.zh.json',import.meta.url)));
  for(const [id,paragraphs] of Object.entries(approved)) assert.deepEqual(BY_ID[id].paragraphs.zh,paragraphs,id);
  assert.match(BY_ID['NEWS-018'].paragraphs.zh.join(''),/但还是每个星期日都到我家来吃晚饭/);
- assert.match(BY_ID['NEWS-024'].paragraphs.zh.at(-1),/她终于正经一次/);
+ assert.equal(BY_ID['NEWS-024'].paragraphs.zh.at(-1),'采访结束时，安妮看了一眼时间，说自己还得赶回橡树街的店里帮忙。');
+ assert.equal(BY_ID['NEWS-024'].paragraphs.en.at(-1),'At the end of the interview, Annie glanced at the time and said she had to get back to the shop on Oak Street to help out.');
  assert.match(BY_ID['NEWS-034'].paragraphs.zh.at(-1),/留下许多留言卡片/);
  assert.doesNotMatch(JSON.stringify(BY_ID['NEWS-034']),/安妮|Annie/);
  assert.match(BY_ID['NEWS-004'].paragraphs.zh.join(''),/好像就是/);
@@ -60,7 +61,7 @@ test('private sources never enter web results after either chapter opens; mail i
 });
 test('the removed scan cannot survive in sources, images, chat ending, saved readers, clippings or scroll',()=>{
  assert.equal(BY_ID.back,undefined);assert.equal(ASSETS['photo-back'],undefined);assert.equal(ENDING.length,1);
- assert.doesNotMatch(JSON.stringify([DOCUMENTS,ASSETS,ENDING]),/照片背面|photo-back|stillwater_anniversary_back_scan|Nora Bell/);
+ assert.doesNotMatch(JSON.stringify([DOCUMENTS.filter(d=>d.chapter<=2),ASSETS,ENDING]),/照片背面|photo-back|stillwater_anniversary_back_scan|Nora Bell/);
  const old={...second(),app:'files',doc:'back',read:['note','back'],folder:'scan',noteSource:'back',noteDraft:'obsolete source',clippings:[{text:'obsolete',source:'back'},{text:'keep this',source:'note'}],scroll:{back:80,note:15}};
  const s=hydrate(old);assert.equal(s.completed,true);assert.equal(s.doc,null);assert.equal(s.folder,'');assert.deepEqual(s.read,['note']);assert.equal(s.noteSource,null);assert.equal(s.noteDraft,'');assert.deepEqual(s.clippings,[{text:'keep this',source:'note'}]);assert.deepEqual(s.scroll,{note:15});
 });
@@ -79,18 +80,16 @@ test('correct drafts and forged verification flags never unlock chapter three wi
  assert.equal(annieComplete(restored),false);assert.equal(unlockedChapter(restored),2);
  assert.deepEqual(restored.annie.draft,s.annie.draft);
  const withoutSources=second();withoutSources.annie.draft={...withoutSources.annie.draft,...answers};
- assert.equal(submitAnnie(withoutSources).ok,false);
+ assert.equal(submitAnnie(withoutSources).ok,true);
 });
-test('one verified answer sends its milestone; all four sourced reviews are required to unlock chapter three',()=>{
+test('one verified answer sends its milestone; all four formally reviewed answers unlock chapter three',()=>{
  let s=evidence();s.annie.draft.surname='walker';s.annie.draft.given='lucy';
  let r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.equal(unlockedChapter(s),2);assert.equal(annieQuestionVerified(s,1),true);assert.equal(r.milestones.length,1);
  assert.equal(submitAnnie(s).milestones.length,0);
  s.annie.draft.company=answers.company;r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.equal(unlockedChapter(s),2);
  s.annie.draft.tenure=answers.tenure;r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.deepEqual(r.errors,[4]);assert.equal(unlockedChapter(s),2);
  assert.equal(announceChapter(s,'chapter-02'),false);
- s.annie.draft.occupation=answers.occupation;assert.equal(submitAnnie(s).ok,false);
- s=openDocument(s,'NEWS-034');assert.equal(submitAnnie(s).ok,false);
- s=openDocument(s,'NEWS-024');r=submitAnnie(s);s=r.state;assert.equal(r.ok,true);assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),true);
+ s.annie.draft.occupation=answers.occupation;r=submitAnnie(s);s=r.state;assert.equal(r.ok,true);assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),true);
  assert.ok([5,6,7,8,9].every(id=>!annieQuestionVerified(s,id)));
  assert.equal(announceChapter(s,'chapter-02'),true);assert.equal(announceChapter(s,'chapter-02'),false);
  assert.equal(unlockedChapter(hydrate(JSON.parse(JSON.stringify(s)))),3);
@@ -115,14 +114,16 @@ test('all nine Annie questions have selectable fields and both name questions sp
  assert.deepEqual(questions.find(q=>q.id===8).fields,['officerSurname','officerGiven']);
  assert.ok(questions.flatMap(q=>q.fields).every(f=>Array.isArray(annieAnswerOptions(s,f))));
  assert.deepEqual(annieAnswerOptions(first(),'company'),[]);
- assert.deepEqual(annieAnswerOptions(second(),'company'),[]);
+ assert.ok(annieAnswerOptions(second(),'company').some(o=>o.id==='湖区设施管理公司'));
  assert.ok(annieAnswerOptions(s,'company').some(o=>o.id==='湖区设施管理公司'));
  assert.ok(annieAnswerOptions(s,'tenure').some(o=>o.id==='约半年'));
 });
-test('choice options require encountered evidence and exclude later identities, addresses and records',()=>{
- const s=evidence();assert.ok(!annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
- const more=openDocument(openDocument(s,'NEWS-034'),'NEWS-024');
+test('choice options stay available without opening evidence while excluding future identities',()=>{
+ const s=second();assert.ok(annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
+ const more=['NEWS-007','NEWS-018','NEWS-034','NEWS-024'].reduce((state,id)=>openDocument(state,id),s);
+ for(const field of ['surname','given','company','tenure','occupation'])assert.deepEqual(annieAnswerOptions(s,field),annieAnswerOptions(more,field));
  assert.ok(annieAnswerOptions(more,'occupation').some(o=>o.id==='面包店经营者'));
+ assert.ok(annieAnswerOptions(s,'occupation').length>=10);
  const options=JSON.stringify(visibleAnnieQuestions(more).flatMap(q=>q.fields.flatMap(f=>annieAnswerOptions(more,f))));
  assert.doesNotMatch(options,/马修|Matthew|Nora|诺拉|NULL|人体资源/);
  assert.ok(annieAnswerOptions(third(),'officerGiven').some(o=>o.id==='lucy'));
@@ -175,4 +176,30 @@ test('old saves that already earned all four reviews retain chapter three and it
  const old=third();old.casebookChapter=3;announceChapter(old,'chapter-02');old.chapterMail['chapter-02'].read=true;
  const saved=hydrate(JSON.parse(JSON.stringify(old)));assert.equal(unlockedChapter(saved),3);assert.equal(saved.casebookChapter,3);
  assert.deepEqual(saved.chapterMail,old.chapterMail);assert.equal(announceChapter(saved,'chapter-02'),false);
+});
+
+test('the existing Bluebird directory bridges the Oak Street interview to Annie question four',()=>{
+ const directory=BY_ID.directory;
+ assert.equal(directory.title.zh,'桦树街和橡树街商户目录');
+ assert.equal(directory.title.en,'Birch Street and Oak Street Business Directory');
+ assert.equal(directory.contentId,'P0-SHOP-01');assert.equal(directory.file,'birch-street-autumn-2023.html');
+ const zh=directory.paragraphs.zh,en=directory.paragraphs.en;
+ assert.equal(zh.slice(2,6).length,4);for(const shop of ['青鸟照相馆','Maggie’s Diner','阿尔自行车修理','Second Turn Books'])assert.ok(zh.slice(2,6).some(p=>p.includes(shop)));
+ const oakZh=zh.slice(zh.indexOf('橡树街商家')+1,-1),oakEn=en.slice(en.indexOf('Oak Street')+1,-1);
+ assert.equal(oakZh.length,6);assert.equal(oakEn.length,6);assert.equal(oakZh.filter(p=>/20\d\d年(?:停业|关闭)/.test(p)).length,3);assert.equal(oakEn.filter(p=>/Closed in 20\d\d/.test(p)).length,3);
+ assert.match(oakZh[0],/经营者：安妮·沃克/);assert.match(oakEn[0],/Owner: Annie Walker/);
+ assert.ok(search(first(),'青鸟照相馆').some(d=>d.id==='directory'));assert.deepEqual(search(first(),'沃克面包店'),[]);assert.deepEqual(search(first(),'橡树街'),[]);
+ let s=openDocument(openDocument(evidence(),'NEWS-024'),'directory');Object.assign(s.annie.draft,answers);
+ assert.equal(submitAnnie(s).errors.includes(4),false);assert.ok(annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
+ assert.deepEqual(search(s,'沃克面包店').map(d=>d.id),['NEWS-034']);assert.deepEqual(search(s,'Walker Bakery').map(d=>d.id),['NEWS-034']);
+ s=openDocument(s,'NEWS-034');const reviewed=submitAnnie(s).state;assert.equal(annieQuestionVerified(reviewed,4),true);assert.equal(unlockedChapter(reviewed),3);
+});
+
+test('Annie full-name variants find NEWS-004 only after its existing discovery gate',()=>{
+ const names=['安妮沃克','安妮 沃克','安妮·沃克','Annie Walker'];
+ for(const s of [first(),verified(),second(),openDocument(second(),'NEWS-007')])for(const name of names)assert.ok(!search(s,name).some(d=>d.id==='NEWS-004'),name);
+ const s=evidence();assert.equal(canRead(s,'NEWS-004'),true);
+ for(const name of names){const result=search(s,name).find(d=>d.id==='NEWS-004');assert.ok(result,name);assert.equal(result.title.zh,'小镇录像竟牵出四年前的失踪案！');assert.equal(openDocument(s,result.id).doc,'NEWS-004');}
+ for(const term of ['记忆星期日','Memory Sunday','安妮沃克 录像','Annie Walker video'])assert.ok(search(s,term).some(d=>d.id==='NEWS-004'),term);
+ const saved=hydrate(JSON.parse(JSON.stringify(s)));for(const name of names)assert.ok(search(saved,name).some(d=>d.id==='NEWS-004'),name);
 });

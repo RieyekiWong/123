@@ -23,6 +23,41 @@
   background:var(--apricot);
   font-size:16px;
 }
+.viety-installer {
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;
+  width:392px;padding:4px;border:2px solid var(--ink);border-radius:0;
+  color:var(--ink);background:#ded9cc;
+  box-shadow:inset 2px 2px 0 #fff9e9,inset -2px -2px 0 #8d8793,4px 4px 0 var(--ink);
+  font:16px/1.5 Fusion,monospace;
+}
+.viety-installer[hidden] {display:none;}
+.viety-install-titlebar {height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 6px 4px 10px;background:var(--teal);color:var(--paper);}
+.viety-install-titlebar h2 {margin:0;font:16px/24px Fusion,monospace;}
+.viety-install-titlebar button {width:26px;height:26px;padding:0;border:2px solid var(--ink);border-radius:0;background:#ded9cc;color:var(--ink);font:20px/20px Fusion,monospace;box-shadow:inset 2px 2px 0 var(--paper),inset -2px -2px 0 #8d8793;}
+.viety-install-titlebar button:active {transform:none;box-shadow:inset 2px 2px 0 #8d8793;}
+.viety-install-body {display:grid;justify-items:center;gap:12px;padding:20px 26px 24px;}
+.viety-install-icon {display:block;width:128px;height:128px;max-width:none;image-rendering:pixelated;image-rendering:crisp-edges;}
+.viety-install-name {font:24px/28px Silkscreen,Fusion,monospace;}
+.viety-install-status {margin:0;font:20px/24px Fusion,monospace;}
+.viety-install-progress {display:grid;grid-template-columns:repeat(16,16px);gap:4px;width:328px;height:28px;padding:4px;border:2px solid;border-color:#8d8793 var(--paper) var(--paper) #8d8793;background:#c7c5ba;}
+.viety-install-progress i {display:block;width:16px;height:16px;background:transparent;}
+.viety-install-progress i.filled {background:var(--teal);}
+.viety-public-app {padding:24px 36px 44px;}
+.viety-public-header {display:flex;gap:20px;align-items:center;padding:4px 0 20px;border-bottom:3px solid var(--teal);}
+.viety-public-header img {width:64px;height:64px;image-rendering:pixelated;}
+.viety-public-header h1 {margin:0;font:28px/1.5 Silkscreen,Fusion,monospace;}
+.viety-public-header p {margin:0;font-size:18px;}
+.viety-public-nav {display:flex;gap:24px;padding:18px 0;}
+.viety-public-app>.search-form {margin:0 0 28px;}
+.viety-public-intro h2 {font-size:24px;margin:0 0 18px;}
+.viety-featured {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
+.viety-public-app .viety-source {padding:18px 22px;border:var(--edge);background:var(--paper);}
+.viety-public-app .viety-source h2 {font-size:21px;line-height:1.7;}
+.viety-source .pending-copy {margin:10px 0 0;color:#766970;font-size:16px;}
+.viety-public-app .search-results {padding:4px 0;}
+.viety-public-app .reader {padding:24px 0;max-width:100%;}
+.pending-source .pending-copy {padding:18px 22px;background:#edf1e1;border-left:4px solid var(--teal);}
+.viety-completion {margin-top:28px;padding:20px 24px;}
 * {
   box-sizing:border-box;
 }
@@ -1064,3 +1099,34 @@ svg,img {
 
 /* Quiet filing receipt, independent of the message reminder at the lower left. */
 #file-added-notice {position:fixed;top:70px;right:24px;z-index:40;max-width:380px;padding:14px 20px;border:var(--edge);background:#e7f0dc;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:18px/1.5 Fusion,system-ui,sans-serif;pointer-events:none;overflow-wrap:anywhere;}
+
+/* Old-computer browser and the author's 2006 personal website. */
+.reader.outside-blog {max-width:1120px;margin:20px auto;background:#fffbed;border:2px solid var(--ink);padding:0;box-shadow:5px 5px 0 #a299b1;}
+.blog-banner {padding:30px 34px;background:#e3dcf0;border-bottom:2px solid var(--ink);}
+.blog-banner strong {font-size:clamp(26px,3vw,38px);}
+.blog-banner a {color:var(--ink);text-decoration:none;}
+.blog-banner p {margin-bottom:0;}
+.blog-nav {display:flex;flex-wrap:wrap;gap:0;background:#f5dc89;border-bottom:2px solid var(--ink);}
+.blog-nav a {display:block;padding:13px 22px;color:var(--ink);border-right:1px solid #a18a60;}
+.blog-nav [aria-current=page] {background:#fffbed;font-weight:bold;text-decoration:none;}
+.blog-layout {display:grid;grid-template-columns:minmax(0,1fr) 220px;}
+.blog-main {padding:30px 34px;min-width:0;}
+.blog-main h1 {margin-top:0;line-height:1.5;font-size:clamp(25px,2.5vw,34px);}
+.blog-main h2 {font-size:22px;line-height:1.6;}
+.outside-blog a {color:#245e99;text-underline-offset:3px;}
+.blog-post-list section {padding:10px 0 26px;border-bottom:1px dashed #bbafc4;margin-bottom:20px;}
+.blog-post-meta,.blog-post-list span {font-size:14px;color:#736478;line-height:1.8;}
+.blog-sidebar {padding:28px 20px;background:#f1ebdf;border-left:1px solid #b8a8be;}
+.blog-sidebar h2 {font-size:18px;margin-top:0;}
+.blog-sidebar section {margin-bottom:32px;}
+.blog-sidebar ul {padding-left:18px;font-size:14px;line-height:2.2;}
+.blog-archive-month li {padding:8px 0;line-height:1.8;}
+.blog-archive-month time {margin-right:12px;color:#75677c;font-size:14px;}
+.blog-comments {border-top:2px solid #b9a6c6;margin-top:38px;padding-top:18px;}
+.blog-comments article {border-bottom:1px dotted #b9a6c6;padding:16px 0;}
+.blog-comments p {font-size:18px;line-height:1.9;margin:8px 0;}
+.blog-footer {padding:12px 30px;border-top:1px solid #b8a8be;font-size:13px;color:#75677c;}
+.reviewed-answer {display:inline-block;color:#28646a;font-size:15px;margin-top:12px;}
+.reader[data-kind=programme] .article-body ul {list-style:square;line-height:2.2;padding-left:24px;}
+.reader[data-kind=programme] .article-body h2 {font-size:1.15em;margin-top:30px;}
+.nora-question select {width:100%;min-height:48px;}

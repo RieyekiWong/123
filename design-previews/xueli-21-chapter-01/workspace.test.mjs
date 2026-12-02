@@ -45,7 +45,7 @@ test('mystery lines arrive individually, survive interruption and refresh, and k
     assert.ok(after - before <= 1);
   }
   assert.deepEqual(Array.from(r.messages.filter(m => expected.includes(m.key)).map(m => m.key)), expected);
-  assert.equal(r.ui.unread.wcr_new, 13);
+  assert.equal(r.ui.unread.wcr_new, expected.length);
   assert.equal(c.StillwaterChatData.people.wcr_new.name[0], '？？？');
   assert.equal(M.deliver(r, 'xueli.accepted').length, 0);
   assert.equal(M.hydrate(JSON.parse(JSON.stringify(r))).story.opening.queue.length, 0);
@@ -79,7 +79,7 @@ test('chapter reports use the guide and keep paced delivery off the computer pag
   s.story.request = 'accepted'; M.deliver(s, 'xueli.local-file');
   for (let i = 0; i < 15; i++) M.advance(s, 2000, { chatActive:false });
   const report = s.messages.filter(m => m.key?.startsWith('xueli.local-file.'));
-  assert.equal(report.length, 1);
+  assert.deepEqual(Array.from(report,m=>m.key),Array.from(c.StillwaterStoryData.batches['xueli.local-file'].keys));
   assert.ok(report.every(m => m.conversation === 'wcr_new'));
   assert.ok(report.every(m => c.StillwaterChatStory.entry(m.key).person === 'wcr_new'));
   assert.equal(M.deliver(s, 'xueli.local-file').length, 0);

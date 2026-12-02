@@ -2,7 +2,7 @@
 export const sources = [
   {
     "id": "pixelarticons",
-    "title": "Pixelarticons · free set",
+    "title": "Pixelarticons free set",
     "author": "Gerrit Halfmann",
     "url": "https://github.com/halfmage/pixelarticons",
     "license": "MIT",

@@ -28,14 +28,18 @@ function data(file){file=path.resolve(file);if(!embedded.has(file)){const bytes=
 const context=vm.createContext({});
 for(const name of ['site-media.js','chat-data.js','chat-personas.js','chat-photos.js'])vm.runInContext(read(path.join(repo,name)),context);
 const assetPaths=new Set(['assets/emblem.svg']);
+const vietyInstaller=await import(path.join(base,'viety-installer.js'));
+assetPaths.add(vietyInstaller.VIETY_ICON_FILE);
 for(const photo of context.StillwaterChatPhotos)assetPaths.add(photo.file);
 for(const photo of context.StillwaterMedia.photos)assetPaths.add('assets/'+photo.file);
 const iconModule=await import(path.join(base,'reuse/ready-icons.js'));
 for(const value of Object.values(iconModule.reuseById))if(fs.existsSync(path.join(base,'reuse',value.file)))assetPaths.add('reuse/'+value.file);
+const desktopIcons=await import(path.join(base,'desktop-program-icons.js'));
+for(const value of Object.values(desktopIcons.DESKTOP_PROGRAM_ICONS))assetPaths.add(value.file);
 const artModule=await import(path.join(base,'chapter-images.js'));
 for(const image of Object.values(artModule.storyImages))assetPaths.add(image.file);
 const assetMap={};
-for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
+for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/')||file.startsWith('desktop-icons/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
 let css=['chapter.css','../../chat-style.css','desktop-shell.css'].map(name=>{
   const file=path.join(base,name);
   return read(file).replace(/url\(['"]?([^'")]+)['"]?\)/g,(_m,url)=>`url("${data(path.resolve(path.dirname(file),url))}")`);
@@ -75,7 +79,7 @@ function bundle(file){
 bundle(path.join(base,'chapter-app.js'));
 let js='"use strict";\nglobalThis.XueliAssets='+JSON.stringify(assetMap)+';\n'+scripts+'\n(()=>{\n'+blocks.join('\n')+'\n})();';
 // These are HTML parser escapes only, not story changes.
-js=js.replace(/[·•‧]/g, ' ').replace(/<\/script/gi,'<\\/script');
+js=js.replace(/<\/script/gi,'<\\/script');
 const hash=string=>crypto.createHash('sha256').update(string).digest('base64');
 let html=read(path.join(base,'index.html'));
 html=html.replace(/  <link rel="stylesheet"[^>]+>\n/g,'').replace(/  <script[^>]*src="[^"]+"[^>]*><\/script>\n/g,'');
@@ -84,8 +88,7 @@ html=html.replace(/<meta http-equiv="Content-Security-Policy" content="[^"]+">/,
 html=html.replace('</head>',()=>`<link rel="icon" href="data:,">\n<style>${css}</style>\n</head>`);
 html=html.replace('</body>',()=>`<script>${js}</script>\n</body>`);
 fs.mkdirSync(path.dirname(out), {recursive:true});
-html=html.replace(/[·•‧]/g, ' ');
 if(html.match(/<script>([\s\S]*?)<\/script>/)?.[1]!==js)throw new Error('Embedded script changed during HTML assembly');
 fs.writeFileSync(out,html);
-if (path.basename(out)==='index.html') fs.writeFileSync(path.join(path.dirname(out),'notebook-v1.html'),html);
+if (path.basename(out)==='index.html')for(const name of ['notebook-v1.html','chapter-03.html'])fs.writeFileSync(path.join(path.dirname(out),name),html);
 console.log(JSON.stringify({file:out,bytes:Buffer.byteLength(html),resources:embedded.size,musicFiles:availableMusic.length,sourceFilesChanged:musicManifestChanged}));

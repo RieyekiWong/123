@@ -14,7 +14,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     "date": "2007-04-06",
     "title": {
       "zh": "招聘现场发生争执",
-      "en": "Dispute at a recruitment event"
+      "en": "Missing Woman's Sister Confronts Recruiters at Job Event"
     },
     "author": {
       "zh": "娜迪娅 克拉克",
@@ -53,9 +53,9 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "尽管现场一片混乱，但来自俄亥俄州的保罗·米勒最终还是上了大巴。他告诉记者，自己为了这份工作已经辞掉了原来的“破差事”，连搬家的钱都花了。"
       ],
       "en": [
-        "Yesterday morning, job seekers gathered outside Riverbend Community Centre to attend employment training organised by Lake District Facilities Management Company, waiting for the company to pick them up and take them to the training site. Just before the bus arrived, a woman carrying a missing-person notice suddenly rushed into the crowd, shouting: “Eleven years ago, my sister was lured away like this and then disappeared!”",
-        "The woman was Annie Walker. In 1996, her sister Lucy came to Snowley through recruitment by the same company. After working for six months, she lost all contact. Annie has spent the years since looking for her sister. Having learned a few days ago that the company was still recruiting, she angrily challenged its staff at the scene: “You said she resigned of her own accord. Then tell me, where did she go?”",
-        "Despite the confusion, Paul Miller, who had come from Ohio, eventually boarded the bus. He told the reporter that he had already quit his old “lousy job” for this position and spent the money on moving."
+        "Job seekers gathered outside Riverbend Community Center yesterday morning, waiting for a bus to take them to a training session run by Lake District Facilities Management Company. Just as the bus was about to arrive, a woman carrying a missing-person flyer rushed into the crowd and shouted, “Eleven years ago, this is how they lured my sister away. She disappeared!”",
+        "The woman was Annie Walker. Her younger sister, Lucy, came to Snowley in 1996 after taking a job with the same company. Six months later, her family lost all contact with her. Annie has been looking for her ever since. When she heard the company was still recruiting, she went to confront its staff. “You said she quit on her own,” she demanded. “Then tell me where she went!”",
+        "Despite the commotion, Paul Miller from Ohio got on the bus anyway. He told our reporter he'd already quit his “crappy old job” for this opportunity and spent what he had on moving."
       ]
     },
     "optional": false
@@ -72,7 +72,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     "date": "1996-01-18",
     "title": {
       "zh": "高薪诚聘！包吃包住，零经验月薪2500美元",
-      "en": "Hiring! Free room and board, $2,500 a month with no experience"
+      "en": "NOW HIRING! $2,500 a Month, Free Room and Board, No Experience Needed!"
     },
     "author": {
       "zh": "湖区设施管理公司",
@@ -110,17 +110,17 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "具体报到地点与住宿安排将在录用后另行通知。"
       ],
       "en": [
-        "Lake District Facilities Management Company is expanding and recruiting for the following positions:",
-        "Facilities maintenance assistant, records clerk, night equipment administrator",
-        "Starting pay of $2,500 per month, with normal pay during training.",
-        "Accommodation and three meals a day provided free of charge.",
-        "No experience required; two weeks of paid training provided.",
-        "Return travel expenses reimbursed for applicants from other states.",
-        "Health insurance and paid leave after formal employment.",
-        "Work location: Snowley Old Lake District",
-        "To apply: collect an application form from Riverbend Community Centre, or telephone the company recruitment office for information.",
-        "Places are limited. Applicants able to start immediately are welcome.",
-        "The exact reporting location and accommodation arrangements will be provided after acceptance."
+        "Lake District Facilities Management Company is expanding! We're hiring for the following positions:",
+        "Facilities Maintenance Assistant, Records Clerk, Overnight Equipment Operator",
+        "Starting pay: $2,500 a month. Training is paid at the same rate.",
+        "Free housing and three meals a day.",
+        "No experience necessary. Two weeks of paid training provided.",
+        "Travel expenses reimbursed for applicants coming from out of state.",
+        "Health insurance and paid time off once hired.",
+        "Work location: Snowley's Old Lake District",
+        "How to apply: Pick up an application form at Riverbend Community Center, or call our recruitment office for details.",
+        "Limited openings. Applicants who can start right away are encouraged to apply.",
+        "Your reporting location and housing arrangements will be provided once you've been accepted."
       ]
     },
     "optional": false
@@ -139,7 +139,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     "date": "1996-09-19",
     "title": {
       "zh": "紧急寻人：寻找失踪一个月的露西·沃克",
-      "en": "Urgent appeal: Lucy Walker missing for a month"
+      "en": "PLEASE HELP FIND LUCY WALKER — MISSING FOR ONE MONTH"
     },
     "author": {
       "zh": "安妮 沃克",
@@ -175,11 +175,11 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "安妮·沃克"
       ],
       "en": [
-        "Looking for Lucy Walker, aged 23",
-        "Approximately 165 cm tall, with shoulder-length brown hair, brown eyes and a small mole above her right eyebrow. Our family last saw her at about 6 p.m. on August 18. She was wearing a light blue jacket, a white T-shirt and dark jeans, and carrying a brown canvas bag.",
-        "This February, I recommended my younger sister Lucy for a job at Lake District Facilities Management Company. After moving here from another state, she lived in the dormitory arranged by the company, but still came to my house for dinner every Sunday. On August 18, she came over as usual, and we even agreed to go shopping together the following week. I never imagined it would be the last time I saw her.",
-        "After that I could no longer reach her. I went to the dormitory to look for her, but the staff said she had resigned and moved out. The company also said it knew nothing. But Lucy had never mentioned anything about resigning to me, and her belongings were still at my house! I have reported her missing to Snowley Police and searched everywhere she usually went. Our whole family is beside itself with worry.",
-        "If anyone has seen Lucy since August 18, particularly around the Old Lake District or the staff dormitory, please contact Snowley Police or reach me through the Riverbend Bulletin editorial office. Please help us, even if you have only a little information.",
+        "MISSING: Lucy Walker, 23 years old",
+        "Lucy is about 165 cm tall, with shoulder-length brown hair, brown eyes, and a small mole above her right eyebrow. Our family last saw her around 6 p.m. on August 18. She was wearing a light blue jacket, a white T-shirt, and dark jeans, and carrying a brown canvas bag.",
+        "I helped my little sister Lucy get a job at Lake District Facilities Management Company this February. She moved here from out of state and stayed in company housing, but she still came to my place for dinner every Sunday. On August 18, she came over just like always. We even made plans to go shopping the following week. I had no idea it would be the last time I'd see her.",
+        "I haven't been able to reach her since. I went to her dorm, but the staff told me she'd quit and moved out. The company said they didn't know anything either. Lucy never said a word to me about quitting, and she still has things at my house! I've filed a missing-person report with Snowley police and looked everywhere she normally goes. My whole family is beside themselves with worry.",
+        "If you've seen Lucy since August 18, especially near the Old Lake District or the employee dorms, please contact Snowley police or reach me through the Riverbend Bulletin. Please, if you know anything at all, no matter how small, let us know.",
         "Annie Walker"
       ]
     },
@@ -199,7 +199,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     "date": "2000-02-17",
     "title": {
       "zh": "小镇录像竟牵出四年前的失踪案！",
-      "en": "Town videotape brings up a disappearance from four years ago!"
+      "en": "Old Town Video May Show Woman Missing for Four Years!"
     },
     "author": {
       "zh": "玛格丽特 科尔",
@@ -231,10 +231,10 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "可到了第二天，我当时刚好在附近遛弯，我看到安妮再去询问时，我先是看到她看上去很开心，紧接着表情很凝重，最后开始失声痛哭起来。最后两手空空的就出来了。我本想去安慰一下结果她就立马走掉了。"
       ],
       "en": [
-        "Last Sunday, I took some old family videotapes to the Viety Church’s “Memory Sunday” event. We had heard that they would restore residents’ old recordings free of charge, so my husband dug out his tape of the 1991 ice-fishing competition. A little mix-up happened at the event: three families had brought tapes in black cases with no labels, and the staff muddled them while sorting them.",
-        "To work out which recording belonged to each family, the volunteers put the tapes into the machine and played them one by one. The first was my husband’s ice-fishing competition, including the moment when that year’s prizewinner secretly took fish from somebody else’s bucket. Several old neighbours laughed and laughed. But when another tape played, something seemed wrong. A car park appeared on screen, with several people carrying luggage, about to board a white bus.",
-        "At that point, Annie Walker hurried out of the crowd to the television and asked the staff to rewind. She said one young woman looked like her sister, who had disappeared four years earlier, and hoped she could keep the recording to examine it closely. She was even willing to pay a high price for it. The staff could only agree to hold on to the tape and contact her once they had established who owned it.",
-        "The following day, I happened to be walking nearby and saw Annie return to ask about it. At first she looked very happy, then her expression grew grave, and finally she began to sob. She came out empty-handed. I wanted to comfort her, but she left straight away."
+        "Last Sunday, I brought some old family videotapes to the Viety Church's “Memory Sunday” event. They were offering to restore old recordings for free, so my husband dug out his footage of the 1991 ice-fishing competition. There was a bit of a mix-up: three families had brought unlabeled black tape cases, and the volunteers accidentally got them all mixed together.",
+        "To sort out whose tape was whose, the volunteers played them one at a time. The first showed my husband's ice-fishing competition, including the moment the winner sneakily took a fish out of someone else's bucket. A few longtime neighbors couldn't stop laughing. But the next tape was different. Suddenly, there was a parking lot on screen. Several people with suitcases were about to board a white bus.",
+        "That's when Annie Walker pushed through the crowd and asked them to rewind the tape. She thought one of the young women on screen might be her sister, who'd gone missing four years earlier. Annie begged to keep the tape so she could look at it properly, and said she'd even pay for it if she had to. The volunteers agreed to hold on to it and call her once they'd worked out who it belonged to.",
+        "The next day, I happened to be out walking nearby when Annie came back to ask about the tape. At first she looked happy. Then her face fell, and she started sobbing. She came out with nothing in her hands. I wanted to go over and comfort her, but she hurried away."
       ]
     },
     "optional": false
@@ -253,7 +253,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     "date": "2012-09-13",
     "title": {
       "zh": "找妹妹的第16年，她开始替别人找人",
-      "en": "Sixteen years into the search for her sister, she is helping others look"
+      "en": "Sixteen Years After Her Sister Vanished, Annie Is Helping Other Families Search"
     },
     "author": {
       "zh": "",
@@ -284,24 +284,26 @@ export const CHAPTER_TWO_DOCUMENTS = [
       "zh": [
         "十六年前，安妮·沃克向妹妹露西推荐了一份高薪工作。半年后，露西失踪了。如今，安妮家中的餐桌上堆着招聘广告、寻人启事和其他失踪者家属寄来的信。",
         "记者： 你是什么时候发现，可能不止露西一个人失踪的？",
-        "安妮： 2007年，我曾经去那边阻止过一辆招聘巴士。当时有个叫保罗·米勒的年轻人，坚持要上车。他说自己从俄亥俄州过来，已经辞掉了原来的工作。我后来一直记得他。两年后，有记者帮我联系上他的母亲。她也在找儿子。",
+        "安妮： 2007年，我曾经去那边阻止过一辆招聘巴士。当时有个叫保罗·米勒的年轻人，坚持要上车。他说自己从俄亥俄州过来，已经辞掉了原来的工作。我后来一直记得他。",
         "记者： 你觉得这两件事有关吗？",
         "安妮： 我不知道。但他们都来过雪梨镇，都相信湖区设施管理公司能给自己一份好工作。公司说露西是自己辞职的，但我怎么都觉得不对劲。",
         "记者： 你现在还在做什么？",
         "安妮： 我把联系过我的家属都记在一本本子里。有时候他们打电话过来给我，可能也只是想找个人说说话，我都能理解的。",
-        "采访结束时，安妮拿出一张已经泛黄的照片。照片上的露西穿着一件红毛衣，正坐在姐姐家的餐桌旁。",
-        "“这是她来雪梨镇后的第一个生日。”安妮说，“那时候我们都觉得，她终于正经一次，要好好生活了...”"
+        "安妮拿出一张已经泛黄的照片。照片上的露西穿着一件红毛衣，正坐在姐姐家的餐桌旁。",
+        "“这是她来雪梨镇后的第一个生日。”安妮说，“那时候我们都觉得，她终于正经一次，要好好生活了...”",
+        "采访结束时，安妮看了一眼时间，说自己还得赶回橡树街的店里帮忙。"
       ],
       "en": [
-        "Sixteen years ago, Annie Walker recommended a well-paid job to her younger sister Lucy. Six months later, Lucy disappeared. Today, Annie’s dining table is piled with recruitment adverts, missing-person notices and letters from the families of other missing people.",
-        "Reporter: When did you realise that Lucy might not be the only person who had disappeared?",
-        "Annie: In 2007, I once went over there to try to stop a recruitment bus. A young man called Paul Miller insisted on boarding. He said he had come from Ohio and had already quit his old job. I never forgot him. Two years later, a reporter helped me contact his mother. She was looking for her son too.",
+        "Sixteen years ago, Annie Walker recommended a well-paying job to her younger sister, Lucy. Six months later, Lucy disappeared. Today, Annie's kitchen table is covered with job ads, missing-person flyers, and letters from families looking for their own loved ones.",
+        "Reporter: When did you start to think Lucy might not be the only one?",
+        "Annie: Back in 2007, I tried to stop a recruitment bus. A young man named Paul Miller insisted on getting on. He'd come all the way from Ohio and said he'd already quit his old job. I never forgot him.",
         "Reporter: Do you think the two cases are connected?",
-        "Annie: I don’t know. But they both came to Snowley, and both believed Lake District Facilities Management Company could give them a good job. The company said Lucy resigned of her own accord, but it has never felt right to me.",
+        "Annie: I don't know. But they both came to Snowley, and they both trusted Lake District Facilities Management Company to give them a decent job. The company told me Lucy had quit. Something about that has never felt right.",
         "Reporter: What are you doing now?",
-        "Annie: I write down the families who have contacted me in a notebook. Sometimes they call me, perhaps just because they want somebody to talk to. I can understand that.",
-        "At the end of the interview, Annie took out a yellowing photograph. Lucy was wearing a red jumper and sitting at her sister’s dining table.",
-        "“That was her first birthday after coming to Snowley,” Annie said. “Back then, we all thought she was finally going to take things seriously and make a good life for herself...”"
+        "Annie: I keep a notebook with the names of everyone who's contacted me. Sometimes a family member calls and they just need somebody to talk to. I get that.",
+        "Annie pulled out a faded photograph of Lucy in a red sweater, sitting at Annie's kitchen table.",
+        "“It was her first birthday after moving to Snowley,” Annie said. “Back then, we thought she was finally getting serious about life. That everything was going to work out...”",
+        "At the end of the interview, Annie glanced at the time and said she had to get back to the shop on Oak Street to help out."
       ]
     },
     "optional": false
@@ -320,7 +322,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     "date": "2019-10-10",
     "title": {
       "zh": "老顾客最想念的还是那口苹果派",
-      "en": "It is the apple pie the regulars miss most"
+      "en": "What Regulars Miss Most? Walker Bakery's Apple Pie"
     },
     "author": {
       "zh": "艾达 里德",
@@ -344,16 +346,16 @@ export const CHAPTER_TWO_DOCUMENTS = [
     ],
     "paragraphs": {
       "zh": [
-        "位于雪梨镇橡树街的沃克面包店已经连续两周没有营业。店门上贴着一张手写的“暂停营业”告示，不少居民起初以为只是临时休息，可是直到本周仍不见开门，大家·才开始逐渐担心这家开了五十多年的老店会不会就此停业。",
+        "位于雪梨镇橡树街的沃克面包店已经连续两周没有营业。店门上贴着一张手写的“暂停营业”告示，不少居民起初以为只是临时休息，可是直到本周仍不见开门，大家才开始逐渐担心这家开了五十多年的老店会不会就此停业。",
         "沃克面包店由沃克家族经营了三代，以肉桂卷、苹果派和每天早晨新鲜出炉的面包闻名。住在附近的玛莎·格林回忆，小时候母亲总会在周末带她来买点心。“现在我孙子放学也喜欢来这里。他上星期还问我，为什么面包店一直不开门。”",
         "街对面的花店老板说，过去每天早上七点左右，整条街都能闻到刚烤好的面包香味。“最近早上气味都少了。”还有熟客表示，最怀念的是店里每年秋天推出的苹果派，不知道今年还能不能吃到。",
         "目前店门上的告示仍未更换，也没有公布重新营业的日期。有居民自发在门口留下许多留言卡片，希望早日开门。"
       ],
       "en": [
-        "Walker Bakery on Oak Street in Snowley has been closed for two consecutive weeks. A handwritten “Temporarily closed” notice is posted on the door. Many residents initially thought it was just a short break, but when it was still shut this week, people gradually began to worry that the bakery, open for more than fifty years, might be closing for good.",
-        "Walker Bakery has been run by three generations of the Walker family and is known for cinnamon rolls, apple pies and bread freshly baked every morning. Martha Green, who lives nearby, recalled her mother taking her to buy treats at weekends when she was little. “Now my grandson likes to come here after school too. Last week he asked me why the bakery was always shut.”",
-        "The florist across the street said that at about seven every morning, the whole street used to smell of freshly baked bread. “There’s less of that smell in the mornings lately.” Other regulars said they missed the apple pies offered every autumn most of all, and wondered whether they would get to eat one this year.",
-        "The notice on the door has not been replaced, and no reopening date has been announced. Residents have left many message cards outside, hoping the shop will open again soon."
+        "Walker Bakery on Oak Street has been closed for two weeks. At first, neighbors assumed the handwritten “Temporarily Closed” sign meant the owners were taking a short break. But the doors are still locked, and people are starting to wonder whether the fifty-year-old shop will ever reopen.",
+        "The Walker family has run the bakery for three generations. It's famous for its cinnamon rolls, apple pies, and bread baked fresh every morning. Nearby resident Martha Green remembers her mother taking her there for treats on weekends. “Now my grandson stops by after school. Last week, he asked me why it was still closed.”",
+        "The florist across the street remembers the smell of fresh bread drifting down the block around seven every morning. “Mornings just don't smell the same anymore.” Other regulars say they especially miss the bakery's seasonal apple pie, and wonder if they'll get any this fall.",
+        "The sign on the door hasn't changed, and no reopening date has been announced. Residents have started leaving little notes outside, hoping the bakery will be back soon."
       ]
     },
     "optional": false
@@ -372,7 +374,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     "date": "1988-10-12",
     "title": {
       "zh": "小学生带回奇怪手册，家长质问学校：谁让位体教进来的？",
-      "en": "Pupils bring home a strange booklet; parents ask who let the Viety Church in"
+      "en": "Kids Bring Home Strange Booklets. Parents Ask: Who Let the Viety Church Into School?"
     },
     "author": {
       "zh": "琳达 奎因",
@@ -406,15 +408,15 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "镇教育委员会表示，将在下周会议上讨论此事。"
       ],
       "en": [
-        "Snowley Primary School has recently received complaints from several parents over its use of teaching materials supplied by the Viety Church.",
-        "The trouble began with Monday’s morning broadcast. The school played a recording of a lecture about “a second self”. Afterwards, some pupils received a booklet called Getting to Know Your Other Self.",
-        "One parent told the reporter that her son came home from school grinning and asked, “Mum, do you know we all have another self inside our bodies?”",
-        "At first she thought he was joking, until she saw the booklet in his schoolbag and realised this was what the school had taught that day.",
-        "The school acknowledged that the materials came from a free psychological education programme run by the Viety Church, supplied by its education coordinator Margaret Voss. The school had approved the lessons but had not told parents in advance what the materials contained.",
-        "The Viety Church said the lessons aimed to help children understand themselves and were not religious promotion.",
-        "At Tuesday’s parents’ meeting, the headteacher announced that teaching cooperation with the Viety Church would be suspended.",
-        "But parents remained unhappy. They demanded an explanation of why the school had let the Viety Church take part in teaching without informing them.",
-        "The Town Education Board said it would discuss the matter at its meeting the following week."
+        "Several parents have complained after Snowley Primary School used teaching materials provided by the Viety Church.",
+        "It started with Monday morning's school broadcast, which played a recording about a “second self.” Some students were then given a booklet titled Getting to Know Your Other Self.",
+        "One parent told our reporter that her son came home grinning and asked, “Mom, did you know there's another you living inside your body?”",
+        "She thought he was joking. Then she found the booklet in his backpack and realized he'd heard it in school that day.",
+        "The school confirmed that the material came from a free self-awareness program run by the Viety Church and supplied by its education coordinator, Margaret Voss. School officials had approved the lessons but hadn't told parents what the materials contained.",
+        "The Viety Church said the program was meant to help children understand themselves and was not religious instruction.",
+        "At Tuesday's parent meeting, the principal announced that the school was suspending its partnership with the church.",
+        "Parents weren't satisfied. They wanted to know why the church had been allowed into classrooms without anyone telling them.",
+        "The Snowley Board of Education said it would discuss the matter at next week's meeting."
       ]
     },
     "optional": true
@@ -433,7 +435,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     "date": "1992-04-23",
     "title": {
       "zh": "周末约会被学生撞破！校长的神秘女伴竟是老熟人？",
-      "en": "Pupils spot a weekend date! Is the headteacher’s mysterious companion a familiar face?"
+      "en": "Students Catch Married Principal on a Weekend Date! And They Know the Woman!"
     },
     "author": {
       "zh": "丽贝卡 摩尔",
@@ -472,19 +474,19 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "还有，沃斯怎么又回到我们学校来了？"
       ],
       "en": [
-        "Last Saturday, a friend and I went to the next town for burgers and ran into the last person we wanted to see at the weekend: our headteacher.",
-        "Even better, he had a woman with him!",
-        "They sat in the corner of the restaurant, holding hands, talking and laughing. We were going to pretend we hadn’t seen them, until they kissed as they left.",
-        "Wait. Isn’t the headteacher already married?",
-        "I quickly took a photograph. I thought this was going to be the biggest bit of gossip of the term, but when I got home my mum recognised the woman at once.",
-        "She was Margaret Voss, the Viety Church’s education coordinator!",
-        "Remember the religious teaching row at Snowley Primary School in 1988? Voss was the one who supplied those strange Getting to Know Your Other Self materials.",
-        "And the headteacher who announced the end of that cooperation is the man in the photograph! He moved to Snowley Secondary School in 1990.",
-        "Even more interestingly, a teacher told this paper that Voss had recently submitted another activity application to the school.",
-        "We asked the headteacher about it. He refused to discuss his private life and said only that the school had not approved any new cooperative activities.",
-        "So now I have two questions:",
-        "Does the headteacher’s wife know about this dinner?",
-        "And how has Voss come back to our school?"
+        "Last Saturday, a friend and I went to the next town for burgers. Guess who we ran into? The last person you want to see on a weekend: our principal.",
+        "And he wasn't alone. He was with a woman!",
+        "They were sitting in a corner booth, holding hands and laughing. We were going to pretend we hadn't seen them. Then, on their way out, they kissed.",
+        "Hold on. Isn't our principal married?",
+        "I snapped a photo. I thought I'd found the biggest gossip of the semester. Then I got home, and my mom recognized the woman immediately.",
+        "It was Margaret Voss, the Viety Church's education coordinator!",
+        "Remember the uproar at Snowley Primary School back in 1988? Voss was the one who supplied those weird Getting to Know Your Other Self booklets.",
+        "And the principal who announced that the school was cutting ties with the church? That's the very man in the photo! He transferred to Snowley Secondary School in 1990.",
+        "Even better, a teacher told our paper that Voss recently submitted another request to hold an event at the school.",
+        "We asked the principal about it. He refused to discuss his private life and said the school hadn't approved any new activities with the church.",
+        "So I've got two questions:",
+        "Does the principal's wife know about this dinner?",
+        "And why is Voss back at our school?"
       ]
     },
     "optional": true

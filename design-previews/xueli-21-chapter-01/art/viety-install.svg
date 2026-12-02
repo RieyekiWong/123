@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" shape-rendering="crispEdges">
+  <!-- Original application tile. Link motif adapted from Pixelarticons, as used by site-phase.
+MIT License
+
+Copyright (c) 2019 Gerrit Halfmann
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+  <path fill="#3e304c" d="M12 10h44v44H12zM6 4h48v48H6z"/>
+  <path fill="#fff9e9" d="M8 6h44v44H8z"/>
+  <path fill="#b8a6d5" d="M8 6h44v8H8zM10 46h40v2H10z"/>
+  <path fill="#f6d577" d="M12 8h4v4h-4z"/>
+  <path fill="#2b7778" d="M16 20h14v4H16zM16 40h14v4H16zM12 24h4v16h-4zM48 20H34v4h14zM48 40H34v4h14zM52 24h-4v16h4zM22 30h20v4H22z"/>
+  <path fill="#3e304c" d="M38 38h22v22H38z"/>
+  <path fill="#f6d577" d="M40 40h18v18H40z"/>
+  <path fill="#2b7778" d="M46 42h6v8h4v2h-2v2h-2v2h-6v-2h-2v-2h-2v-2h4z"/>
+</svg>
