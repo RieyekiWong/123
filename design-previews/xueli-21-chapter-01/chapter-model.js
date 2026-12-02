@@ -1,6 +1,6 @@
 import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
 import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, unlockedChapter } from './annie-model.js';
-import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraOpeningVerified } from './nora-model.js';
+import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraBlogAvailable } from './nora-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
 import { publicQueryScore } from './search-rules.js';
 import { blogDocumentForUrl } from './blog-address.js';
@@ -39,8 +39,8 @@ export function sourceUnlocked(state, doc) {
   if (doc.unlockRule === 'chapter-01-verified') return chapter1Verified(state);
   if (doc.unlockRule === 'chapter-02-open') return discoveredWebSource(state, doc.id);
   if (doc.unlockRule === 'chapter-03-open') return noraStarted(state);
-  if (doc.unlockRule === 'nora-blog') return noraOpeningVerified(state);
-  if (doc.unlockRule === 'blog-contest-read') return noraOpeningVerified(state) && state.read.includes('BLOG-04');
+  if (doc.unlockRule === 'nora-blog') return noraBlogAvailable(state);
+  if (doc.unlockRule === 'blog-contest-read') return noraBlogAvailable(state) && state.read.includes('BLOG-04');
   return false; // Missing and future unlock policies are closed by default.
 }
 export function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
@@ -215,7 +215,7 @@ export function hydrate(value) {
   state.read=[];
   // Reach a fixed point so restoration does not depend on array ordering.
   // Revalidate reviews between discovery passes: chapter-three reads depend on
-  // Annie's formal reviews, and the blog and contest depend on Nora's formal reviews.
+  // Annie's formal reviews, and the blog and contest depend on Nora's earned link.
   // This restores a genuine save regardless of its read-array ordering.
   for(let pass=0;pass<12;pass++) {
     state.annie=restoreAnnie(value.annie,state);

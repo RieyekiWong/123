@@ -6,7 +6,7 @@ import {DOCUMENTS,BY_ID} from './chapter-data.js';
 import {CHAPTER_THREE_DOCUMENTS,BLOG_DOCUMENTS,BLOG_URL,BLOG_LEGACY_URL} from './chapter-three-data.js';
 import {fresh,hydrate,openDocument,search,canRead,fileDocuments,submitChoices,rememberReadingView,readingPosition,switchReadingApp} from './chapter-model.js';
 import {submitAnnie,annieComplete,unlockedChapter} from './annie-model.js';
-import {freshNora,visibleNoraQuestions,noraStarted,noraQuestionVerified,noraOpeningVerified,noraComplete,noraAnswerOptions,submitNora} from './nora-model.js';
+import {freshNora,restoreNora,visibleNoraQuestions,noraStarted,noraQuestionVerified,noraOpeningVerified,noraBlogAvailable,noraComplete,noraAnswerOptions,submitNora} from './nora-model.js';
 import {CHAPTER_MAIL,announceChapter} from './chapter-mail.js';
 import {blogSourceForUrl,openBrowserUrl} from './blog-router.js';
 const roundtrip=s=>hydrate(JSON.parse(JSON.stringify(s)));
@@ -104,19 +104,32 @@ test('correct Nora answers pass formal review regardless of read-history, while 
  }
 });
 
-test('one or two reviews cannot expose the blog, while the third formal review emits its milestone once',()=>{
- let s=hotel();s.nora.draft.employeeSurname='bell';s.nora.draft.employeeGiven='nora';
+test('three correct draft answers unlock the blog once without submission or automatic formal reviews',()=>{
+ let s=ready();s.nora.draft.employeeSurname='bell';
  for(const field of ['employeeGiven','position','observation']){
-  s.nora.draft[field]=answers[field];const result=submitNora(s);s=result.state;
-  const open=field==='observation';assert.equal(noraOpeningVerified(s),open);
-  assert.equal(result.milestones.length,open?1:0);
-  if(!open){assert.equal(openBrowserUrl(s,BLOG_URL),s);assert.equal(announceChapter(s,'chapter-03-blog'),false);}
+  s.nora.draft[field]=answers[field];s.nora=restoreNora(s.nora,s);
+  const open=field==='observation';assert.equal(noraBlogAvailable(s),open);
+  assert.equal(announceChapter(s,'chapter-03-blog'),open);
+  assert.equal(noraOpeningVerified(s),false);assert.deepEqual(s.nora.reviews,{});
+  if(!open){assert.equal(openBrowserUrl(s,BLOG_URL),s);assert.deepEqual(found(s,BLOG_URL),[]);}
  }
- assert.equal(announceChapter(s,'chapter-03-blog'),true);assert.equal(announceChapter(s,'chapter-03-blog'),false);
- assert.equal(submitNora(s).milestones.length,0);
+ assert.equal(announceChapter(s,'chapter-03-blog'),false);assert.equal(submitNora(s).milestones.length,0);
  assert.equal(roundtrip(s).chapterMail['chapter-03-blog'].read,false);
  assert.equal(openBrowserUrl(s,BLOG_URL),s);
  assert.equal(openDocument(s,search(s,BLOG_URL)[0].id,'browser').doc,'blog-home');
+ assert.equal(noraComplete(s),false);
+});
+
+test('an earned blog link survives edited answers, refresh and old draft-only saves without bypassing chapters',()=>{
+ let s=ready();Object.assign(s.nora.draft,answers);s=roundtrip(s);
+ assert.equal(noraBlogAvailable(s),true);assert.deepEqual(s.nora.reviews,{});
+ s.nora.draft.observation='locked-rooms';s=roundtrip(s);
+ assert.equal(noraBlogAvailable(s),true);assert.deepEqual(found(s,BLOG_URL),['blog-home']);
+ assert.equal(noraOpeningVerified(s),false);assert.equal(noraComplete(s),false);
+ const wrong=ready();Object.assign(wrong.nora.draft,{...answers,observation:'locked-rooms'});
+ assert.equal(noraBlogAvailable(roundtrip(wrong)),false);
+ const forged=roundtrip({...first(),nora:s.nora});assert.equal(noraBlogAvailable(forged),false);assert.equal(canRead(forged,'blog-home'),false);
+ const flag=ready();flag.nora.blogAnswers=true;assert.equal(noraBlogAvailable(roundtrip(flag)),false);
 });
 
 test('blog routes are internal, locked before review, and expose every approved page and post after review',()=>{

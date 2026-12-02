@@ -6,7 +6,7 @@ import { INTRO_ID, chapter2Started } from './chapter-access.js';
 import { playIntro } from './opening-intro.js';
 import { publicSearchMarks, searchMarkPattern } from './search-rules.js';
 import { visibleAnnieQuestions, annieAnswerOptions, annieChoiceId, unmappedAnnieDraft, submitAnnie, annieComplete, unlockedChapter } from './annie-model.js';
-import { submitNora } from './nora-model.js';
+import { submitNora, restoreNora, noraBlogAvailable } from './nora-model.js';
 import { noraCasebookView } from './nora-view.js';
 import { blogView } from './blog-view.js';
 import { openBrowserUrl } from './blog-router.js';
@@ -362,7 +362,13 @@ root.addEventListener('input', event => {
 });
 root.addEventListener('change', event => {
   const field = event.target;
-  if(field.dataset.noraField&&Object.hasOwn(state.nora.draft,field.dataset.noraField)){state.nora.draft[field.dataset.noraField]=field.value.slice(0,500);noraFeedback=null;root.querySelector('#nora-feedback')?.remove();persist();return;}
+  if(field.dataset.noraField&&Object.hasOwn(state.nora.draft,field.dataset.noraField)){
+    state.nora.draft[field.dataset.noraField]=field.value.slice(0,500);
+    state.nora=restoreNora(state.nora,state);
+    noraFeedback=null;root.querySelector('#nora-feedback')?.remove();persist();
+    if(noraBlogAvailable(state))workspace.verifiedMilestone({id:'nora-blog',verified:true});
+    return;
+  }
   if (field.dataset.annieField && Object.hasOwn(state.annie.draft,field.dataset.annieField)) { state.annie.draft[field.dataset.annieField] = field.value.slice(0,500); annieFeedback = null; root.querySelector('#annie-feedback')?.remove(); persist(); return; }
   if (field.form?.id !== 'case-form' || !Object.hasOwn(CHOICE_OPTIONS, field.name)) return;
   state.choices[field.name] = field.value;

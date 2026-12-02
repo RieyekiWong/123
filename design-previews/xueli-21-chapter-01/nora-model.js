@@ -15,7 +15,7 @@ export const NORA_QUESTIONS=[
 ];
 const fields=NORA_QUESTIONS.flatMap(q=>q.fields);
 export const noraStarted=state=>chapter2Started(state)&&annieComplete(state);
-export const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}});
+export const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{},blogAnswers:null});
 export const sanitizeNoraDraft=raw=>Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 export const visibleNoraQuestions=state=>noraStarted(state)?NORA_QUESTIONS.filter(q=>q.id<=4):[];
 function matches(state,id,draft) {
@@ -30,10 +30,15 @@ function matches(state,id,draft) {
 export const noraQuestionVerified=(state,id)=>matches(state,id,state.nora?.reviews?.[id]);
 export const noraOpeningVerified=state=>[1,2,3].every(id=>noraQuestionVerified(state,id));
 export const noraComplete=state=>[1,2,3,4].every(id=>noraQuestionVerified(state,id));
+const openingMatches=(state,draft)=>[1,2,3].every(id=>matches(state,id,draft));
+// The blog is a once-earned discovery, separate from formal notebook reviews.
+export const noraBlogAvailable=state=>noraStarted(state)&&(noraOpeningVerified(state)||openingMatches(state,state.nora?.blogAnswers)||openingMatches(state,state.nora?.draft));
 export function restoreNora(raw,state) {
-  const out={draft:sanitizeNoraDraft(raw?.draft),reviews:{}};
+  const out={draft:sanitizeNoraDraft(raw?.draft),reviews:{},blogAnswers:null};
   const reviewed={...state,nora:out};
   for(const id of [1,2,3,4])if(matches(reviewed,id,raw?.reviews?.[id]))out.reviews[id]=sanitizeNoraDraft(raw.reviews[id]);
+  const earned=[raw?.blogAnswers,out.draft].find(draft=>openingMatches(reviewed,draft));
+  if(earned)out.blogAnswers=Object.fromEntries(NORA_QUESTIONS.filter(q=>q.id<=3).flatMap(q=>q.fields).map(field=>[field,sanitizeNoraDraft(earned)[field]]));
   return out;
 }
 export function submitNora(state) {
@@ -43,7 +48,7 @@ export function submitNora(state) {
     if(matches(next,q.id,nora.draft))nora.reviews[q.id]=Object.fromEntries(q.fields.map(f=>[f,nora.draft[f]]));
     else errors.push(q.id);
   }
-  const milestones=!noraOpeningVerified(state)&&noraOpeningVerified(next)?[{id:'nora-blog',verified:true}]:[];
+  const milestones=!noraBlogAvailable(state)&&noraBlogAvailable(next)?[{id:'nora-blog',verified:true}]:[];
   return {state:next,ok:noraComplete(next),errors,milestones};
 }
 

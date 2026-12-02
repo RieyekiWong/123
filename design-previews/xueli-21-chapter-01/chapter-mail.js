@@ -1,5 +1,5 @@
 import { annieComplete } from './annie-model.js';
-import { noraOpeningVerified, noraComplete } from './nora-model.js';
+import { noraBlogAvailable, noraComplete } from './nora-model.js';
 /* Register actual completed chapters here; never infer progress from a message. */
 export const CHAPTER_MAIL = {
   'chapter-01': { batch: 'xueli.local-file', title: { zh: '第一章调查已完成', en: 'Chapter one reviewed' } },
@@ -8,7 +8,7 @@ export const CHAPTER_MAIL = {
   'chapter-03': { batch:'xueli.chapter-03', title:{zh:'第三章调查已完成',en:'Chapter three reviewed'} },
 };
 export function chapterVerified(state, id) {
-  return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' ? annieComplete(state) : id === 'chapter-03-blog' ? noraOpeningVerified(state) : id === 'chapter-03' && noraComplete(state);
+  return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' ? annieComplete(state) : id === 'chapter-03-blog' ? noraBlogAvailable(state) : id === 'chapter-03' && noraComplete(state);
 }
 export function announceChapter(state, id) {
   if (!CHAPTER_MAIL[id] || !chapterVerified(state, id)) return false;

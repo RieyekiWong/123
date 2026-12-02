@@ -48,7 +48,15 @@ try {
   await page.locator('[data-case-chapter="3"]').first().click();await expect(page.locator('.nora-question')).toHaveCount(4);
   const chapter3=await snapshot(),noraFields=['employeeSurname','employeeGiven','position','observation','authorSurname','authorGiven'];
   for(const field of noraFields)await expectPool('nora',field,noraAnswerOptions(chapter3,field));
-  await choose('nora',{employeeSurname:'bell',employeeGiven:'nora',position:'night-receptionist',observation:'cleared-early',authorSurname:'bell',authorGiven:'noel'});
+  await choose('nora',{employeeSurname:'bell',employeeGiven:'nora',position:'night-receptionist',observation:'locked-rooms',authorSurname:'bell',authorGiven:'noel'});
+  expect((await snapshot()).chapterMail['chapter-03-blog']).toBeUndefined();
+  await page.locator('#nora-observation').selectOption('cleared-early');
+  expect((await snapshot()).chapterMail['chapter-03-blog'].announced).toBe(true);expect((await snapshot()).nora.reviews).toEqual({});
+  await page.clock.runFor(120000);await expect(page.locator('#root')).toBeVisible();
+  expect((await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),chatKey)).messages.filter(m=>m.key?.startsWith('xueli.nora-blog.'))).toHaveLength(4);
+  await page.locator('#nora-observation').selectOption('locked-rooms');await page.reload();
+  expect((await snapshot()).chapterMail['chapter-03-blog'].announced).toBe(true);expect((await snapshot()).nora.reviews).toEqual({});
+  await page.locator('#nora-observation').selectOption('cleared-early');
   await expect(page.locator('.chapter-continuation')).toHaveCount(0);await page.locator('#nora-form button[type=submit]').click();
   expect(Object.keys((await snapshot()).nora.reviews)).toEqual(['1','2','3']);await expect(page.locator('#nora-feedback')).toContainText('04');
   await expect(page.locator('.chapter-continuation')).toHaveCount(0);
@@ -82,7 +90,7 @@ try {
   await page.locator('[data-case-chapter="2"]').first().click();const afterRead=await snapshot();
   for(const field of ['surname','given','company','tenure','occupation','dormitory','controller','destination','officerSurname','officerGiven','records'])await expectPool('annie',field,annieAnswerOptions(afterRead,field));
   expect(errors).toEqual([]);expect(external).toEqual([]);
-  reports.push({path,lang,fullFixedAnniePoolsAtChapterEntry:true,fullFixedNoraPoolsAtChapterEntry:true,bakeryOwnerPassesWithoutNewsReads:true,wrongAnswersRejected:true,explicitSubmissionStillRequired:true,noraFourAnswersPassWithoutNewsReads:true,chapterAndSearchGatesRetained:true,poolsStableAfterReading:true,refreshAndWechatReconnect:true,savedClippingsAndMuteRetained:true,exactAuthorMessagesOnce:true,noExternalBlogRequests:true});
+  reports.push({path,lang,fullFixedAnniePoolsAtChapterEntry:true,fullFixedNoraPoolsAtChapterEntry:true,bakeryOwnerPassesWithoutNewsReads:true,wrongAnswersRejected:true,explicitSubmissionForFormalReviews:true,blogSentWhenThreeDraftAnswersCorrectWithoutSubmission:true,wrongThirdAnswerDoesNotSendBlog:true,earnedLinkSurvivesEditedDraftAndRefresh:true,noraFourAnswersPassWithoutNewsReads:true,chapterAndSearchGatesRetained:true,poolsStableAfterReading:true,refreshAndWechatReconnect:true,savedClippingsAndMuteRetained:true,exactAuthorMessagesOnce:true,noExternalBlogRequests:true});
   console.log('PASS fixed choice pools',path,lang);await context.close();
  }
  await writeFile(output+'/results.json',JSON.stringify(reports,null,2)+'\n');
