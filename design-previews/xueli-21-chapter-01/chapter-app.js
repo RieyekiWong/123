@@ -22,7 +22,7 @@ import { DESKTOP_PROGRAM_ICONS, FOLDER_ICON_IDS } from './desktop-program-icons.
 const root = document.querySelector('#root');
 const announcement = document.querySelector('#announcement');
 const t = (zh, en) => state.lang === 'en' ? en : zh;
-const local = value => typeof value?.[state.lang] === 'string' ? value[state.lang].replace(/[·•‧]/g, ' ') : value?.[state.lang] ?? '';
+const local = value => typeof value?.[state.lang] === 'string' ? value[state.lang] : value?.[state.lang] ?? '';
 const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 let state = fresh();
 let errors = [];
@@ -151,7 +151,7 @@ function searchableText(value) {
       .filter(term => term.length >= 2 && search(state, term).length > 0).sort((a, b) => b.length - a.length);
     markedTermsPattern = candidates.length ? new RegExp(candidates.map(searchMarkPattern).join('|'), 'giu') : null;
   }
-  const text = String(value ?? '').replace(/[·•‧]/g,' ');
+  const text = String(value ?? '');
   if (!markedTermsPattern) return escape(text);
   markedTermsPattern.lastIndex = 0;
   let cursor = 0, result = '';

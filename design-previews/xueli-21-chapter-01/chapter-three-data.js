@@ -9,6 +9,8 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "folderId": "hotel",
     "unlockRule": "chapter-03-open",
     "kind": "programme",
+    "figure": "photo-hotel-open-day",
+    "photoAfterParagraph": 1,
     "date": "2006-06-17",
     "title": {
       "zh": "静水旅馆周年纪念开放日",
@@ -94,6 +96,8 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "folderId": "riverbend-weekly",
     "unlockRule": "chapter-03-open",
     "kind": "news",
+    "figure": "photo-hotel-fifth-floor",
+    "photoAfterParagraph": 3,
     "date": "2006-06-24",
     "title": {
       "zh": "百公里抓奸扑空！丈夫疑从五楼跳窗逃跑？",
@@ -138,6 +142,8 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "folderId": "riverbend-weekly",
     "unlockRule": "chapter-03-open",
     "kind": "news",
+    "figure": "photo-hotel-cleared-room",
+    "photoAfterParagraph": 6,
     "date": "2006-07-07",
     "title": {
       "zh": "女友行李不翼而飞！暴怒男友险打旅馆前台！",
@@ -161,7 +167,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "男子却坚称女友绝不可能不告而别，情绪激动之下甚至险些对诺拉动手。",
         "经理立即报警，警方随后将男子带离旅馆。",
         "奇怪的是，事情此后再无下文。男子没有再来闹事，诺拉只收到一封署着他名字的简短道歉信：",
-        "“很抱歉那天吓到了你。是我弄错了，事情已经解决。”",
+        "“很抱歉那天吓到了你。是我弄错了，对不起。”",
         "至于那名女游客究竟去了哪里，旅馆并未进一步说明。"
       ],
       "en": [
@@ -172,7 +178,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "The man insisted she would never leave without telling him. He got so worked up that he nearly hit Nora.",
         "The manager called the police, who escorted the man away.",
         "Strangely, that was the end of it. He never came back to complain. Instead, Nora received a short apology letter signed with his name:",
-        "“I'm sorry I scared you that day. I got it wrong. It's all been sorted out.”",
+        "“I'm sorry I scared you that day. I got it wrong. I'm sorry.”",
         "The hotel gave no further explanation of where the woman had gone."
       ]
     }

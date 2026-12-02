@@ -1,4 +1,4 @@
-import {enterRemote,openPersonalNote,skipIntro,discoverIntro,filesHome} from './playtest-helpers.mjs';
+import {expectNameOnlyMiddleDots,enterRemote,openPersonalNote,skipIntro,discoverIntro,filesHome} from './playtest-helpers.mjs';
 import {chromium,expect} from '../../node_modules/@playwright/test/index.mjs';
 const base=process.env.SNOWLEY_BASE || 'http://127.0.0.1:3139';
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -99,7 +99,7 @@ try {
   for(const [q,id] of [['记忆星期日','NEWS-004'],['安妮沃克','NEWS-024'],['沃克家族','NEWS-034'],['雪梨镇小学','NEWS-011'],['玛格丽特沃斯 校长','NEWS-012']]) {
     await query(q);await page.locator(`.search-result [data-open=${id}]`).click();await expect(page.locator('.reader')).toHaveAttribute('data-document',id);
     if(id==='NEWS-034')await expect(page.locator('.article-body')).not.toContainText('安妮');
-    await expect(page.locator('body')).not.toContainText('·');
+    expectNameOnlyMiddleDots(await page.locator('body').innerText());
   }
   await page.locator('.desktop-icon[data-app=files]').click();await expect(page.locator('[data-folder=scan]')).toHaveCount(0);await expect(page.locator('[data-file=back]')).toHaveCount(0);
   const legacy=await page.evaluate(()=>{const s=JSON.parse(localStorage.getItem('stillwater-xueli-sample:v1'));s.app='casebook';s.casebookChapter=2;s.annie.draft.company='Lake District Facilities Management Company';s.annie.draft.tenure='about six months';s.annie.draft.dormitory='旧版留下的待查记录';s.annie.draft.officer='旧版警员姓名推测';return s;});

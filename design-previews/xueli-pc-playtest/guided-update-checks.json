@@ -1,0 +1,1166 @@
+{
+  "version": "chapters-01-03-v22-guided-nora-oak-street",
+  "entrySha256": "974093bec72177e776b719f297984e544788422479cb159cb81578692d9b2048",
+  "entryBytes": 9499821,
+  "identicalEntries": 3,
+  "inlineCspHashesVerified": true,
+  "sourceBaseline": "21371c6",
+  "copyComparison": {
+    "baselineSourceCommit": "21371c6",
+    "authorContentCommits": [
+      "d281cef",
+      "9de7d8d"
+    ],
+    "authorGuidanceCommits": [
+      "db50410",
+      "87011d4",
+      "eed0c13",
+      "4840b6b",
+      "21371c6"
+    ],
+    "directoryExactlyAsSubmitted": true,
+    "interviewExactlyAsSubmitted": true,
+    "guidedSearchAndMessageCodeUnchanged": true,
+    "allSaveAnswerAndAudioRulesPreserved": true,
+    "approvedAdditionalEdits": [
+      "non-name punctuation cleanup only",
+      "author requested apology correction in both languages",
+      "blog list and archive oldest to newest, contest last",
+      "NEWS-004 exact full Annie name aliases, same original gates",
+      "three user-supplied chapter-three photos, blue-sign crop requested on the third"
+    ],
+    "middleDotsInBuild": 26,
+    "allMiddleDotsInsideKnownPersonalNames": true,
+    "news004BodyAndUnlockUnchanged": true,
+    "userProvidedPhotos": [
+      {
+        "file": "hotel-open-day.png",
+        "dimensions": [
+          800,
+          533
+        ],
+        "sha256": "c41c95edb0afd79782aafdfa91ef05f68ddf407a019ec62612ac63161b33cde3",
+        "croppedAtUserRequest": false
+      },
+      {
+        "file": "hotel-fifth-floor.png",
+        "dimensions": [
+          2048,
+          1536
+        ],
+        "sha256": "da412f73e9eccfbb915ce623271d44675ddaedaf1e9d63567d47d8c09d686be1",
+        "croppedAtUserRequest": false
+      },
+      {
+        "file": "hotel-cleared-room.png",
+        "dimensions": [
+          1198,
+          1313
+        ],
+        "sha256": "f8d1536320d66b96bd636f750d3c546f9e719a53fb61a88c8d19a93dcf65557f",
+        "croppedAtUserRequest": true
+      }
+    ]
+  },
+  "functionalScenarios": [
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "chapterOne": true,
+      "chapterTwoFourReviews": true,
+      "chapterGuideMessageOnce": true,
+      "hotelProgrammeOnlySearch": true,
+      "userOpenDayPhotoAndZoom": true,
+      "userFifthFloorPhotoAndViewer": true,
+      "noraReportsRequireProgrammeAndFullName": true,
+      "oakStreetDirectoryRevisit": true,
+      "annieFullNameFindsNews004": true,
+      "bakerySearchAndFourthAnswer": true,
+      "noraFourQuestions": true,
+      "exactMessageBatchOnce": true,
+      "unreadPersists": true,
+      "noForcedSwitch": true,
+      "internalBlogWebsite": true,
+      "allPostsAndComments": true,
+      "manualCompetitionSearch": true,
+      "refreshAndReconnect": true,
+      "crossSourceIdentity": true,
+      "futureLocked": true,
+      "noExternalBlogRequest": true,
+      "newBlogNameAndCanonicalUrl": true,
+      "legacyBlogRoutes": true,
+      "copiedWechatUrlSearch": true,
+      "singleSearchFieldWithoutAddressBar": true,
+      "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "chapterOne": true,
+      "chapterTwoFourReviews": true,
+      "chapterGuideMessageOnce": true,
+      "hotelProgrammeOnlySearch": true,
+      "userOpenDayPhotoAndZoom": true,
+      "userFifthFloorPhotoAndViewer": true,
+      "noraReportsRequireProgrammeAndFullName": true,
+      "oakStreetDirectoryRevisit": true,
+      "annieFullNameFindsNews004": true,
+      "bakerySearchAndFourthAnswer": true,
+      "noraFourQuestions": true,
+      "exactMessageBatchOnce": true,
+      "unreadPersists": true,
+      "noForcedSwitch": true,
+      "internalBlogWebsite": true,
+      "allPostsAndComments": true,
+      "manualCompetitionSearch": true,
+      "refreshAndReconnect": true,
+      "crossSourceIdentity": true,
+      "futureLocked": true,
+      "noExternalBlogRequest": true,
+      "newBlogNameAndCanonicalUrl": true,
+      "legacyBlogRoutes": true,
+      "copiedWechatUrlSearch": true,
+      "singleSearchFieldWithoutAddressBar": true,
+      "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "chapterOne": true,
+      "chapterTwoFourReviews": true,
+      "chapterGuideMessageOnce": true,
+      "hotelProgrammeOnlySearch": true,
+      "userOpenDayPhotoAndZoom": true,
+      "userFifthFloorPhotoAndViewer": true,
+      "noraReportsRequireProgrammeAndFullName": true,
+      "oakStreetDirectoryRevisit": true,
+      "annieFullNameFindsNews004": true,
+      "bakerySearchAndFourthAnswer": true,
+      "noraFourQuestions": true,
+      "exactMessageBatchOnce": true,
+      "unreadPersists": true,
+      "noForcedSwitch": true,
+      "internalBlogWebsite": true,
+      "allPostsAndComments": true,
+      "manualCompetitionSearch": true,
+      "refreshAndReconnect": true,
+      "crossSourceIdentity": true,
+      "futureLocked": true,
+      "noExternalBlogRequest": true,
+      "newBlogNameAndCanonicalUrl": true,
+      "legacyBlogRoutes": true,
+      "copiedWechatUrlSearch": true,
+      "singleSearchFieldWithoutAddressBar": true,
+      "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "chapterOne": true,
+      "chapterTwoFourReviews": true,
+      "chapterGuideMessageOnce": true,
+      "hotelProgrammeOnlySearch": true,
+      "userOpenDayPhotoAndZoom": true,
+      "userFifthFloorPhotoAndViewer": true,
+      "noraReportsRequireProgrammeAndFullName": true,
+      "oakStreetDirectoryRevisit": true,
+      "annieFullNameFindsNews004": true,
+      "bakerySearchAndFourthAnswer": true,
+      "noraFourQuestions": true,
+      "exactMessageBatchOnce": true,
+      "unreadPersists": true,
+      "noForcedSwitch": true,
+      "internalBlogWebsite": true,
+      "allPostsAndComments": true,
+      "manualCompetitionSearch": true,
+      "refreshAndReconnect": true,
+      "crossSourceIdentity": true,
+      "futureLocked": true,
+      "noExternalBlogRequest": true,
+      "newBlogNameAndCanonicalUrl": true,
+      "legacyBlogRoutes": true,
+      "copiedWechatUrlSearch": true,
+      "singleSearchFieldWithoutAddressBar": true,
+      "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
+    }
+  ],
+  "renderedCopy": {
+    "documents": [
+      {
+        "id": "note",
+        "chapter": 1,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "weekly",
+        "chapter": 1,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "profile",
+        "chapter": 1,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "directory",
+        "chapter": 1,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "letter",
+        "chapter": 1,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "diary",
+        "chapter": 1,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "reply",
+        "chapter": 1,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "local-investigation-note",
+        "chapter": 1,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-007",
+        "chapter": 2,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-017",
+        "chapter": 2,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-018",
+        "chapter": 2,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-004",
+        "chapter": 2,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-024",
+        "chapter": 2,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-034",
+        "chapter": 2,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-011",
+        "chapter": 2,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-012",
+        "chapter": 2,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "hotel-open-day",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "hotel-fifth-floor",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "hotel-cleared-room",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "hotel-free-stay",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-016",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "baking-dragon-profile",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "BLOG-01",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "BLOG-02",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "BLOG-03",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "BLOG-04",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "blog-home",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "blog-archive",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "blog-about",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "blog-links",
+        "chapter": 3,
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "note",
+        "chapter": 1,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "weekly",
+        "chapter": 1,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "profile",
+        "chapter": 1,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "directory",
+        "chapter": 1,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "letter",
+        "chapter": 1,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "diary",
+        "chapter": 1,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "reply",
+        "chapter": 1,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "local-investigation-note",
+        "chapter": 1,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-007",
+        "chapter": 2,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-017",
+        "chapter": 2,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-018",
+        "chapter": 2,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-004",
+        "chapter": 2,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-024",
+        "chapter": 2,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-034",
+        "chapter": 2,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-011",
+        "chapter": 2,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-012",
+        "chapter": 2,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "hotel-open-day",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "hotel-fifth-floor",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "hotel-cleared-room",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "hotel-free-stay",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "NEWS-016",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "baking-dragon-profile",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "BLOG-01",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "BLOG-02",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "BLOG-03",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "BLOG-04",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "blog-home",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "blog-archive",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "blog-about",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "blog-links",
+        "chapter": 3,
+        "lang": "zh",
+        "bodyMatches": true
+      }
+    ],
+    "chatMessages": [
+      {
+        "id": "xueli.opening.0",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.1",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.2",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.3",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.4",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.5",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.6",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.7",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.8",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.appointment-confirmed.0",
+        "room": "gg",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.0",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.1",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.2",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.3",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.4",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.5",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.6",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.7",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.8",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.9",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.10",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.11",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.12",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.local-file.0",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-02.0",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-02.1",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-02.2",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.nora-blog.0",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.nora-blog.1",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.nora-blog.2",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.nora-blog.3",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-03.0",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.0",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.1",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.2",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.3",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.4",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.5",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.0",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.1",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.2",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.3",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.4",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.5",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.6",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.7",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.opening.8",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.appointment-confirmed.0",
+        "room": "gg",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.0",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.1",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.2",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.3",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.4",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.5",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.6",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.7",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.8",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.9",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.10",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.11",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.accepted.12",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.local-file.0",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-02.0",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-02.1",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-02.2",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.nora-blog.0",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.nora-blog.1",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.nora-blog.2",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.nora-blog.3",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-03.0",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.0",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.1",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.2",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.3",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.4",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.annie-01.5",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      }
+    ],
+    "layouts": [
+      {
+        "name": "browser-home-1280",
+        "left": 38.390625,
+        "right": 1015.609375
+      },
+      {
+        "name": "search-1280",
+        "left": 38.390625,
+        "right": 38.390625
+      },
+      {
+        "name": "browser-home-1440",
+        "left": 43.1875,
+        "right": 1170.8125
+      },
+      {
+        "name": "search-1440",
+        "left": 43.1875,
+        "right": 43.1875
+      },
+      {
+        "name": "browser-home-2048",
+        "left": 48,
+        "right": 1178
+      },
+      {
+        "name": "search-2048",
+        "left": 48,
+        "right": 48
+      },
+      {
+        "name": "folder-title",
+        "left": 43.1875,
+        "right": 43.1875
+      },
+      {
+        "name": "mail-title",
+        "left": 43.1875,
+        "right": 43.1875
+      },
+      {
+        "name": "chapter-tab",
+        "left": 43.1875,
+        "right": 1001.46875
+      },
+      {
+        "name": "blog-frame",
+        "left": 65,
+        "right": 65
+      }
+    ],
+    "languageSwitchPreservesProgress": true,
+    "middleDotsOnlyInPersonalNames": true,
+    "blogContestListedLast": true,
+    "threeUserChapterThreePhotosAndZoom": true,
+    "desktopIcons": [
+      {
+        "app": "files",
+        "width": 32,
+        "height": 32,
+        "displayWidth": 72,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "labelSize": "16px"
+      },
+      {
+        "app": "mail",
+        "width": 32,
+        "height": 32,
+        "displayWidth": 72,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "labelSize": "16px"
+      },
+      {
+        "app": "browser",
+        "width": 32,
+        "height": 32,
+        "displayWidth": 72,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "labelSize": "16px"
+      },
+      {
+        "app": "casebook",
+        "width": 32,
+        "height": 32,
+        "displayWidth": 72,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "labelSize": "16px"
+      },
+      {
+        "app": "notebook",
+        "width": 32,
+        "height": 32,
+        "displayWidth": 72,
+        "background": "rgba(0, 0, 0, 0)",
+        "border": "0px",
+        "shadow": "none",
+        "labelSize": "16px"
+      }
+    ]
+  },
+  "legacyScenarios": [
+    {
+      "lang": "zh",
+      "eightPagesOnBothHosts": true,
+      "canonicalNavigation": true,
+      "singleSearchFieldWithoutAddressBar": true,
+      "fullNewAndLegacyUrlSearch": true,
+      "legacyDeepLink": true,
+      "preRenameReceivedMessageUpdatesInPlace": true,
+      "legacyChatUrlTextPreserved": true,
+      "chatUrlsAreCopyablePlainText": true,
+      "noClickToOpenChatLinks": true,
+      "languageSwitch": true,
+      "savedReadsReviewsDraftsClippingsAndScrollRetained": true,
+      "noDuplicateBlogMessage": true,
+      "legacyChapterGuideNotReplayed": true,
+      "noTestDomainRequests": true
+    },
+    {
+      "lang": "en",
+      "eightPagesOnBothHosts": true,
+      "canonicalNavigation": true,
+      "singleSearchFieldWithoutAddressBar": true,
+      "fullNewAndLegacyUrlSearch": true,
+      "legacyDeepLink": true,
+      "preRenameReceivedMessageUpdatesInPlace": true,
+      "legacyChatUrlTextPreserved": true,
+      "chatUrlsAreCopyablePlainText": true,
+      "noClickToOpenChatLinks": true,
+      "languageSwitch": true,
+      "savedReadsReviewsDraftsClippingsAndScrollRetained": true,
+      "noDuplicateBlogMessage": true,
+      "legacyChapterGuideNotReplayed": true,
+      "noTestDomainRequests": true
+    }
+  ],
+  "previewUnitTests": {
+    "passed": 130,
+    "failed": 0
+  },
+  "productionTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "productionOpeningDesktopTests": {
+    "passed": 3,
+    "failed": 0
+  },
+  "productionBuild": "passed"
+}

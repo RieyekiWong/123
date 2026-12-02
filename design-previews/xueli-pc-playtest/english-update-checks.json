@@ -1,25 +1,66 @@
 {
-  "version": "chapters-01-03-v21-single-search",
-  "entrySha256": "c9c10a48a6f8a975afb5b2ebfc67d6e706db046ca0944bce0f62652f1ed2a875",
-  "entryBytes": 7494495,
+  "version": "chapters-01-03-v22-guided-nora-oak-street",
+  "entrySha256": "974093bec72177e776b719f297984e544788422479cb159cb81578692d9b2048",
+  "entryBytes": 9499821,
   "identicalEntries": 3,
   "inlineCspHashesVerified": true,
   "translationPR": "https://github.com/RieyekiWong/123/pull/4",
   "copyComparison": {
-    "baselineSourceCommit": "49cc274",
-    "approvedTranslationPR": 4,
-    "chapterOneAndTwoCopyUnchanged": true,
-    "allChapterThreeNewsUnchanged": true,
-    "allBlogArticleTitlesParagraphsCommentsDatesAndFilesUnchanged": true,
-    "commenterNamedLaowangUnchanged": true,
-    "realAuthorAndAllAnswersUnchanged": true,
-    "approvedChangesOnly": [
-      "blog site name, source labels and canonical URLs",
-      "mystery contact URL only",
-      "Nora Q4 site-name label only"
+    "baselineSourceCommit": "21371c6",
+    "authorContentCommits": [
+      "d281cef",
+      "9de7d8d"
     ],
-    "newBlogUrl": "http://laowang.blog.test/",
-    "legacyBlogUrl": "http://outside-window.blog.test/"
+    "authorGuidanceCommits": [
+      "db50410",
+      "87011d4",
+      "eed0c13",
+      "4840b6b",
+      "21371c6"
+    ],
+    "directoryExactlyAsSubmitted": true,
+    "interviewExactlyAsSubmitted": true,
+    "guidedSearchAndMessageCodeUnchanged": true,
+    "allSaveAnswerAndAudioRulesPreserved": true,
+    "approvedAdditionalEdits": [
+      "non-name punctuation cleanup only",
+      "author requested apology correction in both languages",
+      "blog list and archive oldest to newest, contest last",
+      "NEWS-004 exact full Annie name aliases, same original gates",
+      "three user-supplied chapter-three photos, blue-sign crop requested on the third"
+    ],
+    "middleDotsInBuild": 26,
+    "allMiddleDotsInsideKnownPersonalNames": true,
+    "news004BodyAndUnlockUnchanged": true,
+    "userProvidedPhotos": [
+      {
+        "file": "hotel-open-day.png",
+        "dimensions": [
+          800,
+          533
+        ],
+        "sha256": "c41c95edb0afd79782aafdfa91ef05f68ddf407a019ec62612ac63161b33cde3",
+        "croppedAtUserRequest": false
+      },
+      {
+        "file": "hotel-fifth-floor.png",
+        "dimensions": [
+          2048,
+          1536
+        ],
+        "sha256": "da412f73e9eccfbb915ce623271d44675ddaedaf1e9d63567d47d8c09d686be1",
+        "croppedAtUserRequest": false
+      },
+      {
+        "file": "hotel-cleared-room.png",
+        "dimensions": [
+          1198,
+          1313
+        ],
+        "sha256": "f8d1536320d66b96bd636f750d3c546f9e719a53fb61a88c8d19a93dcf65557f",
+        "croppedAtUserRequest": true
+      }
+    ]
   },
   "renderedCopy": {
     "documents": [
@@ -536,6 +577,18 @@
         "bodyMatches": true
       },
       {
+        "id": "xueli.chapter-02.1",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-02.2",
+        "room": "wcr_new",
+        "lang": "en",
+        "bodyMatches": true
+      },
+      {
         "id": "xueli.nora-blog.0",
         "room": "wcr_new",
         "lang": "en",
@@ -752,6 +805,18 @@
         "bodyMatches": true
       },
       {
+        "id": "xueli.chapter-02.1",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
+        "id": "xueli.chapter-02.2",
+        "room": "wcr_new",
+        "lang": "zh",
+        "bodyMatches": true
+      },
+      {
         "id": "xueli.nora-blog.0",
         "room": "wcr_new",
         "lang": "zh",
@@ -871,6 +936,9 @@
       }
     ],
     "languageSwitchPreservesProgress": true,
+    "middleDotsOnlyInPersonalNames": true,
+    "blogContestListedLast": true,
+    "threeUserChapterThreePhotosAndZoom": true,
     "desktopIcons": [
       {
         "app": "files",
@@ -930,6 +998,14 @@
       "lang": "zh",
       "chapterOne": true,
       "chapterTwoFourReviews": true,
+      "chapterGuideMessageOnce": true,
+      "hotelProgrammeOnlySearch": true,
+      "userOpenDayPhotoAndZoom": true,
+      "userFifthFloorPhotoAndViewer": true,
+      "noraReportsRequireProgrammeAndFullName": true,
+      "oakStreetDirectoryRevisit": true,
+      "annieFullNameFindsNews004": true,
+      "bakerySearchAndFourthAnswer": true,
       "noraFourQuestions": true,
       "exactMessageBatchOnce": true,
       "unreadPersists": true,
@@ -952,6 +1028,14 @@
       "lang": "en",
       "chapterOne": true,
       "chapterTwoFourReviews": true,
+      "chapterGuideMessageOnce": true,
+      "hotelProgrammeOnlySearch": true,
+      "userOpenDayPhotoAndZoom": true,
+      "userFifthFloorPhotoAndViewer": true,
+      "noraReportsRequireProgrammeAndFullName": true,
+      "oakStreetDirectoryRevisit": true,
+      "annieFullNameFindsNews004": true,
+      "bakerySearchAndFourthAnswer": true,
       "noraFourQuestions": true,
       "exactMessageBatchOnce": true,
       "unreadPersists": true,
@@ -974,6 +1058,14 @@
       "lang": "zh",
       "chapterOne": true,
       "chapterTwoFourReviews": true,
+      "chapterGuideMessageOnce": true,
+      "hotelProgrammeOnlySearch": true,
+      "userOpenDayPhotoAndZoom": true,
+      "userFifthFloorPhotoAndViewer": true,
+      "noraReportsRequireProgrammeAndFullName": true,
+      "oakStreetDirectoryRevisit": true,
+      "annieFullNameFindsNews004": true,
+      "bakerySearchAndFourthAnswer": true,
       "noraFourQuestions": true,
       "exactMessageBatchOnce": true,
       "unreadPersists": true,
@@ -996,6 +1088,14 @@
       "lang": "en",
       "chapterOne": true,
       "chapterTwoFourReviews": true,
+      "chapterGuideMessageOnce": true,
+      "hotelProgrammeOnlySearch": true,
+      "userOpenDayPhotoAndZoom": true,
+      "userFifthFloorPhotoAndViewer": true,
+      "noraReportsRequireProgrammeAndFullName": true,
+      "oakStreetDirectoryRevisit": true,
+      "annieFullNameFindsNews004": true,
+      "bakerySearchAndFourthAnswer": true,
       "noraFourQuestions": true,
       "exactMessageBatchOnce": true,
       "unreadPersists": true,
@@ -1015,7 +1115,7 @@
     }
   ],
   "previewUnitTests": {
-    "passed": 127,
+    "passed": 130,
     "failed": 0
   },
   "productionTests": {
@@ -1028,5 +1128,6 @@
   },
   "productionBuild": "passed",
   "readingMemoryAndLegacySaves": "passed",
-  "singleSearchFieldWithoutAddressBar": true
+  "singleSearchFieldWithoutAddressBar": true,
+  "authorApprovedUpdatesAndNameOnlyPunctuation": true
 }

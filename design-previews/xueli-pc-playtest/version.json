@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-03-v21-single-search",
+  "version": "chapters-01-03-v22-guided-nora-oak-street",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -110,6 +110,20 @@
     "first-blog-entry-through-manual-search",
     "original-pixel-blog-style-preserved",
     "single-browser-search-field-for-news-and-blog-urls",
-    "no-address-bar-or-go-form"
+    "no-address-bar-or-go-form",
+    "author-approved-birch-and-oak-street-directory",
+    "six-oak-street-shops-three-closed",
+    "interview-oak-street-clue-without-occupation-hint",
+    "existing-directory-to-walker-bakery-question-four-flow",
+    "middle-dots-only-in-personal-names",
+    "author-corrected-hotel-apology",
+    "blog-oldest-first-contest-last",
+    "author-guided-third-chapter-hotel-programme-search",
+    "nora-reports-locked-until-programme-read",
+    "single-persistent-repeat-hotel-search-message-batch",
+    "news-004-full-annie-name-search-with-original-gates",
+    "user-open-day-original-photo-inline-and-zoom",
+    "user-fifth-floor-original-photo-inline-and-zoom",
+    "user-cleared-room-photo-cropped-blue-sign-and-zoom"
   ]
 }

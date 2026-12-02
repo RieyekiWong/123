@@ -37,3 +37,16 @@
 - The blog is an actual simulated website inside the old-computer browser: internal `outside-window.blog.test` routes, home, archive, about, links, four details and comments. No real network navigation to .test. About me must not disclose the author.
 - NEWS-016 becomes searchable after BLOG-04 is read and still needs a specific manual query. Bare names/surnames, hotel fragments, generic competition words, internal IDs, private filenames and later archives remain excluded.
 - Nora 5–9 stay hidden until authored future chapters; all six people’s 10–11 remain closed until 54 real reviews exist. Completing Nora’s four questions shows continuation only. Preserve all prior chapter drafts, reviews, app scroll, chat, language, sound and music preferences.
+
+# Existing shop directory and Annie's interview
+
+- Keep the one directory with ID `directory`, content ID `P0-SHOP-01` and its legacy filename. The author-approved Birch/Oak Street directory and interview are from commits `d281cef` and `9de7d8d`. Preserve the four Birch Street businesses and six Oak Street businesses, including three closed shops. Do not add a directory page, history archive or Oak Street search shortcut.
+- NEWS-024 ends with the author's Oak Street shop/helping sentence in both languages. Do not add bread or occupation hints to the interview. The player revisits the existing directory through Bluebird Photo, then searches Walker Bakery for NEWS-034. Annie Q4 still requires the two read articles; no new review or unlock requirement.
+- Preserve authored middle dots inside personal names. Remove non-name separators at their source; do not globally strip personal-name punctuation during display or packaging. Static search highlights must still recognise full personal names.
+- The author's latest correction to `hotel-cleared-room` ends the apology with “对不起。” and “I'm sorry.” in place of the former claim that the matter was resolved. Retain the historical Issue #2 handoff while keeping the current copy fixture up to date.
+
+# Guided chapter-three lookup
+
+- Use the author's implementation from `21371c6`: after Annie's four reviews, the persistent mystery-contact batch asks the player to search Stillwater Hotel again. The exact full hotel name returns only the anniversary programme in chapter three. The programme includes the award winner after its staff list; its read record unlocks the two incident reports, which full Nora Bell queries return together.
+- Preserve the author's source and search gates; do not restore broad pre-programme access or replay the guide batch on refresh or old saves.
+- Blog home and archive lists run from the oldest post to the newest: BLOG-01, BLOG-02, BLOG-03, BLOG-04. The contest post stays last; retain every article, comment and date.

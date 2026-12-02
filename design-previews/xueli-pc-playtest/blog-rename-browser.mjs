@@ -30,7 +30,7 @@ const context=vm.createContext({});
 for(const file of ['../../site-media.js','../../chat-data.js','../../chat-personas.js','../../chat-protocol.js','../../chat-fallback.js','../../chat-model.js','../../chat-photos.js'])vm.runInContext(readFileSync(new URL(file,import.meta.url),'utf8'),context);
 vm.runInContext(oldStory,context);
 const M=context.StillwaterChatModel,chatSeed=M.fresh();chatSeed.story.request='accepted';
-for(const id of ['xueli.accepted','xueli.nora-blog'])M.deliver(chatSeed,id);
+for(const id of ['xueli.accepted','xueli.chapter-02','xueli.nora-blog'])M.deliver(chatSeed,id);
 for(let i=0;i<5000;i++)M.advance(chatSeed,100,{chatActive:true});
 chatSeed.messages.push({id:'m'+(++chatSeed.counter),kind:'user',text:BLOG_LEGACY_URL,conversation:'wcr_new',at:chatSeed.messages.at(-1).at});chatSeed.ui.conversation='wcr_new';
 await mkdir(output,{recursive:true});
@@ -67,8 +67,8 @@ try{
   await page.locator('#query').fill(before.query);
   await page.screenshot({path:output+'/home-'+lang+'.png'});
   const after=await state();for(const field of ['read','choices','annie','nora','clippings','noteDraft','noteSource','query'])expect(after[field]).toEqual(before[field]);
-  const savedChat=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),chatKey);expect(savedChat.messages.filter(m=>m.key==='xueli.nora-blog.2')).toHaveLength(1);expect(context.pages()).toHaveLength(1);expect(external).toEqual([]);expect(errors).toEqual([]);
-  reports.push({lang,eightPagesOnBothHosts:true,canonicalNavigation:true,singleSearchFieldWithoutAddressBar:true,fullNewAndLegacyUrlSearch:true,legacyDeepLink:true,preRenameReceivedMessageUpdatesInPlace:true,legacyChatUrlTextPreserved:true,chatUrlsAreCopyablePlainText:true,noClickToOpenChatLinks:true,languageSwitch:true,savedReadsReviewsDraftsClippingsAndScrollRetained:true,noDuplicateBlogMessage:true,noTestDomainRequests:true});
+  const savedChat=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),chatKey);expect(savedChat.messages.filter(m=>m.key==='xueli.nora-blog.2')).toHaveLength(1);expect(savedChat.messages.filter(m=>m.key?.startsWith('xueli.chapter-02.'))).toHaveLength(1);expect(context.pages()).toHaveLength(1);expect(external).toEqual([]);expect(errors).toEqual([]);
+  reports.push({lang,eightPagesOnBothHosts:true,canonicalNavigation:true,singleSearchFieldWithoutAddressBar:true,fullNewAndLegacyUrlSearch:true,legacyDeepLink:true,preRenameReceivedMessageUpdatesInPlace:true,legacyChatUrlTextPreserved:true,chatUrlsAreCopyablePlainText:true,noClickToOpenChatLinks:true,languageSwitch:true,savedReadsReviewsDraftsClippingsAndScrollRetained:true,noDuplicateBlogMessage:true,legacyChapterGuideNotReplayed:true,noTestDomainRequests:true});
   console.log('PASS blog rename and old-save compatibility',lang);await context.close();
  }
  await writeFile(output+'/results.json',JSON.stringify(reports,null,2)+'\n');

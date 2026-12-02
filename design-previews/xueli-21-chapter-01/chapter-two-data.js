@@ -111,7 +111,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
       ],
       "en": [
         "Lake District Facilities Management Company is expanding! We're hiring for the following positions:",
-        "Facilities Maintenance Assistant · Records Clerk · Overnight Equipment Operator",
+        "Facilities Maintenance Assistant, Records Clerk, Overnight Equipment Operator",
         "Starting pay: $2,500 a month. Training is paid at the same rate.",
         "Free housing and three meals a day.",
         "No experience necessary. Two weeks of paid training provided.",
@@ -346,7 +346,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     ],
     "paragraphs": {
       "zh": [
-        "位于雪梨镇橡树街的沃克面包店已经连续两周没有营业。店门上贴着一张手写的“暂停营业”告示，不少居民起初以为只是临时休息，可是直到本周仍不见开门，大家·才开始逐渐担心这家开了五十多年的老店会不会就此停业。",
+        "位于雪梨镇橡树街的沃克面包店已经连续两周没有营业。店门上贴着一张手写的“暂停营业”告示，不少居民起初以为只是临时休息，可是直到本周仍不见开门，大家才开始逐渐担心这家开了五十多年的老店会不会就此停业。",
         "沃克面包店由沃克家族经营了三代，以肉桂卷、苹果派和每天早晨新鲜出炉的面包闻名。住在附近的玛莎·格林回忆，小时候母亲总会在周末带她来买点心。“现在我孙子放学也喜欢来这里。他上星期还问我，为什么面包店一直不开门。”",
         "街对面的花店老板说，过去每天早上七点左右，整条街都能闻到刚烤好的面包香味。“最近早上气味都少了。”还有熟客表示，最怀念的是店里每年秋天推出的苹果派，不知道今年还能不能吃到。",
         "目前店门上的告示仍未更换，也没有公布重新营业的日期。有居民自发在门口留下许多留言卡片，希望早日开门。"

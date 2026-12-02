@@ -100,7 +100,7 @@ export const PUBLIC_SEARCH_RULES = {
     marks:['沃克面包店','沃克家族','Walker Bakery','Walker family','艾达里德','Ada Reed'],
   },
   'NEWS-004':{
-    alternatives:[[['记忆星期日','Memory Sunday']],...withContext(annie,['录像','磁带','录像带','经历','寻妹','video','videotape','footage','search for her sister','search history']),[church,['录像','记忆','活动','video','memory','event']],...person('玛格丽特','科尔','Margaret','Cole')],
+    alternatives:[[['记忆星期日','Memory Sunday']],...annie,...withContext(annie,['录像','磁带','录像带','经历','寻妹','video','videotape','footage','search for her sister','search history']),[church,['录像','记忆','活动','video','memory','event']],...person('玛格丽特','科尔','Margaret','Cole')],
     marks:['记忆星期日','Memory Sunday','玛格丽特科尔','Margaret Cole'],
   },
   'NEWS-011':{
@@ -128,7 +128,7 @@ export function publicQueryScore(doc,raw) {
 }
 export function publicSearchMarks(id) {return PUBLIC_SEARCH_RULES[id]?.marks||[];}
 export function searchMarkPattern(term) {
-  if(/[\p{Script=Han}]/u.test(term))return [...compact(term)].map(escape).join('\\s*');
+  if(/[\p{Script=Han}]/u.test(term))return [...compact(term)].map(escape).join('[\\s\\u00b7]*');
   const words=term.normalize('NFKC').match(/[a-z0-9]+/gi)||[];
   return `\\b${words.map(escape).join('[\\s\\p{P}\\p{S}]*')}\\b`;
 }
