@@ -152,7 +152,8 @@ test('competition discovery requires reading the contest post and manually using
  for(const q of ['第十二届雪梨镇金苹果派烘焙大赛','金苹果派烘焙大赛','金苹果派大赛','雪梨镇 烘焙大赛','烘焙大赛 雪梨镇','Snowley baking competition','Golden Apple Pie Baking Competition'])assert.deepEqual(found(s,q),['NEWS-016'],q);
  for(const q of ['静水','旅馆','诺拉','贝尔','诺尔','帕克','Nora','Bell','Noel','Parker','June','Ward','露丝','Ruth','范迪塞尔','龙','Vin','Diesel','Long','苹果派','大赛','金苹果派','baking','contest','apple pie','NEWS-016','NEWS-031','news-016.html','photo-notes.txt','June_Ward_reply_2023-10-15.eml','王楚人','王楚人 日记','人体资源档案','NULL'])assert.deepEqual(found(s,q),[],q);
  assert.ok(found(ready(),'范迪塞尔龙').includes('baking-dragon-profile'));
- assert.ok(found(ready(),'Nora Bell').includes('hotel-fifth-floor'));
+ assert.deepEqual(found(ready(),'Nora Bell'),[]);
+ assert.ok(found(openDocument(ready(),'hotel-open-day'),'Nora Bell').includes('hotel-fifth-floor'));
 });
 
 test('Q4 needs the contest blog and named news together, and only its formal submission completes chapter three',()=>{
