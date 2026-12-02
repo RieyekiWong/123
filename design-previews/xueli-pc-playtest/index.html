@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7GPLBK3ceFwTt0RNHSHX8ungrwDpwHaTgqqIGboMXB4='; style-src 'sha256-tazGSKYCWQkToXz5lJcqS42U+FawIoj5C7HfVtmwqf0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g06Jj/MtBJndN3VQFT/SEgIWgA8pSeFodqTq8X1HbH8='; style-src 'sha256-tazGSKYCWQkToXz5lJcqS42U+FawIoj5C7HfVtmwqf0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -5617,7 +5617,7 @@ const NORA_QUESTIONS=[
 ];
 const fields=NORA_QUESTIONS.flatMap(q=>q.fields);
 const noraStarted=state=>chapter2Started(state)&&annieComplete(state);
-const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}});
+const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{},blogAnswers:null});
 const sanitizeNoraDraft=raw=>Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 const visibleNoraQuestions=state=>noraStarted(state)?NORA_QUESTIONS.filter(q=>q.id<=4):[];
 function matches(state,id,draft) {
@@ -5632,10 +5632,15 @@ function matches(state,id,draft) {
 const noraQuestionVerified=(state,id)=>matches(state,id,state.nora?.reviews?.[id]);
 const noraOpeningVerified=state=>[1,2,3].every(id=>noraQuestionVerified(state,id));
 const noraComplete=state=>[1,2,3,4].every(id=>noraQuestionVerified(state,id));
+const openingMatches=(state,draft)=>[1,2,3].every(id=>matches(state,id,draft));
+// The blog is a once-earned discovery, separate from formal notebook reviews.
+const noraBlogAvailable=state=>noraStarted(state)&&(noraOpeningVerified(state)||openingMatches(state,state.nora?.blogAnswers)||openingMatches(state,state.nora?.draft));
 function restoreNora(raw,state) {
-  const out={draft:sanitizeNoraDraft(raw?.draft),reviews:{}};
+  const out={draft:sanitizeNoraDraft(raw?.draft),reviews:{},blogAnswers:null};
   const reviewed={...state,nora:out};
   for(const id of [1,2,3,4])if(matches(reviewed,id,raw?.reviews?.[id]))out.reviews[id]=sanitizeNoraDraft(raw.reviews[id]);
+  const earned=[raw?.blogAnswers,out.draft].find(draft=>openingMatches(reviewed,draft));
+  if(earned)out.blogAnswers=Object.fromEntries(NORA_QUESTIONS.filter(q=>q.id<=3).flatMap(q=>q.fields).map(field=>[field,sanitizeNoraDraft(earned)[field]]));
   return out;
 }
 function submitNora(state) {
@@ -5645,7 +5650,7 @@ function submitNora(state) {
     if(matches(next,q.id,nora.draft))nora.reviews[q.id]=Object.fromEntries(q.fields.map(f=>[f,nora.draft[f]]));
     else errors.push(q.id);
   }
-  const milestones=!noraOpeningVerified(state)&&noraOpeningVerified(next)?[{id:'nora-blog',verified:true}]:[];
+  const milestones=!noraBlogAvailable(state)&&noraBlogAvailable(next)?[{id:'nora-blog',verified:true}]:[];
   return {state:next,ok:noraComplete(next),errors,milestones};
 }
 
@@ -5696,7 +5701,7 @@ function noraChoiceId(state,field,raw=state.nora?.draft?.[field]) {
   return norm(raw)?noraAnswerOptions(state,field).find(o=>[o.id,...o.aliases].some(alias=>norm(alias)===norm(raw)))?.id||'':'';
 }
 
-return {NORA_QUESTIONS,noraStarted,freshNora,sanitizeNoraDraft,visibleNoraQuestions,noraQuestionVerified,noraOpeningVerified,noraComplete,restoreNora,submitNora,noraNameOptions,noraAnswerOptions,noraChoiceId};
+return {NORA_QUESTIONS,noraStarted,freshNora,sanitizeNoraDraft,visibleNoraQuestions,noraQuestionVerified,noraOpeningVerified,noraComplete,noraBlogAvailable,restoreNora,submitNora,noraNameOptions,noraAnswerOptions,noraChoiceId};
 })();
 const xueliModule15=(()=>{
 const {visibleNoraQuestions,noraAnswerOptions,noraChoiceId,noraQuestionVerified,noraComplete}=xueliModule9;
@@ -5757,7 +5762,7 @@ return {blogDocumentForUrl};
 })();
 const xueliModule20=(()=>{
 const {annieComplete}=xueliModule8;
-const {noraOpeningVerified,noraComplete}=xueliModule9;
+const {noraBlogAvailable,noraComplete}=xueliModule9;
 /* Register actual completed chapters here; never infer progress from a message. */
 const CHAPTER_MAIL = {
   'chapter-01': { batch: 'xueli.local-file', title: { zh: '第一章调查已完成', en: 'Chapter one reviewed' } },
@@ -5766,7 +5771,7 @@ const CHAPTER_MAIL = {
   'chapter-03': { batch:'xueli.chapter-03', title:{zh:'第三章调查已完成',en:'Chapter three reviewed'} },
 };
 function chapterVerified(state, id) {
-  return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' ? annieComplete(state) : id === 'chapter-03-blog' ? noraOpeningVerified(state) : id === 'chapter-03' && noraComplete(state);
+  return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' ? annieComplete(state) : id === 'chapter-03-blog' ? noraBlogAvailable(state) : id === 'chapter-03' && noraComplete(state);
 }
 function announceChapter(state, id) {
   if (!CHAPTER_MAIL[id] || !chapterVerified(state, id)) return false;
@@ -5788,7 +5793,7 @@ return {CHAPTER_MAIL,chapterVerified,announceChapter,restoreChapterMail};
 const xueliModule19=(()=>{
 const {ACCESS_REVISION,INTRO_ID,chapter1Verified,chapter2Started,discoveredWebSource,discoveryStage}=xueliModule5;
 const {freshAnnie,restoreAnnie,sanitizeAnnieDraft,unlockedChapter}=xueliModule8;
-const {freshNora,restoreNora,sanitizeNoraDraft,noraStarted,noraOpeningVerified}=xueliModule9;
+const {freshNora,restoreNora,sanitizeNoraDraft,noraStarted,noraBlogAvailable}=xueliModule9;
 const {restoreChapterMail}=xueliModule20;
 const {publicQueryScore}=xueliModule7;
 const {blogDocumentForUrl}=xueliModule18;
@@ -5827,8 +5832,8 @@ function sourceUnlocked(state, doc) {
   if (doc.unlockRule === 'chapter-01-verified') return chapter1Verified(state);
   if (doc.unlockRule === 'chapter-02-open') return discoveredWebSource(state, doc.id);
   if (doc.unlockRule === 'chapter-03-open') return noraStarted(state);
-  if (doc.unlockRule === 'nora-blog') return noraOpeningVerified(state);
-  if (doc.unlockRule === 'blog-contest-read') return noraOpeningVerified(state) && state.read.includes('BLOG-04');
+  if (doc.unlockRule === 'nora-blog') return noraBlogAvailable(state);
+  if (doc.unlockRule === 'blog-contest-read') return noraBlogAvailable(state) && state.read.includes('BLOG-04');
   return false; // Missing and future unlock policies are closed by default.
 }
 function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
@@ -6003,7 +6008,7 @@ function hydrate(value) {
   state.read=[];
   // Reach a fixed point so restoration does not depend on array ordering.
   // Revalidate reviews between discovery passes: chapter-three reads depend on
-  // Annie's formal reviews, and the blog and contest depend on Nora's formal reviews.
+  // Annie's formal reviews, and the blog and contest depend on Nora's earned link.
   // This restores a genuine save regardless of its read-array ordering.
   for(let pass=0;pass<12;pass++) {
     state.annie=restoreAnnie(value.annie,state);
@@ -6307,7 +6312,7 @@ const xueliModule23=(()=>{
 const {chapter1Verified}=xueliModule5;
 const {CHAPTER_MAIL,announceChapter,chapterVerified}=xueliModule20;
 const {annieQuestionVerified}=xueliModule8;
-const {noraOpeningVerified,noraComplete}=xueliModule9;
+const {noraBlogAvailable,noraComplete}=xueliModule9;
 const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
 function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, notify = () => {} }) {
@@ -6324,7 +6329,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraOpeningVerified(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -6541,7 +6546,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     completeChapter, openMessages,
     // A formal Annie review and retained evidence are both required.
     verifiedMilestone(result) {
-      if(result?.id==='nora-blog'&&result.verified===true&&noraOpeningVerified(getState()))return completeChapter('chapter-03-blog');
+      if(result?.id==='nora-blog'&&result.verified===true&&noraBlogAvailable(getState()))return completeChapter('chapter-03-blog');
       if (result?.id !== 'annie-01' || result?.verified !== true || result?.source !== 'NEWS-018' || !annieQuestionVerified(getState(),1) || chat.storyState().request !== 'accepted') return false;
       chat.deliverStory('xueli.annie-01'); updateBadge(); return true;
     },
@@ -6735,7 +6740,7 @@ const {INTRO_ID,chapter2Started}=xueliModule5;
 const {playIntro}=xueliModule6;
 const {publicSearchMarks,searchMarkPattern}=xueliModule7;
 const {visibleAnnieQuestions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft,submitAnnie,annieComplete,unlockedChapter}=xueliModule8;
-const {submitNora}=xueliModule9;
+const {submitNora,restoreNora,noraBlogAvailable}=xueliModule9;
 const {noraCasebookView}=xueliModule15;
 const {blogView}=xueliModule16;
 const {openBrowserUrl}=xueliModule17;
@@ -7091,7 +7096,13 @@ root.addEventListener('input', event => {
 });
 root.addEventListener('change', event => {
   const field = event.target;
-  if(field.dataset.noraField&&Object.hasOwn(state.nora.draft,field.dataset.noraField)){state.nora.draft[field.dataset.noraField]=field.value.slice(0,500);noraFeedback=null;root.querySelector('#nora-feedback')?.remove();persist();return;}
+  if(field.dataset.noraField&&Object.hasOwn(state.nora.draft,field.dataset.noraField)){
+    state.nora.draft[field.dataset.noraField]=field.value.slice(0,500);
+    state.nora=restoreNora(state.nora,state);
+    noraFeedback=null;root.querySelector('#nora-feedback')?.remove();persist();
+    if(noraBlogAvailable(state))workspace.verifiedMilestone({id:'nora-blog',verified:true});
+    return;
+  }
   if (field.dataset.annieField && Object.hasOwn(state.annie.draft,field.dataset.annieField)) { state.annie.draft[field.dataset.annieField] = field.value.slice(0,500); annieFeedback = null; root.querySelector('#annie-feedback')?.remove(); persist(); return; }
   if (field.form?.id !== 'case-form' || !Object.hasOwn(CHOICE_OPTIONS, field.name)) return;
   state.choices[field.name] = field.value;

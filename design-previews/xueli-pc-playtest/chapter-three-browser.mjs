@@ -91,7 +91,7 @@ try{
   await page.locator('#nora-form button[type=submit]').click();
   expect((await snapshot()).chapterMail['chapter-03-blog']).toBeUndefined();
   await page.locator('#nora-observation').selectOption('cleared-early');await page.reload();
-  await expect(page.locator('#nora-observation')).toHaveValue('cleared-early');expect((await snapshot()).chapterMail['chapter-03-blog']).toBeUndefined();
+  await expect(page.locator('#nora-observation')).toHaveValue('cleared-early');expect((await snapshot()).chapterMail['chapter-03-blog'].announced).toBe(true);
   await page.locator('#nora-form button[type=submit]').click();await expect(page.locator('#root')).toBeVisible();
   await page.clock.runFor(5000);await page.reload();await page.clock.runFor(120000);
   await expect(page.locator('#root')).toBeVisible();expect((await snapshot()).chapterMail['chapter-03-blog'].read).toBe(false);
@@ -139,7 +139,7 @@ try{
   // A stale/forged later reader and delivered chat batch must not expose the
   // blog when a prerequisite review is absent, even if writes are denied.
   await page.goto(base+path+'#web='+encodeURIComponent('http://laowang.blog.test/2006/07/23/lousy-contest/'));await expect(page.locator('.reader')).toHaveAttribute('data-document','BLOG-04');expect(page.url()).toBe(base+path);
-  const cachedChat=await chat(),early=structuredClone(final);delete early.nora.reviews[3];
+  const cachedChat=await chat(),early=structuredClone(final);delete early.nora.reviews[3];early.nora.blogAnswers=null;early.nora.draft.observation='locked-rooms';
   Object.assign(early,{workspace:'chat',app:'browser',doc:'BLOG-04',notebookOpen:false});
   cachedChat.ui.conversation='wcr_new';cachedChat.story.opening.queue=['xueli.nora-blog','xueli.chapter-03'];
   await page.addInitScript(({early,cachedChat})=>{
@@ -153,7 +153,7 @@ try{
   await expect(page.locator('.outside-blog')).toHaveCount(0);await expect(page.locator('.outside-blog')).toHaveCount(0);
   await query('金苹果派烘焙大赛');await expect(page.locator('.search-result')).toHaveCount(0);
   expect(errors).toEqual([]);expect(outside).toEqual([]);
-  reports.push({path,lang,chapterOne:true,chapterTwoFourReviews:true,chapterGuideMessageOnce:true,hotelProgrammeOnlySearch:true,userOpenDayPhotoAndZoom:true,userFifthFloorPhotoAndViewer:true,noraReportsRequireProgrammeAndFullName:true,oakStreetDirectoryRevisit:true,annieFullNameFindsNews004:true,bakerySearchAndFourthAnswer:true,noraFourQuestions:true,exactMessageBatchOnce:true,unreadPersists:true,noForcedSwitch:true,internalBlogWebsite:true,allPostsAndComments:true,manualCompetitionSearch:true,refreshAndReconnect:true,crossSourceIdentity:true,futureLocked:true,noExternalBlogRequest:true,newBlogNameAndCanonicalUrl:true,legacyBlogRoutes:true,copiedWechatUrlSearch:true,singleSearchFieldWithoutAddressBar:true,cachedFutureReaderAndChatBlockedWithReadOnlyStorage:true});
+  reports.push({path,lang,chapterOne:true,chapterTwoFourReviews:true,chapterGuideMessageOnce:true,blogAutoSentFromCorrectFirstThreeDraftAnswers:true,hotelProgrammeOnlySearch:true,userOpenDayPhotoAndZoom:true,userFifthFloorPhotoAndViewer:true,noraReportsRequireProgrammeAndFullName:true,oakStreetDirectoryRevisit:true,annieFullNameFindsNews004:true,bakerySearchAndFourthAnswer:true,noraFourQuestions:true,exactMessageBatchOnce:true,unreadPersists:true,noForcedSwitch:true,internalBlogWebsite:true,allPostsAndComments:true,manualCompetitionSearch:true,refreshAndReconnect:true,crossSourceIdentity:true,futureLocked:true,noExternalBlogRequest:true,newBlogNameAndCanonicalUrl:true,legacyBlogRoutes:true,copiedWechatUrlSearch:true,singleSearchFieldWithoutAddressBar:true,cachedFutureReaderAndChatBlockedWithReadOnlyStorage:true});
   console.log('PASS',path,lang);await context.close();
  }
  await writeFile(output+'/results.json',JSON.stringify(reports,null,2)+'\n');console.log(JSON.stringify(reports,null,2));

@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-03-v23-fixed-choice-pools",
+  "version": "chapters-01-03-v24-auto-blog-link",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -83,7 +83,7 @@
     "no-source-id-or-filename-search-shortcuts",
     "nora-four-correctness-only-choice-questions",
     "nora-split-name-selectors-shared-alphabetical-pools",
-    "nora-first-three-formal-review-blog-gate",
+    "nora-first-three-correct-drafts-auto-blog",
     "author-approved-issue-2-chinese-copy",
     "persistent-mystery-contact-blog-message-batch",
     "internal-outside-window-website",
@@ -105,7 +105,7 @@
     "slightly-larger-16px-desktop-labels",
     "laowang-blog-localized-name-and-canonical-host",
     "legacy-blog-host-and-save-compatibility",
-    "exact-full-url-blog-search-after-formal-review",
+    "exact-full-url-blog-search-after-earned-link",
     "copy-only-wechat-blog-url",
     "first-blog-entry-through-manual-search",
     "original-pixel-blog-style-preserved",
@@ -128,6 +128,9 @@
     "full-fixed-choice-pools-at-chapter-entry",
     "no-article-read-requirements-for-answer-review",
     "chapter-gates-retained-during-save-restoration",
-    "author-mystery-dialogue-verbatim-9be9025"
+    "author-mystery-dialogue-verbatim-9be9025",
+    "automatic-blog-message-without-submit",
+    "earned-blog-link-persists-after-draft-edits",
+    "formal-chapter-completion-separate-from-blog-discovery"
   ]
 }
