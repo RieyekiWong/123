@@ -13,40 +13,40 @@
     return keys;
   };
   const opening = lines('xueli.opening', 'gg', [
-    ['在吗？', 'You there?'],
-    ['我在闲鱼买的那台旧电脑到了。', 'The old computer I bought on Xianyu has arrived.'],
-    ['雪梨镇寄来的，现在放在我家。', 'It came from Snowley. It is at my place now.'],
-    ['大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。', 'It is a model from around 2008, but the hard drive was replaced later. There are files from 2023 on it.'],
-    ['我把那台电脑开起来了。', 'I have started that computer up.'],
-    ['里面东西还挺多的，好像还有楚人以前存的资料。', 'There is quite a lot on it. Some of it looks like things Churen saved.'],
-    ['不过我也不敢确定是不是他的。', 'But I cannot be sure it is his.'],
-    ['我弄了个远程连接，你自己进去看看吧。', 'I have set up a remote connection. Go in and take a look yourself.'],
-    ['对了，里面的文件我没动，别给我全删了啊。', 'By the way, I have left the files alone. Do not go deleting everything.'],
+    ['在吗？', 'Hey, you around?'],
+    ['我在闲鱼买的那台旧电脑到了。', 'That old PC I bought on Xianyu finally arrived.'],
+    ['雪梨镇寄来的，现在放在我家。', 'It came from Snowley. It\'s at my place now.'],
+    ['大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。', 'Looks like a model from around 2008, though someone replaced the hard drive. There are files on it from 2023.'],
+    ['我把那台电脑开起来了。', 'I got it running.'],
+    ['里面东西还挺多的，好像还有楚人以前存的资料。', 'There\'s a ton of stuff on it. I think some of it might be Churen\'s old files.'],
+    ['不过我也不敢确定是不是他的。', 'Not totally sure they\'re his, though.'],
+    ['我弄了个远程连接，你自己进去看看吧。', 'I set up remote access. Go have a look yourself.'],
+    ['对了，里面的文件我没动，别给我全删了啊。', 'Oh, and I haven\'t touched any of the files. Don\'t go deleting everything, okay?'],
   ]);
   batches['xueli.remote-ready'] = {room:'gg',keys:[]};
   lines('xueli.accepted', 'wcr_new', [
     ['你好。', 'Hello.'],
-    ['你应该已经连上那台旧电脑了吧？', 'You should have connected to that old computer by now.'],
-    ['我知道你一直在找你的那位“好朋友”。', 'I know you have been looking for that “good friend” of yours.'],
-    ['电脑里有些东西，或许能帮你找到他。先看看本地留下的文件，再把里面提到的人名、地点拿去查一查。', 'Some things on that computer might help you find him. Start with the files left on it, then look up the people and places they mention.'],
-    ['不过，在告诉你更多事情之前，我得先确认一件事。', 'Before I tell you more, I need to establish something.'],
-    ['你到底有没有能力查清这些东西。', 'Whether you can actually investigate these things.'],
-    ['先打开那台电脑，找到「调查笔记」。', 'Open that computer and find “Investigation notes”.'],
-    ['完成里面的第一道问题。', 'Complete the first question.'],
-    ['如果你能找到正确答案，我会再给你一些线索。', 'If you find the right answer, I will give you more leads.'],
+    ['你应该已经连上那台旧电脑了吧？', 'I assume you\'ve connected to the old computer by now.'],
+    ['我知道你一直在找你的那位“好朋友”。', 'I know you\'ve been searching for that “good friend” of yours.'],
+    ['电脑里有些东西，或许能帮你找到他。先看看本地留下的文件，再把里面提到的人名、地点拿去查一查。', 'There may be something on that computer that can help you find him. Start with the files left behind. Look into the names and places you find.'],
+    ['不过，在告诉你更多事情之前，我得先确认一件事。', 'But before I tell you anything else, I need to know one thing.'],
+    ['你到底有没有能力查清这些东西。', 'Can you really get to the bottom of this?'],
+    ['先打开那台电脑，找到「调查笔记」。', 'Go to the old computer and open “Investigation Notes.”'],
+    ['完成里面的第一道问题。', 'Answer the first question.'],
+    ['如果你能找到正确答案，我会再给你一些线索。', 'Get it right, and I\'ll give you another lead.'],
     ['还有一件事。', 'One more thing.'],
-    ['不要把我们的对话告诉任何人。', 'Do not tell anyone about this conversation.'],
-    ['尤其不要让别人知道我的存在。', 'Especially do not let anyone know I exist.'],
-    ['去吧。查到什么以后再来找我。', 'Go. Come back when you have found something.'],
+    ['不要把我们的对话告诉任何人。', 'Don\'t tell anyone about this conversation.'],
+    ['尤其不要让别人知道我的存在。', 'Especially not about me.'],
+    ['去吧。查到什么以后再来找我。', 'Go on. Come back when you\'ve found something.'],
   ]);
   lines('xueli.appointment-confirmed', 'gg', [
-    ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went.'],
+    ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he\'d planned to meet someone at Bluebird Photo at 3 p.m. on October 16 to look at that group photo. Let\'s write that down. We still don\'t know if he actually showed up.'],
   ]);
   lines('xueli.local-file', 'wcr_new', [
-    ['入门调查已经核对过了。接下来，去旧电脑的“我的文档”里看看未整理的文件。', 'The opening investigation has been reviewed. Next, look through the unsorted files in My Documents on the old computer.'],
+    ['入门调查已经核对过了。接下来，去旧电脑的“我的文档”里看看未整理的文件。', 'That first part checks out. Now take a look in “My Documents” on the old computer. Check the unsorted files.'],
   ]);
   lines('xueli.chapter-02', 'wcr_new', [
-    ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Record what you have found so far. New sources you find later can also be added to earlier notes.'],
+    ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Write down what you\'ve found so far. If you find anything new, you can always go back and update your notes.'],
   ]);
   lines('xueli.nora-blog', 'wcr_new', [
     ['有没有发现你一直在看新闻', 'Have you noticed that you keep reading the news'],
@@ -59,12 +59,12 @@
   ]);
   // Sent only after the first Annie answer is formally verified.
   lines('xueli.annie-01', 'wcr_new', [
-    ['看来你确实找到了一点东西。', 'You did find something after all.'],
-    ['不过这只是开始。', 'But this is only the beginning.'],
-    ['你看到的那些新闻，可能比你想象中更有用。', 'Those reports may be more useful than you think.'],
-    ['接下来，我建议你去看看1996年的招聘广告。', 'Next, look at the recruitment advert from 1996.'],
-    ['还有2007年发生在河湾社区中心的那件事。', 'And what happened at Riverbend Community Centre in 2007.'],
-    ['找出它们之间的联系。', 'Find the connection.'],
+    ['看来你确实找到了一点东西。', 'Looks like you actually found something.'],
+    ['不过这只是开始。', 'But you\'re just getting started.'],
+    ['你看到的那些新闻，可能比你想象中更有用。', 'Those news reports might be more useful than you realize.'],
+    ['接下来，我建议你去看看1996年的招聘广告。', 'Take a look at the job ad from 1996.'],
+    ['还有2007年发生在河湾社区中心的那件事。', 'And what happened at Riverbend Community Center in 2007.'],
+    ['找出它们之间的联系。', 'See if you can connect the dots.'],
   ]);
   D.people.wcr_new = { name: ['？？？', '？？？'] };
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
