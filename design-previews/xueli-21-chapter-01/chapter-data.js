@@ -433,8 +433,8 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     "kind": "directory",
     "date": "2023-10-01",
     "title": {
-      "zh": "桦树街商户目录（2023 年秋季）",
-      "en": "Birch Street Business Directory — Fall 2023"
+      "zh": "桦树街和橡树街商户目录",
+      "en": "Birch Street and Oak Street Business Directory"
     },
     "author": {
       "zh": "雪梨镇商户通讯编辑组",
@@ -458,19 +458,35 @@ export const FIRST_CHAPTER_DOCUMENTS = [
     ],
     "paragraphs": {
       "zh": [
-        "本季目录由商户自行核对营业时间和联系方式。节日营业安排或临时休息请以各店门口公告为准。以下仅列镇中心桦树街的几家小店。",
+        "本季目录收录雪梨镇中心桦树街和橡树街的部分商户，也保留几家已经关门的老店。营业时间和联系方式由在营业的商家自行核对，节日安排以各店门口公告为准。",
+        "桦树街商家",
         "青鸟照相馆 / Bluebird Photo  \n经营者：朱恩 沃德（June Ward）  \n地址：桦树街 6 号 / 6 Birch Street  \n周一至周六 13:00–18:00，周日休息。胶卷冲印、旧照片翻拍、证件照、相机配件。查询多年前的底片，请先与店主约时间。",
         "Maggie’s Diner  \n桦树街 2 号。早餐 7:00 开始，星期三休息。供应煎饼、鸡蛋、咖啡和当天做的派。周末午饭时可能需要等位。",
         "阿尔自行车修理 / Al’s Bicycle Repair  \n桦树街 11 号后院。工作日下午接补胎、换链条和刹车调整；从建筑右侧的小门进去，前门属于隔壁住户。",
         "Second Turn Books  \n桦树街 14 号。二手书、地图和旧杂志。星期六下午接受少量书籍交换，谢绝整箱没有整理过的杂志。",
+        "橡树街商家",
+        "沃克面包店 / Walker Bakery  \n橡树街18号。经营者：安妮·沃克。面包、肉桂卷和苹果派。2019年停业。",
+        "莫里斯录像出租店 / Morris Video Rental  \n橡树街6号。录像带和影碟租赁。2020年关闭。老板直到关店还觉得DVD只是暂时流行。",
+        "好梦床垫店 / Sweet Dreams Mattress  \n橡树街31号。床垫和卧室家具。2019年关闭。店门口从开业起就一直挂着清仓促销横幅。",
+        "贝拉花店 / Bella's Flowers  \n橡树街19号。营业中。鲜花、礼品和节日花束，接受电话订花。",
+        "星期二唱片行 / Tuesday Records  \n橡树街25号。营业中。唱片和二手CD，每周二打折，每周三休息。",
+        "布朗修鞋店 / Brown's Shoe Repair  \n橡树街11号。营业中。修鞋、换鞋跟和皮具维修。",
         "编辑说明：本版信息于九月底收集；价格、预约与库存不在目录核实范围内。"
       ],
       "en": [
-        "Businesses verified their own hours and contact information for this fall's directory. Check posted notices for holiday hours or temporary closures. Here are a few of the shops along Birch Street in downtown Snowley.",
+        "This directory lists selected businesses on Birch Street and Oak Street in downtown Snowley, including a few former shops. Open businesses supplied their own hours and contact information. Check posted notices for holiday schedules.",
+        "Birch Street",
         "Bluebird Photo\nOwner: June Ward\n6 Birch Street\nMonday–Saturday, 1–6 p.m.; closed Sunday. Film developing, copies of old prints, passport photos, and camera supplies. Please make an appointment before asking to see older negatives.",
         "Maggie's Diner\n2 Birch Street. Breakfast starts at 7 a.m.; closed Wednesdays. Pancakes, eggs, coffee, and fresh-baked pie. Expect a possible wait at lunchtime on weekends.",
         "Al's Bicycle Repair\nBehind 11 Birch Street. Afternoon repairs on weekdays: flat tires, chains, and brakes. Use the small gate on the building's right. The front door belongs to the neighbor.",
         "Second Turn Books\n14 Birch Street. Used books, maps, and old magazines. Small book trades accepted Saturday afternoons. Please don't bring entire unsorted boxes of magazines.",
+        "Oak Street",
+        "Walker Bakery\n18 Oak Street. Owner: Annie Walker. Bread, cinnamon rolls, and apple pie. Closed in 2019.",
+        "Morris Video Rental\n6 Oak Street. VHS tapes and DVD rentals. Closed in 2020. The owner still insisted DVDs were just a passing fad.",
+        "Sweet Dreams Mattress\n31 Oak Street. Mattresses and bedroom furniture. Closed in 2019. The store had a clearance sale banner up from the day it opened.",
+        "Bella's Flowers\n19 Oak Street. Open. Flowers, gifts, and holiday bouquets. Phone orders welcome.",
+        "Tuesday Records\n25 Oak Street. Open. Records and secondhand CDs. Discounts on Tuesdays; closed Wednesdays.",
+        "Brown's Shoe Repair\n11 Oak Street. Open. Shoe repairs, new heels, and leather repairs.",
         "Editor's note: Information was collected in late September. Prices, appointments, and inventory have not been independently verified."
       ]
     },
