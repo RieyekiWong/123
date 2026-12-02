@@ -1065,11 +1065,7 @@ svg,img {
 /* Quiet filing receipt, independent of the message reminder at the lower left. */
 #file-added-notice {position:fixed;top:70px;right:24px;z-index:40;max-width:380px;padding:14px 20px;border:var(--edge);background:#e7f0dc;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:18px/1.5 Fusion,system-ui,sans-serif;pointer-events:none;overflow-wrap:anywhere;}
 
-/* Old-computer browser address bar and the author's 2006 personal website. */
-.browser-address {display:flex;align-items:center;gap:10px;margin:12px 0;}
-.browser-address label {font-size:14px;}
-.browser-address input {min-width:0;flex:1;background:#fffdf5;border:1px solid #8b8193;padding:8px 12px;font-family:monospace;font-size:14px;}
-.browser-address button {padding:7px 16px;}
+/* Old-computer browser and the author's 2006 personal website. */
 .reader.outside-blog {max-width:1120px;margin:20px auto;background:#fffbed;border:2px solid var(--ink);padding:0;box-shadow:5px 5px 0 #a299b1;}
 .blog-banner {padding:30px 34px;background:#e3dcf0;border-bottom:2px solid var(--ink);}
 .blog-banner strong {font-size:clamp(26px,3vw,38px);}

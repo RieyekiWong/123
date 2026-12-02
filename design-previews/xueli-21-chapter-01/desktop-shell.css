@@ -142,7 +142,7 @@ body[data-site=xueli] #root .desktop-icons {
 #root {--window-gutter:clamp(24px,3vw,48px);}
 #root .window-content>.browser-home {margin:18px 0 12px var(--window-gutter);}
 #root .notebook-shortcut {margin:16px var(--window-gutter) 12px 16px;}
-#root .browser-address {clear:both;margin:8px var(--window-gutter) 18px;}
+#root .browser-toolbar {clear:both;}
 #root .browser-toolbar,#root .browser-nav {padding-inline:var(--window-gutter);}
 #root .browser-nav {clear:both;}
 #root .window-content>[data-action=folder-home],

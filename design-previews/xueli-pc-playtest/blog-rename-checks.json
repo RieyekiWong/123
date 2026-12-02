@@ -1,7 +1,7 @@
 {
-  "version": "chapters-01-03-v20-pixel-icons-laowang-blog",
-  "entrySha256": "4c967a88cf38c0f9013849d9df341bb450ce368aebcbf2e1476ad1c2306dd9e9",
-  "entryBytes": 7495246,
+  "version": "chapters-01-03-v21-single-search",
+  "entrySha256": "c9c10a48a6f8a975afb5b2ebfc67d6e706db046ca0944bce0f62652f1ed2a875",
+  "entryBytes": 7494495,
   "identicalEntries": 3,
   "inlineCspHashesVerified": true,
   "copyComparison": {
@@ -20,15 +20,14 @@
     "newBlogUrl": "http://laowang.blog.test/",
     "legacyBlogUrl": "http://outside-window.blog.test/"
   },
-  "originalPixelStylesUnchanged": true,
-  "originalStyleSha256": "eb257d12060ec138584a2f6a6ad8bdc61e4df69ee0cd02114679a10ba3105865",
   "firstEntryByManualFullUrlSearchOnly": true,
   "wechatUrlsPlainTextWithoutClickHandlers": true,
   "compatibilityScenarios": [
     {
       "lang": "zh",
       "eightPagesOnBothHosts": true,
-      "canonicalAddressAndNavigation": true,
+      "canonicalNavigation": true,
+      "singleSearchFieldWithoutAddressBar": true,
       "fullNewAndLegacyUrlSearch": true,
       "legacyDeepLink": true,
       "preRenameReceivedMessageUpdatesInPlace": true,
@@ -43,7 +42,8 @@
     {
       "lang": "en",
       "eightPagesOnBothHosts": true,
-      "canonicalAddressAndNavigation": true,
+      "canonicalNavigation": true,
+      "singleSearchFieldWithoutAddressBar": true,
       "fullNewAndLegacyUrlSearch": true,
       "legacyDeepLink": true,
       "preRenameReceivedMessageUpdatesInPlace": true,
@@ -76,6 +76,7 @@
       "newBlogNameAndCanonicalUrl": true,
       "legacyBlogRoutes": true,
       "copiedWechatUrlSearch": true,
+      "singleSearchFieldWithoutAddressBar": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
     },
     {
@@ -97,6 +98,7 @@
       "newBlogNameAndCanonicalUrl": true,
       "legacyBlogRoutes": true,
       "copiedWechatUrlSearch": true,
+      "singleSearchFieldWithoutAddressBar": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
     },
     {
@@ -118,6 +120,7 @@
       "newBlogNameAndCanonicalUrl": true,
       "legacyBlogRoutes": true,
       "copiedWechatUrlSearch": true,
+      "singleSearchFieldWithoutAddressBar": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
     },
     {
@@ -139,7 +142,11 @@
       "newBlogNameAndCanonicalUrl": true,
       "legacyBlogRoutes": true,
       "copiedWechatUrlSearch": true,
+      "singleSearchFieldWithoutAddressBar": true,
       "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
     }
-  ]
+  ],
+  "singleSearchFieldWithoutAddressBar": true,
+  "pixelFontsAndBlogStylesUnchanged": true,
+  "onlyAddressBarStylesRemoved": true
 }
