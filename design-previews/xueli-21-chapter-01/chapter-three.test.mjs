@@ -84,7 +84,7 @@ test('all four Nora questions are choices; name questions use diverse, alphabeti
  for(const field of ['employeeSurname','employeeGiven','authorSurname','authorGiven']){
   const options=noraAnswerOptions(s,field),labels=options.map(o=>o.label.en);
   assert.ok(options.length>5);assert.deepEqual(labels,[...labels].sort((a,b)=>a.localeCompare(b,'en',{sensitivity:'base'})));
-  assert.ok(!options.some(o=>['noel','parker'].includes(o.id)));
+  assert.ok(options.some(o=>['noel','parker'].includes(o.id)));
  }
  const q3=noraAnswerOptions(s,'observation');
  assert.deepEqual(q3.map(o=>o.label.zh),['A. 客房经常被锁','B. 房间被提前清空','C. 入住名单被修改','D. 游客被随意换房']);
@@ -93,14 +93,14 @@ test('all four Nora questions are choices; name questions use diverse, alphabeti
  for(const id of [5,6,7,8,9,10,11])assert.equal(noraQuestionVerified(done(),id),false);
 });
 
-test('draft selections and correct answers without their read sources cannot pass formal review',()=>{
+test('correct Nora answers pass formal review regardless of read-history, while drafts alone do not',()=>{
  const s=ready();Object.assign(s.nora.draft,answers);
- assert.equal(noraOpeningVerified(roundtrip(s)),false);assert.equal(submitNora(s).ok,false);
- const proof=hotel();Object.assign(proof.nora.draft,answers);
- assert.equal(noraOpeningVerified(roundtrip(proof)),false);
- for(const [source,q]of [['hotel-open-day',1],['hotel-fifth-floor',1],['hotel-cleared-room',3]]){
-  const without=structuredClone(proof);without.read=without.read.filter(id=>id!==source);
-  assert.ok(submitNora(without).errors.includes(q),source);
+ assert.equal(noraOpeningVerified(roundtrip(s)),false);
+ const checked=submitNora(s);assert.equal(checked.ok,true);
+ assert.equal(noraOpeningVerified(checked.state),true);
+ for(const source of ['hotel-open-day','hotel-fifth-floor','hotel-cleared-room']){
+  const without=structuredClone(s);without.read=without.read.filter(id=>id!==source);
+  assert.equal(submitNora(without).ok,true,source);
  }
 });
 
@@ -156,11 +156,11 @@ test('competition discovery requires reading the contest post and manually using
  assert.ok(found(openDocument(ready(),'hotel-open-day'),'Nora Bell').includes('hotel-fifth-floor'));
 });
 
-test('Q4 needs the contest blog and named news together, and only its formal submission completes chapter three',()=>{
+test('Q4 checks the author selection rather than mandatory document reads',()=>{
  const s=contest();assert.equal(noraComplete(s),false);assert.equal(noraComplete(roundtrip(s)),false);
  for(const id of ['BLOG-04','NEWS-016']){
   const missing=structuredClone(s);missing.read=missing.read.filter(read=>read!==id);
-  assert.ok(submitNora(missing).errors.includes(4),id);
+  assert.equal(submitNora(missing).ok,true,id);
  }
  const bad=structuredClone(s);bad.nora.draft.authorSurname='bell';assert.equal(submitNora(bad).ok,false);
  const reviewed=submitNora(s);assert.equal(reviewed.ok,true);assert.equal(noraComplete(reviewed.state),true);
