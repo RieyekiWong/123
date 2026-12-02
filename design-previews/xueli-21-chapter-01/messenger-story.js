@@ -49,13 +49,13 @@
     ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Write down what you\'ve found so far. If you find anything new, you can always go back and update your notes.'],
   ]);
   lines('xueli.nora-blog', 'wcr_new', [
-    ['有没有发现你一直在看新闻', 'Have you noticed that you keep reading the news'],
-    ['但其实不是所有人都喜欢让事情出现在报纸上', 'But not everyone likes having things appear in the papers'],
+    ['有没有发现你一直在看新闻', 'Ever notice how you\'ve been reading nothing but news articles?'],
+    ['但其实不是所有人都喜欢让事情出现在报纸上', 'Not everybody wants their story in the papers.'],
     ['http://outside-window.blog.test/', 'http://outside-window.blog.test/'],
-    ['这里面有些东西，你应该会感兴趣', 'There are things in here that should interest you'],
+    ['这里面有些东西，你应该会感兴趣', 'There\'s something here you might find interesting.'],
   ]);
   lines('xueli.chapter-03', 'wcr_new', [
-    ['先把已经查到的记下来。', 'Record what you have found so far.'],
+    ['先把已经查到的记下来。', 'Write down what you\'ve found so far.'],
   ]);
   // Sent only after the first Annie answer is formally verified.
   lines('xueli.annie-01', 'wcr_new', [
