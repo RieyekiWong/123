@@ -40,8 +40,8 @@
 
 # VIETY download window
 
-- Keep the entire window in the existing pixel style: flat colours, Fusion/Silkscreen fonts, square borders, a 64px icon enlarged to 128px with crisp edges, and a stepped progress bar. Do not replace it with smooth illustration, gradients, rounded modern controls or a new story scene.
-- The title, close button, one icon, VIETY name, download status and progress bar are the complete interface. The link motif follows the existing neutral Viety site mark. Preserve mystery-contact dialogue verbatim.
+- Keep the entire window in the existing pixel style: flat colours, Fusion/Silkscreen fonts, square borders, the user-selected original 32px Star Pixel connected-people icon enlarged to 128px with crisp edges, and a stepped progress bar. Do not replace it with smooth illustration, gradients, rounded modern controls or a new story scene.
+- The title, close button, one icon, VIETY name, download status and progress bar are the complete interface. Use `art/viety-app.png` as the shared VIETY app mark; it is the unchanged Star Pixel `application-community.png` selected by the user. Preserve its original colours and transparency, with no extra frame or generated replacement. Preserve mystery-contact dialogue verbatim.
 - Start only once after four formal third-chapter reviews. Closing or returning to WeChat pauses progress; reopen from the VIETY button in the completed Nora notes. Refresh and language changes preserve progress. Completed older saves receive the new entry, but cached future state cannot bypass chapter checks. Downloading is simulated inside the game, with no real software download or installer execution.
 
 # Existing shop directory and Annie's interview

@@ -1,6 +1,6 @@
 import { noraComplete } from './nora-model.js';
 
-export const VIETY_ICON_FILE='art/viety-install.svg';
+export const VIETY_ICON_FILE='art/viety-app.png';
 export const freshVietyInstall=()=>({started:false,open:false,progress:0});
 export function restoreVietyInstall(raw,state) {
   if(!noraComplete(state)||raw?.started!==true)return freshVietyInstall();

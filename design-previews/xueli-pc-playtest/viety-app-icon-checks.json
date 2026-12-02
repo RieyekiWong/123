@@ -1,0 +1,155 @@
+{
+  "version": "chapters-01-03-v26-approved-viety-app-icon",
+  "sourceBaseline": "68a5b9f",
+  "entrySha256": "8a4cc97c534de2886cc85a92b81373c81c14746bbe270f929a2651076e1fcb77",
+  "entryBytes": 9508306,
+  "identicalEntries": 3,
+  "inlineCspHashesVerified": true,
+  "vietyIcon": {
+    "file": "art/viety-app.png",
+    "nativeSize": [
+      32,
+      32
+    ],
+    "displaySize": [
+      128,
+      128
+    ],
+    "sha256": "6467f9be42d83a084098243eb12540da72ac509db1da924923cc74e3db59169c",
+    "originalApprovedPngBytesPreserved": true,
+    "embeddedPngBytesMatch": true,
+    "author": "Starciad",
+    "source": "https://github.com/Starciad/star-pixel-icon-theme/blob/main/src/SPI/categories/32/application-community.png",
+    "license": "CC BY-SA 4.0"
+  },
+  "installerScenarios": [
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "onlyFourFormalReviewsOpenInstaller": true,
+      "correctDraftAndThreeReviewsCannotOpen": true,
+      "approvedOriginal32IconAt128": true,
+      "flatClassicWindowAndSegmentedProgress": true,
+      "minimalFourBodyElements": true,
+      "closeAndEscapeWork": true,
+      "progressPauseAndResume": true,
+      "refreshAndWechatReconnect": true,
+      "languageSwitchPreservesProgress": true,
+      "repeatedSubmissionDoesNotReplay": true,
+      "completedLegacySaveSupported": true,
+      "earlyCachedInstallerBlocked": true,
+      "investigationAndAudioSettingsPreserved": true,
+      "noRealSoftwareDownload": true,
+      "layouts": [
+        1280,
+        1440,
+        2048
+      ]
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "onlyFourFormalReviewsOpenInstaller": true,
+      "correctDraftAndThreeReviewsCannotOpen": true,
+      "approvedOriginal32IconAt128": true,
+      "flatClassicWindowAndSegmentedProgress": true,
+      "minimalFourBodyElements": true,
+      "closeAndEscapeWork": true,
+      "progressPauseAndResume": true,
+      "refreshAndWechatReconnect": true,
+      "languageSwitchPreservesProgress": true,
+      "repeatedSubmissionDoesNotReplay": true,
+      "completedLegacySaveSupported": true,
+      "earlyCachedInstallerBlocked": true,
+      "investigationAndAudioSettingsPreserved": true,
+      "noRealSoftwareDownload": true,
+      "layouts": [
+        1280,
+        1440,
+        2048
+      ]
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "onlyFourFormalReviewsOpenInstaller": true,
+      "correctDraftAndThreeReviewsCannotOpen": true,
+      "approvedOriginal32IconAt128": true,
+      "flatClassicWindowAndSegmentedProgress": true,
+      "minimalFourBodyElements": true,
+      "closeAndEscapeWork": true,
+      "progressPauseAndResume": true,
+      "refreshAndWechatReconnect": true,
+      "languageSwitchPreservesProgress": true,
+      "repeatedSubmissionDoesNotReplay": true,
+      "completedLegacySaveSupported": true,
+      "earlyCachedInstallerBlocked": true,
+      "investigationAndAudioSettingsPreserved": true,
+      "noRealSoftwareDownload": true,
+      "layouts": [
+        1280,
+        1440,
+        2048
+      ]
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "onlyFourFormalReviewsOpenInstaller": true,
+      "correctDraftAndThreeReviewsCannotOpen": true,
+      "approvedOriginal32IconAt128": true,
+      "flatClassicWindowAndSegmentedProgress": true,
+      "minimalFourBodyElements": true,
+      "closeAndEscapeWork": true,
+      "progressPauseAndResume": true,
+      "refreshAndWechatReconnect": true,
+      "languageSwitchPreservesProgress": true,
+      "repeatedSubmissionDoesNotReplay": true,
+      "completedLegacySaveSupported": true,
+      "earlyCachedInstallerBlocked": true,
+      "investigationAndAudioSettingsPreserved": true,
+      "noRealSoftwareDownload": true,
+      "layouts": [
+        1280,
+        1440,
+        2048
+      ]
+    }
+  ],
+  "previewUnitTests": {
+    "passed": 135,
+    "failed": 0
+  },
+  "productionTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "productionBuild": "passed",
+  "installerLogicUnchangedExceptAssetPath": true,
+  "preservedSourceSha256": {
+    "messenger-story.js": "6cd01e4c46a077434a44b44d3381af92c3d4b6b59f9b06a1776904a92c624628",
+    "chapter-data.js": "a54032c4c04f33469046da0635543c5d5912ff98a1f4a3aeffda81ac3430756a",
+    "chapter-two-data.js": "753e6ebc3d0f937c999b858be9d7d5e68503a22b5d75361059b74b2108b0b321",
+    "chapter-three-data.js": "94a16a3ee16507e20990c1a738bcf6ac78f55f7d21146527fef911a206ae14e6",
+    "chapter-model.js": "f18b9db7f893547f8f59c0887cd6e913936e777bcab4d70890d9704d10bcec8a",
+    "annie-model.js": "f2ff26d92e68a99fd87962aa1e83d3e20e79a13fdc3a75b8bd444eef66d2c312",
+    "nora-model.js": "06da6859a00bc5886dcf49741bcc0cfaf4826fd7f432280cb81f4e66b342fdb8",
+    "chapter-mail.js": "c89d5482a82424a56bac51c850121f92906cb66cff7fbc77d4056c43f1e18b45",
+    "chapter-app.js": "a21405566422008cd99976994383acd10037f40ef9f62d3c9a7e815db3cc2867",
+    "nora-view.js": "59f0f246f88f15263622100068bafbe57fd1e24ef7144f73323abc94c026a487",
+    "chapter-access.js": "b71132b779e779e28848597c7e9e0588d8b690229ccf5bf7ad85f62577319789",
+    "search-rules.js": "aad0e3fcd9f7067dec23e3d1512a5700359e06ce86f8446af323c89016c6a642",
+    "chapter.css": "084a3d5cf1b4e452642ed32895a0cdde9c928fe783096f789d914db42d221953",
+    "desktop-shell.js": "ab58a4231f81f2fa1b43e16de4f966baa9b9809ead631aa282752e46a177a60e",
+    "desktop-audio.js": "a5bfc221207c874f476e5c37e47b9ff577de20fa0a3de3fbbbbcd178bf387f62",
+    "global-music.js": "0935a238b1899badf7349326794932b83b80d2f1abe6b81858394a965967546e",
+    "music-library.js": "15aa64f92c05ca205c8adc5987fb4e25aea8910420dc23166084d811c081c48c",
+    "music-controls.js": "8cdb874d6e49a7a84928014025ddae76c558796d78dc103171ab9a8312e4f3c9",
+    "opening-intro.js": "148a546b0df59cadf80cdf2edd80b7d3198991a47ac59057e9249541dae312dd",
+    "audio/music/twilight-blur.mp3": "0b7c79539622f0eb78915383083ed70fd7696bed3dc7e116f8e1d01cd0110de1",
+    "audio/music/tired.mp3": "0ed548d5fc750f8bbd8d58bbc30916cfb6cb8ff8257ab33c7683582bdd1d3bab",
+    "audio/music/loaded.mp3": "a24ef251f3e6808ca797f3857adbec40666e60d5c00c5d8fb6346fc34c73e5d5",
+    "audio/music/hope.mp3": "15f21d023d8d7da380f7948244dc5ed6423d627a98c08944a14060b1820ce6b7"
+  },
+  "scope": "Replace the selected VIETY app mark only; keep authored content, questions, search, saves and audio."
+}
