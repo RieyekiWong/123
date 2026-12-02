@@ -90,12 +90,12 @@ try {
   await expect(page.locator('.annie-question')).toHaveCount(9);await expect(page.locator('#annie-form select')).toHaveCount(11);
   await expect(page.locator('[data-question="8"] select')).toHaveCount(2);
   await page.locator('#annie-dormitory').selectOption('雪梨镇旧湖区');
-  await page.locator('[data-case-chapter="3"]').first().click();await expect(page.locator('.chapter-continuation')).toBeVisible();
-  await page.locator('.chapter-continuation [data-case-chapter="2"]').click();
+  await page.locator('[data-case-chapter="3"]').first().click();await expect(page.locator('.nora-casebook')).toBeVisible();await expect(page.locator('.nora-question')).toHaveCount(4);
+  await page.locator('[data-case-chapter="2"]').first().click();
   await expect(page.locator('#annie-dormitory')).toHaveValue('雪梨镇旧湖区');
   await expect(page.locator('[data-question="10"],[data-question="11"]')).toHaveCount(0);
   await page.locator('.desktop-icon[data-app=browser]').click();
-  for(const q of ['NEWS-085','NEWS-102','人体资源档案','Nora Bell','NULL','photo-notes.txt','June_Ward_reply_2023-10-15.eml']){await query(q);await expect(page.locator('.search-result')).toHaveCount(0);}
+  for(const q of ['NEWS-085','NEWS-102','人体资源档案','Nora','Bell','NULL','photo-notes.txt','June_Ward_reply_2023-10-15.eml']){await query(q);await expect(page.locator('.search-result')).toHaveCount(0);}
   for(const [q,id] of [['记忆星期日','NEWS-004'],['安妮沃克','NEWS-024'],['沃克家族','NEWS-034'],['雪梨镇小学','NEWS-011'],['玛格丽特沃斯 校长','NEWS-012']]) {
     await query(q);await page.locator(`.search-result [data-open=${id}]`).click();await expect(page.locator('.reader')).toHaveAttribute('data-document',id);
     if(id==='NEWS-034')await expect(page.locator('.article-body')).not.toContainText('安妮');

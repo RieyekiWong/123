@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P/czMnLl9/XyXYgxUiedYsVj4XKCFE3T5lKS4E4sFhs='; style-src 'sha256-OP5YfpenAoTt+qElbfh9dfsxWmrI/wE3SZKuNejdJc0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1Ro0FODupBJ036mmgC9GQrl7R6QL85qTr4VgW5bdNI8='; style-src 'sha256-PAPBDMs3nWFcEXRuYqhKLteiDF/qUKAyu6K/2ubpGkc=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -1074,6 +1074,41 @@ svg,img {
 
 /* Quiet filing receipt, independent of the message reminder at the lower left. */
 #file-added-notice {position:fixed;top:70px;right:24px;z-index:40;max-width:380px;padding:14px 20px;border:var(--edge);background:#e7f0dc;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:18px/1.5 Fusion,system-ui,sans-serif;pointer-events:none;overflow-wrap:anywhere;}
+
+/* Old-computer browser address bar and the author's 2006 personal website. */
+.browser-address {display:flex;align-items:center;gap:10px;margin:12px 0;}
+.browser-address label {font-size:14px;}
+.browser-address input {min-width:0;flex:1;background:#fffdf5;border:1px solid #8b8193;padding:8px 12px;font-family:monospace;font-size:14px;}
+.browser-address button {padding:7px 16px;}
+.reader.outside-blog {max-width:1120px;margin:20px auto;background:#fffbed;border:2px solid var(--ink);padding:0;box-shadow:5px 5px 0 #a299b1;}
+.blog-banner {padding:30px 34px;background:#e3dcf0;border-bottom:2px solid var(--ink);}
+.blog-banner strong {font-size:clamp(26px,3vw,38px);}
+.blog-banner a {color:var(--ink);text-decoration:none;}
+.blog-banner p {margin-bottom:0;}
+.blog-nav {display:flex;flex-wrap:wrap;gap:0;background:#f5dc89;border-bottom:2px solid var(--ink);}
+.blog-nav a {display:block;padding:13px 22px;color:var(--ink);border-right:1px solid #a18a60;}
+.blog-nav [aria-current=page] {background:#fffbed;font-weight:bold;text-decoration:none;}
+.blog-layout {display:grid;grid-template-columns:minmax(0,1fr) 220px;}
+.blog-main {padding:30px 34px;min-width:0;}
+.blog-main h1 {margin-top:0;line-height:1.5;font-size:clamp(25px,2.5vw,34px);}
+.blog-main h2 {font-size:22px;line-height:1.6;}
+.outside-blog a {color:#245e99;text-underline-offset:3px;}
+.blog-post-list section {padding:10px 0 26px;border-bottom:1px dashed #bbafc4;margin-bottom:20px;}
+.blog-post-meta,.blog-post-list span {font-size:14px;color:#736478;line-height:1.8;}
+.blog-sidebar {padding:28px 20px;background:#f1ebdf;border-left:1px solid #b8a8be;}
+.blog-sidebar h2 {font-size:18px;margin-top:0;}
+.blog-sidebar section {margin-bottom:32px;}
+.blog-sidebar ul {padding-left:18px;font-size:14px;line-height:2.2;}
+.blog-archive-month li {padding:8px 0;line-height:1.8;}
+.blog-archive-month time {margin-right:12px;color:#75677c;font-size:14px;}
+.blog-comments {border-top:2px solid #b9a6c6;margin-top:38px;padding-top:18px;}
+.blog-comments article {border-bottom:1px dotted #b9a6c6;padding:16px 0;}
+.blog-comments p {font-size:18px;line-height:1.9;margin:8px 0;}
+.blog-footer {padding:12px 30px;border-top:1px solid #b8a8be;font-size:13px;color:#75677c;}
+.reviewed-answer {display:inline-block;color:#28646a;font-size:15px;margin-top:12px;}
+.reader[data-kind=programme] .article-body ul {list-style:square;line-height:2.2;padding-left:24px;}
+.reader[data-kind=programme] .article-body h2 {font-size:1.15em;margin-top:30px;}
+.nora-question select {width:100%;min-height:48px;}
 
 /* A desktop messenger, deliberately separate from the hotel and forum. */
 body[data-site=chat] {background:#d9dcde;color:#222;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",Arial,sans-serif;}
@@ -2432,6 +2467,15 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
   lines('xueli.chapter-02', 'wcr_new', [
     ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Record what you have found so far. New sources you find later can also be added to earlier notes.'],
   ]);
+  lines('xueli.nora-blog', 'wcr_new', [
+    ['有没有发现你一直在看新闻', 'Have you noticed that you keep reading the news'],
+    ['但其实不是所有人都喜欢让事情出现在报纸上', 'But not everyone likes having things appear in the papers'],
+    ['http://outside-window.blog.test/', 'http://outside-window.blog.test/'],
+    ['这里面有些东西，你应该会感兴趣', 'There are things in here that should interest you'],
+  ]);
+  lines('xueli.chapter-03', 'wcr_new', [
+    ['先把已经查到的记下来。', 'Record what you have found so far.'],
+  ]);
   // Sent only after the first Annie answer is formally verified.
   lines('xueli.annie-01', 'wcr_new', [
     ['看来你确实找到了一点东西。', 'You did find something after all.'],
@@ -3169,8 +3213,37 @@ const voss=person('玛格丽特','沃斯','Margaret','Voss');
 const photos=['旧照片','老照片','照片','冲印','摄影','照相','店主','old photos','old photographs','photography','photo','owner','prints'];
 const recruitment=['招聘','招工','招募','就业','recruitment','recruiting','hiring','jobs'];
 const missing=['失踪','寻人','寻妹','missing','disappearance','missing person'];
+const nora=person('诺拉','贝尔','Nora','Bell');
+const noel=person('诺尔','帕克','Noel','Parker');
+const dragon=person('范迪塞尔','龙','Vin Diesel','Long');
+const contest=['第十二届雪梨镇金苹果派烘焙大赛','雪梨镇金苹果派烘焙大赛','金苹果派烘焙大赛','金苹果派大赛','Twelfth Snowley Golden Apple Pie Baking Competition','12th Snowley Golden Apple Pie Baking Competition','Golden Apple Pie Baking Competition','Golden Apple Pie contest'];
+for(const term of ['苹果派','大赛','比赛','金苹果派','烘焙','博客','义工','前台','诺拉','诺尔','露丝','Ruth','apple pie','contest','competition','baking','blog','volunteer','receptionist','Vin','Diesel'])broadTerms.add(compact(term));
 
 const PUBLIC_SEARCH_RULES = {
+  'hotel-open-day':{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','hotel'],['周年','开放日','anniversary','open day']],...nora],
+    marks:[...hotel,'静水旅馆周年纪念开放日','Stillwater Hotel anniversary open day','诺拉贝尔','Nora Bell'],
+  },
+  'hotel-fifth-floor':{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['五楼','fifth floor'],['抓奸','跳窗','旅馆','cheating','window','hotel']],...nora],
+    marks:[...hotel,'五楼抓奸','fifth floor cheating','诺拉贝尔','Nora Bell'],
+  },
+  'hotel-cleared-room':{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','酒店','hotel'],['男友','行李','清空','boyfriend','luggage','cleared']],...nora],
+    marks:[...hotel,'旅馆男友','hotel boyfriend','诺拉贝尔','Nora Bell'],
+  },
+  'hotel-free-stay':{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','住宿','hotel','stay'],['免费','幸运游客','三晚','free','lucky visitor','three nights']]],
+    marks:[...hotel,'旅馆免费住宿','hotel free stay'],
+  },
+  'NEWS-016':{
+    alternatives:[[contest],[['雪梨镇','Snowley'],['烘焙大赛','baking competition','baking contest']],[['金苹果派','Golden Apple Pie'],['烘焙大赛','大赛','competition','contest']],...noel],
+    marks:[...contest,'雪梨镇烘焙大赛','Snowley baking competition','诺尔帕克','Noel Parker'],
+  },
+  'baking-dragon-profile':{
+    alternatives:[...dragon,[['烘焙厨神','baking god'],['范迪塞尔','Vin Diesel']]],
+    marks:['范迪塞尔龙','Vin Diesel Long'],
+  },
   weekly:{
     alternatives:[[hotel],[['静水','Stillwater'],['旅馆','酒店','hotel']],[['静水','旅馆','酒店','Stillwater','hotel'],['十九周年','19周年','nineteenth anniversary','19th anniversary']],...ada],
     marks:[...hotel,'静水旅馆十九周年','静水旅馆19周年','艾达里德','Ada Reed'],
@@ -3225,6 +3298,7 @@ function publicQueryScore(doc,raw) {
   if(doc?.sourceType!=='public_web'||!PUBLIC_SEARCH_RULES[doc.id])return 0;
   const query=String(raw??'').normalize('NFKC').trim(),key=compact(query);
   if(!key||incompleteNames.has(key)||broadTerms.has(key))return 0;
+  if(Object.keys(PUBLIC_SEARCH_RULES).some(id=>id.toLowerCase()===query.toLowerCase()))return 0;
   if(/\bNEWS[-_\s]?\d{3}\b/iu.test(query)||/(?:^|[\s/\\])[^\s/\\]+\.(?:txt|eml|msg|json|html?|png|jpe?g|pdf|zip|mp3)(?:$|[\s?])/iu.test(query))return 0;
   if([doc.title?.zh,doc.title?.en].some(title=>title&&aliasMatches(query,title)))return 8;
   let score=0;
@@ -3369,116 +3443,6 @@ function unmappedAnnieDraft(state) {
 }
 
 return {ANNIE_QUESTIONS,ANNIE_REQUIRED_IDS,freshAnnie,sanitizeAnnieDraft,visibleAnnieQuestions,annieQuestionVerified,annieComplete,unlockedChapter,restoreAnnie,submitAnnie,annieNameOptions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft};
-})();
-const xueliModule9=(()=>{
-// Uploaded originals. Their aspect ratios are independent of the old placeholder tiles.
-const storyImages = Object.freeze({
-  'photo-burger-date': { file: 'art/burger-date.png', width: 1440, height: 960 },
-  'photo-ice-fishing': { file: 'art/ice-fishing.png', width: 750, height: 500 },
-  'photo-pupils-after-school': { file: 'art/pupils-after-school.png', width: 2048, height: 1365 },
-  'photo-recruitment-bus': { file: 'art/recruitment-bus.png', width: 800, height: 533 },
-  'portrait-lucy': { file: 'art/lucy-portrait.png', width: 500, height: 500 },
-  'photo-lucy-red-sweater': { file: 'art/lucy-red-sweater.png', width: 2048, height: 1366 },
-  'photo-closed-bakery': { file: 'art/closed-bakery.png', width: 853, height: 640 },
-  'photo-anniversary': { file: 'art/hotel-staff.png', width: 1824, height: 1368 },
-  'portrait-june': { file: 'art/june-at-work.png', width: 1400, height: 933 },
-  'photo-diary-rain': { file: 'art/diary-october-03.png', width: 2400, height: 1872 },
-});
-
-function createPhotoViewer({ root, getPhoto, t, escape }) {
-  let dialog = null;
-  function open(id, trigger) {
-    const photo = getPhoto(id);
-    if (!photo) return;
-    dialog?.close();
-    const view = document.createElement('dialog');
-    dialog = view;
-    view.className = 'photo-dialog';
-    view.setAttribute('aria-label', t('图片查看器', 'Image viewer'));
-    view.innerHTML = `<header class="photo-title"><strong>${escape(photo.title)}</strong><button type="button" data-photo-close aria-label="${t('关闭图片', 'Close image')}">×</button></header><nav class="photo-controls" aria-label="${t('图片缩放', 'Image zoom')}"><button type="button" data-photo-zoom="out" aria-label="${t('缩小图片', 'Zoom out')}">−</button><output class="photo-scale" aria-live="polite">100%</output><button type="button" data-photo-zoom="in" aria-label="${t('放大图片', 'Zoom in')}">+</button><button type="button" data-photo-zoom="fit">${t('适合窗口', 'Fit to window')}</button><button type="button" data-photo-zoom="native">${t('原始大小', 'Original size')}</button></nav><div class="photo-stage" tabindex="0" aria-label="${t('图片，可拖动查看', 'Image, drag to pan')}"><div class="photo-plane"><div class="photo-surface">${photo.markup}</div></div></div>`;
-    root.append(view);
-    const stage = view.querySelector('.photo-stage');
-    const plane = view.querySelector('.photo-plane');
-    const surface = view.querySelector('.photo-surface');
-    const output = view.querySelector('.photo-scale');
-    const ratio = photo.width / photo.height;
-    let zoom = 1, fitWidth = 0, width = 0, height = 0, drag = null;
-    function changeZoom(next, point) {
-      const area = stage.getBoundingClientRect();
-      const x = point ? point.clientX - area.left : stage.clientWidth / 2;
-      const y = point ? point.clientY - area.top : stage.clientHeight / 2;
-      const rx = width ? (stage.scrollLeft + x - Math.max(0, (stage.clientWidth - width) / 2)) / width : .5;
-      const ry = height ? (stage.scrollTop + y - Math.max(0, (stage.clientHeight - height) / 2)) / height : .5;
-      zoom = Math.max(.5, Math.min(8, next));
-      width = fitWidth * zoom; height = width / ratio;
-      surface.style.width = `${width}px`; surface.style.height = `${height}px`;
-      plane.style.width = `${Math.max(stage.clientWidth, width)}px`;
-      plane.style.height = `${Math.max(stage.clientHeight, height)}px`;
-      stage.scrollLeft = rx * width + Math.max(0, (stage.clientWidth - width) / 2) - x;
-      stage.scrollTop = ry * height + Math.max(0, (stage.clientHeight - height) / 2) - y;
-      output.value = `${Math.round(zoom * 100)}%`;
-      view.querySelector('[data-photo-zoom=in]').disabled = zoom === 8;
-      view.querySelector('[data-photo-zoom=out]').disabled = zoom === .5;
-      stage.classList.toggle('can-pan', width > stage.clientWidth || height > stage.clientHeight);
-    }
-    function resize() {
-      fitWidth = Math.max(64, Math.min(photo.width, stage.clientWidth - 32, (stage.clientHeight - 32) * ratio));
-      changeZoom(zoom);
-    }
-    view.addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (button?.hasAttribute('data-photo-close')) return view.close();
-      const action = button?.dataset.photoZoom;
-      if (action === 'in') changeZoom(zoom * 1.5);
-      if (action === 'out') changeZoom(zoom / 1.5);
-      if (action === 'fit') changeZoom(1);
-      if (action === 'native') changeZoom(photo.width / fitWidth);
-    });
-    stage.addEventListener('wheel', event => {
-      if (!event.ctrlKey && !event.metaKey) return;
-      event.preventDefault();
-      changeZoom(zoom * Math.exp(-event.deltaY / 400), event);
-    }, { passive: false });
-    stage.addEventListener('pointerdown', event => {
-      if (event.button !== 0 || !stage.classList.contains('can-pan')) return;
-      drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
-      stage.setPointerCapture(event.pointerId);
-      stage.classList.add('is-dragging');
-      event.preventDefault();
-    });
-    stage.addEventListener('pointermove', event => {
-      if (!drag) return;
-      stage.scrollLeft = drag.left + drag.x - event.clientX;
-      stage.scrollTop = drag.top + drag.y - event.clientY;
-    });
-    const stopDrag = () => { drag = null; stage.classList.remove('is-dragging'); };
-    stage.addEventListener('pointerup', stopDrag);
-    stage.addEventListener('pointercancel', stopDrag);
-    view.addEventListener('keydown', event => {
-      if (['+', '=', '-', '0'].includes(event.key)) {
-        event.preventDefault();
-        changeZoom(event.key === '0' ? 1 : event.key === '-' ? zoom / 1.5 : zoom * 1.5);
-      }
-    });
-    view.addEventListener('close', () => {
-      window.removeEventListener('resize', resize);
-      view.remove();
-      if (dialog === view) dialog = null;
-      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
-    }, { once: true });
-    view.showModal();
-    resize();
-    window.addEventListener('resize', resize);
-    stage.focus({ preventScroll: true });
-  }
-  root.addEventListener('click', event => {
-    const button = event.target.closest('button[data-photo]');
-    if (button) open(button.dataset.photo, button);
-  });
-  return { close() { dialog?.close(); } };
-}
-
-return {storyImages,createPhotoViewer};
 })();
 const xueliModule12=(()=>{
 // Author-supplied local text; its signature does not establish authorship.
@@ -4028,11 +3992,824 @@ const CHAPTER_TWO_DOCUMENTS = [
 
 return {CHAPTER_TWO_DOCUMENTS};
 })();
+const xueliModule14=(()=>{
+// Chinese copy is the author’s final text from GitHub Issue #2.
+const CHAPTER_THREE_DOCUMENTS = [
+  {
+    "id": "hotel-open-day",
+    "contentId": "hotel-open-day",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "hotel",
+    "unlockRule": "chapter-03-open",
+    "kind": "programme",
+    "date": "2006-06-17",
+    "title": {
+      "zh": "静水旅馆周年纪念开放日",
+      "en": "Stillwater Hotel anniversary open day"
+    },
+    "author": {
+      "zh": "静水旅馆",
+      "en": "Stillwater Hotel"
+    },
+    "origin": {
+      "zh": "静水旅馆 / 周年活动节目单",
+      "en": "Stillwater Hotel / Anniversary programme"
+    },
+    "file": "hotel-open-day.html",
+    "paragraphs": {
+      "zh": [
+        "欢迎镇上的朋友来到静水旅馆！",
+        "活动安排",
+        "10:00 — 旅馆开放参观",
+        "11:30 — 员工合影",
+        "12:00 — 免费午餐",
+        "14:00 — 社区义工交流会",
+        "16:30 — 幸运抽奖",
+        "18:00 — 活动结束",
+        "当日工作人员",
+        "玛格丽特 希尔",
+        "露丝",
+        "詹姆斯 波特",
+        "诺拉 贝尔",
+        "丹尼尔 布鲁克斯",
+        "温馨提示",
+        "参加活动的居民请由正门进入。旅馆后方服务通道仅供工作人员及送货车辆使用。",
+        "感谢大家多年来的支持！"
+      ],
+      "en": [
+        "Welcome to Stillwater Hotel, friends from around town!",
+        "Event schedule",
+        "10:00 — Hotel open for tours",
+        "11:30 — Staff photograph",
+        "12:00 — Free lunch",
+        "14:00 — Community volunteer gathering",
+        "16:30 — Lucky draw",
+        "18:00 — Event ends",
+        "Staff on duty",
+        "Margaret Hill",
+        "Ruth",
+        "James Porter",
+        "Nora Bell",
+        "Daniel Brooks",
+        "A friendly reminder",
+        "Residents attending the event should enter through the main entrance. The service passage behind the hotel is for staff and delivery vehicles only.",
+        "Thank you for your support over the years!"
+      ]
+    },
+    "heading": {
+      "zh": "静水旅馆",
+      "en": "Stillwater Hotel"
+    },
+    "sectionHeadings": [
+      1,
+      8,
+      14
+    ],
+    "listRanges": [
+      [
+        2,
+        8
+      ],
+      [
+        9,
+        14
+      ]
+    ]
+  },
+  {
+    "id": "hotel-fifth-floor",
+    "contentId": "hotel-fifth-floor",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "riverbend-weekly",
+    "unlockRule": "chapter-03-open",
+    "kind": "news",
+    "date": "2006-06-24",
+    "title": {
+      "zh": "百公里抓奸扑空！丈夫疑从五楼跳窗逃跑？",
+      "en": "A hundred-kilometre trip to catch a cheating husband comes up empty! Did he escape through a fifth-floor window?"
+    },
+    "author": {
+      "zh": "河湾周刊",
+      "en": "Riverbend Weekly"
+    },
+    "origin": {
+      "zh": "河湾周刊 / 镇内八卦",
+      "en": "Riverbend Weekly / Town Gossip"
+    },
+    "file": "hotel-fifth-floor.html",
+    "paragraphs": {
+      "zh": [
+        "上周三，一名外地女子怀疑丈夫带着年轻情人入住静水旅馆，竟连夜开车一百多公里前来抓奸！",
+        "女子冲到五楼客房门前，疯狂敲门，却始终无人回应。值班经理只好让夜班前台诺拉 贝尔打开房门。",
+        "没想到，房里竟空无一人！床上散落着衣物，两人的行李箱也还在，唯独窗户大开。",
+        "女子当场认定丈夫带着情人跳窗逃跑。然而，这可是五楼！旅馆检查后，也没有发现任何坠落痕迹。",
+        "“他要真能从五楼跳下去，我早就送他去参加奥运会了！”女子气愤地说道。",
+        "截至记者截稿，两名住客仍未回来领取行李。",
+        "看来静水旅馆的五楼，可能比正门更方便退房！"
+      ],
+      "en": [
+        "Last Wednesday, a woman from out of town suspected her husband had checked into Stillwater Hotel with a young lover and drove more than a hundred kilometres through the night to catch them!",
+        "The woman rushed to a fifth-floor guest room and hammered on the door, but nobody answered. The duty manager had to ask night receptionist Nora Bell to open it.",
+        "To everyone’s surprise, the room was empty! Clothes were scattered across the bed, and both suitcases were still there. Only the window stood wide open.",
+        "The woman immediately decided that her husband and his lover had escaped through the window. But this was the fifth floor! The hotel checked and found no sign of anyone having fallen.",
+        "“If he could really jump down from the fifth floor, I’d have sent him to the Olympics long ago!” the woman said angrily.",
+        "At the time of writing, neither guest had returned to collect their luggage.",
+        "It seems the fifth floor of Stillwater Hotel might offer a more convenient checkout than the front door!"
+      ]
+    }
+  },
+  {
+    "id": "hotel-cleared-room",
+    "contentId": "hotel-cleared-room",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "riverbend-weekly",
+    "unlockRule": "chapter-03-open",
+    "kind": "news",
+    "date": "2006-07-07",
+    "title": {
+      "zh": "女友行李不翼而飞！暴怒男友险打旅馆前台！",
+      "en": "Girlfriend’s luggage vanishes! Furious boyfriend nearly hits hotel receptionist!"
+    },
+    "author": {
+      "zh": "河湾周刊",
+      "en": "Riverbend Weekly"
+    },
+    "origin": {
+      "zh": "河湾周刊 / 镇内新闻",
+      "en": "Riverbend Weekly / Town News"
+    },
+    "file": "hotel-cleared-room.html",
+    "paragraphs": {
+      "zh": [
+        "距离上次五楼抓奸闹剧还不到两周，静水旅馆的倒霉事又来了！",
+        "上周，一名外地男子冲进旅馆，质问夜班前台诺拉 贝尔，为什么女友的行李、首饰和贵重物品全都不见了。",
+        "男子表示，两人刚交往不久。女友原本预订住到星期日，前一天还告诉他自己正在度假。可他星期五赶到时，房间竟已被清空！",
+        "旅馆经理解释，女客人临时提前退房，物品也已由本人带走。",
+        "男子却坚称女友绝不可能不告而别，情绪激动之下甚至险些对诺拉动手。",
+        "经理立即报警，警方随后将男子带离旅馆。",
+        "奇怪的是，事情此后再无下文。男子没有再来闹事，诺拉只收到一封署着他名字的简短道歉信：",
+        "“很抱歉那天吓到了你。是我弄错了，事情已经解决。”",
+        "至于那名女游客究竟去了哪里，旅馆并未进一步说明。"
+      ],
+      "en": [
+        "Less than two weeks after the fifth-floor cheating fiasco, Stillwater Hotel has run into trouble again!",
+        "Last week, a man from out of town stormed into the hotel and demanded that night receptionist Nora Bell explain why his girlfriend’s luggage, jewellery and valuables had all disappeared.",
+        "The man said they had only recently started dating. His girlfriend had booked through Sunday and had told him the day before that she was on holiday. But when he arrived on Friday, the room had already been cleared!",
+        "The hotel manager explained that the guest had unexpectedly checked out early and taken her belongings herself.",
+        "The man insisted that his girlfriend would never leave without telling him. He became so agitated that he nearly struck Nora.",
+        "The manager immediately called the police, who then escorted the man away.",
+        "Strangely, nothing more came of it. The man did not return to cause trouble. Nora received only a brief apology bearing his name:",
+        "“I’m very sorry I frightened you that day. I was mistaken. The matter has been resolved.”",
+        "As for where the female tourist had actually gone, the hotel offered no further explanation."
+      ]
+    }
+  },
+  {
+    "id": "hotel-free-stay",
+    "contentId": "hotel-free-stay",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "riverbend",
+    "unlockRule": "chapter-03-open",
+    "kind": "advert",
+    "date": "2006-05-20",
+    "title": {
+      "zh": "免费住三晚！静水旅馆夏季幸运游客招募中！",
+      "en": "Three nights free! Stillwater Hotel is seeking lucky summer visitors!"
+    },
+    "author": {
+      "zh": "河湾公告",
+      "en": "Riverbend Bulletin"
+    },
+    "origin": {
+      "zh": "河湾公告 / 旅游广告",
+      "en": "Riverbend Bulletin / Travel Advert"
+    },
+    "file": "hotel-free-stay.html",
+    "paragraphs": {
+      "zh": [
+        "想来雪梨镇度过一个难忘的夏天吗？",
+        "静水旅馆推出夏季幸运游客活动！即日起报名，就有机会获得三晚免费住宿，享受湖景客房、免费早餐及专属摄影服务。",
+        "活动福利：",
+        "三晚湖景客房住宿",
+        "每日免费早餐",
+        "免费纪念照片",
+        "外地游客可申请交通补贴",
+        "本次活动主要面向首次来到雪梨镇的游客，名额有限。",
+        "幸运游客将在报名结束后收到旅馆寄出的邀请函，具体入住日期由旅馆统一安排。",
+        "静水旅馆——让每一次旅行，都成为难忘的回忆！"
+      ],
+      "en": [
+        "Want to spend an unforgettable summer in Snowley?",
+        "Stillwater Hotel is launching its lucky summer visitor promotion! Apply now for a chance to receive three nights of free accommodation, with a lake-view room, free breakfast and a personal photography service.",
+        "Promotion benefits:",
+        "Three nights in a lake-view guest room",
+        "Free breakfast every day",
+        "Free souvenir photograph",
+        "Travel subsidies available for visitors from out of town",
+        "The promotion is primarily for first-time visitors to Snowley. Places are limited.",
+        "Lucky visitors will receive an invitation from the hotel after applications close. The hotel will arrange the specific dates of their stay.",
+        "Stillwater Hotel—making every trip an unforgettable memory!"
+      ]
+    },
+    "sectionHeadings": [
+      2
+    ],
+    "listRanges": [
+      [
+        3,
+        7
+      ]
+    ]
+  },
+  {
+    "id": "NEWS-016",
+    "contentId": "NEWS-016",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "riverbend-weekly",
+    "unlockRule": "blog-contest-read",
+    "kind": "news",
+    "date": "2006-07-24",
+    "title": {
+      "zh": "金苹果派大赛闹乌龙！搬桌子的竟被叫上台领奖？",
+      "en": "Golden Apple Pie contest mix-up! The volunteer moving tables was called up to collect a prize?"
+    },
+    "author": {
+      "zh": "河湾周刊",
+      "en": "Riverbend Weekly"
+    },
+    "origin": {
+      "zh": "河湾周刊 / 镇内趣闻",
+      "en": "Riverbend Weekly / Town Curiosities"
+    },
+    "file": "news-016.html",
+    "paragraphs": {
+      "zh": [
+        "上周六举行的第十二届雪梨镇金苹果派烘焙大赛，闹出了一场让全场观众笑翻的乌龙。",
+        "由于工作人员误将义工名单混入参赛名单，主持人竟把负责搬桌子的诺尔 帕克叫上台领奖！甚至还是第一名！！！",
+        "当时诺尔穿着一件印有黄色鸭子的T恤，手里还端着吃剩一半的苹果派。",
+        "“我没想到我会输给一个穿着愚蠢衣服的吃货。”原本高傲的第一名选手烘培厨神范迪塞尔 龙气愤地离场。",
+        "主办方随后立即发现错误，重新宣布了获奖名单。",
+        "至于诺尔，他表示自己以后还是只负责吃蛋糕比较好。"
+      ],
+      "en": [
+        "The Twelfth Snowley Golden Apple Pie Baking Competition, held last Saturday, saw a mix-up that had the whole audience roaring with laughter.",
+        "After staff mistakenly mixed the volunteer list into the contestant list, the host called Noel Parker, who was there to move tables, up to collect a prize! First prize, no less!!!",
+        "Noel was wearing a T-shirt with a yellow duck on it and holding a half-eaten piece of apple pie.",
+        "“I never thought I’d lose to a glutton wearing such a stupid outfit.” The previously arrogant first-place contestant, baking god Vin Diesel Long, stormed off angrily.",
+        "The organisers immediately spotted the mistake and announced the winners again.",
+        "As for Noel, he said he had better stick to eating cake in future."
+      ]
+    }
+  },
+  {
+    "id": "baking-dragon-profile",
+    "contentId": "baking-dragon-profile",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "folderId": "riverbend-weekly",
+    "unlockRule": "chapter-03-open",
+    "kind": "news",
+    "date": "2006-08-03",
+    "title": {
+      "zh": "烘焙厨神范迪塞尔 龙：我做的蛋糕，连狗都不敢吃！",
+      "en": "Baking god Vin Diesel Long: Even dogs dare not eat my cakes!"
+    },
+    "author": {
+      "zh": "河湾周刊",
+      "en": "Riverbend Weekly"
+    },
+    "origin": {
+      "zh": "河湾周刊 / 人物专题",
+      "en": "Riverbend Weekly / Profile"
+    },
+    "file": "baking-dragon-profile.html",
+    "paragraphs": {
+      "zh": [
+        "在雪梨镇，如果你看到一块比汽车还大的面包，或者一个长得像真人的蛋糕，不用报警，那多半是范迪塞尔 龙又在研究新菜了。",
+        "这位自称“雪梨镇第一烘焙艺术家”的厨师，从小就对制作食物有着非同一般的热情。据他的母亲回忆，他七岁时就试图用三十六颗鸡蛋做一份早餐，最后全家吃了一个星期，而成功让全家住进了医院。但范迪塞尔 龙一直都不肯放弃。",
+        "成年后，范迪塞尔 龙开始挑战各种离谱的料理。",
+        "他曾经制作过一个两米三高的巨型汉堡，结果没人够得着最上面的面包。但是他可不管。",
+        "他还做过一个真人大小的奶油蛋糕，而外观看上去可像真人了。摆在餐厅门口时，一位顾客竟然对着蛋糕诉苦了十分钟。但是他可不管。",
+        "不过，他最引以为傲的作品，是一款会唱歌的披萨。为了让披萨在上桌时自动演奏，他在饼底装了音乐盒。至于好不好听，他可不管。",
+        "遗憾的是，披萨刚放进烤箱，只唱了一声就爆炸了。但是他可不管。",
+        "谈到未来，范迪塞尔 龙表示，他正在同时研究两项伟大的发明：一个能让人坐进去的巨型甜甜圈，以及一座完全由巧克力制成的厕所。",
+        "他特别强调，后者绝对可以正常使用。但使用后会怎么样，他可不管。",
+        "而他管的是，为了要创作出宇宙级别的作品。",
+        "至于到底有谁愿意见证，他可不管。"
+      ],
+      "en": [
+        "In Snowley, if you see a loaf of bread bigger than a car, or a cake that looks like a real person, do not call the police. It is probably Vin Diesel Long working on a new dish.",
+        "The self-proclaimed “number-one baking artist in Snowley” has been unusually passionate about making food since childhood. His mother recalls that, at seven, he tried using thirty-six eggs to make breakfast. The family spent a whole week eating it, and the whole family ended up in hospital. But Vin Diesel Long refused to give up.",
+        "As an adult, Vin Diesel Long began taking on all kinds of outrageous dishes.",
+        "He once made a giant hamburger two metres thirty high. Nobody could reach the top bun. But he did not care.",
+        "He also made a life-sized cream cake that looked just like a real person. When it stood outside the restaurant, one customer poured out their troubles to it for ten minutes. But he did not care.",
+        "His proudest creation, though, was a singing pizza. To make it perform automatically when served, he installed a music box in its base. Whether it sounded good, he did not care.",
+        "Unfortunately, the pizza sang just one note after going into the oven, then exploded. But he did not care.",
+        "Asked about the future, Vin Diesel Long said he was working on two great inventions at once: a giant doughnut that a person could sit inside, and a toilet made entirely of chocolate.",
+        "He stressed that the latter would work perfectly. What would happen after using it, he did not care.",
+        "What he did care about was creating works on a cosmic scale.",
+        "As for who would actually be willing to witness them, he did not care."
+      ]
+    },
+    "optional": true
+  }
+];
+
+const BLOG_DOCUMENTS = [
+  {
+    "id": "BLOG-01",
+    "contentId": "BLOG-01",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "searchable": false,
+    "entryPoint": "browser",
+    "folderId": "outside-window",
+    "unlockRule": "nora-blog",
+    "kind": "blog",
+    "blogPage": "post",
+    "url": "http://outside-window.blog.test/2006/06/18/lousy-job/",
+    "file": "outside-window-post-01.html",
+    "date": "2006-06-18",
+    "title": {
+      "zh": "垃圾兼职，避雷",
+      "en": "Lousy part-time job. Avoid."
+    },
+    "category": {
+      "zh": "日常、倒霉事",
+      "en": "Daily life, bad luck"
+    },
+    "author": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "origin": {
+      "zh": "隔壁窗外 / 个人博客",
+      "en": "Outside the Window Next Door / Personal blog"
+    },
+    "paragraphs": {
+      "zh": [
+        "昨天去静水旅馆当义工。我听说有免费午餐，所以我早饭一点也没有吃。",
+        "结果刚进去连招呼都没有跟我打，就被安排搬椅子。",
+        "整整一百多把椅子！！还是不锈钢的！",
+        "我这辈子都没搬过这么多椅子。",
+        "最气人的是，负责活动的人还嫌我摆得不整齐。",
+        "大哥，我是来吃饭的，又不是来装修的。",
+        "不过他们家的苹果派还不错。",
+        "下次还有免费午餐记得叫我，但搬椅子啥的就别喊我了"
+      ],
+      "en": [
+        "Yesterday I volunteered at Stillwater Hotel. I heard there was free lunch, so I did not eat any breakfast at all.",
+        "But I had barely walked in, before anyone even said hello, when they put me to work moving chairs.",
+        "Over a hundred chairs!! Stainless-steel ones, too!",
+        "I have never moved so many chairs in my life.",
+        "The most annoying part was that the person running the event complained I had not lined them up neatly enough.",
+        "Mate, I came here to eat, not to renovate the place.",
+        "Their apple pie was pretty good, though.",
+        "Call me next time there is free lunch, but leave me out of the chair-moving part"
+      ]
+    },
+    "comments": [
+      {
+        "name": {
+          "zh": "咖啡不要钱",
+          "en": "Coffee Is Free"
+        },
+        "text": {
+          "zh": "你到底是去当义工还是蹭饭的？",
+          "en": "Were you there to volunteer or to get a free meal?"
+        }
+      },
+      {
+        "name": {
+          "zh": "隔壁老王",
+          "en": "Old Wang Next Door"
+        },
+        "text": {
+          "zh": "下次让你搬多点。",
+          "en": "Next time they will make you move even more."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BLOG-02",
+    "contentId": "BLOG-02",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "searchable": false,
+    "entryPoint": "browser",
+    "folderId": "outside-window",
+    "unlockRule": "nora-blog",
+    "kind": "blog",
+    "blogPage": "post",
+    "url": "http://outside-window.blog.test/2006/06/24/lousy-hotel/",
+    "file": "outside-window-post-02.html",
+    "date": "2006-06-24",
+    "title": {
+      "zh": "垃圾旅馆，避雷",
+      "en": "Lousy hotel. Avoid."
+    },
+    "category": {
+      "zh": "摄影、雪梨镇",
+      "en": "Photography, Snowley"
+    },
+    "author": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "origin": {
+      "zh": "隔壁窗外 / 个人博客",
+      "en": "Outside the Window Next Door / Personal blog"
+    },
+    "paragraphs": {
+      "zh": [
+        "昨晚十点多从静水旅馆后面经过，就正常散步",
+        "我看到一辆浅色的厢式车停在服务入口旁边，那个车的灯光蛮适合拍照的。",
+        "结果相机刚拿出来，就有个穿深色外套的男人立马跑过来，叫我别拍。",
+        "我说我站在马路上，凭啥不能拍？",
+        "他说这里是私人区域。",
+        "大哥我又没进你家！",
+        "不过还是偷偷拍了一张。",
+        "结果照片糊得连车牌都看不清，白白浪费一张胶卷。",
+        "我发现自己最近真的也太倒霉了。"
+      ],
+      "en": [
+        "Last night, a bit after ten, I walked past the back of Stillwater Hotel. Just out for an ordinary walk",
+        "I saw a light-coloured van parked beside the service entrance. The lighting around it would have made a nice photograph.",
+        "But the second I took my camera out, a man in a dark coat rushed over and told me not to take pictures.",
+        "I said I was standing on the road, so why couldn’t I?",
+        "He said it was private property.",
+        "Mate, I had not even stepped inside your place!",
+        "I still sneaked a photograph.",
+        "It came out so blurred that I could not even read the number plate. A wasted frame of film.",
+        "I really have been having terrible luck lately."
+      ]
+    },
+    "comments": [
+      {
+        "name": {
+          "zh": "咖啡不要钱",
+          "en": "Coffee Is Free"
+        },
+        "text": {
+          "zh": "你能不能别老在半夜乱跑？",
+          "en": "Could you stop wandering around in the middle of the night?"
+        }
+      },
+      {
+        "name": {
+          "zh": "隔壁老王",
+          "en": "Old Wang Next Door"
+        },
+        "text": {
+          "zh": "那条路本来就没什么好拍的。",
+          "en": "There is nothing worth photographing on that road anyway."
+        }
+      },
+      {
+        "name": {
+          "zh": "匿名",
+          "en": "Anonymous"
+        },
+        "text": {
+          "zh": "那辆车是不是经常停在那里？",
+          "en": "Is that van parked there often?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "BLOG-03",
+    "contentId": "BLOG-03",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "searchable": false,
+    "entryPoint": "browser",
+    "folderId": "outside-window",
+    "unlockRule": "nora-blog",
+    "kind": "blog",
+    "blogPage": "post",
+    "url": "http://outside-window.blog.test/2006/07/08/lousy-fridge/",
+    "file": "outside-window-post-03.html",
+    "date": "2006-07-08",
+    "title": {
+      "zh": "垃圾冰箱，避雷",
+      "en": "Lousy fridge. Avoid."
+    },
+    "category": {
+      "zh": "生活、抱怨",
+      "en": "Life, complaints"
+    },
+    "author": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "origin": {
+      "zh": "隔壁窗外 / 个人博客",
+      "en": "Outside the Window Next Door / Personal blog"
+    },
+    "paragraphs": {
+      "zh": [
+        "可喜可贺，今天冰箱终于坏了。",
+        "我从早上修到下午，下午修到晚上，最后发现...",
+        "是插头松了。",
+        "为了庆祝这个伟大的发现，我决定吃掉里面所有快化掉的冰淇淋。",
+        "结果现在肚子疼。",
+        "谁能告诉我为什么雪梨镇的便利店晚上九点就关门？我要去买药啊。。。"
+      ],
+      "en": [
+        "Wonderful news: today the fridge finally broke.",
+        "I worked on it from morning to afternoon, then afternoon to evening, only to discover...",
+        "The plug was loose.",
+        "To celebrate this magnificent discovery, I decided to eat all the almost-melted ice cream inside.",
+        "Now my stomach hurts.",
+        "Can someone tell me why Snowley’s convenience stores close at nine at night? I need to buy medicine..."
+      ]
+    },
+    "comments": [
+      {
+        "name": {
+          "zh": "咖啡不要钱",
+          "en": "Coffee Is Free"
+        },
+        "text": {
+          "zh": "你是不是该去医院？",
+          "en": "Shouldn’t you go to hospital?"
+        }
+      },
+      {
+        "name": {
+          "zh": "隔壁老王",
+          "en": "Old Wang Next Door"
+        },
+        "text": {
+          "zh": "建议你下次先检查插头。",
+          "en": "Next time I suggest checking the plug first."
+        }
+      }
+    ]
+  },
+  {
+    "id": "BLOG-04",
+    "contentId": "BLOG-04",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "searchable": false,
+    "entryPoint": "browser",
+    "folderId": "outside-window",
+    "unlockRule": "nora-blog",
+    "kind": "blog",
+    "blogPage": "post",
+    "url": "http://outside-window.blog.test/2006/07/23/lousy-contest/",
+    "file": "outside-window-post-04.html",
+    "date": "2006-07-23",
+    "title": {
+      "zh": "垃圾大赛，避雷",
+      "en": "Lousy contest. Avoid."
+    },
+    "category": {
+      "zh": "倒霉事、镇上活动",
+      "en": "Bad luck, town events"
+    },
+    "author": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "origin": {
+      "zh": "隔壁窗外 / 个人博客",
+      "en": "Outside the Window Next Door / Personal blog"
+    },
+    "paragraphs": {
+      "zh": [
+        "昨天去参加了第十二届雪梨镇金苹果派烘焙大赛，但不是比赛的，是帮忙搬桌子的，因为有免费蛋糕。",
+        "结果主办方不知道怎么搞的，竟然把我的名字也填进了参赛名单！更过分的是，我居然还是第一名！",
+        "颁奖时主持人突然叫我上台。",
+        "大哥，我当时还端着半块苹果派呢！嘴里的还没吃完呢！！",
+        "最离谱的是，还有记者拍照。",
+        "早知道就不穿那件印着黄色鸭子的T恤了。",
+        "拜托拜托，千万别让我明天在报纸上看到自己。"
+      ],
+      "en": [
+        "Yesterday I went to the Twelfth Snowley Golden Apple Pie Baking Competition. Not to compete, but to help move tables, because there was free cake.",
+        "Somehow the organisers put my name on the contestant list! Worse still, I was actually first!",
+        "During the prize-giving the host suddenly called me up.",
+        "Mate, I was still holding half a piece of apple pie! I had not even finished what was in my mouth!!",
+        "Most ridiculously of all, a reporter even took a photograph.",
+        "If I had known, I would not have worn that T-shirt with the yellow duck on it.",
+        "Please, please, do not let me see myself in tomorrow’s paper."
+      ]
+    },
+    "comments": [
+      {
+        "name": {
+          "zh": "咖啡不要钱",
+          "en": "Coffee Is Free"
+        },
+        "text": {
+          "zh": "哈哈哈哈哈我要去买报纸！",
+          "en": "Hahahahaha I am buying the paper!"
+        }
+      },
+      {
+        "name": {
+          "zh": "隔壁老王",
+          "en": "Old Wang Next Door"
+        },
+        "text": {
+          "zh": "鸭子衣服终于派上用场了。",
+          "en": "The duck shirt has finally come in handy."
+        }
+      },
+      {
+        "name": {
+          "zh": "匿名",
+          "en": "Anonymous"
+        },
+        "text": {
+          "zh": "请问你最后真的拿到奖品了吗？",
+          "en": "Did you actually get the prize in the end?"
+        }
+      }
+    ]
+  },
+  {
+    "id": "blog-home",
+    "contentId": "blog-home",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "searchable": false,
+    "entryPoint": "browser",
+    "folderId": "outside-window",
+    "unlockRule": "nora-blog",
+    "kind": "blog",
+    "blogPage": "home",
+    "url": "http://outside-window.blog.test/",
+    "file": "blog-home.html",
+    "date": "2006-07-23",
+    "title": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "author": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "origin": {
+      "zh": "隔壁窗外 / 个人博客",
+      "en": "Outside the Window Next Door / Personal blog"
+    },
+    "paragraphs": {
+      "zh": [
+        "一个雪梨镇普通人的无聊生活。"
+      ],
+      "en": [
+        "The boring life of an ordinary person in Snowley."
+      ]
+    }
+  },
+  {
+    "id": "blog-archive",
+    "contentId": "blog-archive",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "searchable": false,
+    "entryPoint": "browser",
+    "folderId": "outside-window",
+    "unlockRule": "nora-blog",
+    "kind": "blog",
+    "blogPage": "archive",
+    "url": "http://outside-window.blog.test/archive/",
+    "file": "blog-archive.html",
+    "date": "2006-07-23",
+    "title": {
+      "zh": "文章归档",
+      "en": "Article archive"
+    },
+    "author": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "origin": {
+      "zh": "隔壁窗外 / 个人博客",
+      "en": "Outside the Window Next Door / Personal blog"
+    },
+    "paragraphs": {
+      "zh": [
+        "2006年7月",
+        "垃圾大赛，避雷",
+        "垃圾冰箱，避雷",
+        "2006年6月",
+        "垃圾旅馆，避雷",
+        "垃圾兼职，避雷"
+      ],
+      "en": [
+        "July 2006",
+        "Lousy contest. Avoid.",
+        "Lousy fridge. Avoid.",
+        "June 2006",
+        "Lousy hotel. Avoid.",
+        "Lousy part-time job. Avoid."
+      ]
+    }
+  },
+  {
+    "id": "blog-about",
+    "contentId": "blog-about",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "searchable": false,
+    "entryPoint": "browser",
+    "folderId": "outside-window",
+    "unlockRule": "nora-blog",
+    "kind": "blog",
+    "blogPage": "about",
+    "url": "http://outside-window.blog.test/about/",
+    "file": "blog-about.html",
+    "date": "2006-07-23",
+    "title": {
+      "zh": "关于我",
+      "en": "About me"
+    },
+    "author": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "origin": {
+      "zh": "隔壁窗外 / 个人博客",
+      "en": "Outside the Window Next Door / Personal blog"
+    },
+    "paragraphs": {
+      "zh": [
+        "我是神秘人"
+      ],
+      "en": [
+        "I am a mystery person"
+      ]
+    }
+  },
+  {
+    "id": "blog-links",
+    "contentId": "blog-links",
+    "chapter": 3,
+    "sourceType": "public_web",
+    "searchable": false,
+    "entryPoint": "browser",
+    "folderId": "outside-window",
+    "unlockRule": "nora-blog",
+    "kind": "blog",
+    "blogPage": "links",
+    "url": "http://outside-window.blog.test/links/",
+    "file": "blog-links.html",
+    "date": "2006-07-23",
+    "title": {
+      "zh": "友情链接",
+      "en": "Links"
+    },
+    "author": {
+      "zh": "隔壁窗外",
+      "en": "Outside the Window Next Door"
+    },
+    "origin": {
+      "zh": "隔壁窗外 / 个人博客",
+      "en": "Outside the Window Next Door / Personal blog"
+    },
+    "paragraphs": {
+      "zh": [
+        "雪梨镇社区公告板",
+        "青鸟照相馆",
+        "河湾周刊",
+        "雪梨镇天气预报"
+      ],
+      "en": [
+        "Snowley Community Noticeboard",
+        "Bluebird Photo",
+        "Riverbend Weekly",
+        "Snowley Weather Forecast"
+      ]
+    }
+  }
+];
+const BLOG_URL = 'http://outside-window.blog.test/';
+
+return {CHAPTER_THREE_DOCUMENTS,BLOG_DOCUMENTS,BLOG_URL};
+})();
 const xueliModule11=(()=>{
 const {INTRO_DOCUMENT}=xueliModule12;
 const {CHAPTER_TWO_DOCUMENTS}=xueliModule13;
+const {CHAPTER_THREE_DOCUMENTS,BLOG_DOCUMENTS}=xueliModule14;
 // Only player-facing copy is imported. Production instructions remain in handoff/.
-const CONTENT_REVISION = 'snowley-chapters-01-02-20261130';
+const CONTENT_REVISION = 'snowley-chapters-01-03-issue-2';
 
 const ASSETS = {
   "photo-burger-date": {"zh":"汉堡店约会照片","en":"Burger restaurant date"},
@@ -4684,7 +5461,7 @@ const HINTS = {
   ]
 };
 
-const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS];
+const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS, ...CHAPTER_THREE_DOCUMENTS, ...BLOG_DOCUMENTS];
 const BY_ID = Object.fromEntries(DOCUMENTS.map(doc => [doc.id, doc]));
 // In-game access rules only; static files are not encrypted or server protected.
 const PUBLIC_WEB_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => doc.sourceType === 'public_web'));
@@ -4750,15 +5527,154 @@ function isSelectedName(draft) {
 
 return {CHOICE_OPTIONS,freshChoices,sanitizeChoices,choicesFromDraft,draftFromChoices,unmappedDraft,isSelectedName};
 })();
+const xueliModule9=(()=>{
+const {chapter2Started}=xueliModule5;
+const {annieComplete,annieNameOptions}=xueliModule8;
+const {CHOICE_OPTIONS}=xueliModule10;
+
+const text=(zh,en)=>({zh,en});
+const norm=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
+const NORA_QUESTIONS=[
+  {id:1,fields:['employeeSurname','employeeGiven'],prompt:text('2006年静水旅馆五楼事件中，负责开门的员工是谁？','Who opened the room in the 2006 fifth-floor incident at Stillwater Hotel?')},
+  {id:2,fields:['position'],prompt:text('诺拉在静水旅馆担任什么职位？','What was Nora’s position at Stillwater Hotel?')},
+  {id:3,fields:['observation'],prompt:text('诺拉一开始发现了旅馆有什么奇怪的地方？','What did Nora initially find strange about the hotel?')},
+  {id:4,fields:['authorSurname','authorGiven'],prompt:text('谁是《隔壁窗外》博客的真正作者？','Who is the real author of the blog Outside the Window Next Door?')},
+  // No later questions or answers have been authored for this playtest.
+  ...[5,6,7,8,9].map(id=>({id,fields:[],futureChapter:true})),
+  ...[10,11].map(id=>({id,fields:[],requiresPrerequisites:54})),
+];
+const fields=NORA_QUESTIONS.flatMap(q=>q.fields);
+const noraStarted=state=>chapter2Started(state)&&annieComplete(state);
+const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}});
+const sanitizeNoraDraft=raw=>Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
+const visibleNoraQuestions=state=>noraStarted(state)?NORA_QUESTIONS.filter(q=>q.id<=4):[];
+const has=(state,...ids)=>noraStarted(state)&&ids.every(id=>state.read.includes(id));
+function matches(state,id,draft) {
+  if(!draft||typeof draft!=='object')return false;
+  const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
+  if(id===1)return has(state,'hotel-open-day','hotel-fifth-floor')&&['bell','贝尔'].includes(d.employeeSurname)&&['nora','诺拉'].includes(d.employeeGiven);
+  if(id===2)return has(state,'hotel-fifth-floor')&&['nightreceptionist','nightfrontdesk','夜班前台'].includes(d.position);
+  if(id===3)return has(state,'hotel-cleared-room')&&['clearedearly','房间被提前清空','b','b房间被提前清空','broomswereclearedearly'].includes(d.observation);
+  if(id===4)return noraOpeningVerified(state)&&has(state,'BLOG-04','NEWS-016')&&['parker','帕克'].includes(d.authorSurname)&&['noel','诺尔'].includes(d.authorGiven);
+  return false;
+}
+const noraQuestionVerified=(state,id)=>matches(state,id,state.nora?.reviews?.[id]);
+const noraOpeningVerified=state=>[1,2,3].every(id=>noraQuestionVerified(state,id));
+const noraComplete=state=>[1,2,3,4].every(id=>noraQuestionVerified(state,id));
+function restoreNora(raw,state) {
+  const out={draft:sanitizeNoraDraft(raw?.draft),reviews:{}};
+  const reviewed={...state,nora:out};
+  for(const id of [1,2,3,4])if(matches(reviewed,id,raw?.reviews?.[id]))out.reviews[id]=sanitizeNoraDraft(raw.reviews[id]);
+  return out;
+}
+function submitNora(state) {
+  if(!noraStarted(state))return {state,ok:false,errors:[1,2,3,4],milestones:[]};
+  const nora=restoreNora(state.nora,state),next={...state,nora},errors=[];
+  for(const q of visibleNoraQuestions(next)) {
+    if(matches(next,q.id,nora.draft))nora.reviews[q.id]=Object.fromEntries(q.fields.map(f=>[f,nora.draft[f]]));
+    else errors.push(q.id);
+  }
+  const milestones=!noraOpeningVerified(state)&&noraOpeningVerified(next)?[{id:'nora-blog',verified:true}]:[];
+  return {state:next,ok:noraComplete(next),errors,milestones};
+}
+
+const names=[
+  ['hill','希尔','Hill','margaret','玛格丽特','Margaret',['hotel-open-day']],
+  [null,null,null,'ruth','露丝','Ruth',['hotel-open-day']],
+  ['porter','波特','Porter','james','詹姆斯','James',['hotel-open-day']],
+  ['bell','贝尔','Bell','nora','诺拉','Nora',['hotel-open-day','hotel-fifth-floor','hotel-cleared-room']],
+  ['brooks','布鲁克斯','Brooks','daniel','丹尼尔','Daniel',['hotel-open-day']],
+  ['parker','帕克','Parker','noel','诺尔','Noel',['NEWS-016']],
+  ['long','龙','Long','vin-diesel','范迪塞尔','Vin Diesel',['NEWS-016','baking-dragon-profile']],
+];
+// Reuse the shared pools, then add only names encountered in this chapter.
+// English labels define a stable alphabetic order in both interface languages.
+function noraNameOptions(state,field) {
+  if(!noraStarted(state))return [];
+  const surname=field.endsWith('Surname'),pool=surname?'surname':'given';
+  const options=new Map([...CHOICE_OPTIONS[pool],...annieNameOptions(state,pool)].map(o=>[o.id,o]));
+  for(const [sid,sz,se,gid,gz,ge,sources] of names)if(sources.some(id=>state.read.includes(id))) {
+    const id=surname?sid:gid,label=surname?text(sz,se):text(gz,ge);
+    if(id)options.set(id,{id,label,aliases:[label.zh,label.en]});
+  }
+  return [...options.values()].sort((a,b)=>a.label.en.localeCompare(b.label.en,'en',{sensitivity:'base'}));
+}
+const option=(id,zh,en,aliases=[])=>({id,label:text(zh,en),aliases:[zh,en,...aliases]});
+const positions=[
+  option('night-receptionist','夜班前台','Night receptionist',['night front desk']),
+  option('day-receptionist','日班前台','Day receptionist'),
+  option('housekeeper','客房清洁员','Housekeeper'),
+  option('manager','值班经理','Duty manager'),
+];
+const observations=[
+  option('locked-rooms','A. 客房经常被锁','A. Guest rooms were often locked'),
+  option('cleared-early','B. 房间被提前清空','B. Rooms were cleared early',['B','房间被提前清空']),
+  option('changed-register','C. 入住名单被修改','C. The guest register was altered'),
+  option('moved-guests','D. 游客被随意换房','D. Guests were moved to different rooms at random'),
+];
+function noraAnswerOptions(state,field) {
+  if(!visibleNoraQuestions(state).some(q=>q.fields.includes(field)))return [];
+  if(/(?:Surname|Given)$/.test(field))return noraNameOptions(state,field);
+  return field==='position'?positions:field==='observation'?observations:[];
+}
+function noraChoiceId(state,field,raw=state.nora?.draft?.[field]) {
+  return norm(raw)?noraAnswerOptions(state,field).find(o=>[o.id,...o.aliases].some(alias=>norm(alias)===norm(raw)))?.id||'':'';
+}
+
+return {NORA_QUESTIONS,noraStarted,freshNora,sanitizeNoraDraft,visibleNoraQuestions,noraQuestionVerified,noraOpeningVerified,noraComplete,restoreNora,submitNora,noraNameOptions,noraAnswerOptions,noraChoiceId};
+})();
 const xueliModule15=(()=>{
+const {visibleNoraQuestions,noraAnswerOptions,noraChoiceId,noraQuestionVerified,noraComplete}=xueliModule9;
+
+function noraCasebookView({state,t,local,escape,feedback}) {
+  const select=(field,q)=>{
+    const selected=noraChoiceId(state,field),raw=state.nora.draft[field];
+    const surname=field.endsWith('Surname'),given=field.endsWith('Given');
+    const label=surname?t('姓氏','Surname'):given?t('名字','Given name'):local(q.prompt);
+    return `<div><label ${surname||given?'':'class="sr-only"'} for="nora-${field}">${escape(label)}</label><select id="nora-${field}" data-nora-field="${field}"><option value="">${t('请选择','Choose…')}</option>${noraAnswerOptions(state,field).map(o=>`<option value="${escape(selected===o.id?raw:o.id)}" ${selected===o.id?'selected':''}>${escape(local(o.label))}</option>`).join('')}</select></div>`;
+  };
+  return `<section class="casebook nora-casebook"><h1 tabindex="-1">${t('调查笔记 03   静水旅馆','Investigation notes 03   Stillwater Hotel')}</h1><p>${t('选择自动保存，提交时核对。','Selections save automatically; Submit checks them.')}</p><form id="nora-form" novalidate>${visibleNoraQuestions(state).map(q=>`<fieldset class="annie-question nora-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.fields.length>1?`<div class="name-choice-fields">${q.fields.map(field=>select(field,q)).join('')}</div>`:select(q.fields[0],q)}${noraQuestionVerified(state,q.id)?`<span class="reviewed-answer">${t('已核对','Reviewed')}</span>`:''}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${feedback?`<div id="nora-feedback" role="status"><p>${feedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+feedback.errors.map(id=>String(id).padStart(2,'0')).join(' / '):t('四题已核对。','All four questions have been reviewed.')}</p></div>`:''}</form>${noraComplete(state)?`<section class="complete-note chapter-continuation"><h2>${t('待续','To be continued')}</h2><p>${t('第三章调查已完成。','Chapter three has been reviewed.')}</p><button class="text-button" data-app="chat">${t('查看消息','Read messages')}</button></section>`:''}</section>`;
+}
+
+return {noraCasebookView};
+})();
+const xueliModule16=(()=>{
+const {BLOG_DOCUMENTS,BLOG_URL}=xueliModule14;
+
+// Every page is routed inside the old computer. The post body and comments are
+// author-approved copy; navigation and dates are ordinary website furniture.
+function blogView(doc,{state,t,local,escape,searchableText}) {
+  const posts=BLOG_DOCUMENTS.filter(d=>d.blogPage==='post').sort((a,b)=>b.date.localeCompare(a.date));
+  const href=(page,label,extra='')=>`<a href="#web=${encodeURIComponent(page.url)}" data-web-url="${escape(page.url)}" ${extra}>${escape(label)}</a>`;
+  const nav=[['blog-home',t('首页','Home')],['blog-archive',t('文章归档','Archive')],['blog-about',t('关于我','About me')],['blog-links',t('友情链接','Links')]];
+  const postLink=post=>href(post,local(post.title));
+  let content='';
+  if(doc.blogPage==='home') {
+    content=`<h1 tabindex="-1">${t('隔壁窗外','Outside the Window Next Door')}</h1><div class="blog-post-list">${posts.map(post=>`<section><p class="blog-post-meta"><time>${post.date}</time> / ${escape(local(post.category))}</p><h2>${postLink(post)}</h2><span>${t('评论','Comments')} (${post.comments.length})</span></section>`).join('')}</div>`;
+  } else if(doc.blogPage==='archive') {
+    content=`<h1 tabindex="-1">${escape(local(doc.title))}</h1>${['07','06'].map(month=>`<section class="blog-archive-month"><h2>${month==='07'?t('2006年7月','July 2006'):t('2006年6月','June 2006')}</h2><ul>${posts.filter(post=>post.date.slice(5,7)===month).map(post=>`<li><time>${post.date.slice(5)}</time> ${postLink(post)}</li>`).join('')}</ul></section>`).join('')}`;
+  } else if(doc.blogPage==='post') {
+    content=`<article class="blog-post"><header><p class="blog-post-meta"><time>${doc.date}</time> / ${t('分类：','Category: ')}${escape(local(doc.category))}</p><h1 tabindex="-1">${escape(local(doc.title))}</h1></header><div class="article-body">${local(doc.paragraphs).map(p=>`<p>${searchableText(p)}</p>`).join('')}</div><section class="blog-comments" aria-label="${t('评论','Comments')}"><h2>${t('评论','Comments')} (${doc.comments.length})</h2>${doc.comments.map(comment=>`<article><strong>${escape(local(comment.name))}：</strong><p>${escape(local(comment.text))}</p></article>`).join('')}</section></article>`;
+  } else {
+    content=`<h1 tabindex="-1">${escape(local(doc.title))}</h1><div class="article-body">${doc.blogPage==='links'?`<ul>${local(doc.paragraphs).map(p=>`<li>${escape(p)}</li>`).join('')}</ul>`:local(doc.paragraphs).map(p=>`<p>${escape(p)}</p>`).join('')}</div>`;
+  }
+  return `<section class="reader outside-blog" data-document="${doc.id}" data-kind="blog"><header class="blog-banner"><strong>${href(BLOG_DOCUMENTS.find(d=>d.id==='blog-home'),t('隔壁窗外','Outside the Window Next Door'))}</strong><p>${t('一个雪梨镇普通人的无聊生活。','The boring life of an ordinary person in Snowley.')}</p></header><nav class="blog-nav" aria-label="${t('博客导航','Blog navigation')}">${nav.map(([id,label])=>href(BLOG_DOCUMENTS.find(d=>d.id===id),label,`aria-current="${doc.id===id?'page':'false'}"`)).join('')}</nav><div class="blog-layout"><main class="blog-main">${content}</main><aside class="blog-sidebar"><section><h2>${t('关于我','About me')}</h2><p>${t('我是神秘人','I am a mystery person')}</p></section><section><h2>${t('文章归档','Archive')}</h2>${nav.slice(1,2).map(([id,label])=>href(BLOG_DOCUMENTS.find(d=>d.id===id),label)).join('')}<p>2006 / 07</p><p>2006 / 06</p></section><section><h2>${t('友情链接','Links')}</h2><ul>${local(BLOG_DOCUMENTS.find(d=>d.id==='blog-links').paragraphs).map(p=>`<li>${escape(p)}</li>`).join('')}</ul></section></aside></div><footer class="blog-footer">${escape(BLOG_URL)}</footer></section>`;
+}
+
+return {blogView};
+})();
+const xueliModule19=(()=>{
 const {annieComplete}=xueliModule8;
+const {noraOpeningVerified,noraComplete}=xueliModule9;
 /* Register actual completed chapters here; never infer progress from a message. */
 const CHAPTER_MAIL = {
   'chapter-01': { batch: 'xueli.local-file', title: { zh: '第一章调查已完成', en: 'Chapter one reviewed' } },
   'chapter-02': { batch: 'xueli.chapter-02', title: { zh:'第二章前四题已核对', en:'Chapter two first four questions reviewed' } },
+  'chapter-03-blog': { batch:'xueli.nora-blog', title:{zh:'？？？发来了一条链接',en:'？？？ sent a link'} },
+  'chapter-03': { batch:'xueli.chapter-03', title:{zh:'第三章调查已完成',en:'Chapter three reviewed'} },
 };
 function chapterVerified(state, id) {
-  return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' && annieComplete(state);
+  return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' ? annieComplete(state) : id === 'chapter-03-blog' ? noraOpeningVerified(state) : id === 'chapter-03' && noraComplete(state);
 }
 function announceChapter(state, id) {
   if (!CHAPTER_MAIL[id] || !chapterVerified(state, id)) return false;
@@ -4777,10 +5693,11 @@ function restoreChapterMail(raw, state) {
 
 return {CHAPTER_MAIL,chapterVerified,announceChapter,restoreChapterMail};
 })();
-const xueliModule14=(()=>{
+const xueliModule18=(()=>{
 const {ACCESS_REVISION,INTRO_ID,chapter1Verified,chapter2Started,discoveredWebSource,discoveryStage}=xueliModule5;
 const {freshAnnie,restoreAnnie,sanitizeAnnieDraft,unlockedChapter}=xueliModule8;
-const {restoreChapterMail}=xueliModule15;
+const {freshNora,restoreNora,sanitizeNoraDraft,noraStarted,noraOpeningVerified}=xueliModule9;
+const {restoreChapterMail}=xueliModule19;
 const {publicQueryScore}=xueliModule7;
 const {freshChoices,sanitizeChoices,choicesFromDraft,draftFromChoices,isSelectedName}=xueliModule10;
 const {ANSWER_ALIASES,BY_ID,RETIRED_SOURCES,sourceById,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,UI_COPY,CONTENT_REVISION}=xueliModule11;
@@ -4796,7 +5713,7 @@ function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
     lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', appViews: freshReadingViews(), clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
-    annie: freshAnnie(), casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
+    annie: freshAnnie(), nora: freshNora(), deferredNoraReviews: {}, casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
 
 function unlockedApps(state) {
@@ -4813,12 +5730,15 @@ function sourceUnlocked(state, doc) {
   if (doc.unlockRule === 'note-read') return state.read.includes('note');
   if (doc.unlockRule === 'chapter-01-verified') return chapter1Verified(state);
   if (doc.unlockRule === 'chapter-02-open') return discoveredWebSource(state, doc.id);
+  if (doc.unlockRule === 'chapter-03-open') return noraStarted(state);
+  if (doc.unlockRule === 'nora-blog') return noraOpeningVerified(state);
+  if (doc.unlockRule === 'blog-contest-read') return noraOpeningVerified(state) && state.read.includes('BLOG-04');
   return false; // Missing and future unlock policies are closed by default.
 }
 function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
 function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
 function publicSearchDocuments(state) {
-  return PUBLIC_WEB_DOCUMENTS.filter(doc => sourceUnlocked(state, doc));
+  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc));
 }
 function fileDocuments(state) {
   return [...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc) && (doc.entryPoint !== 'mail' || state.read.includes(doc.id))),
@@ -4879,6 +5799,9 @@ function restoreDeferred(state) {
   const allReviews={...state.deferredAnnieReviews,...state.annie.reviews};
   state.annie=restoreAnnie({...state.annie,reviews:allReviews},state);
   state.deferredAnnieReviews=Object.fromEntries(Object.entries(allReviews).filter(([id])=>!state.annie.reviews[id]));
+  const noraReviews={...state.deferredNoraReviews,...state.nora.reviews};
+  state.nora=restoreNora({...state.nora,reviews:noraReviews},state);
+  state.deferredNoraReviews=Object.fromEntries(Object.entries(noraReviews).filter(([id])=>!state.nora.reviews[id]));
   return state;
 }
 
@@ -4973,7 +5896,12 @@ function hydrate(value) {
   const requestedRead=ids(value.read);
   state.read=[];
   // Reach a fixed point so restoration does not depend on array ordering.
-  for(let pass=0;pass<5;pass++) {
+  // Revalidate reviews between discovery passes: chapter-three reads depend on
+  // Annie's reviews, and the blog and contest depend on Nora's sourced reviews.
+  // This restores a genuine save regardless of its read-array ordering.
+  for(let pass=0;pass<12;pass++) {
+    state.annie=restoreAnnie(value.annie,state);
+    state.nora=restoreNora(value.nora,state);
     const next=requestedRead.filter(id=>canRead(state,id));
     if(next.every(id=>state.read.includes(id)))break;
     state.read=[...new Set([...state.read,...next])];
@@ -4983,9 +5911,12 @@ function hydrate(value) {
   state.annie = restoreAnnie(value.annie,state);
   const reviews={...value.deferredAnnieReviews,...value.annie?.reviews};
   state.deferredAnnieReviews=Object.fromEntries(Object.entries(reviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.annie.reviews[id]).map(([id,draft])=>[id,sanitizeAnnieDraft(draft)]));
+  state.nora=restoreNora(value.nora,state);
+  const noraReviews={...value.deferredNoraReviews,...value.nora?.reviews};
+  state.deferredNoraReviews=Object.fromEntries(Object.entries(noraReviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.nora.reviews[id]).map(([id,draft])=>[id,sanitizeNoraDraft(draft)]));
   state.casebookChapter = [1,2,3].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
-  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth'].includes(value.folder) ? value.folder : '';
+  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window'].includes(value.folder) ? value.folder : '';
   if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder))state.folder='';
   state.clippingsOpen=value.clippingsOpen===true;
   const validNote = n=>n && typeof n.text==='string' && sourceById(n.source);
@@ -5018,7 +5949,7 @@ function hydrate(value) {
     if(saved?.scroll && typeof saved.scroll==='object' && !Array.isArray(saved.scroll)) {
       for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
         const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
-          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth'].includes(key.slice(7)) :
+          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window'].includes(key.slice(7)) :
           app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : key==='index';
         if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
       }
@@ -5055,7 +5986,137 @@ function objective(state) {
 
 return {SAVE_KEY,APPS,READING_APPS,normalize,fresh,unlockedApps,sourceUnlocked,canRead,isInternetDocument,publicSearchDocuments,fileDocuments,rememberReadingView,readingPosition,switchReadingApp,openDocument,search,FEEDBACK,validate,submit,submitChoices,hydrate,objective};
 })();
-const xueliModule16=(()=>{
+const xueliModule17=(()=>{
+const {BLOG_DOCUMENTS,BLOG_URL}=xueliModule14;
+const {openDocument,canRead}=xueliModule18;
+
+function blogSourceForUrl(raw) {
+  try {
+    const url=new URL(String(raw).trim(),BLOG_URL);
+    if(!['http:','https:'].includes(url.protocol)||url.hostname!=='outside-window.blog.test'||url.port||url.username||url.password)return null;
+    const path=url.pathname.replace(/\/+$/,'')||'/';
+    return BLOG_DOCUMENTS.find(doc=>(new URL(doc.url).pathname.replace(/\/+$/,'')||'/')===path)||null;
+  } catch {return null;}
+}
+// A simulated route: never fetch, navigate or redirect to the public .test host.
+function openBrowserUrl(state,url) {
+  const doc=blogSourceForUrl(url);
+  return doc&&canRead(state,doc.id)?openDocument(state,doc.id,'browser'):state;
+}
+
+return {blogSourceForUrl,openBrowserUrl};
+})();
+const xueliModule20=(()=>{
+// Uploaded originals. Their aspect ratios are independent of the old placeholder tiles.
+const storyImages = Object.freeze({
+  'photo-burger-date': { file: 'art/burger-date.png', width: 1440, height: 960 },
+  'photo-ice-fishing': { file: 'art/ice-fishing.png', width: 750, height: 500 },
+  'photo-pupils-after-school': { file: 'art/pupils-after-school.png', width: 2048, height: 1365 },
+  'photo-recruitment-bus': { file: 'art/recruitment-bus.png', width: 800, height: 533 },
+  'portrait-lucy': { file: 'art/lucy-portrait.png', width: 500, height: 500 },
+  'photo-lucy-red-sweater': { file: 'art/lucy-red-sweater.png', width: 2048, height: 1366 },
+  'photo-closed-bakery': { file: 'art/closed-bakery.png', width: 853, height: 640 },
+  'photo-anniversary': { file: 'art/hotel-staff.png', width: 1824, height: 1368 },
+  'portrait-june': { file: 'art/june-at-work.png', width: 1400, height: 933 },
+  'photo-diary-rain': { file: 'art/diary-october-03.png', width: 2400, height: 1872 },
+});
+
+function createPhotoViewer({ root, getPhoto, t, escape }) {
+  let dialog = null;
+  function open(id, trigger) {
+    const photo = getPhoto(id);
+    if (!photo) return;
+    dialog?.close();
+    const view = document.createElement('dialog');
+    dialog = view;
+    view.className = 'photo-dialog';
+    view.setAttribute('aria-label', t('图片查看器', 'Image viewer'));
+    view.innerHTML = `<header class="photo-title"><strong>${escape(photo.title)}</strong><button type="button" data-photo-close aria-label="${t('关闭图片', 'Close image')}">×</button></header><nav class="photo-controls" aria-label="${t('图片缩放', 'Image zoom')}"><button type="button" data-photo-zoom="out" aria-label="${t('缩小图片', 'Zoom out')}">−</button><output class="photo-scale" aria-live="polite">100%</output><button type="button" data-photo-zoom="in" aria-label="${t('放大图片', 'Zoom in')}">+</button><button type="button" data-photo-zoom="fit">${t('适合窗口', 'Fit to window')}</button><button type="button" data-photo-zoom="native">${t('原始大小', 'Original size')}</button></nav><div class="photo-stage" tabindex="0" aria-label="${t('图片，可拖动查看', 'Image, drag to pan')}"><div class="photo-plane"><div class="photo-surface">${photo.markup}</div></div></div>`;
+    root.append(view);
+    const stage = view.querySelector('.photo-stage');
+    const plane = view.querySelector('.photo-plane');
+    const surface = view.querySelector('.photo-surface');
+    const output = view.querySelector('.photo-scale');
+    const ratio = photo.width / photo.height;
+    let zoom = 1, fitWidth = 0, width = 0, height = 0, drag = null;
+    function changeZoom(next, point) {
+      const area = stage.getBoundingClientRect();
+      const x = point ? point.clientX - area.left : stage.clientWidth / 2;
+      const y = point ? point.clientY - area.top : stage.clientHeight / 2;
+      const rx = width ? (stage.scrollLeft + x - Math.max(0, (stage.clientWidth - width) / 2)) / width : .5;
+      const ry = height ? (stage.scrollTop + y - Math.max(0, (stage.clientHeight - height) / 2)) / height : .5;
+      zoom = Math.max(.5, Math.min(8, next));
+      width = fitWidth * zoom; height = width / ratio;
+      surface.style.width = `${width}px`; surface.style.height = `${height}px`;
+      plane.style.width = `${Math.max(stage.clientWidth, width)}px`;
+      plane.style.height = `${Math.max(stage.clientHeight, height)}px`;
+      stage.scrollLeft = rx * width + Math.max(0, (stage.clientWidth - width) / 2) - x;
+      stage.scrollTop = ry * height + Math.max(0, (stage.clientHeight - height) / 2) - y;
+      output.value = `${Math.round(zoom * 100)}%`;
+      view.querySelector('[data-photo-zoom=in]').disabled = zoom === 8;
+      view.querySelector('[data-photo-zoom=out]').disabled = zoom === .5;
+      stage.classList.toggle('can-pan', width > stage.clientWidth || height > stage.clientHeight);
+    }
+    function resize() {
+      fitWidth = Math.max(64, Math.min(photo.width, stage.clientWidth - 32, (stage.clientHeight - 32) * ratio));
+      changeZoom(zoom);
+    }
+    view.addEventListener('click', event => {
+      const button = event.target.closest('button');
+      if (button?.hasAttribute('data-photo-close')) return view.close();
+      const action = button?.dataset.photoZoom;
+      if (action === 'in') changeZoom(zoom * 1.5);
+      if (action === 'out') changeZoom(zoom / 1.5);
+      if (action === 'fit') changeZoom(1);
+      if (action === 'native') changeZoom(photo.width / fitWidth);
+    });
+    stage.addEventListener('wheel', event => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      changeZoom(zoom * Math.exp(-event.deltaY / 400), event);
+    }, { passive: false });
+    stage.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || !stage.classList.contains('can-pan')) return;
+      drag = { x: event.clientX, y: event.clientY, left: stage.scrollLeft, top: stage.scrollTop };
+      stage.setPointerCapture(event.pointerId);
+      stage.classList.add('is-dragging');
+      event.preventDefault();
+    });
+    stage.addEventListener('pointermove', event => {
+      if (!drag) return;
+      stage.scrollLeft = drag.left + drag.x - event.clientX;
+      stage.scrollTop = drag.top + drag.y - event.clientY;
+    });
+    const stopDrag = () => { drag = null; stage.classList.remove('is-dragging'); };
+    stage.addEventListener('pointerup', stopDrag);
+    stage.addEventListener('pointercancel', stopDrag);
+    view.addEventListener('keydown', event => {
+      if (['+', '=', '-', '0'].includes(event.key)) {
+        event.preventDefault();
+        changeZoom(event.key === '0' ? 1 : event.key === '-' ? zoom / 1.5 : zoom * 1.5);
+      }
+    });
+    view.addEventListener('close', () => {
+      window.removeEventListener('resize', resize);
+      view.remove();
+      if (dialog === view) dialog = null;
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true });
+    }, { once: true });
+    view.showModal();
+    resize();
+    window.addEventListener('resize', resize);
+    stage.focus({ preventScroll: true });
+  }
+  root.addEventListener('click', event => {
+    const button = event.target.closest('button[data-photo]');
+    if (button) open(button.dataset.photo, button);
+  });
+  return { close() { dialog?.close(); } };
+}
+
+return {storyImages,createPhotoViewer};
+})();
+const xueliModule21=(()=>{
 /* Stable old-computer sounds. Keep the original click; typing has a softer,
    lower keycap sound. Both are created only during real user interactions. */
 function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
@@ -5136,13 +6197,15 @@ function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
 
 return {createDesktopClick};
 })();
-const xueliModule17=(()=>{
+const xueliModule22=(()=>{
 const {chapter1Verified}=xueliModule5;
-const {CHAPTER_MAIL,announceChapter,chapterVerified}=xueliModule15;
+const {CHAPTER_MAIL,announceChapter,chapterVerified}=xueliModule19;
 const {annieQuestionVerified}=xueliModule8;
+const {noraOpeningVerified,noraComplete}=xueliModule9;
+const {BLOG_URL}=xueliModule14;
 const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
-function createWorkspace({ getState, persist, render, rememberScroll, openSource, notify = () => {} }) {
+function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, notify = () => {} }) {
   const host = document.querySelector('#wechat-host');
   const root = document.querySelector('#root');
   const tabs = document.querySelector('#workspace-tabs');
@@ -5156,7 +6219,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraOpeningVerified(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -5187,6 +6250,14 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     audio: { effect() {} }, onIncoming: messages => { if(messages.length){latestIncoming=messages.at(-1);messageDismissed=false;} updateBadge(); },
   });
   const canConnect = () => getState().remoteConnected || chat.storyState().delivered.includes('xueli.remote-ready');
+  function websiteLinks() {
+    if(!mounted||!noraOpeningVerified(getState()))return;
+    // The shared messenger renderer stays untouched. Decorate only the exact
+    // authored URL in the chapter's own workspace, after its verified gate.
+    for(const bubble of host.querySelectorAll('.chat-bubble'))if(bubble.textContent===BLOG_URL&&!bubble.querySelector('[data-remote-url]')) {
+      const link=document.createElement('a');link.href='#web='+encodeURIComponent(BLOG_URL);link.dataset.remoteUrl=BLOG_URL;link.textContent=BLOG_URL;bubble.replaceChildren(link);
+    }
+  }
   function connectionCard() {
     if(!mounted)return;
     const log=host.querySelector('.chat-messages');if(!log)return;
@@ -5249,6 +6320,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     }
     }
     connectionCard();
+    websiteLinks();
     const people = host.querySelector('[data-chat-action="people"]');
     if (people) {
       people.setAttribute('aria-label', t('通讯录', 'Contacts') + (pending ? t('   新的朋友 1', '   1 new friend') : ''));
@@ -5340,6 +6412,13 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   host.addEventListener('input', event => { if (event.target.id === 'chat-search') { rememberChat(); persist(); } });
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
+    if(target.hasAttribute('data-remote-url')) {
+      event.preventDefault();event.stopImmediatePropagation();
+      if(noraOpeningVerified(getState())&&target.dataset.remoteUrl===BLOG_URL&&openWebsite) {
+        rememberChat();getState().workspace='computer';openWebsite(BLOG_URL);
+      }
+      return;
+    }
     const action = target.dataset.chatAction;
     if (action === 'people' || action === 'list') {
       event.preventDefault(); event.stopImmediatePropagation();
@@ -5372,6 +6451,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     completeChapter, openMessages,
     // A formal Annie review and retained evidence are both required.
     verifiedMilestone(result) {
+      if(result?.id==='nora-blog'&&result.verified===true&&noraOpeningVerified(getState()))return completeChapter('chapter-03-blog');
       if (result?.id !== 'annie-01' || result?.verified !== true || result?.source !== 'NEWS-018' || !annieQuestionVerified(getState(),1) || chat.storyState().request !== 'accepted') return false;
       chat.deliverStory('xueli.annie-01'); updateBadge(); return true;
     },
@@ -5381,7 +6461,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
 
 return {CHAT_KEY,createWorkspace};
 })();
-const xueliModule18=(()=>{
+const xueliModule23=(()=>{
 // Only generic icons are loaded by the chapter. No future story-art inventory.
 const reuseById = {
   "app-mail": {"status":"ready","file":"pixelarticons/message.svg","palette":"gold"},
@@ -5538,13 +6618,17 @@ const {INTRO_ID,chapter2Started}=xueliModule5;
 const {playIntro}=xueliModule6;
 const {publicSearchMarks,searchMarkPattern}=xueliModule7;
 const {visibleAnnieQuestions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft,submitAnnie,annieComplete,unlockedChapter}=xueliModule8;
-const {storyImages,createPhotoViewer}=xueliModule9;
+const {submitNora}=xueliModule9;
+const {noraCasebookView}=xueliModule15;
+const {blogView}=xueliModule16;
+const {openBrowserUrl}=xueliModule17;
+const {storyImages,createPhotoViewer}=xueliModule20;
 const {CHOICE_OPTIONS,unmappedDraft}=xueliModule10;
 const {ASSETS,BY_ID,HINTS,UI_COPY,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,sourceById}=xueliModule11;
-const {SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,canRead,fileDocuments,isInternetDocument,rememberReadingView,readingPosition,switchReadingApp,submitChoices,objective,FEEDBACK}=xueliModule14;
-const {createDesktopClick}=xueliModule16;
-const {createWorkspace}=xueliModule17;
-const {reuseById}=xueliModule18;
+const {SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,canRead,fileDocuments,isInternetDocument,rememberReadingView,readingPosition,switchReadingApp,submitChoices,objective,FEEDBACK}=xueliModule18;
+const {createDesktopClick}=xueliModule21;
+const {createWorkspace}=xueliModule22;
+const {reuseById}=xueliModule23;
 
 const root = document.querySelector('#root');
 const announcement = document.querySelector('#announcement');
@@ -5554,6 +6638,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&': 
 let state = fresh();
 let errors = [];
 let annieFeedback = null;
+let noraFeedback = null;
 let storageWarning = '';
 let saveBlocked = false;
 try {
@@ -5571,6 +6656,16 @@ try {
 // Explicit preview replay changes presentation only; chapter access still comes from saved reviews and reads.
 const introReplay = new URLSearchParams(location.search).get('intro') === '1';
 if(introReplay){state.introSeen=false;state.workspace='chat';}
+// Opening a simulated link in another tab must also stay on the game host.
+// Consume this navigation once so later refreshes retain the current reader.
+const webRoute=new URLSearchParams(location.hash.slice(1)).get('web');
+if(webRoute) {
+  if(state.remoteConnected&&!introReplay) {
+    const next=openBrowserUrl(state,webRoute);
+    if(next!==state)state={...next,workspace:'computer'};
+  }
+  history.replaceState(null,'',location.pathname+location.search);
+}
 const music=getGlobalMusic({tracks:MUSIC_LIBRARY,available:AVAILABLE_MUSIC});
 const musicControls=createMusicControls({manager:music,getLanguage:()=>state.lang,host:document.querySelector('#workspace-tabs')});
 let workspace;
@@ -5603,7 +6698,7 @@ const sourceName = doc => local(doc.origin);
 function chatView() {
   return `<button data-app="chat">${t('返回微信','Return to WeChat')}</button>`;
 }
-const FOLDERS = { personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'] };
+const FOLDERS = { personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁窗外','Outside the Window Next Door'] };
 // Filing is already recorded by openDocument; this is a transient receipt only.
 const filingNotice=document.createElement('aside');
 filingNotice.id='file-added-notice';filingNotice.hidden=true;
@@ -5641,7 +6736,7 @@ function filesView() {
   return `<button class="text-button" data-action="folder-home">${state.folder==='unsorted'?t('← 我的文档','← My Documents'):t('← 所有文件夹','← All folders')}</button><h1>${escape(FOLDERS[state.folder][state.lang==='en'?1:0])}</h1>${nested?`<div class="folder-grid">${folderCard('unsorted',available.filter(doc=>doc.folderId==='unsorted').length)}</div>`:''}<div class="file-list">${documents.map(doc=>`<div class="file-row"><h2>${escape(local(doc.title))}</h2><button data-file="${doc.id}">${t('打开','Open')}</button></div>`).join('') || `<p>${t('没有可显示的文件。','No files to show.')}</p>`}</div>`;
 }
 function searchToolbar() {
-  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入完整名称或组合线索…', 'A full name or combined clues…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
+  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><form id="address-form" class="browser-address"><label for="web-address">${t('地址','Address')}</label><input id="web-address" name="address" value="${escape(BY_ID[state.doc]?.url||'')}" maxlength="300" autocomplete="off" spellcheck="false"><button type="submit">${t('前往','Go')}</button></form><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入完整名称或组合线索…', 'A full name or combined clues…')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
 }
 function mailView() {
   if(state.doc) return readerView(BY_ID[state.doc]);
@@ -5657,7 +6752,7 @@ function resultsView() {
 }
 let markedTermsKey = '', markedTermsPattern = null;
 function searchableText(value) {
-  const key = state.lang + ':' + state.read.join(',') + ':' + state.completed;
+  const key = state.lang + ':' + state.read.join(',') + ':' + state.completed + ':' + JSON.stringify([state.annie.reviews,state.nora.reviews]);
   if (markedTermsKey !== key) {
     markedTermsKey = key;
     const docs = PUBLIC_WEB_DOCUMENTS.filter(doc => canRead(state, doc.id));
@@ -5680,13 +6775,19 @@ function articlePhoto(doc) {
 }
 function readerView(doc) {
   if (!doc || !canRead(state, doc.id)) return `<p>${t('这份资料目前无法打开。', 'This source is not available yet.')}</p>`;
+  if(doc.kind==='blog')return `${state.app==='files'?`<button class="text-button" data-action="back-to-index">${t('← 文件夹','← Files')}</button>`:''}${blogView(doc,{state,t,local,escape,searchableText})}`;
   const isWeekly = ['weekly','news'].includes(doc.kind);
   const photoBelowBody = doc.id === 'diary';
   const paragraphs = local(doc.paragraphs);
   const photoInline = !photoBelowBody && storyImages[doc.figure] && Number.isInteger(doc.photoAfterParagraph) && doc.photoAfterParagraph > 0 && doc.photoAfterParagraph <= paragraphs.length;
   const photoMarkup = storyImages[doc.figure] ? articlePhoto(doc) : '';
   const captionMarkup = doc.caption ? `<p class="article-caption">${searchableText(local(doc.caption))}</p>` : '';
-  return `${['files','mail'].includes(state.app) ? `<button class="notebook-shortcut" data-action="toggle-notebook">${t('打开调查笔记', 'Open investigation notes')}</button>` : ''}<nav class="browser-nav" aria-label="${t('阅读工具', 'Reading tools')}"><button class="text-button" data-action="back-to-index">${state.app === 'files' ? t('← 文件夹', '← Files') : state.app === 'mail' ? t('← 邮件列表', '← Mail') : t('← 返回检索', '← Search')}</button><button data-app="notebook">${t("笔记本", "Notebook")}</button><div class="reading-controls"><span>${t('字号', 'Text')}</span><button data-size="-2" aria-label="${t('缩小正文', 'Smaller text')}" ${state.readerSize === 18 ? 'disabled' : ''}>A−</button><button data-size="2" aria-label="${t('放大正文', 'Larger text')}" ${state.readerSize === 24 ? 'disabled' : ''}>A+</button></div></nav><article class="reader" data-document="${doc.id}" data-kind="${doc.kind}">${isWeekly ? `<div class="masthead"><strong>${escape(sourceName(doc).split(' / ')[0])}</strong><small>${doc.kind === 'news' ? '' : t('周末慢一点，镇上也一样。', 'A little time for the town.') + '<br>'}${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</small></div>` : ''}<header class="article-header"><p class="article-kicker">${escape(sourceName(doc))}</p><div class="article-heading ${storyImages[doc.figure] ? 'article-heading-with-photo' : ''}">${doc.figure && !storyImages[doc.figure] ? art(doc.figure) : ''}<div><h1 tabindex="-1">${escape(local(doc.title))}</h1>${doc.deck ? `<p class="deck">${searchableText(local(doc.deck))}</p>` : ''}<p class="byline">${escape(local(doc.author))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</p></div></div>${!photoBelowBody && !photoInline ? photoMarkup : ''}${!photoInline ? captionMarkup : ''}</header>${doc.mail ? `<dl class="mail-headers"><div><dt>${t('发件人', 'From')}</dt><dd>${escape(doc.mail.from)}</dd></div><div><dt>${t('收件人', 'To')}</dt><dd>${escape(doc.mail.to)}</dd></div><div><dt>${t('日期', 'Date')}</dt><dd>${escape(doc.mail.sent)}   ${t('星期日', 'Sunday')}</dd></div><div><dt>${t('主题', 'Subject')}</dt><dd>${escape(local(doc.title))}</dd></div></dl>` : ''}<div class="article-body">${paragraphs.map((p,i) => `<p>${searchableText(p)}</p>${photoInline && i+1 === doc.photoAfterParagraph ? photoMarkup + captionMarkup : ''}`).join('')}</div>${photoBelowBody && storyImages[doc.figure] ? articlePhoto(doc) : ''}${doc.status ? `<aside class="mail-status" aria-label="${t('本机邮件查看器状态', 'Local mail viewer status')}"><small>${t('本机留存状态', 'LOCAL COPY STATUS')}</small><p>${escape(local(doc.status))}</p></aside>` : ''}<footer class="article-end"><p>${escape(doc.file)}</p>${doc.id === INTRO_ID ? `<button class="text-button" data-action="minimize">${t('返回桌面','Return to desktop')}</button>` : ''}${doc.id === 'weekly' ? `<div class="related-reading"><p>${local(UI_COPY.optional)}</p><button class="text-button" data-open="letter">${escape(local(BY_ID.letter.title))}</button></div>` : ''}</footer></article>`;
+  const bodyParagraph=(p,i)=>{
+    if(doc.sectionHeadings?.includes(i))return `<h2>${searchableText(p)}</h2>`;
+    const range=doc.listRanges?.find(([start,end])=>i>=start&&i<end);
+    return range?`${i===range[0]?'<ul>':''}<li>${searchableText(p)}</li>${i===range[1]-1?'</ul>':''}`:`<p>${searchableText(p)}</p>`;
+  };
+  return `${['files','mail'].includes(state.app) ? `<button class="notebook-shortcut" data-action="toggle-notebook">${t('打开调查笔记', 'Open investigation notes')}</button>` : ''}<nav class="browser-nav" aria-label="${t('阅读工具', 'Reading tools')}"><button class="text-button" data-action="back-to-index">${state.app === 'files' ? t('← 文件夹', '← Files') : state.app === 'mail' ? t('← 邮件列表', '← Mail') : t('← 返回检索', '← Search')}</button><button data-app="notebook">${t("笔记本", "Notebook")}</button><div class="reading-controls"><span>${t('字号', 'Text')}</span><button data-size="-2" aria-label="${t('缩小正文', 'Smaller text')}" ${state.readerSize === 18 ? 'disabled' : ''}>A−</button><button data-size="2" aria-label="${t('放大正文', 'Larger text')}" ${state.readerSize === 24 ? 'disabled' : ''}>A+</button></div></nav><article class="reader" data-document="${doc.id}" data-kind="${doc.kind}">${isWeekly ? `<div class="masthead"><strong>${escape(sourceName(doc).split(' / ')[0])}</strong><small>${doc.kind === 'news' ? '' : t('周末慢一点，镇上也一样。', 'A little time for the town.') + '<br>'}${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</small></div>` : ''}<header class="article-header"><p class="article-kicker">${escape(sourceName(doc))}</p><div class="article-heading ${storyImages[doc.figure] ? 'article-heading-with-photo' : ''}">${doc.figure && !storyImages[doc.figure] ? art(doc.figure) : ''}<div><h1 tabindex="-1">${escape(local(doc.heading||doc.title))}</h1>${doc.deck ? `<p class="deck">${searchableText(local(doc.deck))}</p>` : ''}<p class="byline">${escape(local(doc.author))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</p></div></div>${!photoBelowBody && !photoInline ? photoMarkup : ''}${!photoInline ? captionMarkup : ''}</header>${doc.mail ? `<dl class="mail-headers"><div><dt>${t('发件人', 'From')}</dt><dd>${escape(doc.mail.from)}</dd></div><div><dt>${t('收件人', 'To')}</dt><dd>${escape(doc.mail.to)}</dd></div><div><dt>${t('日期', 'Date')}</dt><dd>${escape(doc.mail.sent)}   ${t('星期日', 'Sunday')}</dd></div><div><dt>${t('主题', 'Subject')}</dt><dd>${escape(local(doc.title))}</dd></div></dl>` : ''}<div class="article-body">${paragraphs.map((p,i) => `${bodyParagraph(p,i)}${photoInline && i+1 === doc.photoAfterParagraph ? photoMarkup + captionMarkup : ''}`).join('')}</div>${photoBelowBody && storyImages[doc.figure] ? articlePhoto(doc) : ''}${doc.status ? `<aside class="mail-status" aria-label="${t('本机邮件查看器状态', 'Local mail viewer status')}"><small>${t('本机留存状态', 'LOCAL COPY STATUS')}</small><p>${escape(local(doc.status))}</p></aside>` : ''}<footer class="article-end"><p>${escape(doc.file)}</p>${doc.id === INTRO_ID ? `<button class="text-button" data-action="minimize">${t('返回桌面','Return to desktop')}</button>` : ''}${doc.id === 'weekly' ? `<div class="related-reading"><p>${local(UI_COPY.optional)}</p><button class="text-button" data-open="letter">${escape(local(BY_ID.letter.title))}</button></div>` : ''}</footer></article>`;
 }
 function browserView() {
   return `${searchToolbar()}${state.doc ? readerView(BY_ID[state.doc]) : state.searchShown ? resultsView() : searchHome()}`;
@@ -5718,9 +6819,9 @@ function appointmentView() {
 }
 function casebookView() {
   const current = state.casebookChapter <= unlockedChapter(state) ? state.casebookChapter : 1;
-  const nav = `<nav class="chapter-tabs" aria-label="${t('调查章节','Investigation chapters')}"><button data-case-chapter="1" aria-pressed="${current===1}">${t('第一章 约好的下午','1 The Agreed Afternoon')}</button>${chapter2Started(state)?`<button data-case-chapter="2" aria-pressed="${current===2}">${t('第二章 安妮 沃克','2 Annie Walker')}</button>`:''}${unlockedChapter(state)>=3?`<button data-case-chapter="3" aria-pressed="${current===3}">${t('第三章','Chapter three')}</button>`:''}</nav>`;
+  const nav = `<nav class="chapter-tabs" aria-label="${t('调查章节','Investigation chapters')}"><button data-case-chapter="1" aria-pressed="${current===1}">${t('第一章 约好的下午','1 The Agreed Afternoon')}</button>${chapter2Started(state)?`<button data-case-chapter="2" aria-pressed="${current===2}">${t('第二章 安妮 沃克','2 Annie Walker')}</button>`:''}${unlockedChapter(state)>=3?`<button data-case-chapter="3" aria-pressed="${current===3}">${t('第三章 静水旅馆','3 Stillwater Hotel')}</button>`:''}</nav>`;
   if(current===1 || unlockedChapter(state)<2) return nav + appointmentView();
-  if(current===3 && unlockedChapter(state)>=3) return nav + `<section class="casebook chapter-continuation"><h1 tabindex="-1">${t('待续','To be continued')}</h1><p>${t('本次试玩到这里结束。仍可返回此前的调查笔记，继续整理线索。','This is the end of the current playtest. You can return to earlier notes and continue organising your findings.')}</p><button data-case-chapter="2">${t('返回安妮的调查笔记','Return to Annie’s investigation notes')}</button></section>`;
+  if(current===3 && unlockedChapter(state)>=3) return nav + noraCasebookView({state,t,local,escape,feedback:noraFeedback});
   const retained = unmappedAnnieDraft(state);
   const select = (field,question) => {
     const selected=annieChoiceId(state,field),raw=state.annie.draft[field];
@@ -5736,7 +6837,7 @@ function render({ focus = false, restore = true } = {}) {
   const names = { chat: chatView, files: filesView, mail: mailView, browser: browserView, notebook: clippingsView, casebook: casebookView };
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
   document.body.className = state.lang === 'en' ? 'en' : '';
-  document.title = (chapter2Started(state) && state.casebookChapter === 2 ? t('安妮 沃克','Annie Walker') : local(UI_COPY.chapter)) + ' / Snowley';
+  document.title = (state.casebookChapter===3&&unlockedChapter(state)>=3?t('静水旅馆','Stillwater Hotel'):chapter2Started(state) && state.casebookChapter === 2 ? t('安妮 沃克','Annie Walker') : local(UI_COPY.chapter)) + ' / Snowley';
   root.innerHTML = `<header class="sample-strip"><p>${t('STILLWATER 2.1   独立章节样本', 'STILLWATER 2.1   CHAPTER SAMPLE')}</p><div><button data-action="language">${t('English', '中文')}</button></div></header>${storageWarning ? `<div class="storage-warning" role="status">${storageWarning === 'restore' ? t('样本存档暂时无法读取，原始内容已保留。现在可以临时试玩；如需重新保存，请用底部的“重开样本”确认。正式游戏存档未动。', 'The sample save could not be read and has been kept intact. You can play without saving, or confirm “Restart sample” to start a new sample save. Production saves are untouched.') : t('浏览器未能保存这个样本。可以继续试玩，但刷新后可能回到之前的进度。', 'The browser could not save this sample. You can continue, but a refresh may return to earlier progress.')}</div>` : ''}<div class="desktop"><header class="desk-header"><div><p class="desk-brand pixel">SNOWLEY-PC / REMOTE DESKTOP</p><p class="desk-sub">${local(UI_COPY.shared)}</p></div><p class="objective"><small>${t('正在想的事', 'THE QUESTION')}</small>${escape(objective(state)[state.lang === 'en' ? 1 : 0])}</p></header><div class="desktop-layout"><nav class="desktop-icons" aria-label="${t('已发现的程序', 'Available apps')}">${unlocked.map(app => `<button class="desktop-icon" data-app="${app}" aria-label="${escape(t('打开', 'Open ') + appName(app))}">${art(`app-${app === 'notebook' ? 'casebook' : app}`)}<span class="icon-label">${escape(appName(app))}</span></button>`).join('')}</nav>${state.app === 'desktop' ? `<main class="desktop-rest" aria-label="${t('桌面', 'Desktop')}"></main>` : `<main class="window"><header class="window-title" data-app="${state.app}"><p>${appName(state.app)} / ${state.app === 'chat' ? 'GGbond' : state.app === 'browser' ? 'WEB INDEX' : state.app === 'files' ? (state.folder ? FOLDERS[state.folder][state.lang === 'en' ? 1 : 0] : t('本地文件','Local files')) : state.app === 'mail' ? 'LOCAL MAIL' : 'WANG CHUREN'}</p><div class="title-controls"><button data-action="minimize" aria-label="${t('最小化窗口', 'Minimize window')}">—</button><button data-action="close-window" aria-label="${t('关闭窗口', 'Close window')}">×</button></div></header><div class="window-content" tabindex="-1">${names[state.app]?.() || chatView()}</div></main>`}</div></div><nav class="taskbar" aria-label="${t('程序切换', 'Switch apps')}"><span class="task-label pixel">X /</span>${unlocked.map(app => `<button data-app="${app}" aria-pressed="${state.app === app}">${escape(appName(app))}</button>`).join('')}<span class="clock">${'2026 / 11'}</span><button class="text-button" title="${t('点击、打字与消息提示音', 'Click, typing and message sounds')}" data-action="click-sound" aria-pressed="${state.clickSound}">${state.clickSound ? t('交互音效：开', 'Interaction sounds: on') : t('交互音效：关', 'Interaction sounds: off')}</button><button class="text-button" data-action="reset">${t('重开样本', 'Restart sample')}</button></nav><dialog class="reset-dialog"><h2>${t('从这段调查的开头重来？', 'Restart this sample?')}</h2><p>${t('只重开本试玩的调查与聊天，不会清除正式游戏或原版微信记录。', 'This restarts this sample investigation and chat. Production game and messenger records are retained.')}</p><button data-action="cancel-reset">${t('继续当前调查', 'Keep investigating')}</button><button class="primary" data-action="confirm-reset">${t('重开这个样本', 'Restart this sample')}</button></dialog>`;
   const reader = root.querySelector('.reader');
   if (reader) reader.style.setProperty('--reading-size', `${state.readerSize}px`);
@@ -5782,6 +6883,22 @@ function goDocument(id, app) {
   announce(t('已打开：', 'Opened: ') + local(BY_ID[id]?.title));
   if(newlyFiled)showFilingNotice(BY_ID[id].folderId);
 }
+function goWebsite(url,{connect=false}={}) {
+  rememberScroll();
+  const idBefore=state.doc,next=openBrowserUrl(state,url);
+  if(next===state){announce(t('这份网页目前无法打开。','This page is not available.'));return false;}
+  const newlyFiled=!state.read.includes(next.doc);
+  state=connect?{...next,workspace:'computer'}:next;persist();render({focus:true});
+  if(newlyFiled)showFilingNotice(BY_ID[next.doc].folderId);
+  if(idBefore!==next.doc)announce(t('已打开：','Opened: ')+local(BY_ID[next.doc].title));
+  return true;
+}
+window.addEventListener('hashchange',()=>{
+  const url=new URLSearchParams(location.hash.slice(1)).get('web');
+  if(!url)return;
+  history.replaceState(null,'',location.pathname+location.search);
+  if(workspace&&state.remoteConnected)goWebsite(url,{connect:true});
+});
 function doSearch(query) {
   rememberScroll();
   state.query = String(query).trim().slice(0, 120);
@@ -5798,6 +6915,8 @@ root.addEventListener('click', event => {
   if (event.isTrusted && control && !control.disabled && control.getAttribute('aria-disabled') !== 'true') desktopClick.play();
 }, true);
 root.addEventListener('click', event => {
+  const web=event.target.closest('[data-web-url]');
+  if(web){event.preventDefault();goWebsite(web.dataset.webUrl);return;}
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
   if (button.dataset.caseChapter) { const chapter = Number(button.dataset.caseChapter); if (chapter >= 1 && chapter <= unlockedChapter(state)) { rememberScroll(); state.casebookChapter = chapter; persist(); render({focus:true,restore:false}); } return; }
@@ -5839,7 +6958,7 @@ root.addEventListener('click', event => {
     const {lang,clickSound} = state;
     try { localStorage.removeItem(SAVE_KEY); saveBlocked = false; storageWarning = ''; }
     catch { saveBlocked = true; storageWarning = 'write'; }
-    state = fresh(); Object.assign(state,{lang,clickSound}); errors = []; annieFeedback = null; workspace.reset(); persist(); startIntro();
+    state = fresh(); Object.assign(state,{lang,clickSound}); errors = []; annieFeedback = null; noraFeedback = null; workspace.reset(); persist(); startIntro();
   }
 });
 root.addEventListener('keydown', desktopClick.keydown);
@@ -5851,6 +6970,7 @@ root.addEventListener('input', event => {
 });
 root.addEventListener('change', event => {
   const field = event.target;
+  if(field.dataset.noraField&&Object.hasOwn(state.nora.draft,field.dataset.noraField)){state.nora.draft[field.dataset.noraField]=field.value.slice(0,500);noraFeedback=null;root.querySelector('#nora-feedback')?.remove();persist();return;}
   if (field.dataset.annieField && Object.hasOwn(state.annie.draft,field.dataset.annieField)) { state.annie.draft[field.dataset.annieField] = field.value.slice(0,500); annieFeedback = null; root.querySelector('#annie-feedback')?.remove(); persist(); return; }
   if (field.form?.id !== 'case-form' || !Object.hasOwn(CHOICE_OPTIONS, field.name)) return;
   state.choices[field.name] = field.value;
@@ -5860,7 +6980,14 @@ root.addEventListener('change', event => {
 });
 root.addEventListener('submit', event => {
   event.preventDefault();
+  if(event.target.id==='address-form')return goWebsite(new FormData(event.target).get('address'));
   if (event.target.id === 'search-form') return doSearch(new FormData(event.target).get('query'));
+  if(event.target.id==='nora-form') {
+    rememberScroll();const result=submitNora(state);state=result.state;noraFeedback=result;
+    for(const milestone of result.milestones)workspace.verifiedMilestone(milestone);
+    if(result.ok)workspace.completeChapter('chapter-03');
+    persist();render();root.querySelector('#nora-feedback')?.scrollIntoView({block:'nearest'});return;
+  }
   if (event.target.id === 'annie-form') {
     rememberScroll(); const result = submitAnnie(state); state = result.state; annieFeedback = result;
     for (const milestone of result.milestones) workspace.verifiedMilestone(milestone);
@@ -5898,7 +7025,7 @@ function startWorkspace() {
   state.introSeen = true; persist();
   if(introReplay){const url=new URL(location.href);url.searchParams.delete('intro');history.replaceState(null,'',url.pathname+url.search+url.hash);}
   document.querySelector('#workspace-tabs').hidden=false;
-  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, notify: desktopClick.notify });
+  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, openWebsite:goWebsite, notify: desktopClick.notify });
   render();
 }
 function startIntro() {

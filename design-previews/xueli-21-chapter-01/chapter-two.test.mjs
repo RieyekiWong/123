@@ -60,7 +60,7 @@ test('private sources never enter web results after either chapter opens; mail i
 });
 test('the removed scan cannot survive in sources, images, chat ending, saved readers, clippings or scroll',()=>{
  assert.equal(BY_ID.back,undefined);assert.equal(ASSETS['photo-back'],undefined);assert.equal(ENDING.length,1);
- assert.doesNotMatch(JSON.stringify([DOCUMENTS,ASSETS,ENDING]),/照片背面|photo-back|stillwater_anniversary_back_scan|Nora Bell/);
+ assert.doesNotMatch(JSON.stringify([DOCUMENTS.filter(d=>d.chapter<=2),ASSETS,ENDING]),/照片背面|photo-back|stillwater_anniversary_back_scan|Nora Bell/);
  const old={...second(),app:'files',doc:'back',read:['note','back'],folder:'scan',noteSource:'back',noteDraft:'obsolete source',clippings:[{text:'obsolete',source:'back'},{text:'keep this',source:'note'}],scroll:{back:80,note:15}};
  const s=hydrate(old);assert.equal(s.completed,true);assert.equal(s.doc,null);assert.equal(s.folder,'');assert.deepEqual(s.read,['note']);assert.equal(s.noteSource,null);assert.equal(s.noteDraft,'');assert.deepEqual(s.clippings,[{text:'keep this',source:'note'}]);assert.deepEqual(s.scroll,{note:15});
 });

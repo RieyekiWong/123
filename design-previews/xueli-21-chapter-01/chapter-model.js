@@ -1,5 +1,6 @@
 import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
 import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, unlockedChapter } from './annie-model.js';
+import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraOpeningVerified } from './nora-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
 import { publicQueryScore } from './search-rules.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
@@ -16,7 +17,7 @@ export function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
     lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', appViews: freshReadingViews(), clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
-    annie: freshAnnie(), casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
+    annie: freshAnnie(), nora: freshNora(), deferredNoraReviews: {}, casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
 
 export function unlockedApps(state) {
@@ -33,12 +34,15 @@ export function sourceUnlocked(state, doc) {
   if (doc.unlockRule === 'note-read') return state.read.includes('note');
   if (doc.unlockRule === 'chapter-01-verified') return chapter1Verified(state);
   if (doc.unlockRule === 'chapter-02-open') return discoveredWebSource(state, doc.id);
+  if (doc.unlockRule === 'chapter-03-open') return noraStarted(state);
+  if (doc.unlockRule === 'nora-blog') return noraOpeningVerified(state);
+  if (doc.unlockRule === 'blog-contest-read') return noraOpeningVerified(state) && state.read.includes('BLOG-04');
   return false; // Missing and future unlock policies are closed by default.
 }
 export function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
 export function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
 export function publicSearchDocuments(state) {
-  return PUBLIC_WEB_DOCUMENTS.filter(doc => sourceUnlocked(state, doc));
+  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc));
 }
 export function fileDocuments(state) {
   return [...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc) && (doc.entryPoint !== 'mail' || state.read.includes(doc.id))),
@@ -99,6 +103,9 @@ function restoreDeferred(state) {
   const allReviews={...state.deferredAnnieReviews,...state.annie.reviews};
   state.annie=restoreAnnie({...state.annie,reviews:allReviews},state);
   state.deferredAnnieReviews=Object.fromEntries(Object.entries(allReviews).filter(([id])=>!state.annie.reviews[id]));
+  const noraReviews={...state.deferredNoraReviews,...state.nora.reviews};
+  state.nora=restoreNora({...state.nora,reviews:noraReviews},state);
+  state.deferredNoraReviews=Object.fromEntries(Object.entries(noraReviews).filter(([id])=>!state.nora.reviews[id]));
   return state;
 }
 
@@ -193,7 +200,12 @@ export function hydrate(value) {
   const requestedRead=ids(value.read);
   state.read=[];
   // Reach a fixed point so restoration does not depend on array ordering.
-  for(let pass=0;pass<5;pass++) {
+  // Revalidate reviews between discovery passes: chapter-three reads depend on
+  // Annie's reviews, and the blog and contest depend on Nora's sourced reviews.
+  // This restores a genuine save regardless of its read-array ordering.
+  for(let pass=0;pass<12;pass++) {
+    state.annie=restoreAnnie(value.annie,state);
+    state.nora=restoreNora(value.nora,state);
     const next=requestedRead.filter(id=>canRead(state,id));
     if(next.every(id=>state.read.includes(id)))break;
     state.read=[...new Set([...state.read,...next])];
@@ -203,9 +215,12 @@ export function hydrate(value) {
   state.annie = restoreAnnie(value.annie,state);
   const reviews={...value.deferredAnnieReviews,...value.annie?.reviews};
   state.deferredAnnieReviews=Object.fromEntries(Object.entries(reviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.annie.reviews[id]).map(([id,draft])=>[id,sanitizeAnnieDraft(draft)]));
+  state.nora=restoreNora(value.nora,state);
+  const noraReviews={...value.deferredNoraReviews,...value.nora?.reviews};
+  state.deferredNoraReviews=Object.fromEntries(Object.entries(noraReviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.nora.reviews[id]).map(([id,draft])=>[id,sanitizeNoraDraft(draft)]));
   state.casebookChapter = [1,2,3].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
-  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth'].includes(value.folder) ? value.folder : '';
+  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window'].includes(value.folder) ? value.folder : '';
   if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder))state.folder='';
   state.clippingsOpen=value.clippingsOpen===true;
   const validNote = n=>n && typeof n.text==='string' && sourceById(n.source);
@@ -238,7 +253,7 @@ export function hydrate(value) {
     if(saved?.scroll && typeof saved.scroll==='object' && !Array.isArray(saved.scroll)) {
       for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
         const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
-          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth'].includes(key.slice(7)) :
+          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window'].includes(key.slice(7)) :
           app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : key==='index';
         if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
       }

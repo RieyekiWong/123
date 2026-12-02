@@ -28,3 +28,12 @@
 - Search complete names or meaningful clue combinations. Bare name fragments such as 静水 / 旅馆, a given name, or a surname must return no results in either language. Keep spacing, punctuation, word-order and common alias tolerance.
 - Match explicit public search topics after the existing chapter/read gates; never fall back to scanning every article body, filenames or internal IDs. Keep private files and future sources out of results and highlights.
 - Searchable terms remain static blue/bold text. Never add clickable search shortcuts or expose undiscovered query suggestions.
+
+# Chapter three (GitHub Issue #2)
+
+- Chinese chapter-three articles, four blog posts/comments, staff programme and four mystery-contact lines are the author’s final text. Preserve `handoff/chapter-03/issue-2.md` and the approved-copy fixture. Translate faithfully without extra story facts. Never reuse NEWS-031 for these articles.
+- Nora questions 1–4 are choices. Questions 1 and 4 split surname/given name, reuse encountered name pools and sort by English alphabetical order. Drafts never review themselves. Q1 needs programme + fifth-floor report, Q2 the fifth-floor report, Q3 the cleared-room report, Q4 both BLOG-04 and NEWS-016.
+- Only the first three sourced, formal Nora reviews enable the four-line `xueli.nora-blog` batch from ？？？. Use the existing messenger queue, acceptance and once-only unread/chime mechanism. Never open the blog, change workspace, search the competition or fill an answer automatically.
+- The blog is an actual simulated website inside the old-computer browser: internal `outside-window.blog.test` routes, home, archive, about, links, four details and comments. No real network navigation to .test. About me must not disclose the author.
+- NEWS-016 becomes searchable after BLOG-04 is read and still needs a specific manual query. Bare names/surnames, hotel fragments, generic competition words, internal IDs, private filenames and later archives remain excluded.
+- Nora 5–9 stay hidden until authored future chapters; all six people’s 10–11 remain closed until 54 real reviews exist. Completing Nora’s four questions shows continuation only. Preserve all prior chapter drafts, reviews, app scroll, chat, language, sound and music preferences.

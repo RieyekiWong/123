@@ -32,8 +32,37 @@ const voss=person('玛格丽特','沃斯','Margaret','Voss');
 const photos=['旧照片','老照片','照片','冲印','摄影','照相','店主','old photos','old photographs','photography','photo','owner','prints'];
 const recruitment=['招聘','招工','招募','就业','recruitment','recruiting','hiring','jobs'];
 const missing=['失踪','寻人','寻妹','missing','disappearance','missing person'];
+const nora=person('诺拉','贝尔','Nora','Bell');
+const noel=person('诺尔','帕克','Noel','Parker');
+const dragon=person('范迪塞尔','龙','Vin Diesel','Long');
+const contest=['第十二届雪梨镇金苹果派烘焙大赛','雪梨镇金苹果派烘焙大赛','金苹果派烘焙大赛','金苹果派大赛','Twelfth Snowley Golden Apple Pie Baking Competition','12th Snowley Golden Apple Pie Baking Competition','Golden Apple Pie Baking Competition','Golden Apple Pie contest'];
+for(const term of ['苹果派','大赛','比赛','金苹果派','烘焙','博客','义工','前台','诺拉','诺尔','露丝','Ruth','apple pie','contest','competition','baking','blog','volunteer','receptionist','Vin','Diesel'])broadTerms.add(compact(term));
 
 export const PUBLIC_SEARCH_RULES = {
+  'hotel-open-day':{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','hotel'],['周年','开放日','anniversary','open day']],...nora],
+    marks:[...hotel,'静水旅馆周年纪念开放日','Stillwater Hotel anniversary open day','诺拉贝尔','Nora Bell'],
+  },
+  'hotel-fifth-floor':{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['五楼','fifth floor'],['抓奸','跳窗','旅馆','cheating','window','hotel']],...nora],
+    marks:[...hotel,'五楼抓奸','fifth floor cheating','诺拉贝尔','Nora Bell'],
+  },
+  'hotel-cleared-room':{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','酒店','hotel'],['男友','行李','清空','boyfriend','luggage','cleared']],...nora],
+    marks:[...hotel,'旅馆男友','hotel boyfriend','诺拉贝尔','Nora Bell'],
+  },
+  'hotel-free-stay':{
+    alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','住宿','hotel','stay'],['免费','幸运游客','三晚','free','lucky visitor','three nights']]],
+    marks:[...hotel,'旅馆免费住宿','hotel free stay'],
+  },
+  'NEWS-016':{
+    alternatives:[[contest],[['雪梨镇','Snowley'],['烘焙大赛','baking competition','baking contest']],[['金苹果派','Golden Apple Pie'],['烘焙大赛','大赛','competition','contest']],...noel],
+    marks:[...contest,'雪梨镇烘焙大赛','Snowley baking competition','诺尔帕克','Noel Parker'],
+  },
+  'baking-dragon-profile':{
+    alternatives:[...dragon,[['烘焙厨神','baking god'],['范迪塞尔','Vin Diesel']]],
+    marks:['范迪塞尔龙','Vin Diesel Long'],
+  },
   weekly:{
     alternatives:[[hotel],[['静水','Stillwater'],['旅馆','酒店','hotel']],[['静水','旅馆','酒店','Stillwater','hotel'],['十九周年','19周年','nineteenth anniversary','19th anniversary']],...ada],
     marks:[...hotel,'静水旅馆十九周年','静水旅馆19周年','艾达里德','Ada Reed'],
@@ -88,6 +117,7 @@ export function publicQueryScore(doc,raw) {
   if(doc?.sourceType!=='public_web'||!PUBLIC_SEARCH_RULES[doc.id])return 0;
   const query=String(raw??'').normalize('NFKC').trim(),key=compact(query);
   if(!key||incompleteNames.has(key)||broadTerms.has(key))return 0;
+  if(Object.keys(PUBLIC_SEARCH_RULES).some(id=>id.toLowerCase()===query.toLowerCase()))return 0;
   if(/\bNEWS[-_\s]?\d{3}\b/iu.test(query)||/(?:^|[\s/\\])[^\s/\\]+\.(?:txt|eml|msg|json|html?|png|jpe?g|pdf|zip|mp3)(?:$|[\s?])/iu.test(query))return 0;
   if([doc.title?.zh,doc.title?.en].some(title=>title&&aliasMatches(query,title)))return 8;
   let score=0;

@@ -54,8 +54,8 @@ test('search rules cannot index local files, internal source IDs, hidden chapter
  for(const doc of PRIVATE_DOCUMENTS)for(const q of [doc.title.zh,doc.file,'静水旅馆'])assert.equal(publicQueryScore(doc,q),0);
 });
 test('all public sources have an explicit policy and their full titles remain usable after discovery',()=>{
- assert.deepEqual(Object.keys(PUBLIC_SEARCH_RULES).sort(),PUBLIC_WEB_DOCUMENTS.map(d=>d.id).sort());
- for(const d of PUBLIC_WEB_DOCUMENTS)for(const lang of ['zh','en'])assert.ok(found(allWeb(),d.title[lang]).includes(d.id),d.id+':'+lang);
+ assert.deepEqual(Object.keys(PUBLIC_SEARCH_RULES).sort(),PUBLIC_WEB_DOCUMENTS.filter(d=>d.searchable!==false).map(d=>d.id).sort());
+ for(const d of PUBLIC_WEB_DOCUMENTS.filter(d=>d.chapter<=2))for(const lang of ['zh','en'])assert.ok(found(allWeb(),d.title[lang]).includes(d.id),d.id+':'+lang);
 });
 test('searching preserves progress and behaves the same after refresh and in either interface language',()=>{
  const s=allWeb(),before=JSON.stringify(s);

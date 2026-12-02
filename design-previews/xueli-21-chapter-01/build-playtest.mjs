@@ -87,5 +87,5 @@ fs.mkdirSync(path.dirname(out), {recursive:true});
 html=html.replace(/[·•‧]/g, ' ');
 if(html.match(/<script>([\s\S]*?)<\/script>/)?.[1]!==js)throw new Error('Embedded script changed during HTML assembly');
 fs.writeFileSync(out,html);
-if (path.basename(out)==='index.html') fs.writeFileSync(path.join(path.dirname(out),'notebook-v1.html'),html);
+if (path.basename(out)==='index.html')for(const name of ['notebook-v1.html','chapter-03.html'])fs.writeFileSync(path.join(path.dirname(out),name),html);
 console.log(JSON.stringify({file:out,bytes:Buffer.byteLength(html),resources:embedded.size,musicFiles:availableMusic.length,sourceFilesChanged:musicManifestChanged}));

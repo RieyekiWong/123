@@ -309,10 +309,10 @@ test('objectives follow the authored question without answering it for the playe
 });
 
 test('developer directions and unapproved optional pages are absent from runtime copy', () => {
-  const runtime = JSON.stringify([DOCUMENTS, OPENING, ENDING]);
+  const runtime = JSON.stringify([DOCUMENTS.filter(d=>d.chapter<=2), OPENING, ENDING]);
   assert.doesNotMatch(runtime, /开发备注|导演备注|配图由用户绘制|artis[t’']|Developer note|Production note|Director's note|Image to be drawn/);
   assert.equal(DOCUMENTS.filter(d=>d.chapter===1).length, 8);
-  assert.equal(DOCUMENTS.length, 16);
+  assert.equal(DOCUMENTS.filter(d=>d.chapter<=2).length, 16);
   assert.equal(BY_ID.reply.sourceType, 'local_file');
   assert.ok(!DOCUMENTS.some(doc => ['market', 'umbrella'].includes(doc.id)));
 });

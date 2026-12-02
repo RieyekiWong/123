@@ -48,6 +48,15 @@
   lines('xueli.chapter-02', 'wcr_new', [
     ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Record what you have found so far. New sources you find later can also be added to earlier notes.'],
   ]);
+  lines('xueli.nora-blog', 'wcr_new', [
+    ['有没有发现你一直在看新闻', 'Have you noticed that you keep reading the news'],
+    ['但其实不是所有人都喜欢让事情出现在报纸上', 'But not everyone likes having things appear in the papers'],
+    ['http://outside-window.blog.test/', 'http://outside-window.blog.test/'],
+    ['这里面有些东西，你应该会感兴趣', 'There are things in here that should interest you'],
+  ]);
+  lines('xueli.chapter-03', 'wcr_new', [
+    ['先把已经查到的记下来。', 'Record what you have found so far.'],
+  ]);
   // Sent only after the first Annie answer is formally verified.
   lines('xueli.annie-01', 'wcr_new', [
     ['看来你确实找到了一点东西。', 'You did find something after all.'],
