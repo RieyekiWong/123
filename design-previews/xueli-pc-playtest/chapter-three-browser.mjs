@@ -21,14 +21,14 @@ try{
    if(!await page.locator('.window-title[data-app=casebook]').count())await page.locator('.desktop-icon[data-app=casebook]').click();
    await page.locator(`[data-case-chapter="${chapter}"]`).first().click();
   };
-  const address=async url=>{await page.locator('#web-address').fill(url);await page.locator('#address-form button').click();};
+  const lookup=async url=>{await query(url);await expect(page.locator('.search-result')).toHaveCount(1);await page.locator('.search-result [data-open]').click();};
   console.log('Checking all three chapters',path,lang);
   await page.clock.install();await page.goto(base+path+'#web='+encodeURIComponent('http://laowang.blog.test/'));await skipIntro(page);await expect(page.locator('.outside-blog')).toHaveCount(0);
   if(lang==='en')await page.locator('[data-case-language]').click();
   await enterRemote(page);await openPersonalNote(page);
   await read(lang==='zh'?'静水旅馆':'Stillwater Hotel','weekly');
   await expect(page.locator('.search-result [data-open=hotel-open-day]')).toHaveCount(0);
-  for(const blogUrl of ['http://laowang.blog.test/','http://outside-window.blog.test/']){await query(blogUrl);await expect(page.locator('.search-result')).toHaveCount(0);await address(blogUrl);await expect(page.locator('.outside-blog')).toHaveCount(0);}
+  for(const blogUrl of ['http://laowang.blog.test/','http://outside-window.blog.test/']){await query(blogUrl);await expect(page.locator('.search-result')).toHaveCount(0);await expect(page.locator('.outside-blog')).toHaveCount(0);}
   await read('青鸟照相馆','profile');await read('Bluebird Photo','directory');
   await page.locator('.desktop-icon[data-app=mail]').click();await page.locator('[data-open=reply]').click();
   await notes(1);
@@ -48,7 +48,7 @@ try{
   await expect(page.locator('#nora-authorGiven option[value=noel]')).toHaveCount(0);
   await page.locator('.desktop-icon[data-app=browser]').click();
   for(const term of ['静水','旅馆','诺拉','贝尔','Nora','Bell','Noel','Parker','朱恩','沃德','June','Ward','NEWS-016','金苹果派烘焙大赛','王楚人','photo-notes.txt','June_Ward_reply_2023-10-15.eml']){await query(term);await expect(page.locator('.search-result')).toHaveCount(0);}
-  for(const blogUrl of ['http://laowang.blog.test/','http://outside-window.blog.test/']){await query(blogUrl);await expect(page.locator('.search-result')).toHaveCount(0);await address(blogUrl);await expect(page.locator('.outside-blog')).toHaveCount(0);}
+  for(const blogUrl of ['http://laowang.blog.test/','http://outside-window.blog.test/']){await query(blogUrl);await expect(page.locator('.search-result')).toHaveCount(0);await expect(page.locator('.outside-blog')).toHaveCount(0);}
   await filesHome(page);await expect(page.locator('[data-folder=hotel]')).toHaveCount(0);
   await read('静水旅馆','hotel-open-day');await expect(page.locator('.article-body li')).toHaveCount(11);
   const staff=await page.locator('.article-body ul').nth(1).innerText();expect(staff).not.toMatch(/前台|经理|receptionist|manager/);
@@ -70,18 +70,18 @@ try{
   await page.locator('[data-workspace=chat]').click();await page.locator('[data-chat-room=wcr_new]').first().click();await page.clock.runFor(400);
   await page.locator('.chat-messages').evaluate(el=>{el.scrollTop=el.scrollHeight;});
   const sharedBlogUrl=page.locator('.chat-bubble').filter({hasText:/^http:\/\/laowang\.blog\.test\/$/});await expect(sharedBlogUrl).toHaveCount(1);await expect(sharedBlogUrl.locator('a')).toHaveCount(0);await expect(page.locator('[data-remote-url]')).toHaveCount(0);const copiedBlogUrl=await sharedBlogUrl.innerText();
-  await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);await page.locator('.desktop-icon[data-app=browser]').click();await address(copiedBlogUrl);await expect(page.locator('.outside-blog')).toHaveCount(0);await query(copiedBlogUrl);
+  await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);await page.locator('.desktop-icon[data-app=browser]').click();await expect(page.locator('.outside-blog')).toHaveCount(0);await query(copiedBlogUrl);
   await expect(page.locator('.search-result [data-open=blog-home]')).toHaveCount(1);expect((await snapshot()).read).not.toContain('blog-home');await page.locator('.search-result [data-open=blog-home]').click();
-  await expect(page.locator('.outside-blog')).toBeVisible();await expect(page.locator('#web-address')).toHaveValue('http://laowang.blog.test/');
+  await expect(page.locator('.outside-blog')).toBeVisible();await expect(page.locator('#address-form,#web-address')).toHaveCount(0);await expect(page.locator('.window-content input[type=search]')).toHaveCount(1);
   await expect(page.locator('.blog-banner strong')).toHaveText(lang==='zh'?'隔壁老王':'The Wang Next Door');await expect(page).toHaveTitle(lang==='zh'?'隔壁老王 雪梨镇':'The Wang Next Door Snowley');
   expect(page.url()).toBe(base+path);expect(context.pages()).toHaveLength(1);expect(await page.locator('.blog-nav a').first().getAttribute('href')).toMatch(/^#web=/);
   await page.locator('.blog-nav [data-web-url$="/about/"]').click();await expect(page.locator('.blog-main')).toContainText(lang==='zh'?'我是神秘人':"I'm a mystery.");await expect(page.locator('.blog-main')).not.toContainText('Noel');
   await page.locator('.blog-nav [data-web-url$="/archive/"]').click();await expect(page.locator('.blog-archive-month li')).toHaveCount(4);
   await page.locator('.blog-nav [data-web-url$="/links/"]').click();await expect(page.locator('.blog-main li')).toHaveCount(4);
-  await address('http://outside-window.blog.test/archive/');await expect(page.locator('.blog-archive-month li')).toHaveCount(4);await expect(page.locator('#web-address')).toHaveValue('http://laowang.blog.test/archive/');
+  await lookup('http://outside-window.blog.test/archive/');await expect(page.locator('.blog-archive-month li')).toHaveCount(4);await expect(page.locator('.reader')).toHaveAttribute('data-document','blog-archive');
   expect(await page.locator('.outside-blog [data-web-url]').evaluateAll(nodes=>nodes.every(n=>n.dataset.webUrl.startsWith('http://laowang.blog.test/')))).toBe(true);
   for(const [slug,count]of [['2006/06/18/lousy-job/',2],['2006/06/24/lousy-hotel/',3],['2006/07/08/lousy-fridge/',2],['2006/07/23/lousy-contest/',3]]){
-   await address('http://outside-window.blog.test/'+slug);await expect(page.locator('#web-address')).toHaveValue('http://laowang.blog.test/'+slug);await expect(page.locator('.blog-comments article')).toHaveCount(count);
+   await lookup('http://outside-window.blog.test/'+slug);await expect(page.locator('.blog-footer')).toHaveText('http://laowang.blog.test/');await expect(page.locator('.blog-comments article')).toHaveCount(count);
   }
   await expect(page.locator('.blog-post .article-body')).toContainText(lang==='zh'?'第十二届雪梨镇金苹果派烘焙大赛':'12th Annual Snowley Golden Apple Pie Baking Competition');
   await expect(page.locator('.blog-post .article-body a')).toHaveCount(0);await expect(page.locator('.blog-post .search-term').first()).toBeVisible();
@@ -119,10 +119,10 @@ try{
   await expect(page.locator('.chat-messages')).not.toContainText('http://laowang.blog.test/');
   await expect(page.locator('[data-remote-url]')).toHaveCount(0);
   await page.locator('.chat-heading [data-connect-remote]').click();await page.clock.runFor(500);
-  await expect(page.locator('.outside-blog')).toHaveCount(0);await address('http://laowang.blog.test/');await expect(page.locator('.outside-blog')).toHaveCount(0);
+  await expect(page.locator('.outside-blog')).toHaveCount(0);await expect(page.locator('.outside-blog')).toHaveCount(0);
   await query('金苹果派烘焙大赛');await expect(page.locator('.search-result')).toHaveCount(0);
   expect(errors).toEqual([]);expect(outside).toEqual([]);
-  reports.push({path,lang,chapterOne:true,chapterTwoFourReviews:true,noraFourQuestions:true,exactMessageBatchOnce:true,unreadPersists:true,noForcedSwitch:true,internalBlogWebsite:true,allPostsAndComments:true,manualCompetitionSearch:true,refreshAndReconnect:true,crossSourceIdentity:true,futureLocked:true,noExternalBlogRequest:true,newBlogNameAndCanonicalUrl:true,legacyBlogRoutes:true,copiedWechatUrlSearch:true,cachedFutureReaderAndChatBlockedWithReadOnlyStorage:true});
+  reports.push({path,lang,chapterOne:true,chapterTwoFourReviews:true,noraFourQuestions:true,exactMessageBatchOnce:true,unreadPersists:true,noForcedSwitch:true,internalBlogWebsite:true,allPostsAndComments:true,manualCompetitionSearch:true,refreshAndReconnect:true,crossSourceIdentity:true,futureLocked:true,noExternalBlogRequest:true,newBlogNameAndCanonicalUrl:true,legacyBlogRoutes:true,copiedWechatUrlSearch:true,singleSearchFieldWithoutAddressBar:true,cachedFutureReaderAndChatBlockedWithReadOnlyStorage:true});
   console.log('PASS',path,lang);await context.close();
  }
  await writeFile(output+'/results.json',JSON.stringify(reports,null,2)+'\n');console.log(JSON.stringify(reports,null,2));

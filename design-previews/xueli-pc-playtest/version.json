@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-03-v20-pixel-icons-laowang-blog",
+  "version": "chapters-01-03-v21-single-search",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -108,6 +108,8 @@
     "exact-full-url-blog-search-after-formal-review",
     "copy-only-wechat-blog-url",
     "first-blog-entry-through-manual-search",
-    "original-pixel-blog-style-preserved"
+    "original-pixel-blog-style-preserved",
+    "single-browser-search-field-for-news-and-blog-urls",
+    "no-address-bar-or-go-form"
   ]
 }

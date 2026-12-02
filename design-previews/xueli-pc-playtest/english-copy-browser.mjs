@@ -93,7 +93,7 @@ try{
  };
  for(const width of [1280,1440,2048]){
   await page.setViewportSize({width,height:1100});await page.locator('.desktop-icon[data-app=browser]').click();await page.locator('[data-action=browser-home]').click();
-  await expect(page.locator('.window-title p')).toHaveText('Source search');await expect(page.locator('#query')).toHaveAttribute('placeholder','Enter a full name');await expect(page.locator('#root')).not.toContainText('WEB INDEX');await layout('browser-home-'+width,'.browser-home');await layout('address-'+width,'.browser-address');await layout('search-'+width,'.search-form');
+  await expect(page.locator('.window-title p')).toHaveText('Source search');await expect(page.locator('#query')).toHaveAttribute('placeholder','Enter a full name');await expect(page.locator('#root')).not.toContainText('WEB INDEX');await layout('browser-home-'+width,'.browser-home');await expect(page.locator('#address-form,#web-address,.browser-address')).toHaveCount(0);await expect(page.locator('.window-content input[type=search]')).toHaveCount(1);await layout('search-'+width,'.search-form');
   const right=await page.locator('.notebook-shortcut').evaluate(el=>el.closest('.window-content').getBoundingClientRect().right-el.getBoundingClientRect().right);expect(right).toBeGreaterThanOrEqual(23);
   await page.screenshot({path:output+'/browser-'+width+'.png'});
  }
