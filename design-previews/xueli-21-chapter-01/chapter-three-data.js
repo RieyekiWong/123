@@ -39,6 +39,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "詹姆斯·波特",
         "诺拉·贝尔",
         "丹尼尔·布鲁克斯",
+        "员工周年大奖获得者：诺拉 贝尔",
         "温馨提示",
         "参加活动的居民请由正门进入。旅馆后方服务通道仅供工作人员及送货车辆使用。",
         "感谢大家多年来的支持！"
@@ -58,6 +59,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
         "James Porter",
         "Nora Bell",
         "Daniel Brooks",
+        "Anniversary Staff Award Winner: Nora Bell",
         "Please Note",
         "Please use the main entrance when attending the event. The rear service entrance is for staff and deliveries only.",
         "Thanks for all your support over the years!"
@@ -70,7 +72,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
     "sectionHeadings": [
       1,
       8,
-      14
+      15
     ],
     "listRanges": [
       [
