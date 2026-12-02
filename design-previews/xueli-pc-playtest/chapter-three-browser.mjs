@@ -72,13 +72,13 @@ try{
   await expect(page.locator('[data-remote-url]')).toHaveCount(1);await page.locator('[data-remote-url]').click();
   await expect(page.locator('.outside-blog')).toBeVisible();await expect(page.locator('#web-address')).toHaveValue('http://outside-window.blog.test/');
   expect(page.url()).toBe(base+path);expect(context.pages()).toHaveLength(1);expect(await page.locator('.blog-nav a').first().getAttribute('href')).toMatch(/^#web=/);
-  await page.locator('.blog-nav [data-web-url$="/about/"]').click();await expect(page.locator('.blog-main')).toContainText(lang==='zh'?'我是神秘人':'I am a mystery person');await expect(page.locator('.blog-main')).not.toContainText('Noel');
+  await page.locator('.blog-nav [data-web-url$="/about/"]').click();await expect(page.locator('.blog-main')).toContainText(lang==='zh'?'我是神秘人':"I'm a mystery.");await expect(page.locator('.blog-main')).not.toContainText('Noel');
   await page.locator('.blog-nav [data-web-url$="/archive/"]').click();await expect(page.locator('.blog-archive-month li')).toHaveCount(4);
   await page.locator('.blog-nav [data-web-url$="/links/"]').click();await expect(page.locator('.blog-main li')).toHaveCount(4);
   for(const [slug,count]of [['2006/06/18/lousy-job/',2],['2006/06/24/lousy-hotel/',3],['2006/07/08/lousy-fridge/',2],['2006/07/23/lousy-contest/',3]]){
    await address('http://outside-window.blog.test/'+slug);await expect(page.locator('.blog-comments article')).toHaveCount(count);
   }
-  await expect(page.locator('.blog-post .article-body')).toContainText(lang==='zh'?'第十二届雪梨镇金苹果派烘焙大赛':'Twelfth Snowley Golden Apple Pie Baking Competition');
+  await expect(page.locator('.blog-post .article-body')).toContainText(lang==='zh'?'第十二届雪梨镇金苹果派烘焙大赛':'12th Annual Snowley Golden Apple Pie Baking Competition');
   await expect(page.locator('.blog-post .article-body a')).toHaveCount(0);await expect(page.locator('.blog-post .search-term').first()).toBeVisible();
   await page.locator('.window-content').evaluate(el=>{el.scrollTop=240;el.dispatchEvent(new Event('scroll',{bubbles:true}));});
   const before=await snapshot();expect(before.read).not.toContain('NEWS-016');

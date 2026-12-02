@@ -1,5 +1,7 @@
 # 雪梨镇 PC 试玩
 
+完整第1—3章的英文已同步已合并的 PR #4。中文正文、资料与消息编号、答案、解锁、存档及音频逻辑逐项核对不变。博客简介与侧栏关于我也共用新版正文；浏览器地址栏、文件夹、邮件、章节切换和博客边缘增加留白。[本次英文与留白更新、测试](ENGLISH-UPDATE.zh-CN.md)。
+
 现已包含第三章诺拉调查：四道选择题，前三题正式核对后由真实微信联系人？？？逐条发送博客链接。链接在旧电脑内打开完整《隔壁窗外》网站；玩家自己从博客得出比赛线索并搜索新闻，再交叉核对第四题。[第三章来源、门槛与测试说明](CHAPTER-03.zh-CN.md)。
 
 检索采用完整名称与组合线索：静水旅馆、青鸟照相馆、朱恩沃德等可以检索；静水、旅馆、单独名字或姓氏没有结果。支持空格、标点、大小写、词序及常见写法，不要求逐字输入标题。每份公开资料有独立检索主题，正文偶然提到的词不会把整篇带出来。[检索规则与示例](SEARCH.zh-CN.md)。
@@ -34,6 +36,7 @@ node design-previews/xueli-pc-playtest/restart-intro-browser.mjs
 node design-previews/xueli-pc-playtest/chapter-two-browser.mjs
 node design-previews/xueli-pc-playtest/reading-memory-browser.mjs
 node design-previews/xueli-pc-playtest/chapter-three-browser.mjs
+node design-previews/xueli-pc-playtest/english-copy-browser.mjs
 ```
 
 源目录是 `../xueli-21-chapter-01/`。第三章开发隔离在 `feature/snowley-chapter-three`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。

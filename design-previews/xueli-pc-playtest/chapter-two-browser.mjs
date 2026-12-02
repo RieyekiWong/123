@@ -21,7 +21,7 @@ try {
   await page.locator('[data-open=reply]').click();
   await expect(page.locator('.reader')).toHaveAttribute('data-document','reply');
   await expect(page.locator('.window-title')).toContainText(lang==='zh'?'邮件':'Mail');
-  await expect(page.locator('.article-body')).toContainText(lang==='zh'?'下午三点':'three in the afternoon');
+  await expect(page.locator('.article-body')).toContainText(lang==='zh'?'下午三点':'3 p.m.');
   await filesHome(page);
   await expect(page.locator('[data-folder=mail]')).toHaveCount(1);
   await page.locator('.desktop-icon[data-app=browser]').click();

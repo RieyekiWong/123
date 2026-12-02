@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-03-v18-nora-blog",
+  "version": "chapters-01-03-v19-pr04-english-reading-gutters",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -92,6 +92,10 @@
     "blog-and-news-cross-source-author-review",
     "nora-future-questions-and-final-archives-locked",
     "chapter-three-completion-and-continuation",
-    "dependency-aware-three-chapter-save-restoration"
+    "dependency-aware-three-chapter-save-restoration",
+    "approved-pr-04-english-across-three-chapters",
+    "shared-blog-introduction-and-about-copy",
+    "comfortable-old-computer-window-gutters",
+    "all-document-and-message-copy-browser-check"
   ]
 }

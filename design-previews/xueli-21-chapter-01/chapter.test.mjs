@@ -218,7 +218,7 @@ test('calendar dates, shop details and removed-source handling survive the prose
   for (const lang of ['zh', 'en']) {
     assert.match(doc('directory').paragraphs[lang].join(' '), /June Ward/);
     assert.match(doc('directory').paragraphs[lang].join(' '), /6 Birch Street/);
-    assert.match(doc('directory').paragraphs[lang].join(' '), /13:00–18:00|1:00–6:00 p\.m\./);
+    assert.match(doc('directory').paragraphs[lang].join(' '), /13:00–18:00|1(?::00)?–6(?::00)? p\.m\./);
     assert.equal(BY_ID.back, undefined);
     assert.doesNotMatch(doc('profile').caption[lang], /照片待画|portrait is pending/);
   }
@@ -283,9 +283,9 @@ test('visible documents provide all search steps, without exposing future materi
     assert.match(weekly, /J\.W\./);
     assert.match(doc('profile').paragraphs[lang].join(' '), /June Ward|朱恩/);
     assert.equal(doc('diary').author[lang], 'W.C.');
-    assert.match(doc('reply').paragraphs[lang].join(' '), /下午三点|three in the afternoon/);
+    assert.match(doc('reply').paragraphs[lang].join(' '), /下午三点|three in the afternoon|3 p\.m\./);
     assert.doesNotMatch(doc('reply').paragraphs[lang].join(' '), /没有 10 月 16 日的到访确认|no October 16 check-in/);
-    assert.match(doc('reply').status[lang], /没有|no October 16/);
+    assert.match(doc('reply').status[lang], /没有|no October 16|no record here of Churen actually visiting on October 16/);
     assert.equal(BY_ID.back, undefined);
   }
   assert.deepEqual(doc('reply').mail, { from: 'J. Ward', to: 'W. Churen', sent: '2023-10-15 17:26' });
@@ -327,11 +327,11 @@ test('Snowley naming and retained/archived English copy track the revised Chines
   assert.doesNotMatch(doc('weekly').paragraphs.en.join(' '), /scones|apple cake|reception|publicly ticketed|names and jobs/);
   assert.doesNotMatch(doc('profile').paragraphs.en.join(' '), /biscuit|sports day|picture agency|changed their surnames/);
   const email = doc('reply').paragraphs.en.join(' ');
-  assert.match(email, /clear print/);
+  assert.match(email, /clear print|proper copy/);
   assert.match(email, /sky-blue door/);
   assert.doesNotMatch(email, /OPEN sign|no need to print|photograph the original/);
   assert.doesNotMatch(doc('note').paragraphs.en.join(' '), /train ticket|Bookmarked|drinking his by mistake/);
   assert.doesNotMatch(doc('diary').paragraphs.en.join(' '), /sandwich|computer lab|three question marks|cold this morning|school bag/);
-  assert.match(doc('diary').paragraphs.en.join(' '), /half raw/);
-  assert.match(doc('note').paragraphs.en.join(' '), /buy Bond a coffee and take him out for a meal/);
+  assert.match(doc('diary').paragraphs.en.join(' '), /half raw|cook it all the way through/);
+  assert.match(doc('note').paragraphs.en.join(' '), /buy Bond (?:a coffee and take him out for a meal|some coffee and take him out to eat)/);
 });
