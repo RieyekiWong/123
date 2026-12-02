@@ -31,6 +31,9 @@ export function sourceUnlocked(state, doc) {
   if (!doc || !['public_web', 'local_file', 'private_message'].includes(doc.sourceType)) return false;
   if (!Number.isInteger(doc.chapter) || doc.chapter < 1 || doc.chapter > unlockedChapter(state)) return false;
   if (doc.chapter === 2 && !discoveredWebSource(state,doc.id)) return false;
+  // The two Nora incidents become discoverable only after the anniversary programme is read.
+  if (doc.id === 'hotel-fifth-floor' || doc.id === 'hotel-cleared-room')
+    return noraStarted(state) && state.read.includes('hotel-open-day');
   if (doc.unlockRule === 'always') return true;
   if (doc.unlockRule === 'note-read') return state.read.includes('note');
   if (doc.unlockRule === 'chapter-01-verified') return chapter1Verified(state);
@@ -116,6 +119,12 @@ export function search(state, rawQuery) {
   if(/^https?:\/\//i.test(query)) {
     const page=blogDocumentForUrl(query);
     return page&&isInternetDocument(page)&&canRead(state,page.id)?[page]:[];
+  }
+  // In chapter three, repeating the plain hotel search reveals one newly indexed programme.
+  // Other existing hotel reports remain reachable by their specific established subjects.
+  if (noraStarted(state) && ['静水旅馆','stillwaterhotel'].includes(normalize(query))) {
+    const programme=BY_ID['hotel-open-day'];
+    return canRead(state,programme.id)?[programme]:[];
   }
   // Apply source and discovery gates before matching any curated search rule.
   return publicSearchDocuments(state).map(doc=>({doc,score:publicQueryScore(doc,query)}))
