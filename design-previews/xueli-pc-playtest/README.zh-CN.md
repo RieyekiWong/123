@@ -1,8 +1,12 @@
 # 雪梨镇 PC 试玩
 
+博客已改名为“隔壁老王 / The Wang Next Door”，新网址为 `http://laowang.blog.test/`。微信网址仅为可复制文字，玩家自行在旧电脑的检索框搜索，再点击结果进入；首次进入前不能用地址栏或深链接绕过检索。旧网址仍能检索，已读旧存档继续使用原阅读编号与位置。博客保持原像素样式，文章与评论原文不改。[改名、网址检索与兼容测试](BLOG-RENAME.zh-CN.md)。
+
+桌面和文件夹使用新的彩色像素图标，调查笔记与笔记本的图案、颜色各不相同。图标显示为 72 像素，无外框或底色块。窗口移除重复英文副标题与装饰分隔符；检索提示简化为“输入完整名称”。[图标来源、许可与本次界面修改](ICONS-UI.zh-CN.md)。
+
 完整第1—3章的英文已同步已合并的 PR #4。中文正文、资料与消息编号、答案、解锁、存档及音频逻辑逐项核对不变。博客简介与侧栏关于我也共用新版正文；浏览器地址栏、文件夹、邮件、章节切换和博客边缘增加留白。[本次英文与留白更新、测试](ENGLISH-UPDATE.zh-CN.md)。
 
-现已包含第三章诺拉调查：四道选择题，前三题正式核对后由真实微信联系人？？？逐条发送博客链接。链接在旧电脑内打开完整《隔壁窗外》网站；玩家自己从博客得出比赛线索并搜索新闻，再交叉核对第四题。[第三章来源、门槛与测试说明](CHAPTER-03.zh-CN.md)。
+现已包含第三章诺拉调查：四道选择题，前三题正式核对后由真实微信联系人？？？逐条发送博客网址。复制网址并自行检索后，可在旧电脑内打开完整《隔壁老王》网站；玩家自己从博客得出比赛线索并搜索新闻，再交叉核对第四题。[第三章来源、门槛与测试说明](CHAPTER-03.zh-CN.md)。
 
 检索采用完整名称与组合线索：静水旅馆、青鸟照相馆、朱恩沃德等可以检索；静水、旅馆、单独名字或姓氏没有结果。支持空格、标点、大小写、词序及常见写法，不要求逐字输入标题。每份公开资料有独立检索主题，正文偶然提到的词不会把整篇带出来。[检索规则与示例](SEARCH.zh-CN.md)。
 
@@ -37,6 +41,7 @@ node design-previews/xueli-pc-playtest/chapter-two-browser.mjs
 node design-previews/xueli-pc-playtest/reading-memory-browser.mjs
 node design-previews/xueli-pc-playtest/chapter-three-browser.mjs
 node design-previews/xueli-pc-playtest/english-copy-browser.mjs
+node design-previews/xueli-pc-playtest/blog-rename-browser.mjs
 ```
 
 源目录是 `../xueli-21-chapter-01/`。第三章开发隔离在 `feature/snowley-chapter-three`，发布到 `preview/xueli-pc-playtest`；不修改 main、生产源文件或其他草稿。
