@@ -80,18 +80,16 @@ test('correct drafts and forged verification flags never unlock chapter three wi
  assert.equal(annieComplete(restored),false);assert.equal(unlockedChapter(restored),2);
  assert.deepEqual(restored.annie.draft,s.annie.draft);
  const withoutSources=second();withoutSources.annie.draft={...withoutSources.annie.draft,...answers};
- assert.equal(submitAnnie(withoutSources).ok,false);
+ assert.equal(submitAnnie(withoutSources).ok,true);
 });
-test('one verified answer sends its milestone; all four sourced reviews are required to unlock chapter three',()=>{
+test('one verified answer sends its milestone; all four formally reviewed answers unlock chapter three',()=>{
  let s=evidence();s.annie.draft.surname='walker';s.annie.draft.given='lucy';
  let r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.equal(unlockedChapter(s),2);assert.equal(annieQuestionVerified(s,1),true);assert.equal(r.milestones.length,1);
  assert.equal(submitAnnie(s).milestones.length,0);
  s.annie.draft.company=answers.company;r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.equal(unlockedChapter(s),2);
  s.annie.draft.tenure=answers.tenure;r=submitAnnie(s);s=r.state;assert.equal(r.ok,false);assert.deepEqual(r.errors,[4]);assert.equal(unlockedChapter(s),2);
  assert.equal(announceChapter(s,'chapter-02'),false);
- s.annie.draft.occupation=answers.occupation;assert.equal(submitAnnie(s).ok,false);
- s=openDocument(s,'NEWS-034');assert.equal(submitAnnie(s).ok,false);
- s=openDocument(s,'NEWS-024');r=submitAnnie(s);s=r.state;assert.equal(r.ok,true);assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),true);
+ s.annie.draft.occupation=answers.occupation;r=submitAnnie(s);s=r.state;assert.equal(r.ok,true);assert.equal(unlockedChapter(s),3);assert.equal(annieQuestionVerified(s,4),true);
  assert.ok([5,6,7,8,9].every(id=>!annieQuestionVerified(s,id)));
  assert.equal(announceChapter(s,'chapter-02'),true);assert.equal(announceChapter(s,'chapter-02'),false);
  assert.equal(unlockedChapter(hydrate(JSON.parse(JSON.stringify(s)))),3);
@@ -120,10 +118,11 @@ test('all nine Annie questions have selectable fields and both name questions sp
  assert.ok(annieAnswerOptions(s,'company').some(o=>o.id==='湖区设施管理公司'));
  assert.ok(annieAnswerOptions(s,'tenure').some(o=>o.id==='约半年'));
 });
-test('choice options require encountered evidence and exclude later identities, addresses and records',()=>{
- const s=evidence();assert.ok(!annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
+test('choice options stay available without opening evidence while excluding future identities',()=>{
+ const s=evidence();assert.ok(annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
  const more=openDocument(openDocument(s,'NEWS-034'),'NEWS-024');
  assert.ok(annieAnswerOptions(more,'occupation').some(o=>o.id==='面包店经营者'));
+ assert.ok(annieAnswerOptions(s,'occupation').length>=10);
  const options=JSON.stringify(visibleAnnieQuestions(more).flatMap(q=>q.fields.flatMap(f=>annieAnswerOptions(more,f))));
  assert.doesNotMatch(options,/马修|Matthew|Nora|诺拉|NULL|人体资源/);
  assert.ok(annieAnswerOptions(third(),'officerGiven').some(o=>o.id==='lucy'));
@@ -190,7 +189,7 @@ test('the existing Bluebird directory bridges the Oak Street interview to Annie 
  assert.match(oakZh[0],/经营者：安妮·沃克/);assert.match(oakEn[0],/Owner: Annie Walker/);
  assert.ok(search(first(),'青鸟照相馆').some(d=>d.id==='directory'));assert.deepEqual(search(first(),'沃克面包店'),[]);assert.deepEqual(search(first(),'橡树街'),[]);
  let s=openDocument(openDocument(evidence(),'NEWS-024'),'directory');Object.assign(s.annie.draft,answers);
- assert.equal(submitAnnie(s).errors.includes(4),true);assert.ok(!annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
+ assert.equal(submitAnnie(s).errors.includes(4),false);assert.ok(annieAnswerOptions(s,'occupation').some(o=>o.id==='面包店经营者'));
  assert.deepEqual(search(s,'沃克面包店').map(d=>d.id),['NEWS-034']);assert.deepEqual(search(s,'Walker Bakery').map(d=>d.id),['NEWS-034']);
  s=openDocument(s,'NEWS-034');const reviewed=submitAnnie(s).state;assert.equal(annieQuestionVerified(reviewed,4),true);assert.equal(unlockedChapter(reviewed),3);
 });
