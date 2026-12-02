@@ -42,31 +42,38 @@
   lines('xueli.appointment-confirmed', 'gg', [
     ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he\'d planned to meet someone at Bluebird Photo at 3 p.m. on October 16 to look at that group photo. Let\'s write that down. We still don\'t know if he actually showed up.'],
   ]);
+  // A warmer, more conversational voice than the guarded opening.
   lines('xueli.local-file', 'wcr_new', [
-    ['入门调查已经核对过了。接下来，去旧电脑的“我的文档”里看看未整理的文件。', 'That first part checks out. Now take a look in “My Documents” on the old computer. Check the unsorted files.'],
+    ['哎，第一题过了。挺好！', 'Hey, you got the first one. Nice!'],
+    ['旧电脑的「我的文档」里还有几份没整理的文件。你找找看。', 'There are a few unsorted files in “My Documents” on that old computer. See what you can find.'],
   ]);
+  // More reflective, speaking as though a half-remembered detail has resurfaced.
   lines('xueli.chapter-02', 'wcr_new', [
-    ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Write down what you\'ve found so far. If you find anything new, you can always go back and update your notes.'],
-    ['你之前查过静水旅馆吧？', 'You looked up Stillwater Hotel before, right?'],
-    ['现在，再搜一次它的名字。', 'Try searching for its name again.'],
+    ['你还记得刚开始查静水旅馆的时候吗？', 'Remember when you first looked up Stillwater Hotel?'],
+    ['那时候我们只看到了几篇旧报道。', 'Back then, we only had a few old articles to go on.'],
+    ['现在再搜一次「静水旅馆」吧。', 'Try searching for “Stillwater Hotel” again.'],
+    ['之前没答完的笔记，也可以回头补。', 'You can always go back and finish your earlier notes, too.'],
   ]);
+  // An impatient, lightly sarcastic voice; the lead and exact URL stay intact.
   lines('xueli.nora-blog', 'wcr_new', [
-    ['有没有发现你一直在看新闻', 'Ever notice how you\'ve been reading nothing but news articles?'],
-    ['但其实不是所有人都喜欢让事情出现在报纸上', 'Not everybody wants their story in the papers.'],
+    ['你是不是快把镇上的报纸翻烂了？', 'Have you nearly worn out every newspaper in town?'],
+    ['有些事可没登在报纸上。', 'Some things never made it into the papers.'],
     ['http://laowang.blog.test/', 'http://laowang.blog.test/'],
-    ['这里面有些东西，你应该会感兴趣', 'There\'s something here you might find interesting.'],
+    ['这人话挺多。不过你看看。', 'This guy talks a lot. Still, take a look.'],
   ]);
+  // Suddenly quiet and protective. Do not explain the conflicting voices yet.
   lines('xueli.chapter-03', 'wcr_new', [
-    ['先把已经查到的记下来。', 'Write down what you\'ve found so far.'],
+    ['先把查到的东西记好。', 'Write down what you found.'],
+    ['别弄丢了。真的。', 'Please don\'t lose it. I mean that.'],
   ]);
   // Sent only after the first Annie answer is formally verified.
+  // Terse and task-focused, unlike the warmer message before it.
   lines('xueli.annie-01', 'wcr_new', [
-    ['看来你确实找到了一点东西。', 'Looks like you actually found something.'],
-    ['不过这只是开始。', 'But you\'re just getting started.'],
-    ['你看到的那些新闻，可能比你想象中更有用。', 'Those news reports might be more useful than you realize.'],
-    ['接下来，我建议你去看看1996年的招聘广告。', 'Take a look at the job ad from 1996.'],
-    ['还有2007年发生在河湾社区中心的那件事。', 'And what happened at Riverbend Community Center in 2007.'],
-    ['找出它们之间的联系。', 'See if you can connect the dots.'],
+    ['露西。先记住这个名字。', 'Lucy. Remember that name.'],
+    ['别急着下结论。', 'Don\'t jump to conclusions.'],
+    ['找1996年的招聘广告。', 'Find the job ad from 1996.'],
+    ['再看2007年河湾社区中心的招聘事件。', 'Then look at the recruitment incident at Riverbend Community Center in 2007.'],
+    ['看看两次招聘有没有什么相同的地方。', 'See what the two recruitment drives have in common.'],
   ]);
   D.people.wcr_new = { name: ['？？？', '？？？'] };
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
