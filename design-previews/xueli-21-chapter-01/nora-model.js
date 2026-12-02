@@ -18,14 +18,13 @@ export const noraStarted=state=>chapter2Started(state)&&annieComplete(state);
 export const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}});
 export const sanitizeNoraDraft=raw=>Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 export const visibleNoraQuestions=state=>noraStarted(state)?NORA_QUESTIONS.filter(q=>q.id<=4):[];
-const has=(state,...ids)=>noraStarted(state)&&ids.every(id=>state.read.includes(id));
 function matches(state,id,draft) {
   if(!draft||typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
-  if(id===1)return has(state,'hotel-open-day','hotel-fifth-floor')&&['bell','贝尔'].includes(d.employeeSurname)&&['nora','诺拉'].includes(d.employeeGiven);
-  if(id===2)return has(state,'hotel-fifth-floor')&&['nightreceptionist','nightfrontdesk','夜班前台'].includes(d.position);
-  if(id===3)return has(state,'hotel-cleared-room')&&['clearedearly','房间被提前清空','b','b房间被提前清空','broomswereclearedearly'].includes(d.observation);
-  if(id===4)return noraOpeningVerified(state)&&has(state,'BLOG-04','NEWS-016')&&['parker','帕克'].includes(d.authorSurname)&&['noel','诺尔'].includes(d.authorGiven);
+  if(id===1)return ['bell','贝尔'].includes(d.employeeSurname)&&['nora','诺拉'].includes(d.employeeGiven);
+  if(id===2)return ['nightreceptionist','nightfrontdesk','夜班前台'].includes(d.position);
+  if(id===3)return ['clearedearly','房间被提前清空','b','b房间被提前清空','broomswereclearedearly'].includes(d.observation);
+  if(id===4)return ['parker','帕克'].includes(d.authorSurname)&&['noel','诺尔'].includes(d.authorGiven);
   return false;
 }
 export const noraQuestionVerified=(state,id)=>matches(state,id,state.nora?.reviews?.[id]);
@@ -63,7 +62,7 @@ export function noraNameOptions(state,field) {
   if(!noraStarted(state))return [];
   const surname=field.endsWith('Surname'),pool=surname?'surname':'given';
   const options=new Map([...CHOICE_OPTIONS[pool],...annieNameOptions(state,pool)].map(o=>[o.id,o]));
-  for(const [sid,sz,se,gid,gz,ge,sources] of names)if(sources.some(id=>state.read.includes(id))) {
+  for(const [sid,sz,se,gid,gz,ge] of names) {
     const id=surname?sid:gid,label=surname?text(sz,se):text(gz,ge);
     if(id)options.set(id,{id,label,aliases:[label.zh,label.en]});
   }
@@ -75,6 +74,10 @@ const positions=[
   option('day-receptionist','日班前台','Day receptionist'),
   option('housekeeper','客房清洁员','Housekeeper'),
   option('manager','值班经理','Duty manager'),
+  option('maintenance','设施维护人员','Maintenance worker'),
+  option('restaurant','餐厅领班','Restaurant supervisor'),
+  option('security','保安','Security guard'),
+  option('concierge','礼宾员','Concierge'),
 ];
 const observations=[
   option('locked-rooms','A. 客房经常被锁','A. Guest rooms were often locked'),
