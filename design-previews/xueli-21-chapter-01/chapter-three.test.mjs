@@ -204,7 +204,7 @@ test('the real messenger queues the four exact author lines, persists partial de
  const M=context.StillwaterChatModel,D=context.StillwaterStoryData;
  assert.equal(CHAPTER_MAIL['chapter-03-blog'].batch,'xueli.nora-blog');
  const batch=D.batches['xueli.nora-blog'];assert.equal(batch.room,'wcr_new');
- assert.deepEqual(Array.from(batch.keys,key=>D.messages[key].text[0]),['有没有发现你一直在看新闻','但其实不是所有人都喜欢让事情出现在报纸上',BLOG_URL,'这里面有些东西，你应该会感兴趣']);
+ assert.deepEqual(Array.from(batch.keys,key=>D.messages[key].text[0]),['你是不是快把镇上的报纸翻烂了？','有些事可没登在报纸上。',BLOG_URL,'这人话挺多。不过你看看。']);
  let s=M.fresh();s.story.request='accepted';s.story.delivered.push('xueli.accepted');M.deliver(s,'xueli.nora-blog');
  for(let i=0;i<12;i++)M.advance(s,100,{chatActive:false});
  assert.equal(s.messages.filter(m=>m.key?.startsWith('xueli.nora-blog.')).length,1);
