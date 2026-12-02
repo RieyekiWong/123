@@ -1,9 +1,10 @@
 {
-  "version": "chapters-01-03-v18-nora-blog",
+  "version": "chapters-01-03-v19-pr04-english-reading-gutters",
   "issue": "https://github.com/RieyekiWong/123/issues/2",
-  "authorIssueUnchangedAtFinalCheck": true,
-  "entrySha256": "8cd3ce9260a650b073cd01537d87ea5b48d89667e2e42b077fc21cdd1d2abc96",
-  "entryBytes": 7486681,
+  "translationPR": "https://github.com/RieyekiWong/123/pull/4",
+  "allChineseOriginalsIdenticalToPreTranslation": true,
+  "entrySha256": "69a4e6cc4ca618bf27a2393dbe9f4e8dff2034f0e5f5faa3619312671aa253fc",
+  "entryBytes": 7485225,
   "previewUnitTests": {
     "passed": 127,
     "failed": 0
@@ -17,9 +18,9 @@
     "failed": 0
   },
   "productionBuild": "passed",
-  "progressiveDiscoveryAndLegacyMigration": "passed",
   "independentReadersAndScroll": "passed",
-  "chapterTwoFourReviewRegression": "passed: both languages, source and bundle",
+  "approvedEnglishDocumentViews": 60,
+  "approvedMessageLanguageViews": 72,
   "browserScenarios": [
     {
       "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
@@ -77,42 +78,6 @@
     },
     {
       "path": "/design-previews/xueli-21-chapter-01/",
-      "lang": "en",
-      "chapterOne": true,
-      "chapterTwoFourReviews": true,
-      "noraFourQuestions": true,
-      "exactMessageBatchOnce": true,
-      "unreadPersists": true,
-      "noForcedSwitch": true,
-      "internalBlogWebsite": true,
-      "allPostsAndComments": true,
-      "manualCompetitionSearch": true,
-      "refreshAndReconnect": true,
-      "crossSourceIdentity": true,
-      "futureLocked": true,
-      "noExternalBlogRequest": true,
-      "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
-    },
-    {
-      "path": "/design-previews/xueli-pc-playtest/chapter-03.html",
-      "lang": "zh",
-      "chapterOne": true,
-      "chapterTwoFourReviews": true,
-      "noraFourQuestions": true,
-      "exactMessageBatchOnce": true,
-      "unreadPersists": true,
-      "noForcedSwitch": true,
-      "internalBlogWebsite": true,
-      "allPostsAndComments": true,
-      "manualCompetitionSearch": true,
-      "refreshAndReconnect": true,
-      "crossSourceIdentity": true,
-      "futureLocked": true,
-      "noExternalBlogRequest": true,
-      "cachedFutureReaderAndChatBlockedWithReadOnlyStorage": true
-    },
-    {
-      "path": "/design-previews/xueli-pc-playtest/chapter-03.html",
       "lang": "en",
       "chapterOne": true,
       "chapterTwoFourReviews": true,

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-1Ro0FODupBJ036mmgC9GQrl7R6QL85qTr4VgW5bdNI8='; style-src 'sha256-PAPBDMs3nWFcEXRuYqhKLteiDF/qUKAyu6K/2ubpGkc=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dbjVBV0L3xxyeZlwCCPKTPW2GZNOwUgzSw2a4eK6U1E='; style-src 'sha256-1fRdCtrK+rGqilK7Le7toAUvgG/phhhfat6XE5t4bNY=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -1405,6 +1405,26 @@ body[data-site=xueli] #root .desktop-icons {
 .global-music-controls.intro-music-controls {position:fixed;left:140px;bottom:22px;z-index:10001;display:flex;align-items:center;gap:10px;color:#bbb;font:14px/1.4 "Microsoft YaHei",Arial,sans-serif;}
 .intro-music-controls button {min-width:94px;border:1px solid #555;background:transparent;color:#bbb;box-shadow:none;font:inherit;padding:6px 12px;}
 .intro-music-controls .music-status {max-width:180px;color:#999;}
+
+/* Keep window labels and actions clear of the frame in every old-PC app. */
+#root {--window-gutter:clamp(24px,3vw,48px);}
+#root .window-content>.browser-home {margin:18px 0 12px var(--window-gutter);}
+#root .notebook-shortcut {margin:16px var(--window-gutter) 12px 16px;}
+#root .browser-address {clear:both;margin:8px var(--window-gutter) 18px;}
+#root .browser-toolbar,#root .browser-nav {padding-inline:var(--window-gutter);}
+#root .browser-nav {clear:both;}
+#root .window-content>[data-action=folder-home],
+#root .window-content>[data-action=back-to-index] {margin:24px var(--window-gutter) 12px;}
+#root .window-content>h1 {margin-inline:var(--window-gutter);}
+#root .folder-grid {padding:24px var(--window-gutter);}
+#root .file-list {padding-inline:var(--window-gutter);}
+#root .local-mail {padding:24px var(--window-gutter) 36px;}
+#root .chapter-tabs {padding:20px var(--window-gutter) 0;margin-bottom:8px;}
+#root .clipping-notebook {padding:24px var(--window-gutter);}
+#root .notebook-panel {--window-gutter:20px;}
+#root .reader.outside-blog {width:calc(100% - var(--window-gutter) - var(--window-gutter));}
+#root:has(.notebook-panel) .blog-layout {grid-template-columns:1fr;}
+#root:has(.notebook-panel) .blog-sidebar {border-left:0;border-top:1px solid #b8a8be;}
 </style>
 </head>
 <body class="intro-pending">
@@ -2432,58 +2452,58 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
     return keys;
   };
   const opening = lines('xueli.opening', 'gg', [
-    ['在吗？', 'You there?'],
-    ['我在闲鱼买的那台旧电脑到了。', 'The old computer I bought on Xianyu has arrived.'],
-    ['雪梨镇寄来的，现在放在我家。', 'It came from Snowley. It is at my place now.'],
-    ['大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。', 'It is a model from around 2008, but the hard drive was replaced later. There are files from 2023 on it.'],
-    ['我把那台电脑开起来了。', 'I have started that computer up.'],
-    ['里面东西还挺多的，好像还有楚人以前存的资料。', 'There is quite a lot on it. Some of it looks like things Churen saved.'],
-    ['不过我也不敢确定是不是他的。', 'But I cannot be sure it is his.'],
-    ['我弄了个远程连接，你自己进去看看吧。', 'I have set up a remote connection. Go in and take a look yourself.'],
-    ['对了，里面的文件我没动，别给我全删了啊。', 'By the way, I have left the files alone. Do not go deleting everything.'],
+    ['在吗？', 'Hey, you around?'],
+    ['我在闲鱼买的那台旧电脑到了。', 'That old PC I bought on Xianyu finally arrived.'],
+    ['雪梨镇寄来的，现在放在我家。', 'It came from Snowley. It\'s at my place now.'],
+    ['大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。', 'Looks like a model from around 2008, though someone replaced the hard drive. There are files on it from 2023.'],
+    ['我把那台电脑开起来了。', 'I got it running.'],
+    ['里面东西还挺多的，好像还有楚人以前存的资料。', 'There\'s a ton of stuff on it. I think some of it might be Churen\'s old files.'],
+    ['不过我也不敢确定是不是他的。', 'Not totally sure they\'re his, though.'],
+    ['我弄了个远程连接，你自己进去看看吧。', 'I set up remote access. Go have a look yourself.'],
+    ['对了，里面的文件我没动，别给我全删了啊。', 'Oh, and I haven\'t touched any of the files. Don\'t go deleting everything, okay?'],
   ]);
   batches['xueli.remote-ready'] = {room:'gg',keys:[]};
   lines('xueli.accepted', 'wcr_new', [
     ['你好。', 'Hello.'],
-    ['你应该已经连上那台旧电脑了吧？', 'You should have connected to that old computer by now.'],
-    ['我知道你一直在找你的那位“好朋友”。', 'I know you have been looking for that “good friend” of yours.'],
-    ['电脑里有些东西，或许能帮你找到他。先看看本地留下的文件，再把里面提到的人名、地点拿去查一查。', 'Some things on that computer might help you find him. Start with the files left on it, then look up the people and places they mention.'],
-    ['不过，在告诉你更多事情之前，我得先确认一件事。', 'Before I tell you more, I need to establish something.'],
-    ['你到底有没有能力查清这些东西。', 'Whether you can actually investigate these things.'],
-    ['先打开那台电脑，找到「调查笔记」。', 'Open that computer and find “Investigation notes”.'],
-    ['完成里面的第一道问题。', 'Complete the first question.'],
-    ['如果你能找到正确答案，我会再给你一些线索。', 'If you find the right answer, I will give you more leads.'],
+    ['你应该已经连上那台旧电脑了吧？', 'I assume you\'ve connected to the old computer by now.'],
+    ['我知道你一直在找你的那位“好朋友”。', 'I know you\'ve been searching for that “good friend” of yours.'],
+    ['电脑里有些东西，或许能帮你找到他。先看看本地留下的文件，再把里面提到的人名、地点拿去查一查。', 'There may be something on that computer that can help you find him. Start with the files left behind. Look into the names and places you find.'],
+    ['不过，在告诉你更多事情之前，我得先确认一件事。', 'But before I tell you anything else, I need to know one thing.'],
+    ['你到底有没有能力查清这些东西。', 'Can you really get to the bottom of this?'],
+    ['先打开那台电脑，找到「调查笔记」。', 'Go to the old computer and open “Investigation Notes.”'],
+    ['完成里面的第一道问题。', 'Answer the first question.'],
+    ['如果你能找到正确答案，我会再给你一些线索。', 'Get it right, and I\'ll give you another lead.'],
     ['还有一件事。', 'One more thing.'],
-    ['不要把我们的对话告诉任何人。', 'Do not tell anyone about this conversation.'],
-    ['尤其不要让别人知道我的存在。', 'Especially do not let anyone know I exist.'],
-    ['去吧。查到什么以后再来找我。', 'Go. Come back when you have found something.'],
+    ['不要把我们的对话告诉任何人。', 'Don\'t tell anyone about this conversation.'],
+    ['尤其不要让别人知道我的存在。', 'Especially not about me.'],
+    ['去吧。查到什么以后再来找我。', 'Go on. Come back when you\'ve found something.'],
   ]);
   lines('xueli.appointment-confirmed', 'gg', [
-    ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went.'],
+    ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he\'d planned to meet someone at Bluebird Photo at 3 p.m. on October 16 to look at that group photo. Let\'s write that down. We still don\'t know if he actually showed up.'],
   ]);
   lines('xueli.local-file', 'wcr_new', [
-    ['入门调查已经核对过了。接下来，去旧电脑的“我的文档”里看看未整理的文件。', 'The opening investigation has been reviewed. Next, look through the unsorted files in My Documents on the old computer.'],
+    ['入门调查已经核对过了。接下来，去旧电脑的“我的文档”里看看未整理的文件。', 'That first part checks out. Now take a look in “My Documents” on the old computer. Check the unsorted files.'],
   ]);
   lines('xueli.chapter-02', 'wcr_new', [
-    ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Record what you have found so far. New sources you find later can also be added to earlier notes.'],
+    ['先把已经查到的记下来。后面发现的新资料，也可以补回之前的笔记。', 'Write down what you\'ve found so far. If you find anything new, you can always go back and update your notes.'],
   ]);
   lines('xueli.nora-blog', 'wcr_new', [
-    ['有没有发现你一直在看新闻', 'Have you noticed that you keep reading the news'],
-    ['但其实不是所有人都喜欢让事情出现在报纸上', 'But not everyone likes having things appear in the papers'],
+    ['有没有发现你一直在看新闻', 'Ever notice how you\'ve been reading nothing but news articles?'],
+    ['但其实不是所有人都喜欢让事情出现在报纸上', 'Not everybody wants their story in the papers.'],
     ['http://outside-window.blog.test/', 'http://outside-window.blog.test/'],
-    ['这里面有些东西，你应该会感兴趣', 'There are things in here that should interest you'],
+    ['这里面有些东西，你应该会感兴趣', 'There\'s something here you might find interesting.'],
   ]);
   lines('xueli.chapter-03', 'wcr_new', [
-    ['先把已经查到的记下来。', 'Record what you have found so far.'],
+    ['先把已经查到的记下来。', 'Write down what you\'ve found so far.'],
   ]);
   // Sent only after the first Annie answer is formally verified.
   lines('xueli.annie-01', 'wcr_new', [
-    ['看来你确实找到了一点东西。', 'You did find something after all.'],
-    ['不过这只是开始。', 'But this is only the beginning.'],
-    ['你看到的那些新闻，可能比你想象中更有用。', 'Those reports may be more useful than you think.'],
-    ['接下来，我建议你去看看1996年的招聘广告。', 'Next, look at the recruitment advert from 1996.'],
-    ['还有2007年发生在河湾社区中心的那件事。', 'And what happened at Riverbend Community Centre in 2007.'],
-    ['找出它们之间的联系。', 'Find the connection.'],
+    ['看来你确实找到了一点东西。', 'Looks like you actually found something.'],
+    ['不过这只是开始。', 'But you\'re just getting started.'],
+    ['你看到的那些新闻，可能比你想象中更有用。', 'Those news reports might be more useful than you realize.'],
+    ['接下来，我建议你去看看1996年的招聘广告。', 'Take a look at the job ad from 1996.'],
+    ['还有2007年发生在河湾社区中心的那件事。', 'And what happened at Riverbend Community Center in 2007.'],
+    ['找出它们之间的联系。', 'See if you can connect the dots.'],
   ]);
   D.people.wcr_new = { name: ['？？？', '？？？'] };
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
@@ -3462,7 +3482,7 @@ const INTRO_DOCUMENT = {
   },
   "title": {
     "zh": "留给找人的人.txt",
-    "en": "For the person looking.txt"
+    "en": "For Whoever's Looking.txt"
   },
   "author": {
     "zh": "署名：？？？",
@@ -3484,11 +3504,11 @@ const INTRO_DOCUMENT = {
       "——？？？"
     ],
     "en": [
-      "Good. But before that, please investigate someone else for me.",
+      "Good. But first, I need you to look into someone else.",
       "April 2007.",
-      "I will tell you only this: Riverbend Community Centre.",
-      "Find the report from that day.",
-      "Go and see her.\nGet to know her.\nLearn about her.",
+      "Here's all I'm giving you: Riverbend Community Center.",
+      "Find the news report from that day.",
+      "Find her.\nGet to know her.\nFind out who she was.",
       "—？？？"
     ]
   }
@@ -3513,7 +3533,7 @@ const CHAPTER_TWO_DOCUMENTS = [
     "date": "2007-04-06",
     "title": {
       "zh": "招聘现场发生争执",
-      "en": "Dispute at a recruitment event"
+      "en": "Missing Woman's Sister Confronts Recruiters at Job Event"
     },
     "author": {
       "zh": "娜迪娅 克拉克",
@@ -3552,9 +3572,9 @@ const CHAPTER_TWO_DOCUMENTS = [
         "尽管现场一片混乱，但来自俄亥俄州的保罗 米勒最终还是上了大巴。他告诉记者，自己为了这份工作已经辞掉了原来的“破差事”，连搬家的钱都花了。"
       ],
       "en": [
-        "Yesterday morning, job seekers gathered outside Riverbend Community Centre to attend employment training organised by Lake District Facilities Management Company, waiting for the company to pick them up and take them to the training site. Just before the bus arrived, a woman carrying a missing-person notice suddenly rushed into the crowd, shouting: “Eleven years ago, my sister was lured away like this and then disappeared!”",
-        "The woman was Annie Walker. In 1996, her sister Lucy came to Snowley through recruitment by the same company. After working for six months, she lost all contact. Annie has spent the years since looking for her sister. Having learned a few days ago that the company was still recruiting, she angrily challenged its staff at the scene: “You said she resigned of her own accord. Then tell me, where did she go?”",
-        "Despite the confusion, Paul Miller, who had come from Ohio, eventually boarded the bus. He told the reporter that he had already quit his old “lousy job” for this position and spent the money on moving."
+        "Job seekers gathered outside Riverbend Community Center yesterday morning, waiting for a bus to take them to a training session run by Lake District Facilities Management Company. Just as the bus was about to arrive, a woman carrying a missing-person flyer rushed into the crowd and shouted, “Eleven years ago, this is how they lured my sister away. She disappeared!”",
+        "The woman was Annie Walker. Her younger sister, Lucy, came to Snowley in 1996 after taking a job with the same company. Six months later, her family lost all contact with her. Annie has been looking for her ever since. When she heard the company was still recruiting, she went to confront its staff. “You said she quit on her own,” she demanded. “Then tell me where she went!”",
+        "Despite the commotion, Paul Miller from Ohio got on the bus anyway. He told our reporter he'd already quit his “crappy old job” for this opportunity and spent what he had on moving."
       ]
     },
     "optional": false
@@ -3571,7 +3591,7 @@ const CHAPTER_TWO_DOCUMENTS = [
     "date": "1996-01-18",
     "title": {
       "zh": "高薪诚聘！包吃包住，零经验月薪2500美元",
-      "en": "Hiring! Free room and board, $2,500 a month with no experience"
+      "en": "NOW HIRING! $2,500 a Month, Free Room and Board, No Experience Needed!"
     },
     "author": {
       "zh": "湖区设施管理公司",
@@ -3609,17 +3629,17 @@ const CHAPTER_TWO_DOCUMENTS = [
         "具体报到地点与住宿安排将在录用后另行通知。"
       ],
       "en": [
-        "Lake District Facilities Management Company is expanding and recruiting for the following positions:",
-        "Facilities maintenance assistant, records clerk, night equipment administrator",
-        "Starting pay of $2,500 per month, with normal pay during training.",
-        "Accommodation and three meals a day provided free of charge.",
-        "No experience required; two weeks of paid training provided.",
-        "Return travel expenses reimbursed for applicants from other states.",
-        "Health insurance and paid leave after formal employment.",
-        "Work location: Snowley Old Lake District",
-        "To apply: collect an application form from Riverbend Community Centre, or telephone the company recruitment office for information.",
-        "Places are limited. Applicants able to start immediately are welcome.",
-        "The exact reporting location and accommodation arrangements will be provided after acceptance."
+        "Lake District Facilities Management Company is expanding! We're hiring for the following positions:",
+        "Facilities Maintenance Assistant   Records Clerk   Overnight Equipment Operator",
+        "Starting pay: $2,500 a month. Training is paid at the same rate.",
+        "Free housing and three meals a day.",
+        "No experience necessary. Two weeks of paid training provided.",
+        "Travel expenses reimbursed for applicants coming from out of state.",
+        "Health insurance and paid time off once hired.",
+        "Work location: Snowley's Old Lake District",
+        "How to apply: Pick up an application form at Riverbend Community Center, or call our recruitment office for details.",
+        "Limited openings. Applicants who can start right away are encouraged to apply.",
+        "Your reporting location and housing arrangements will be provided once you've been accepted."
       ]
     },
     "optional": false
@@ -3638,7 +3658,7 @@ const CHAPTER_TWO_DOCUMENTS = [
     "date": "1996-09-19",
     "title": {
       "zh": "紧急寻人：寻找失踪一个月的露西 沃克",
-      "en": "Urgent appeal: Lucy Walker missing for a month"
+      "en": "PLEASE HELP FIND LUCY WALKER — MISSING FOR ONE MONTH"
     },
     "author": {
       "zh": "安妮 沃克",
@@ -3674,11 +3694,11 @@ const CHAPTER_TWO_DOCUMENTS = [
         "安妮 沃克"
       ],
       "en": [
-        "Looking for Lucy Walker, aged 23",
-        "Approximately 165 cm tall, with shoulder-length brown hair, brown eyes and a small mole above her right eyebrow. Our family last saw her at about 6 p.m. on August 18. She was wearing a light blue jacket, a white T-shirt and dark jeans, and carrying a brown canvas bag.",
-        "This February, I recommended my younger sister Lucy for a job at Lake District Facilities Management Company. After moving here from another state, she lived in the dormitory arranged by the company, but still came to my house for dinner every Sunday. On August 18, she came over as usual, and we even agreed to go shopping together the following week. I never imagined it would be the last time I saw her.",
-        "After that I could no longer reach her. I went to the dormitory to look for her, but the staff said she had resigned and moved out. The company also said it knew nothing. But Lucy had never mentioned anything about resigning to me, and her belongings were still at my house! I have reported her missing to Snowley Police and searched everywhere she usually went. Our whole family is beside itself with worry.",
-        "If anyone has seen Lucy since August 18, particularly around the Old Lake District or the staff dormitory, please contact Snowley Police or reach me through the Riverbend Bulletin editorial office. Please help us, even if you have only a little information.",
+        "MISSING: Lucy Walker, 23 years old",
+        "Lucy is about 165 cm tall, with shoulder-length brown hair, brown eyes, and a small mole above her right eyebrow. Our family last saw her around 6 p.m. on August 18. She was wearing a light blue jacket, a white T-shirt, and dark jeans, and carrying a brown canvas bag.",
+        "I helped my little sister Lucy get a job at Lake District Facilities Management Company this February. She moved here from out of state and stayed in company housing, but she still came to my place for dinner every Sunday. On August 18, she came over just like always. We even made plans to go shopping the following week. I had no idea it would be the last time I'd see her.",
+        "I haven't been able to reach her since. I went to her dorm, but the staff told me she'd quit and moved out. The company said they didn't know anything either. Lucy never said a word to me about quitting, and she still has things at my house! I've filed a missing-person report with Snowley police and looked everywhere she normally goes. My whole family is beside themselves with worry.",
+        "If you've seen Lucy since August 18, especially near the Old Lake District or the employee dorms, please contact Snowley police or reach me through the Riverbend Bulletin. Please, if you know anything at all, no matter how small, let us know.",
         "Annie Walker"
       ]
     },
@@ -3698,7 +3718,7 @@ const CHAPTER_TWO_DOCUMENTS = [
     "date": "2000-02-17",
     "title": {
       "zh": "小镇录像竟牵出四年前的失踪案！",
-      "en": "Town videotape brings up a disappearance from four years ago!"
+      "en": "Old Town Video May Show Woman Missing for Four Years!"
     },
     "author": {
       "zh": "玛格丽特 科尔",
@@ -3730,10 +3750,10 @@ const CHAPTER_TWO_DOCUMENTS = [
         "可到了第二天，我当时刚好在附近遛弯，我看到安妮再去询问时，我先是看到她看上去很开心，紧接着表情很凝重，最后开始失声痛哭起来。最后两手空空的就出来了。我本想去安慰一下结果她就立马走掉了。"
       ],
       "en": [
-        "Last Sunday, I took some old family videotapes to the Viety Church’s “Memory Sunday” event. We had heard that they would restore residents’ old recordings free of charge, so my husband dug out his tape of the 1991 ice-fishing competition. A little mix-up happened at the event: three families had brought tapes in black cases with no labels, and the staff muddled them while sorting them.",
-        "To work out which recording belonged to each family, the volunteers put the tapes into the machine and played them one by one. The first was my husband’s ice-fishing competition, including the moment when that year’s prizewinner secretly took fish from somebody else’s bucket. Several old neighbours laughed and laughed. But when another tape played, something seemed wrong. A car park appeared on screen, with several people carrying luggage, about to board a white bus.",
-        "At that point, Annie Walker hurried out of the crowd to the television and asked the staff to rewind. She said one young woman looked like her sister, who had disappeared four years earlier, and hoped she could keep the recording to examine it closely. She was even willing to pay a high price for it. The staff could only agree to hold on to the tape and contact her once they had established who owned it.",
-        "The following day, I happened to be walking nearby and saw Annie return to ask about it. At first she looked very happy, then her expression grew grave, and finally she began to sob. She came out empty-handed. I wanted to comfort her, but she left straight away."
+        "Last Sunday, I brought some old family videotapes to the Viety Church's “Memory Sunday” event. They were offering to restore old recordings for free, so my husband dug out his footage of the 1991 ice-fishing competition. There was a bit of a mix-up: three families had brought unlabeled black tape cases, and the volunteers accidentally got them all mixed together.",
+        "To sort out whose tape was whose, the volunteers played them one at a time. The first showed my husband's ice-fishing competition, including the moment the winner sneakily took a fish out of someone else's bucket. A few longtime neighbors couldn't stop laughing. But the next tape was different. Suddenly, there was a parking lot on screen. Several people with suitcases were about to board a white bus.",
+        "That's when Annie Walker pushed through the crowd and asked them to rewind the tape. She thought one of the young women on screen might be her sister, who'd gone missing four years earlier. Annie begged to keep the tape so she could look at it properly, and said she'd even pay for it if she had to. The volunteers agreed to hold on to it and call her once they'd worked out who it belonged to.",
+        "The next day, I happened to be out walking nearby when Annie came back to ask about the tape. At first she looked happy. Then her face fell, and she started sobbing. She came out with nothing in her hands. I wanted to go over and comfort her, but she hurried away."
       ]
     },
     "optional": false
@@ -3752,7 +3772,7 @@ const CHAPTER_TWO_DOCUMENTS = [
     "date": "2012-09-13",
     "title": {
       "zh": "找妹妹的第16年，她开始替别人找人",
-      "en": "Sixteen years into the search for her sister, she is helping others look"
+      "en": "Sixteen Years After Her Sister Vanished, Annie Is Helping Other Families Search"
     },
     "author": {
       "zh": "",
@@ -3792,15 +3812,15 @@ const CHAPTER_TWO_DOCUMENTS = [
         "“这是她来雪梨镇后的第一个生日。”安妮说，“那时候我们都觉得，她终于正经一次，要好好生活了...”"
       ],
       "en": [
-        "Sixteen years ago, Annie Walker recommended a well-paid job to her younger sister Lucy. Six months later, Lucy disappeared. Today, Annie’s dining table is piled with recruitment adverts, missing-person notices and letters from the families of other missing people.",
-        "Reporter: When did you realise that Lucy might not be the only person who had disappeared?",
-        "Annie: In 2007, I once went over there to try to stop a recruitment bus. A young man called Paul Miller insisted on boarding. He said he had come from Ohio and had already quit his old job. I never forgot him. Two years later, a reporter helped me contact his mother. She was looking for her son too.",
+        "Sixteen years ago, Annie Walker recommended a well-paying job to her younger sister, Lucy. Six months later, Lucy disappeared. Today, Annie's kitchen table is covered with job ads, missing-person flyers, and letters from families looking for their own loved ones.",
+        "Reporter: When did you start to think Lucy might not be the only one?",
+        "Annie: Back in 2007, I tried to stop a recruitment bus. A young man named Paul Miller insisted on getting on. He'd come all the way from Ohio and said he'd already quit his old job. I never forgot him. Two years later, a reporter helped me get in touch with his mother. She was looking for him, too.",
         "Reporter: Do you think the two cases are connected?",
-        "Annie: I don’t know. But they both came to Snowley, and both believed Lake District Facilities Management Company could give them a good job. The company said Lucy resigned of her own accord, but it has never felt right to me.",
+        "Annie: I don't know. But they both came to Snowley, and they both trusted Lake District Facilities Management Company to give them a decent job. The company told me Lucy had quit. Something about that has never felt right.",
         "Reporter: What are you doing now?",
-        "Annie: I write down the families who have contacted me in a notebook. Sometimes they call me, perhaps just because they want somebody to talk to. I can understand that.",
-        "At the end of the interview, Annie took out a yellowing photograph. Lucy was wearing a red jumper and sitting at her sister’s dining table.",
-        "“That was her first birthday after coming to Snowley,” Annie said. “Back then, we all thought she was finally going to take things seriously and make a good life for herself...”"
+        "Annie: I keep a notebook with the names of everyone who's contacted me. Sometimes a family member calls and they just need somebody to talk to. I get that.",
+        "At the end of the interview, Annie pulled out a faded photograph of Lucy in a red sweater, sitting at Annie's kitchen table.",
+        "“It was her first birthday after moving to Snowley,” Annie said. “Back then, we thought she was finally getting serious about life. That everything was going to work out...”"
       ]
     },
     "optional": false
@@ -3819,7 +3839,7 @@ const CHAPTER_TWO_DOCUMENTS = [
     "date": "2019-10-10",
     "title": {
       "zh": "老顾客最想念的还是那口苹果派",
-      "en": "It is the apple pie the regulars miss most"
+      "en": "What Regulars Miss Most? Walker Bakery's Apple Pie"
     },
     "author": {
       "zh": "艾达 里德",
@@ -3849,10 +3869,10 @@ const CHAPTER_TWO_DOCUMENTS = [
         "目前店门上的告示仍未更换，也没有公布重新营业的日期。有居民自发在门口留下许多留言卡片，希望早日开门。"
       ],
       "en": [
-        "Walker Bakery on Oak Street in Snowley has been closed for two consecutive weeks. A handwritten “Temporarily closed” notice is posted on the door. Many residents initially thought it was just a short break, but when it was still shut this week, people gradually began to worry that the bakery, open for more than fifty years, might be closing for good.",
-        "Walker Bakery has been run by three generations of the Walker family and is known for cinnamon rolls, apple pies and bread freshly baked every morning. Martha Green, who lives nearby, recalled her mother taking her to buy treats at weekends when she was little. “Now my grandson likes to come here after school too. Last week he asked me why the bakery was always shut.”",
-        "The florist across the street said that at about seven every morning, the whole street used to smell of freshly baked bread. “There’s less of that smell in the mornings lately.” Other regulars said they missed the apple pies offered every autumn most of all, and wondered whether they would get to eat one this year.",
-        "The notice on the door has not been replaced, and no reopening date has been announced. Residents have left many message cards outside, hoping the shop will open again soon."
+        "Walker Bakery on Oak Street has been closed for two weeks. At first, neighbors assumed the handwritten “Temporarily Closed” sign meant the owners were taking a short break. But the doors are still locked, and people are starting to wonder whether the fifty-year-old shop will ever reopen.",
+        "The Walker family has run the bakery for three generations. It's famous for its cinnamon rolls, apple pies, and bread baked fresh every morning. Nearby resident Martha Green remembers her mother taking her there for treats on weekends. “Now my grandson stops by after school. Last week, he asked me why it was still closed.”",
+        "The florist across the street remembers the smell of fresh bread drifting down the block around seven every morning. “Mornings just don't smell the same anymore.” Other regulars say they especially miss the bakery's seasonal apple pie, and wonder if they'll get any this fall.",
+        "The sign on the door hasn't changed, and no reopening date has been announced. Residents have started leaving little notes outside, hoping the bakery will be back soon."
       ]
     },
     "optional": false
@@ -3871,7 +3891,7 @@ const CHAPTER_TWO_DOCUMENTS = [
     "date": "1988-10-12",
     "title": {
       "zh": "小学生带回奇怪手册，家长质问学校：谁让位体教进来的？",
-      "en": "Pupils bring home a strange booklet; parents ask who let the Viety Church in"
+      "en": "Kids Bring Home Strange Booklets. Parents Ask: Who Let the Viety Church Into School?"
     },
     "author": {
       "zh": "琳达 奎因",
@@ -3905,15 +3925,15 @@ const CHAPTER_TWO_DOCUMENTS = [
         "镇教育委员会表示，将在下周会议上讨论此事。"
       ],
       "en": [
-        "Snowley Primary School has recently received complaints from several parents over its use of teaching materials supplied by the Viety Church.",
-        "The trouble began with Monday’s morning broadcast. The school played a recording of a lecture about “a second self”. Afterwards, some pupils received a booklet called Getting to Know Your Other Self.",
-        "One parent told the reporter that her son came home from school grinning and asked, “Mum, do you know we all have another self inside our bodies?”",
-        "At first she thought he was joking, until she saw the booklet in his schoolbag and realised this was what the school had taught that day.",
-        "The school acknowledged that the materials came from a free psychological education programme run by the Viety Church, supplied by its education coordinator Margaret Voss. The school had approved the lessons but had not told parents in advance what the materials contained.",
-        "The Viety Church said the lessons aimed to help children understand themselves and were not religious promotion.",
-        "At Tuesday’s parents’ meeting, the headteacher announced that teaching cooperation with the Viety Church would be suspended.",
-        "But parents remained unhappy. They demanded an explanation of why the school had let the Viety Church take part in teaching without informing them.",
-        "The Town Education Board said it would discuss the matter at its meeting the following week."
+        "Several parents have complained after Snowley Primary School used teaching materials provided by the Viety Church.",
+        "It started with Monday morning's school broadcast, which played a recording about a “second self.” Some students were then given a booklet titled Getting to Know Your Other Self.",
+        "One parent told our reporter that her son came home grinning and asked, “Mom, did you know there's another you living inside your body?”",
+        "She thought he was joking. Then she found the booklet in his backpack and realized he'd heard it in school that day.",
+        "The school confirmed that the material came from a free self-awareness program run by the Viety Church and supplied by its education coordinator, Margaret Voss. School officials had approved the lessons but hadn't told parents what the materials contained.",
+        "The Viety Church said the program was meant to help children understand themselves and was not religious instruction.",
+        "At Tuesday's parent meeting, the principal announced that the school was suspending its partnership with the church.",
+        "Parents weren't satisfied. They wanted to know why the church had been allowed into classrooms without anyone telling them.",
+        "The Snowley Board of Education said it would discuss the matter at next week's meeting."
       ]
     },
     "optional": true
@@ -3932,7 +3952,7 @@ const CHAPTER_TWO_DOCUMENTS = [
     "date": "1992-04-23",
     "title": {
       "zh": "周末约会被学生撞破！校长的神秘女伴竟是老熟人？",
-      "en": "Pupils spot a weekend date! Is the headteacher’s mysterious companion a familiar face?"
+      "en": "Students Catch Married Principal on a Weekend Date! And They Know the Woman!"
     },
     "author": {
       "zh": "丽贝卡 摩尔",
@@ -3971,19 +3991,19 @@ const CHAPTER_TWO_DOCUMENTS = [
         "还有，沃斯怎么又回到我们学校来了？"
       ],
       "en": [
-        "Last Saturday, a friend and I went to the next town for burgers and ran into the last person we wanted to see at the weekend: our headteacher.",
-        "Even better, he had a woman with him!",
-        "They sat in the corner of the restaurant, holding hands, talking and laughing. We were going to pretend we hadn’t seen them, until they kissed as they left.",
-        "Wait. Isn’t the headteacher already married?",
-        "I quickly took a photograph. I thought this was going to be the biggest bit of gossip of the term, but when I got home my mum recognised the woman at once.",
-        "She was Margaret Voss, the Viety Church’s education coordinator!",
-        "Remember the religious teaching row at Snowley Primary School in 1988? Voss was the one who supplied those strange Getting to Know Your Other Self materials.",
-        "And the headteacher who announced the end of that cooperation is the man in the photograph! He moved to Snowley Secondary School in 1990.",
-        "Even more interestingly, a teacher told this paper that Voss had recently submitted another activity application to the school.",
-        "We asked the headteacher about it. He refused to discuss his private life and said only that the school had not approved any new cooperative activities.",
-        "So now I have two questions:",
-        "Does the headteacher’s wife know about this dinner?",
-        "And how has Voss come back to our school?"
+        "Last Saturday, a friend and I went to the next town for burgers. Guess who we ran into? The last person you want to see on a weekend: our principal.",
+        "And he wasn't alone. He was with a woman!",
+        "They were sitting in a corner booth, holding hands and laughing. We were going to pretend we hadn't seen them. Then, on their way out, they kissed.",
+        "Hold on. Isn't our principal married?",
+        "I snapped a photo. I thought I'd found the biggest gossip of the semester. Then I got home, and my mom recognized the woman immediately.",
+        "It was Margaret Voss, the Viety Church's education coordinator!",
+        "Remember the uproar at Snowley Primary School back in 1988? Voss was the one who supplied those weird Getting to Know Your Other Self booklets.",
+        "And the principal who announced that the school was cutting ties with the church? That's the very man in the photo! He transferred to Snowley Secondary School in 1990.",
+        "Even better, a teacher told our paper that Voss recently submitted another request to hold an event at the school.",
+        "We asked the principal about it. He refused to discuss his private life and said the school hadn't approved any new activities with the church.",
+        "So I've got two questions:",
+        "Does the principal's wife know about this dinner?",
+        "And why is Voss back at our school?"
       ]
     },
     "optional": true
@@ -4007,7 +4027,7 @@ const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-06-17",
     "title": {
       "zh": "静水旅馆周年纪念开放日",
-      "en": "Stillwater Hotel anniversary open day"
+      "en": "Stillwater Hotel Anniversary Open House"
     },
     "author": {
       "zh": "静水旅馆",
@@ -4039,23 +4059,23 @@ const CHAPTER_THREE_DOCUMENTS = [
         "感谢大家多年来的支持！"
       ],
       "en": [
-        "Welcome to Stillwater Hotel, friends from around town!",
-        "Event schedule",
-        "10:00 — Hotel open for tours",
-        "11:30 — Staff photograph",
+        "Come celebrate with us at Stillwater Hotel!",
+        "Schedule",
+        "10:00 — Hotel tours begin",
+        "11:30 — Staff group photo",
         "12:00 — Free lunch",
-        "14:00 — Community volunteer gathering",
-        "16:30 — Lucky draw",
+        "14:00 — Meet our community volunteers",
+        "16:30 — Prize drawing",
         "18:00 — Event ends",
-        "Staff on duty",
+        "Today's Staff",
         "Margaret Hill",
         "Ruth",
         "James Porter",
         "Nora Bell",
         "Daniel Brooks",
-        "A friendly reminder",
-        "Residents attending the event should enter through the main entrance. The service passage behind the hotel is for staff and delivery vehicles only.",
-        "Thank you for your support over the years!"
+        "Please Note",
+        "Please use the main entrance when attending the event. The rear service entrance is for staff and deliveries only.",
+        "Thanks for all your support over the years!"
       ]
     },
     "heading": {
@@ -4090,7 +4110,7 @@ const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-06-24",
     "title": {
       "zh": "百公里抓奸扑空！丈夫疑从五楼跳窗逃跑？",
-      "en": "A hundred-kilometre trip to catch a cheating husband comes up empty! Did he escape through a fifth-floor window?"
+      "en": "Wife Drives 60 Miles to Catch Cheating Husband. Did He Escape Through a Fifth-Floor Window?"
     },
     "author": {
       "zh": "河湾周刊",
@@ -4112,13 +4132,13 @@ const CHAPTER_THREE_DOCUMENTS = [
         "看来静水旅馆的五楼，可能比正门更方便退房！"
       ],
       "en": [
-        "Last Wednesday, a woman from out of town suspected her husband had checked into Stillwater Hotel with a young lover and drove more than a hundred kilometres through the night to catch them!",
-        "The woman rushed to a fifth-floor guest room and hammered on the door, but nobody answered. The duty manager had to ask night receptionist Nora Bell to open it.",
-        "To everyone’s surprise, the room was empty! Clothes were scattered across the bed, and both suitcases were still there. Only the window stood wide open.",
-        "The woman immediately decided that her husband and his lover had escaped through the window. But this was the fifth floor! The hotel checked and found no sign of anyone having fallen.",
-        "“If he could really jump down from the fifth floor, I’d have sent him to the Olympics long ago!” the woman said angrily.",
-        "At the time of writing, neither guest had returned to collect their luggage.",
-        "It seems the fifth floor of Stillwater Hotel might offer a more convenient checkout than the front door!"
+        "A woman from out of town drove more than 60 miles overnight to Stillwater Hotel last Wednesday, convinced her husband had checked in with a younger woman!",
+        "She marched straight up to a fifth-floor room and pounded on the door. No answer. Eventually, the manager on duty asked night receptionist Nora Bell to unlock it.",
+        "But there was nobody inside! Clothes were strewn across the bed, both suitcases were still there, and the window was wide open.",
+        "The woman insisted her husband and his lover must have jumped out the window. From the fifth floor?! Hotel staff checked the area below and found no sign that anyone had fallen.",
+        "“If he can jump five stories and walk away, he should be in the Olympics!” the furious wife said.",
+        "As of press time, neither guest had returned for their luggage.",
+        "At Stillwater Hotel, apparently the fifth floor is a faster way to check out than the front desk!"
       ]
     }
   },
@@ -4134,7 +4154,7 @@ const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-07-07",
     "title": {
       "zh": "女友行李不翼而飞！暴怒男友险打旅馆前台！",
-      "en": "Girlfriend’s luggage vanishes! Furious boyfriend nearly hits hotel receptionist!"
+      "en": "Girlfriend's Bags Gone! Furious Boyfriend Nearly Attacks Hotel Receptionist"
     },
     "author": {
       "zh": "河湾周刊",
@@ -4158,15 +4178,15 @@ const CHAPTER_THREE_DOCUMENTS = [
         "至于那名女游客究竟去了哪里，旅馆并未进一步说明。"
       ],
       "en": [
-        "Less than two weeks after the fifth-floor cheating fiasco, Stillwater Hotel has run into trouble again!",
-        "Last week, a man from out of town stormed into the hotel and demanded that night receptionist Nora Bell explain why his girlfriend’s luggage, jewellery and valuables had all disappeared.",
-        "The man said they had only recently started dating. His girlfriend had booked through Sunday and had told him the day before that she was on holiday. But when he arrived on Friday, the room had already been cleared!",
-        "The hotel manager explained that the guest had unexpectedly checked out early and taken her belongings herself.",
-        "The man insisted that his girlfriend would never leave without telling him. He became so agitated that he nearly struck Nora.",
-        "The manager immediately called the police, who then escorted the man away.",
-        "Strangely, nothing more came of it. The man did not return to cause trouble. Nora received only a brief apology bearing his name:",
-        "“I’m very sorry I frightened you that day. I was mistaken. The matter has been resolved.”",
-        "As for where the female tourist had actually gone, the hotel offered no further explanation."
+        "Not even two weeks after the fifth-floor cheating scandal, Stillwater Hotel is back in the headlines!",
+        "Last week, a man from out of town stormed into the hotel and demanded that night receptionist Nora Bell explain where his girlfriend's bags, jewelry, and other valuables had gone.",
+        "The couple had only recently started dating, he said. His girlfriend was booked through Sunday and had told him just the day before that she was enjoying her vacation. But when he showed up on Friday, the room had already been cleared out!",
+        "The manager said the woman had checked out early and taken everything with her.",
+        "The man insisted she would never leave without telling him. He got so worked up that he nearly hit Nora.",
+        "The manager called the police, who escorted the man away.",
+        "Strangely, that was the end of it. He never came back to complain. Instead, Nora received a short apology letter signed with his name:",
+        "“I'm sorry I scared you that day. I got it wrong. It's all been sorted out.”",
+        "The hotel gave no further explanation of where the woman had gone."
       ]
     }
   },
@@ -4182,7 +4202,7 @@ const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-05-20",
     "title": {
       "zh": "免费住三晚！静水旅馆夏季幸运游客招募中！",
-      "en": "Three nights free! Stillwater Hotel is seeking lucky summer visitors!"
+      "en": "Stay Three Nights FREE! Stillwater Hotel's Summer Giveaway"
     },
     "author": {
       "zh": "河湾公告",
@@ -4207,16 +4227,16 @@ const CHAPTER_THREE_DOCUMENTS = [
         "静水旅馆——让每一次旅行，都成为难忘的回忆！"
       ],
       "en": [
-        "Want to spend an unforgettable summer in Snowley?",
-        "Stillwater Hotel is launching its lucky summer visitor promotion! Apply now for a chance to receive three nights of free accommodation, with a lake-view room, free breakfast and a personal photography service.",
-        "Promotion benefits:",
-        "Three nights in a lake-view guest room",
+        "Looking for a summer getaway you'll never forget?",
+        "Stillwater Hotel is giving lucky visitors a chance to win three free nights, including a lake-view room, complimentary breakfast, and a personal photography session!",
+        "Your prize includes:",
+        "Three nights in a lake-view room",
         "Free breakfast every day",
-        "Free souvenir photograph",
-        "Travel subsidies available for visitors from out of town",
-        "The promotion is primarily for first-time visitors to Snowley. Places are limited.",
-        "Lucky visitors will receive an invitation from the hotel after applications close. The hotel will arrange the specific dates of their stay.",
-        "Stillwater Hotel—making every trip an unforgettable memory!"
+        "A free souvenir photo",
+        "Travel assistance available for out-of-town visitors",
+        "This offer is mainly for first-time visitors to Snowley. Spaces are limited.",
+        "Winners will receive an invitation from the hotel after the application period closes. Stay dates will be arranged by the hotel.",
+        "Stillwater Hotel — Make Every Trip One to Remember!"
       ]
     },
     "sectionHeadings": [
@@ -4241,7 +4261,7 @@ const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-07-24",
     "title": {
       "zh": "金苹果派大赛闹乌龙！搬桌子的竟被叫上台领奖？",
-      "en": "Golden Apple Pie contest mix-up! The volunteer moving tables was called up to collect a prize?"
+      "en": "Golden Apple Pie Contest Mix-Up! Table Mover Called Up to Claim First Prize?"
     },
     "author": {
       "zh": "河湾周刊",
@@ -4262,12 +4282,12 @@ const CHAPTER_THREE_DOCUMENTS = [
         "至于诺尔，他表示自己以后还是只负责吃蛋糕比较好。"
       ],
       "en": [
-        "The Twelfth Snowley Golden Apple Pie Baking Competition, held last Saturday, saw a mix-up that had the whole audience roaring with laughter.",
-        "After staff mistakenly mixed the volunteer list into the contestant list, the host called Noel Parker, who was there to move tables, up to collect a prize! First prize, no less!!!",
-        "Noel was wearing a T-shirt with a yellow duck on it and holding a half-eaten piece of apple pie.",
-        "“I never thought I’d lose to a glutton wearing such a stupid outfit.” The previously arrogant first-place contestant, baking god Vin Diesel Long, stormed off angrily.",
-        "The organisers immediately spotted the mistake and announced the winners again.",
-        "As for Noel, he said he had better stick to eating cake in future."
+        "The 12th Annual Snowley Golden Apple Pie Baking Competition took a hilarious turn last Saturday.",
+        "Organizers accidentally mixed up the volunteer list and the contestant list. The host called Noel Parker, who was only there to move tables, up to accept a prize. FIRST PLACE, no less!!!",
+        "Noel was wearing a T-shirt with a yellow duck on it and holding a half-eaten slice of apple pie.",
+        "“I can't believe I lost to some idiot in a stupid shirt who just came here to eat!” fumed self-proclaimed baking legend Vin Diesel Long, the original first-place contestant, before storming off.",
+        "Organizers quickly realized the mistake and announced the actual winners.",
+        "As for Noel, he said he'd better stick to eating cake from now on."
       ]
     }
   },
@@ -4283,7 +4303,7 @@ const CHAPTER_THREE_DOCUMENTS = [
     "date": "2006-08-03",
     "title": {
       "zh": "烘焙厨神范迪塞尔 龙：我做的蛋糕，连狗都不敢吃！",
-      "en": "Baking god Vin Diesel Long: Even dogs dare not eat my cakes!"
+      "en": "Baking Legend Vin Diesel Long: Even Dogs Won't Touch My Cakes!"
     },
     "author": {
       "zh": "河湾周刊",
@@ -4309,17 +4329,17 @@ const CHAPTER_THREE_DOCUMENTS = [
         "至于到底有谁愿意见证，他可不管。"
       ],
       "en": [
-        "In Snowley, if you see a loaf of bread bigger than a car, or a cake that looks like a real person, do not call the police. It is probably Vin Diesel Long working on a new dish.",
-        "The self-proclaimed “number-one baking artist in Snowley” has been unusually passionate about making food since childhood. His mother recalls that, at seven, he tried using thirty-six eggs to make breakfast. The family spent a whole week eating it, and the whole family ended up in hospital. But Vin Diesel Long refused to give up.",
-        "As an adult, Vin Diesel Long began taking on all kinds of outrageous dishes.",
-        "He once made a giant hamburger two metres thirty high. Nobody could reach the top bun. But he did not care.",
-        "He also made a life-sized cream cake that looked just like a real person. When it stood outside the restaurant, one customer poured out their troubles to it for ten minutes. But he did not care.",
-        "His proudest creation, though, was a singing pizza. To make it perform automatically when served, he installed a music box in its base. Whether it sounded good, he did not care.",
-        "Unfortunately, the pizza sang just one note after going into the oven, then exploded. But he did not care.",
-        "Asked about the future, Vin Diesel Long said he was working on two great inventions at once: a giant doughnut that a person could sit inside, and a toilet made entirely of chocolate.",
-        "He stressed that the latter would work perfectly. What would happen after using it, he did not care.",
-        "What he did care about was creating works on a cosmic scale.",
-        "As for who would actually be willing to witness them, he did not care."
+        "In Snowley, if you spot a loaf of bread bigger than a car or a cake that looks suspiciously human, don't call the cops. It's probably just Vin Diesel Long experimenting with another recipe.",
+        "The self-proclaimed “greatest baking artist in Snowley” has been obsessed with food since childhood. His mother remembers him trying to make breakfast with 36 eggs when he was seven. It took the family a week to finish it, and they all ended up in the hospital. But Vin Diesel Long never gave up.",
+        "As an adult, he turned his attention to increasingly ridiculous creations.",
+        "He once made a burger seven and a half feet tall. Nobody could reach the top bun. But did he care? Nope.",
+        "Then there was the life-size cream cake, so realistic that a customer spent ten minutes telling it all about their problems. But did he care? Nope.",
+        "His proudest invention, though, was a singing pizza. He put a music box underneath it so it would play a tune when served. Was it any good? He didn't care.",
+        "Unfortunately, it sang exactly one note in the oven before exploding. But did he care? Nope.",
+        "Now he's working on two more masterpieces: a giant donut big enough to sit inside and a toilet made entirely of chocolate.",
+        "He insists the chocolate toilet will actually work. What happens after you use it? He couldn't care less.",
+        "The only thing he cares about is creating something worthy of the entire universe.",
+        "Whether anyone actually wants to witness it? He doesn't care."
       ]
     },
     "optional": true
@@ -4343,7 +4363,7 @@ const BLOG_DOCUMENTS = [
     "date": "2006-06-18",
     "title": {
       "zh": "垃圾兼职，避雷",
-      "en": "Lousy part-time job. Avoid."
+      "en": "Terrible Volunteer Gig. Avoid."
     },
     "category": {
       "zh": "日常、倒霉事",
@@ -4369,14 +4389,14 @@ const BLOG_DOCUMENTS = [
         "下次还有免费午餐记得叫我，但搬椅子啥的就别喊我了"
       ],
       "en": [
-        "Yesterday I volunteered at Stillwater Hotel. I heard there was free lunch, so I did not eat any breakfast at all.",
-        "But I had barely walked in, before anyone even said hello, when they put me to work moving chairs.",
-        "Over a hundred chairs!! Stainless-steel ones, too!",
-        "I have never moved so many chairs in my life.",
-        "The most annoying part was that the person running the event complained I had not lined them up neatly enough.",
-        "Mate, I came here to eat, not to renovate the place.",
-        "Their apple pie was pretty good, though.",
-        "Call me next time there is free lunch, but leave me out of the chair-moving part"
+        "Volunteered at Stillwater Hotel yesterday. Heard there was a free lunch, so I skipped breakfast.",
+        "I barely walked through the door before someone put me to work moving chairs. Didn't even say hello.",
+        "OVER A HUNDRED CHAIRS!! And they were STAINLESS STEEL!",
+        "I have never moved that many chairs in my life.",
+        "And then the person running the event complained that I hadn't lined them up properly.",
+        "DUDE. I came here for lunch, not to renovate your hotel.",
+        "The apple pie was pretty good, though.",
+        "If there's free lunch next time, count me in. Just don't call me when you need chairs moved."
       ]
     },
     "comments": [
@@ -4387,7 +4407,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "你到底是去当义工还是蹭饭的？",
-          "en": "Were you there to volunteer or to get a free meal?"
+          "en": "Did you volunteer or just show up for free food?"
         }
       },
       {
@@ -4397,7 +4417,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "下次让你搬多点。",
-          "en": "Next time they will make you move even more."
+          "en": "Next time they'll make you move twice as many."
         }
       }
     ]
@@ -4418,7 +4438,7 @@ const BLOG_DOCUMENTS = [
     "date": "2006-06-24",
     "title": {
       "zh": "垃圾旅馆，避雷",
-      "en": "Lousy hotel. Avoid."
+      "en": "Terrible Hotel. Avoid."
     },
     "category": {
       "zh": "摄影、雪梨镇",
@@ -4445,15 +4465,15 @@ const BLOG_DOCUMENTS = [
         "我发现自己最近真的也太倒霉了。"
       ],
       "en": [
-        "Last night, a bit after ten, I walked past the back of Stillwater Hotel. Just out for an ordinary walk",
-        "I saw a light-coloured van parked beside the service entrance. The lighting around it would have made a nice photograph.",
-        "But the second I took my camera out, a man in a dark coat rushed over and told me not to take pictures.",
-        "I said I was standing on the road, so why couldn’t I?",
+        "Walked past the back of Stillwater Hotel a little after ten last night. Literally just out for a walk.",
+        "There was a light-colored van parked by the service entrance. The lights on it looked pretty cool, actually. Thought it'd make a nice photo.",
+        "The second I pulled out my camera, some guy in a dark coat came running over and told me to stop.",
+        "I was standing on the street! Why can't I take a picture?",
         "He said it was private property.",
-        "Mate, I had not even stepped inside your place!",
-        "I still sneaked a photograph.",
-        "It came out so blurred that I could not even read the number plate. A wasted frame of film.",
-        "I really have been having terrible luck lately."
+        "DUDE. I'M NOT EVEN ON YOUR PROPERTY!",
+        "Anyway, I managed to sneak a photo.",
+        "It came out so blurry I couldn't even read the license plate. Wasted a perfectly good frame of film.",
+        "Why does this stuff always happen to me?"
       ]
     },
     "comments": [
@@ -4464,7 +4484,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "你能不能别老在半夜乱跑？",
-          "en": "Could you stop wandering around in the middle of the night?"
+          "en": "Can you stop wandering around at midnight?"
         }
       },
       {
@@ -4474,7 +4494,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "那条路本来就没什么好拍的。",
-          "en": "There is nothing worth photographing on that road anyway."
+          "en": "There's nothing worth photographing on that road anyway."
         }
       },
       {
@@ -4484,7 +4504,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "那辆车是不是经常停在那里？",
-          "en": "Is that van parked there often?"
+          "en": "Does that van park there a lot?"
         }
       }
     ]
@@ -4505,7 +4525,7 @@ const BLOG_DOCUMENTS = [
     "date": "2006-07-08",
     "title": {
       "zh": "垃圾冰箱，避雷",
-      "en": "Lousy fridge. Avoid."
+      "en": "Terrible Fridge. Avoid."
     },
     "category": {
       "zh": "生活、抱怨",
@@ -4529,12 +4549,12 @@ const BLOG_DOCUMENTS = [
         "谁能告诉我为什么雪梨镇的便利店晚上九点就关门？我要去买药啊。。。"
       ],
       "en": [
-        "Wonderful news: today the fridge finally broke.",
-        "I worked on it from morning to afternoon, then afternoon to evening, only to discover...",
+        "Great news! My fridge finally broke today.",
+        "Spent all morning trying to fix it. Then all afternoon. Then all evening. And guess what...",
         "The plug was loose.",
-        "To celebrate this magnificent discovery, I decided to eat all the almost-melted ice cream inside.",
+        "To celebrate this incredible breakthrough, I ate all the ice cream that was about to melt.",
         "Now my stomach hurts.",
-        "Can someone tell me why Snowley’s convenience stores close at nine at night? I need to buy medicine..."
+        "WHY do the convenience stores in Snowley close at 9 p.m.? I need medicine..."
       ]
     },
     "comments": [
@@ -4545,7 +4565,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "你是不是该去医院？",
-          "en": "Shouldn’t you go to hospital?"
+          "en": "Shouldn't you go to the hospital?"
         }
       },
       {
@@ -4555,7 +4575,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "建议你下次先检查插头。",
-          "en": "Next time I suggest checking the plug first."
+          "en": "Maybe check the plug first next time."
         }
       }
     ]
@@ -4576,7 +4596,7 @@ const BLOG_DOCUMENTS = [
     "date": "2006-07-23",
     "title": {
       "zh": "垃圾大赛，避雷",
-      "en": "Lousy contest. Avoid."
+      "en": "Terrible Baking Contest. Avoid."
     },
     "category": {
       "zh": "倒霉事、镇上活动",
@@ -4601,13 +4621,13 @@ const BLOG_DOCUMENTS = [
         "拜托拜托，千万别让我明天在报纸上看到自己。"
       ],
       "en": [
-        "Yesterday I went to the Twelfth Snowley Golden Apple Pie Baking Competition. Not to compete, but to help move tables, because there was free cake.",
-        "Somehow the organisers put my name on the contestant list! Worse still, I was actually first!",
-        "During the prize-giving the host suddenly called me up.",
-        "Mate, I was still holding half a piece of apple pie! I had not even finished what was in my mouth!!",
-        "Most ridiculously of all, a reporter even took a photograph.",
-        "If I had known, I would not have worn that T-shirt with the yellow duck on it.",
-        "Please, please, do not let me see myself in tomorrow’s paper."
+        "Went to the 12th Annual Snowley Golden Apple Pie Baking Competition yesterday. Not to compete. I was just moving tables because they promised me free cake.",
+        "Somehow they put my name on the contestant list! And it gets worse. APPARENTLY I WON FIRST PLACE!",
+        "The host suddenly called me up onstage during the awards.",
+        "DUDE. I WAS HOLDING HALF A SLICE OF APPLE PIE! I STILL HAD FOOD IN MY MOUTH!!",
+        "And of course there was a reporter taking pictures.",
+        "If I'd known, I wouldn't have worn that T-shirt with the yellow duck on it.",
+        "Please. PLEASE. Don't let me see myself in tomorrow's paper."
       ]
     },
     "comments": [
@@ -4618,7 +4638,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "哈哈哈哈哈我要去买报纸！",
-          "en": "Hahahahaha I am buying the paper!"
+          "en": "HAHAHAHA I'm buying tomorrow's paper!"
         }
       },
       {
@@ -4628,7 +4648,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "鸭子衣服终于派上用场了。",
-          "en": "The duck shirt has finally come in handy."
+          "en": "Finally, a purpose for the duck shirt."
         }
       },
       {
@@ -4638,7 +4658,7 @@ const BLOG_DOCUMENTS = [
         },
         "text": {
           "zh": "请问你最后真的拿到奖品了吗？",
-          "en": "Did you actually get the prize in the end?"
+          "en": "So did you actually get the prize?"
         }
       }
     ]
@@ -4674,7 +4694,7 @@ const BLOG_DOCUMENTS = [
         "一个雪梨镇普通人的无聊生活。"
       ],
       "en": [
-        "The boring life of an ordinary person in Snowley."
+        "The incredibly boring life of an ordinary person in Snowley."
       ]
     }
   },
@@ -4715,11 +4735,11 @@ const BLOG_DOCUMENTS = [
       ],
       "en": [
         "July 2006",
-        "Lousy contest. Avoid.",
-        "Lousy fridge. Avoid.",
+        "Terrible Baking Contest. Avoid.",
+        "Terrible Fridge. Avoid.",
         "June 2006",
-        "Lousy hotel. Avoid.",
-        "Lousy part-time job. Avoid."
+        "Terrible Hotel. Avoid.",
+        "Terrible Volunteer Gig. Avoid."
       ]
     }
   },
@@ -4754,7 +4774,7 @@ const BLOG_DOCUMENTS = [
         "我是神秘人"
       ],
       "en": [
-        "I am a mystery person"
+        "I'm a mystery."
       ]
     }
   },
@@ -4792,7 +4812,7 @@ const BLOG_DOCUMENTS = [
         "雪梨镇天气预报"
       ],
       "en": [
-        "Snowley Community Noticeboard",
+        "Snowley Community Bulletin Board",
         "Bluebird Photo",
         "Riverbend Weekly",
         "Snowley Weather Forecast"
@@ -4946,15 +4966,15 @@ const UI_COPY = {
   },
   "afterNote": {
     "zh": "周刊里那张合影，谁拍的？",
-    "en": "Who took the photograph in the Weekly?"
+    "en": "Who took the group photo in the Weekly?"
   },
   "afterProfile": {
     "zh": "对照本地备忘、摄影署名、商户目录和约见邮件。",
-    "en": "Compare the local notes, photo credit, business directory and appointment email."
+    "en": "Compare the notes, photo credit, business listings, and appointment email."
   },
   "afterEmail": {
     "zh": "他原本约了谁、去哪儿、看什么？",
-    "en": "Who was he going to meet, where, and for what?"
+    "en": "Who was he meeting, where, and what did he want to see?"
   },
   "prompt": {
     "zh": "楚人原本的计划",
@@ -4970,15 +4990,15 @@ const UI_COPY = {
   },
   "purpose": {
     "zh": "看什么？",
-    "en": "What was he looking for?"
+    "en": "What did he want to see?"
   },
   "submit": {
     "zh": "记下来",
-    "en": "Write it down"
+    "en": "Save notes"
   },
   "empty": {
     "zh": "先写上你查到的内容，可以只用几个字。",
-    "en": "Write down what you've found. A few words will do."
+    "en": "Write down what you've found. Just a few words is fine."
   },
   "noResults": {
     "zh": "公开资料中没有找到。私人文件请到文件夹中查看。",
@@ -4986,7 +5006,7 @@ const UI_COPY = {
   },
   "success": {
     "zh": "记下这条调查推断了，仍不能证明他实际到访。",
-    "en": "Saved as an investigative inference. We still don't know whether he went."
+    "en": "Noted. But we still can't say for sure whether he actually went."
   },
   "newMessage": {
     "zh": "调查记录已保存。可以到我的文档中继续查找。",
@@ -5002,7 +5022,7 @@ const UI_COPY = {
   },
   "personError": {
     "zh": "人名似乎不对。去看看照片是谁拍的、店是谁开的。",
-    "en": "That name doesn't match yet. Check the photo credit and the shop profile."
+    "en": "That doesn't look like the right name. Check who took the photo and who owns the shop."
   },
   "placeError": {
     "zh": "要写具体那家店，不能只写“雪梨镇”。",
@@ -5010,53 +5030,53 @@ const UI_COPY = {
   },
   "purposeError": {
     "zh": "要具体一点，他找的是哪一张照片或什么原件？",
-    "en": "Be more specific. Which photograph or original did he want?"
+    "en": "Be more specific. Which photo or original item was he looking for?"
   }
 };
 
 const OPENING = [
   {
     "zh": "在吗？",
-    "en": "You there?"
+    "en": "Hey, you around?"
   },
   {
     "zh": "我在闲鱼买的那台旧电脑到了。",
-    "en": "The old computer I bought on Xianyu has arrived."
+    "en": "That old PC I bought on Xianyu finally arrived."
   },
   {
     "zh": "雪梨镇寄来的，现在放在我家。",
-    "en": "It came from Snowley. It is at my place now."
+    "en": "It came from Snowley. It's at my place now."
   },
   {
     "zh": "大概是08年前后的型号，不过硬盘后来换过，里面还有2023年的文件。",
-    "en": "It is a model from around 2008, but the hard drive was replaced later. There are files from 2023 on it."
+    "en": "Looks like a model from around 2008, though someone replaced the hard drive. There are files on it from 2023."
   },
   {
     "zh": "我把那台电脑开起来了。",
-    "en": "I have started that computer up."
+    "en": "I got it running."
   },
   {
     "zh": "里面东西还挺多的，好像还有楚人以前存的资料。",
-    "en": "There is quite a lot on it. Some of it looks like things Churen saved."
+    "en": "There's a ton of stuff on it. I think some of it might be Churen's old files."
   },
   {
     "zh": "不过我也不敢确定是不是他的。",
-    "en": "But I cannot be sure it is his."
+    "en": "Not totally sure they're his, though."
   },
   {
     "zh": "我弄了个远程连接，你自己进去看看吧。",
-    "en": "I have set up a remote connection. Go in and take a look yourself."
+    "en": "I set up remote access. Go have a look yourself."
   },
   {
     "zh": "对了，里面的文件我没动，别给我全删了啊。",
-    "en": "By the way, I have left the files alone. Do not go deleting everything."
+    "en": "Oh, and I haven't touched any of the files. Don't go deleting everything, okay?"
   }
 ];
 
 const ENDING = [
   {
     "zh": "所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。",
-    "en": "So he had arranged to go to Bluebird Photo at three on October 16 to see that group photograph. Let’s record that for now. We still cannot say whether he actually went."
+    "en": "So he'd planned to meet someone at Bluebird Photo at 3 p.m. on October 16 to look at that group photo. Let's write that down. We still don't know if he actually showed up."
   }
 ];
 
@@ -5098,10 +5118,10 @@ const FIRST_CHAPTER_DOCUMENTS = [
         "W.C."
       ],
       "en": [
-        "10/15, Sunday",
-        "Last class, the tutor said my topic was getting too broad and unfocused again. She criticised me for saying just last week that I would only photograph old shop signs, when today's PowerPoint suddenly included all sorts of things—maps, hotels and tourist ads from thirty years ago. After class, she told me to choose one photograph first and at least find out who took it before talking about “local memory.”",
-        "So I chose the staff group photograph from Stillwater Hotel's nineteenth anniversary. The version online is too small, and many faces are unclear. It would be good to find the paper photograph and original negative; at least I could establish what this group photograph originally looked like.",
-        "Tomorrow I absolutely, absolutely, absolutely have to remember to charge the camera battery. And don't forget the card reader. When I get back to Chicago, remember to buy Bond a coffee and take him out for a meal.",
+        "Sunday, 10/15",
+        "My professor said my project was getting way too broad again. Last week I said I was just going to photograph old storefront signs. Then today's PowerPoint somehow had everything in it: maps, hotels, tourist ads from thirty years ago... After class she told me to pick one photo and at least figure out who took it before I started talking about “local memory.”",
+        "So I picked the staff photo from Stillwater Hotel's nineteenth anniversary. The copy online is tiny, and you can barely make out half the faces. If I could find the actual print and the original negative, at least I'd know what the photo looked like before it got shrunk down.",
+        "Tomorrow: CHARGE THE CAMERA BATTERY. Seriously. And bring the card reader. When I'm back in Chicago, buy Bond some coffee and take him out to eat.",
         "W.C."
       ]
     },
@@ -5118,7 +5138,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2006-09-24",
     "title": {
       "zh": "静水旅馆举办十九周年聚会",
-      "en": "Stillwater Hotel holds its nineteenth-anniversary gathering"
+      "en": "Stillwater Hotel Celebrates 19 Years"
     },
     "author": {
       "zh": "艾达 里德",
@@ -5142,7 +5162,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
     ],
     "deck": {
       "zh": "部分员工与老顾客周六在旅馆合影，照片将留作纪念",
-      "en": "Some staff members and regular guests posed for a group photograph at the hotel on Saturday, to be kept as a memento."
+      "en": "Staff, former employees, and longtime guests gathered for an anniversary photo on Saturday."
     },
     "figure": "photo-anniversary",
     "paragraphs": {
@@ -5156,18 +5176,18 @@ const FIRST_CHAPTER_DOCUMENTS = [
         "聚会结束后，餐厅照常接待晚餐客人。酒店说，周年合影预计下周送到，届时也会给已经离职、当天回来看望同事的几个人寄去复印件。"
       ],
       "en": [
-        "Stillwater Hotel held a gathering on Saturday afternoon to celebrate its nineteenth anniversary. The hotel invited not only current employees, but also several former employees and some regular holiday guests. It had rained that afternoon, so the refreshments originally planned for the courtyard were moved to the porch, and the group photograph was taken more than half an hour later than planned.",
-        "The hotel opened in 1987 and is on the western side of Snowley's old lake district. There is no large conference centre here; most guests are weekend visitors or people who like to fish by the lake.",
-        "The hotel restaurant began preparing food at noon. Ruth, the supervisor, said weekends were always busy, so several staff members working shifts could only join the gathering once they had more or less finished their work. This delayed the photographs for a long time.",
-        "“We'd arranged to take the photograph at half past three, but we couldn't get everyone together. Still, there was nothing we could do. For something this important, of course it's better to wait until everyone is here,” Ruth said.",
-        "Regular guest Robert Walsh and his wife also attended. They said there had not been nearly as many signs pointing to the lake near the hotel when they first visited in the early 1990s. Although they visited less often after their children grew up, they still tried to arrange a visit every summer.",
-        "After four o'clock that afternoon, the weather cleared, and staff and guests stood in groups on the steps in front of the hotel to have their photographs taken. Bluebird Photo on Birch Street was responsible for the group photograph. The photographer first took a picture of everyone together, then took additional photographs of a few staff members who had missed the first one.",
-        "After the gathering, the restaurant served dinner guests as usual. The hotel said the anniversary photograph was expected to arrive the following week, and copies would also be mailed to several former employees who had returned that day to see their colleagues."
+        "Stillwater Hotel celebrated its nineteenth anniversary on Saturday afternoon, welcoming current and former staff along with longtime guests. Rain pushed the refreshments from the courtyard to the covered porch, and the group photo ended up running more than half an hour late.",
+        "The hotel opened in 1987 on the west side of Snowley's old lake district. With no major convention center nearby, most guests come for weekend getaways or a bit of fishing by the lake.",
+        "The hotel kitchen had been preparing food since noon. Restaurant supervisor Ruth said weekends were always hectic, and several employees couldn't step away from their shifts until the rush was over. The photo had to wait.",
+        "“We were supposed to take it at three-thirty, but we couldn't get everyone together,” Ruth said. “What can you do? For something this important, you want everybody in the picture.”",
+        "Regular guests Robert Walsh and his wife were there, too. They remembered visiting in the early 1990s, back when there were hardly any signs pointing toward the lake. They don't come as often now that their children are grown, but they still try to make it back every summer.",
+        "The skies cleared after four, and staff and guests took turns posing on the front steps. Bluebird Photo on Birch Street handled the shoot, taking one big group portrait followed by a few extra shots of employees who'd missed the first one.",
+        "After the celebration, the restaurant opened for dinner as usual. The hotel expects the anniversary photo to be ready next week and plans to mail copies to several former employees who came back for the occasion."
       ]
     },
     "caption": {
       "zh": "静水旅馆员工与部分来宾在 9 月 23 日周年聚会中合影。摄影：J.W. / 青鸟照相馆（Bluebird Photo）。本页为缩印件，照片将在旅馆餐厅展示，底片由照相馆保留。",
-      "en": "Stillwater Hotel staff and some guests pose at the anniversary gathering on September 23. Photograph: J.W. / Bluebird Photo. This page shows a reduced-size reproduction. The photograph will be displayed in the hotel restaurant, and the negative will be kept by the photography shop."
+      "en": "Staff and guests at Stillwater Hotel's anniversary gathering on September 23. Photo: J.W. / Bluebird Photo. This is a reduced copy; the full print will hang in the hotel restaurant, and Bluebird Photo will keep the original negative."
     },
     "chapter": 1
   },
@@ -5182,7 +5202,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2019-04-13",
     "title": {
       "zh": "青鸟照相馆还在替镇上的人洗旧照片",
-      "en": "Bluebird Photo still prints old photographs for local residents"
+      "en": "Bluebird Photo Is Still Developing the Town's Old Pictures"
     },
     "author": {
       "zh": "艾达 里德",
@@ -5203,7 +5223,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
     ],
     "deck": {
       "zh": "朱恩 沃德经营桦树街小店三十多年，越来越多的客人带着旧相册上门",
-      "en": "June Ward has run the small shop on Birch Street for more than thirty years, and more and more customers are bringing in old albums."
+      "en": "After more than thirty years at the shop, June Ward is seeing more customers bring in their old photo albums."
     },
     "figure": "portrait-june",
     "paragraphs": {
@@ -5216,17 +5236,17 @@ const FIRST_CHAPTER_DOCUMENTS = [
         "青鸟照相馆的营业时间没有因为这次采访而改变。记者离开时，柜台上仍堆着几只待领取的纸袋；有位顾客打电话来，问照片能不能下周再拿。朱恩在登记本上记下姓名，让对方有空再来。"
       ],
       "en": [
-        "Bluebird Photo on Birch Street is still open. It is now the only shop in town that develops film and takes ID photographs, so more and more people are coming in to ask about old photographs.",
-        "The owner, June Ward, has worked here since the late 1980s. She said that although far fewer people buy film now than before, customers often come in to have photographs restored.",
-        "June used to supply photographs to the Weekly, usually credited simply as J.W. When asked why she did not use her full name, she said there had not been much space under the photographs, and the town was small, so the newspaper knew how to contact her.",
-        "Her albums include group photographs from weddings, school teams and shop openings, as well as the staff photograph taken at Stillwater Hotel's nineteenth-anniversary gathering in 2006. After the hotel closed in 2007, a former restaurant employee brought the paper group photograph that had hung in the restaurant to the shop and asked her to look after it for a while. They still have not come back to collect it.",
-        "Students have also been coming to the shop recently to look for old photographs. June said she was very willing and happy to let people look through the old photographs still kept in the shop, but hoped they would say in advance which year and which photograph they wanted, so no one spent an afternoon searching the wrong box. Next month she will take part in an event at the library to explain how these old photographs were made.",
-        "The shop's opening hours have not changed because of the interview. When the reporter left, several paper bags were still waiting to be collected on the counter. A customer called to ask whether they could pick up their photographs the following week instead. June wrote down the customer's name in her register and told them to come when they had time."
+        "Bluebird Photo on Birch Street is still in business. It's now the only place in town that develops film or takes passport photos, and more people are stopping by with old pictures they want to track down.",
+        "Owner June Ward has worked there since the late 1980s. Film sales aren't what they used to be, she said, but there's still plenty of demand for photo restoration.",
+        "June used to send pictures to the Snowley Weekly, where the credit usually read simply “J.W.” Asked why she never used her full name, she laughed it off: there wasn't much room under the photos, and in a town this small, the paper knew where to find her.",
+        "Her albums hold wedding portraits, school-team photos, and grand-opening snapshots, along with the staff picture from Stillwater Hotel's nineteenth-anniversary party in 2006. After the hotel closed in 2007, a former restaurant employee brought in the print that had hung in the dining room and asked June to keep it for a while. No one's come back for it.",
+        "Lately, students have been coming in to research old photos, too. June is happy to let them look through what she's kept, as long as they can tell her the year and the picture they're after. Otherwise, she says, everyone can spend an entire afternoon digging through the wrong box. Next month she'll be speaking at the library about how those older photographs were made.",
+        "For the record, Bluebird Photo's hours haven't changed because of this interview. When our reporter left, several pickup envelopes were still on the counter. One customer called to ask if next week would be okay instead. June wrote down their name and told them to stop by whenever they had time."
       ]
     },
     "caption": {
       "zh": "朱恩 沃德在青鸟照相馆整理取件袋。她为早期报刊照片使用过 J.W. 的署名。",
-      "en": "June Ward sorts collection envelopes at Bluebird Photo. She used the credit J.W. on her early newspaper photographs."
+      "en": "June Ward sorts pickup envelopes at Bluebird Photo. Her early newspaper photographs were credited to J.W."
     },
     "chapter": 1
   },
@@ -5241,7 +5261,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2023-10-01",
     "title": {
       "zh": "桦树街商户目录（2023 年秋季）",
-      "en": "Birch Street business directory — Autumn 2023"
+      "en": "Birch Street Business Directory — Fall 2023"
     },
     "author": {
       "zh": "雪梨镇商户通讯编辑组",
@@ -5273,12 +5293,12 @@ const FIRST_CHAPTER_DOCUMENTS = [
         "编辑说明：本版信息于九月底收集；价格、预约与库存不在目录核实范围内。"
       ],
       "en": [
-        "The businesses listed here checked their own hours and contact details for the autumn edition. Holiday hours and temporary closures may be posted at the shop. The following listings cover selected Birch Street businesses in the town centre.",
-        "Bluebird Photo  \nOwner: June Ward  \nAddress: 6 Birch Street  \nMonday–Saturday, 1:00–6:00 p.m.; closed Sundays. Film processing, reproduction of older prints, passport photographs, camera accessories. Please arrange a time with the owner before asking to inspect negatives from previous years.",
-        "Maggie's Diner  \n2 Birch Street. Breakfast from 7:00 a.m.; closed Wednesdays. Pancakes, eggs, coffee and freshly made pies. There may be a short wait at weekend lunchtimes.",
-        "Al's Bicycle Repair  \nRear of 11 Birch Street. Weekday afternoon puncture repairs, chains and brake adjustments. Enter by the small gate to the right of the building; the front door belongs to a different resident.",
-        "Second Turn Books  \n14 Birch Street. Used books, maps and old magazines. Small quantities of books accepted for exchange on Saturday afternoons. Please do not bring unsorted boxes of magazines.",
-        "Editor's note: Information was collected in late September. Prices, appointments and stock availability are not verified by this directory."
+        "Businesses verified their own hours and contact information for this fall's directory. Check posted notices for holiday hours or temporary closures. Here are a few of the shops along Birch Street in downtown Snowley.",
+        "Bluebird Photo\nOwner: June Ward\n6 Birch Street\nMonday–Saturday, 1–6 p.m.; closed Sunday. Film developing, copies of old prints, passport photos, and camera supplies. Please make an appointment before asking to see older negatives.",
+        "Maggie's Diner\n2 Birch Street. Breakfast starts at 7 a.m.; closed Wednesdays. Pancakes, eggs, coffee, and fresh-baked pie. Expect a possible wait at lunchtime on weekends.",
+        "Al's Bicycle Repair\nBehind 11 Birch Street. Afternoon repairs on weekdays: flat tires, chains, and brakes. Use the small gate on the building's right. The front door belongs to the neighbor.",
+        "Second Turn Books\n14 Birch Street. Used books, maps, and old magazines. Small book trades accepted Saturday afternoons. Please don't bring entire unsorted boxes of magazines.",
+        "Editor's note: Information was collected in late September. Prices, appointments, and inventory have not been independently verified."
       ]
     },
     "chapter": 1
@@ -5294,7 +5314,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2023-09-08",
     "title": {
       "zh": "读者来信：关于河边长椅搬迁的意见",
-      "en": "Letter: Please keep the riverside bench where it is"
+      "en": "Letter to the Editor: Please Don't Move the Riverside Bench"
     },
     "author": {
       "zh": "安妮 贝克（Annie Baker），河湾路居民",
@@ -5325,12 +5345,12 @@ const FIRST_CHAPTER_DOCUMENTS = [
       ],
       "en": [
         "Dear Editor,",
-        "I'm writing about the council's proposed work on the riverside path, announced last week. The notice says the bench by the willow tree may be moved to the car park entrance. I understand that the path needs repairing and there must be room for the work, but I hope the bench won't stay in that new location afterwards.",
-        "It gets more use than people might think. Walkers stop there, and parents sometimes sit and wait for their children's lift after school. It is in the shade during the summer, unlike the entrance to the car park. My neighbour has trouble walking long distances and usually rests there before coming back along the path. Without it, he may simply walk a shorter route.",
-        "I know the bench itself needs attention. One of the boards on the right is lifting at the edge and much of the paint has come off the armrest. If the council is repairing the path, I would like these problems fixed as part of the work. The suggested new position might be wider, but it's very close to cars turning into the car park.",
-        "The notice does not say whether the bench would eventually return. I rang the town office and was told the final arrangement depends on the work schedule. I hope somebody will ask the people who regularly use this path before making that decision, and explain the difference between moving the bench temporarily and removing it for good.",
-        "I'm happy to help clear leaves beside the path on a weekend if volunteers are needed. I will leave moving the bench to somebody with the right equipment.",
-        "Annie Baker  \nRiverbend Road"
+        "I'm writing about the riverside path repairs the town council announced last week. The notice says the old bench by the willow tree might be moved to the parking lot entrance. I know they need room to fix the path. I just hope the bench doesn't end up staying there.",
+        "More people use that bench than you might think. Walkers stop to rest, and parents sometimes wait there for their kids to get picked up after school. It's shaded in the summer, unlike the parking lot. My neighbor has trouble walking very far and counts on that spot for a break. If it goes, he may have to cut his walks short.",
+        "The bench does need some work. One of the boards on the right is sticking up, and the paint on the armrest is peeling. If the town is fixing the path anyway, I hope they'll repair the bench while they're at it. There may be more room by the parking lot, but it's awfully close to where cars turn in.",
+        "The notice doesn't say whether the bench will be moved back afterward. I called the town office, and they told me it depends on the construction schedule. Before anyone decides, I hope they'll talk to the people who actually use the path and explain whether this is a temporary move or a permanent one.",
+        "If they need volunteers to rake leaves along the path, I'm happy to help on a weekend. I'll leave moving the bench itself to someone with the right tools.",
+        "Annie Baker\nRiverbend Road"
       ]
     },
     "chapter": 1
@@ -5376,12 +5396,12 @@ const FIRST_CHAPTER_DOCUMENTS = [
         "明天先把作业的图片按日期重命名。现在文件夹里有 final2、final-new 和 final-new-really，我自己都不知道真正的final在哪。还有不要再把相机包放到厨房椅子上晾，都晾不干。"
       ],
       "en": [
-        "The camera bag is still wet today. I forgot to open it up to dry when I got home yesterday. It stinks.",
-        "We went over the scope of the project again in class. The tutor said my idea of photographing old shop signs was good, but I shouldn't try to add another topic every time I found an old photograph.",
-        "GG sent me a picture of his lunch at noon and said the fried chicken from this place finally wasn't half raw. Bond asked how many coffees I still owed him. I told him that was beyond my maths skills.",
-        "Mum called in the evening, asking whether it was cold, whether I still had my thick coat, and reminding me to put on more layers. My younger sister grabbed the phone to show me the cardboard dog she had made that day. I said it was actually really cute, but she thought I'd answered too quickly and held the dog up to the camera again so I could take a proper look.",
-        "She sent me a photograph of it afterwards. One of the dog's ears was folded over, which made it even cuter, so I took a screenshot and saved it on my computer, thinking I could make a little charm for my camera bag later. She'd probably be happy all day if I actually hung it on there and she found out.",
-        "Tomorrow I'll start by renaming the assignment images by date. Right now the folder has final2, final-new and final-new-really, and I don't even know where the real final version is. Also, stop leaving the camera bag on the kitchen chair to dry. It never dries there."
+        "My camera bag is still wet. Forgot to open it up to dry when I got home yesterday. It smells awful.",
+        "We went over the project scope again in class. My professor said the old storefront signs were a good idea, but I can't keep adding a whole new topic every time I find another old photo.",
+        "GG sent me a picture of his lunch. Apparently that fried chicken place finally learned how to cook it all the way through. Bond asked how many coffees I still owe him. I told him the number's beyond my math skills.",
+        "Mom called tonight to ask if it's getting cold, whether I still have my heavy coat, and if I'm dressing warmly enough. Then my little sister grabbed the phone to show me a cardboard puppy she made. I said it was actually pretty cute, but apparently I answered too fast, because she held it right up to the camera and made me look again.",
+        "She sent a picture afterward. One of the puppy's ears is bent, which somehow makes it even cuter. I saved a screenshot on my computer. Maybe I'll make a little charm of it for my camera bag. She'd be happy all day if I really put it on there.",
+        "Tomorrow: rename the assignment photos by date. Right now I've got final2, final-new, and final-new-really, and I couldn't tell you which one is actually final. Also, stop trying to dry the camera bag on the kitchen chair. It never works."
       ]
     },
     "figure": "photo-diary-rain",
@@ -5398,7 +5418,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
     "date": "2023-10-15",
     "title": {
       "zh": "Re: 关于旅馆的那张合影",
-      "en": "Re: the hotel group photograph"
+      "en": "Re: That Hotel Group Photo"
     },
     "author": {
       "zh": "J. Ward → W. Churen",
@@ -5428,11 +5448,11 @@ const FIRST_CHAPTER_DOCUMENTS = [
       ],
       "en": [
         "Hi Churen,",
-        "I've found the photograph you wanted. It is the staff group photograph that matches the thumbnail you sent me. Both the paper photograph and the original negative are still here. The version online is too small; you can come and see a clear print yourself.",
-        "Come at three in the afternoon tomorrow (Monday). I'll be at Bluebird Photo, 6 Birch Street. My shop has a sky-blue door, so it shouldn't be hard to find.",
-        "I also have to collect some photographs for a customer that afternoon, so I may have to keep you waiting a few minutes.",
-        "If the time changes, or if you have any particular requests, just reply to this email.",
-        "Best wishes,\nJune"
+        "I found the picture you asked about. It's the staff group photo that matches the tiny image you sent. I still have the original print and negative, so you can see a proper copy instead of squinting at the one online.",
+        "How about tomorrow (Monday) at 3 p.m.? I'll be at Bluebird Photo, 6 Birch Street. Look for the sky-blue door.",
+        "I have to pick up some photos for another customer that afternoon, so I might keep you waiting a few minutes.",
+        "If your plans change or you need anything else, just reply to this email.",
+        "Best,\nJune"
       ]
     },
     "mail": {
@@ -5442,7 +5462,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
     },
     "status": {
       "zh": "这是一封已留存的约见邮件；副本中没有 10 月 16 日的到访确认、后来回信或现场照片。",
-      "en": "This is a saved appointment email. This local copy includes no October 16 check-in, subsequent reply or photograph documenting an actual visit."
+      "en": "This is a saved appointment email. There's no record here of Churen actually visiting on October 16: no check-in, later reply, or photo from the meeting."
     },
     "chapter": 1
   }
@@ -5455,9 +5475,9 @@ const HINTS = {
     "对照备忘中想找的照片，再查看本地邮件中的约见安排。"
   ],
   "en": [
-    "There's a photograph in the anniversary article. Check the credit.",
-    "Search the photography shop's name. Who runs it?",
-    "Compare the photograph described in the notes with the appointment in the local mail."
+    "There's a photo in the anniversary article. Check the credit beneath it.",
+    "Look up the photo studio. Who owns it?",
+    "Compare the photo Churen mentions in his notes with the appointment email saved on the computer."
   ]
 };
 
@@ -5644,13 +5664,14 @@ const {BLOG_DOCUMENTS,BLOG_URL}=xueliModule14;
 // Every page is routed inside the old computer. The post body and comments are
 // author-approved copy; navigation and dates are ordinary website furniture.
 function blogView(doc,{state,t,local,escape,searchableText}) {
+  const home=BLOG_DOCUMENTS.find(d=>d.id==='blog-home'),about=BLOG_DOCUMENTS.find(d=>d.id==='blog-about');
   const posts=BLOG_DOCUMENTS.filter(d=>d.blogPage==='post').sort((a,b)=>b.date.localeCompare(a.date));
   const href=(page,label,extra='')=>`<a href="#web=${encodeURIComponent(page.url)}" data-web-url="${escape(page.url)}" ${extra}>${escape(label)}</a>`;
   const nav=[['blog-home',t('首页','Home')],['blog-archive',t('文章归档','Archive')],['blog-about',t('关于我','About me')],['blog-links',t('友情链接','Links')]];
   const postLink=post=>href(post,local(post.title));
   let content='';
   if(doc.blogPage==='home') {
-    content=`<h1 tabindex="-1">${t('隔壁窗外','Outside the Window Next Door')}</h1><div class="blog-post-list">${posts.map(post=>`<section><p class="blog-post-meta"><time>${post.date}</time> / ${escape(local(post.category))}</p><h2>${postLink(post)}</h2><span>${t('评论','Comments')} (${post.comments.length})</span></section>`).join('')}</div>`;
+    content=`<h1 tabindex="-1">${escape(local(home.title))}</h1><div class="blog-post-list">${posts.map(post=>`<section><p class="blog-post-meta"><time>${post.date}</time> / ${escape(local(post.category))}</p><h2>${postLink(post)}</h2><span>${t('评论','Comments')} (${post.comments.length})</span></section>`).join('')}</div>`;
   } else if(doc.blogPage==='archive') {
     content=`<h1 tabindex="-1">${escape(local(doc.title))}</h1>${['07','06'].map(month=>`<section class="blog-archive-month"><h2>${month==='07'?t('2006年7月','July 2006'):t('2006年6月','June 2006')}</h2><ul>${posts.filter(post=>post.date.slice(5,7)===month).map(post=>`<li><time>${post.date.slice(5)}</time> ${postLink(post)}</li>`).join('')}</ul></section>`).join('')}`;
   } else if(doc.blogPage==='post') {
@@ -5658,7 +5679,7 @@ function blogView(doc,{state,t,local,escape,searchableText}) {
   } else {
     content=`<h1 tabindex="-1">${escape(local(doc.title))}</h1><div class="article-body">${doc.blogPage==='links'?`<ul>${local(doc.paragraphs).map(p=>`<li>${escape(p)}</li>`).join('')}</ul>`:local(doc.paragraphs).map(p=>`<p>${escape(p)}</p>`).join('')}</div>`;
   }
-  return `<section class="reader outside-blog" data-document="${doc.id}" data-kind="blog"><header class="blog-banner"><strong>${href(BLOG_DOCUMENTS.find(d=>d.id==='blog-home'),t('隔壁窗外','Outside the Window Next Door'))}</strong><p>${t('一个雪梨镇普通人的无聊生活。','The boring life of an ordinary person in Snowley.')}</p></header><nav class="blog-nav" aria-label="${t('博客导航','Blog navigation')}">${nav.map(([id,label])=>href(BLOG_DOCUMENTS.find(d=>d.id===id),label,`aria-current="${doc.id===id?'page':'false'}"`)).join('')}</nav><div class="blog-layout"><main class="blog-main">${content}</main><aside class="blog-sidebar"><section><h2>${t('关于我','About me')}</h2><p>${t('我是神秘人','I am a mystery person')}</p></section><section><h2>${t('文章归档','Archive')}</h2>${nav.slice(1,2).map(([id,label])=>href(BLOG_DOCUMENTS.find(d=>d.id===id),label)).join('')}<p>2006 / 07</p><p>2006 / 06</p></section><section><h2>${t('友情链接','Links')}</h2><ul>${local(BLOG_DOCUMENTS.find(d=>d.id==='blog-links').paragraphs).map(p=>`<li>${escape(p)}</li>`).join('')}</ul></section></aside></div><footer class="blog-footer">${escape(BLOG_URL)}</footer></section>`;
+  return `<section class="reader outside-blog" data-document="${doc.id}" data-kind="blog"><header class="blog-banner"><strong>${href(home,local(home.title))}</strong><p>${escape(local(home.paragraphs)[0])}</p></header><nav class="blog-nav" aria-label="${t('博客导航','Blog navigation')}">${nav.map(([id,label])=>href(BLOG_DOCUMENTS.find(d=>d.id===id),label,`aria-current="${doc.id===id?'page':'false'}"`)).join('')}</nav><div class="blog-layout"><main class="blog-main">${content}</main><aside class="blog-sidebar"><section><h2>${t('关于我','About me')}</h2><p>${escape(local(about.paragraphs)[0])}</p></section><section><h2>${t('文章归档','Archive')}</h2>${nav.slice(1,2).map(([id,label])=>href(BLOG_DOCUMENTS.find(d=>d.id===id),label)).join('')}<p>2006 / 07</p><p>2006 / 06</p></section><section><h2>${t('友情链接','Links')}</h2><ul>${local(BLOG_DOCUMENTS.find(d=>d.id==='blog-links').paragraphs).map(p=>`<li>${escape(p)}</li>`).join('')}</ul></section></aside></div><footer class="blog-footer">${escape(BLOG_URL)}</footer></section>`;
 }
 
 return {blogView};
