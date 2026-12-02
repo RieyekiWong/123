@@ -34,7 +34,7 @@ const report={documents:[],chatMessages:[],layouts:[],languageSwitchPreservesPro
 try{
  const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.addInitScript(({key,seed,chatSeed})=>{localStorage.setItem(key,JSON.stringify(seed));localStorage.setItem('stillwater-xueli-chat:v1',JSON.stringify(chatSeed));},{key,seed,chatSeed});
- await page.goto(base+path);await expect(page.locator('#root')).toBeVisible();await page.evaluate(()=>document.fonts.ready);
+ await page.goto(base+path);await expect(page.locator('#root')).toBeVisible();if(await page.locator('.viety-installer:not([hidden])').count())await page.locator('[data-viety-close]').click();await page.evaluate(()=>document.fonts.ready);
  const icons=await page.locator('.desktop-icon .native-desktop-art').evaluateAll(nodes=>nodes.map(el=>({app:el.closest('[data-app]').dataset.app,src:el.querySelector('img').src,width:el.querySelector('img').naturalWidth,height:el.querySelector('img').naturalHeight,displayWidth:el.querySelector('img').getBoundingClientRect().width,background:getComputedStyle(el).backgroundColor,border:getComputedStyle(el).borderWidth,shadow:getComputedStyle(el).boxShadow,labelSize:getComputedStyle(el.closest('[data-app]').querySelector('.icon-label')).fontSize})));
  expect(icons).toHaveLength(5);expect(new Set(icons.map(i=>i.src)).size).toBe(5);expect(icons.every(i=>i.width===32&&i.height===32&&i.displayWidth===72&&i.labelSize==='16px'&&i.border==='0px'&&i.shadow==='none'&&i.background==='rgba(0, 0, 0, 0)')).toBe(true);report.desktopIcons=icons.map(({src,...icon})=>icon);
 

@@ -2,6 +2,7 @@ import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discovere
 import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, unlockedChapter } from './annie-model.js';
 import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraBlogAvailable } from './nora-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
+import { freshVietyInstall, restoreVietyInstall } from './viety-installer.js';
 import { publicQueryScore } from './search-rules.js';
 import { blogDocumentForUrl } from './blog-address.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
@@ -18,7 +19,7 @@ export function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
     lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', appViews: freshReadingViews(), clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
-    annie: freshAnnie(), nora: freshNora(), deferredNoraReviews: {}, casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
+    annie: freshAnnie(), nora: freshNora(), vietyInstall: freshVietyInstall(), deferredNoraReviews: {}, casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
 
 export function unlockedApps(state) {
@@ -230,6 +231,7 @@ export function hydrate(value) {
   const reviews={...value.deferredAnnieReviews,...value.annie?.reviews};
   state.deferredAnnieReviews=Object.fromEntries(Object.entries(reviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.annie.reviews[id]).map(([id,draft])=>[id,sanitizeAnnieDraft(draft)]));
   state.nora=restoreNora(value.nora,state);
+  state.vietyInstall=restoreVietyInstall(value.vietyInstall,state);
   const noraReviews={...value.deferredNoraReviews,...value.nora?.reviews};
   state.deferredNoraReviews=Object.fromEntries(Object.entries(noraReviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.nora.reviews[id]).map(([id,draft])=>[id,sanitizeNoraDraft(draft)]));
   state.casebookChapter = [1,2,3].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;

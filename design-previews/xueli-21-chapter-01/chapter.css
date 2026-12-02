@@ -23,6 +23,25 @@
   background:var(--apricot);
   font-size:16px;
 }
+.viety-installer {
+  position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;
+  width:392px;padding:4px;border:2px solid var(--ink);border-radius:0;
+  color:var(--ink);background:#ded9cc;
+  box-shadow:inset 2px 2px 0 #fff9e9,inset -2px -2px 0 #8d8793,4px 4px 0 var(--ink);
+  font:16px/1.5 Fusion,monospace;
+}
+.viety-installer[hidden] {display:none;}
+.viety-install-titlebar {height:34px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 6px 4px 10px;background:var(--teal);color:var(--paper);}
+.viety-install-titlebar h2 {margin:0;font:16px/24px Fusion,monospace;}
+.viety-install-titlebar button {width:26px;height:26px;padding:0;border:2px solid var(--ink);border-radius:0;background:#ded9cc;color:var(--ink);font:20px/20px Fusion,monospace;box-shadow:inset 2px 2px 0 var(--paper),inset -2px -2px 0 #8d8793;}
+.viety-install-titlebar button:active {transform:none;box-shadow:inset 2px 2px 0 #8d8793;}
+.viety-install-body {display:grid;justify-items:center;gap:12px;padding:20px 26px 24px;}
+.viety-install-icon {display:block;width:128px;height:128px;max-width:none;image-rendering:pixelated;image-rendering:crisp-edges;}
+.viety-install-name {font:24px/28px Silkscreen,Fusion,monospace;}
+.viety-install-status {margin:0;font:20px/24px Fusion,monospace;}
+.viety-install-progress {display:grid;grid-template-columns:repeat(16,16px);gap:4px;width:328px;height:28px;padding:4px;border:2px solid;border-color:#8d8793 var(--paper) var(--paper) #8d8793;background:#c7c5ba;}
+.viety-install-progress i {display:block;width:16px;height:16px;background:transparent;}
+.viety-install-progress i.filled {background:var(--teal);}
 * {
   box-sizing:border-box;
 }

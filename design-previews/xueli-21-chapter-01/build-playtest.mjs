@@ -28,6 +28,8 @@ function data(file){file=path.resolve(file);if(!embedded.has(file)){const bytes=
 const context=vm.createContext({});
 for(const name of ['site-media.js','chat-data.js','chat-personas.js','chat-photos.js'])vm.runInContext(read(path.join(repo,name)),context);
 const assetPaths=new Set(['assets/emblem.svg']);
+const vietyInstaller=await import(path.join(base,'viety-installer.js'));
+assetPaths.add(vietyInstaller.VIETY_ICON_FILE);
 for(const photo of context.StillwaterChatPhotos)assetPaths.add(photo.file);
 for(const photo of context.StillwaterMedia.photos)assetPaths.add('assets/'+photo.file);
 const iconModule=await import(path.join(base,'reuse/ready-icons.js'));

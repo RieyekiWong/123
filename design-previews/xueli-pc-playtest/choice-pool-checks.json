@@ -1,8 +1,8 @@
 {
-  "version": "chapters-01-03-v24-auto-blog-link",
-  "sourceBaseline": "3266de7",
-  "entrySha256": "0d13ec5a4ac89b1b2199d86027e1c2bdf285bc03e5557aeb06c2feef9d2d88a5",
-  "entryBytes": 9501323,
+  "version": "chapters-01-03-v25-pixel-viety-entry",
+  "sourceBaseline": "8a00cc7",
+  "entrySha256": "e2d74a11f56bac4a3c6a1e00fe2514f1d988575fba0ce1900134688536c388ba",
+  "entryBytes": 9509738,
   "identicalEntries": 3,
   "inlineCspHashesVerified": true,
   "preservedSourceSha256": {
@@ -23,7 +23,7 @@
     "audio/music/hope.mp3": "15f21d023d8d7da380f7948244dc5ed6423d627a98c08944a14060b1820ce6b7"
   },
   "previewUnitTests": {
-    "passed": 131,
+    "passed": 135,
     "failed": 0
   },
   "productionTests": {
@@ -35,7 +35,7 @@
     "failed": 0
   },
   "productionBuild": "passed",
-  "generatedAt": "2026-12-02T20:49:40.219450+00:00",
+  "generatedAt": "2026-12-02T21:09:36.156200+00:00",
   "fixedChoicePoolScenarios": [
     {
       "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
@@ -1239,5 +1239,114 @@
   "formalChapterCompletionStillRequiresSubmit": true,
   "authorDialogueVerbatim": true,
   "searchDiscoveryRulesUnchanged": true,
-  "saveKeysAndSchemaUnchanged": true
+  "saveKeysAndSchemaUnchanged": true,
+  "vietyInstallerScenarios": [
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "onlyFourFormalReviewsOpenInstaller": true,
+      "correctDraftAndThreeReviewsCannotOpen": true,
+      "pixel64IconAt128": true,
+      "flatClassicWindowAndSegmentedProgress": true,
+      "minimalFourBodyElements": true,
+      "closeAndEscapeWork": true,
+      "progressPauseAndResume": true,
+      "refreshAndWechatReconnect": true,
+      "languageSwitchPreservesProgress": true,
+      "repeatedSubmissionDoesNotReplay": true,
+      "completedLegacySaveSupported": true,
+      "earlyCachedInstallerBlocked": true,
+      "investigationAndAudioSettingsPreserved": true,
+      "noRealSoftwareDownload": true,
+      "layouts": [
+        1280,
+        1440,
+        2048
+      ]
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "onlyFourFormalReviewsOpenInstaller": true,
+      "correctDraftAndThreeReviewsCannotOpen": true,
+      "pixel64IconAt128": true,
+      "flatClassicWindowAndSegmentedProgress": true,
+      "minimalFourBodyElements": true,
+      "closeAndEscapeWork": true,
+      "progressPauseAndResume": true,
+      "refreshAndWechatReconnect": true,
+      "languageSwitchPreservesProgress": true,
+      "repeatedSubmissionDoesNotReplay": true,
+      "completedLegacySaveSupported": true,
+      "earlyCachedInstallerBlocked": true,
+      "investigationAndAudioSettingsPreserved": true,
+      "noRealSoftwareDownload": true,
+      "layouts": [
+        1280,
+        1440,
+        2048
+      ]
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "onlyFourFormalReviewsOpenInstaller": true,
+      "correctDraftAndThreeReviewsCannotOpen": true,
+      "pixel64IconAt128": true,
+      "flatClassicWindowAndSegmentedProgress": true,
+      "minimalFourBodyElements": true,
+      "closeAndEscapeWork": true,
+      "progressPauseAndResume": true,
+      "refreshAndWechatReconnect": true,
+      "languageSwitchPreservesProgress": true,
+      "repeatedSubmissionDoesNotReplay": true,
+      "completedLegacySaveSupported": true,
+      "earlyCachedInstallerBlocked": true,
+      "investigationAndAudioSettingsPreserved": true,
+      "noRealSoftwareDownload": true,
+      "layouts": [
+        1280,
+        1440,
+        2048
+      ]
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "onlyFourFormalReviewsOpenInstaller": true,
+      "correctDraftAndThreeReviewsCannotOpen": true,
+      "pixel64IconAt128": true,
+      "flatClassicWindowAndSegmentedProgress": true,
+      "minimalFourBodyElements": true,
+      "closeAndEscapeWork": true,
+      "progressPauseAndResume": true,
+      "refreshAndWechatReconnect": true,
+      "languageSwitchPreservesProgress": true,
+      "repeatedSubmissionDoesNotReplay": true,
+      "completedLegacySaveSupported": true,
+      "earlyCachedInstallerBlocked": true,
+      "investigationAndAudioSettingsPreserved": true,
+      "noRealSoftwareDownload": true,
+      "layouts": [
+        1280,
+        1440,
+        2048
+      ]
+    }
+  ],
+  "vietyEntryRequiresFourFormalReviews": true,
+  "vietyIcon": {
+    "nativeSize": [
+      64,
+      64
+    ],
+    "displaySize": [
+      128,
+      128
+    ],
+    "file": "art/viety-install.svg",
+    "rendering": "crisp-edges",
+    "pixelWindowWithoutIllustration": true
+  },
+  "fourthChapterScope": "VIETY download entry only"
 }

@@ -18,6 +18,7 @@ import { createDesktopClick } from './desktop-audio.js';
 import { createWorkspace } from './desktop-shell.js';
 import { reuseById } from './reuse/ready-icons.js';
 import { DESKTOP_PROGRAM_ICONS, FOLDER_ICON_IDS } from './desktop-program-icons.js';
+import { createVietyInstaller, startVietyInstall } from './viety-installer.js';
 
 const root = document.querySelector('#root');
 const announcement = document.querySelector('#announcement');
@@ -59,6 +60,7 @@ const music=getGlobalMusic({tracks:MUSIC_LIBRARY,available:AVAILABLE_MUSIC});
 const musicControls=createMusicControls({manager:music,getLanguage:()=>state.lang,host:document.querySelector('#workspace-tabs')});
 let workspace;
 let photoViewer;
+let vietyInstaller;
 const desktopClick = createDesktopClick({ enabled: () => state.workspace === 'computer' && state.clickSound, notificationsEnabled: () => state.clickSound });
 function persist() {
   if (saveBlocked) return;
@@ -224,6 +226,7 @@ function casebookView() {
 }
 function render({ focus = false, restore = true } = {}) {
   photoViewer?.close();
+  if(startVietyInstall(state))persist();
   const unlocked = ['files', 'mail', 'browser', 'casebook', 'notebook'];
   const names = { chat: chatView, files: filesView, mail: mailView, browser: browserView, notebook: clippingsView, casebook: casebookView };
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
@@ -244,7 +247,7 @@ function render({ focus = false, restore = true } = {}) {
     panel.innerHTML = `<header><strong>${t('笔记本', 'Notebook')}</strong><button data-app="notebook" aria-label="${t('关闭笔记本', 'Close notebook')}">×</button></header>${clippingsView()}`;
     root.querySelector('.desktop-layout').append(panel);
   }
-  workspace?.sync();musicControls.sync();
+  workspace?.sync();musicControls.sync();vietyInstaller?.sync();
   if(state.workspace!=='computer')hideFilingNotice();
   else if(!filingNotice.hidden)filingNotice.textContent=filingMessage(filingNotice.dataset.folder);
   if(state.workspace==='computer') {
@@ -307,6 +310,7 @@ root.addEventListener('click', event => {
   if (event.isTrusted && control && !control.disabled && control.getAttribute('aria-disabled') !== 'true') desktopClick.play();
 }, true);
 root.addEventListener('click', event => {
+  if(event.target.closest('[data-viety-open]')){vietyInstaller.open();return;}
   const web=event.target.closest('[data-web-url]');
   if(web){event.preventDefault();goWebsite(web.dataset.webUrl);return;}
   const button = event.target.closest('button');
@@ -412,6 +416,7 @@ root.addEventListener('scroll', event => {
   if (event.target.matches('.notebook-panel')) { state.notebookScroll = event.target.scrollTop; persist(); }
 }, true);
 window.addEventListener('pagehide', () => { rememberScroll(); persist(); });
+vietyInstaller=createVietyInstaller({root,getState:()=>state,persist,t,escape});
 photoViewer = createPhotoViewer({ root, t, escape, getPhoto(id) {
   const doc = BY_ID[id], image = storyImages[doc?.figure];
   if (state.doc !== id || !canRead(state, id) || !image) return null;

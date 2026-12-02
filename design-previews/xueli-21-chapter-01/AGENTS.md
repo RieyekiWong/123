@@ -36,7 +36,13 @@
 - As soon as all three opening Nora draft answers are correct, automatically enable the original four-line `xueli.nora-blog` batch from ？？？ without Submit. Preserve the earned link after later edits and refresh. Formal notebook reviews and chapter completion still require Submit. Use the existing messenger queue, acceptance and once-only unread/chime mechanism. Never open the blog, change workspace, search the competition or fill an answer automatically.
 - The blog is an actual simulated website inside the old-computer browser: internal `outside-window.blog.test` routes, home, archive, about, links, four details and comments. No real network navigation to .test. About me must not disclose the author.
 - NEWS-016 becomes searchable after BLOG-04 is read and still needs a specific manual query. Bare names/surnames, hotel fragments, generic competition words, internal IDs, private filenames and later archives remain excluded.
-- Nora 5–9 stay hidden until authored future chapters; all six people’s 10–11 remain closed until 54 real reviews exist. Completing Nora’s four questions shows continuation only. Preserve all prior chapter drafts, reviews, app scroll, chat, language, sound and music preferences.
+- Nora 5–9 stay hidden until authored future chapters; all six people’s 10–11 remain closed until 54 real reviews exist. Formally submitting all four correct Nora answers opens the VIETY download window as the chapter-four entry. Correct drafts or only three reviews must not open it. Preserve all prior chapter drafts, reviews, app scroll, chat, language, sound and music preferences.
+
+# VIETY download window
+
+- Keep the entire window in the existing pixel style: flat colours, Fusion/Silkscreen fonts, square borders, a 64px icon enlarged to 128px with crisp edges, and a stepped progress bar. Do not replace it with smooth illustration, gradients, rounded modern controls or a new story scene.
+- The title, close button, one icon, VIETY name, download status and progress bar are the complete interface. The link motif follows the existing neutral Viety site mark. Preserve mystery-contact dialogue verbatim.
+- Start only once after four formal third-chapter reviews. Closing or returning to WeChat pauses progress; reopen from the VIETY button in the completed Nora notes. Refresh and language changes preserve progress. Completed older saves receive the new entry, but cached future state cannot bypass chapter checks. Downloading is simulated inside the game, with no real software download or installer execution.
 
 # Existing shop directory and Annie's interview
 

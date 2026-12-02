@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-03-v24-auto-blog-link",
+  "version": "chapters-01-03-v25-pixel-viety-entry",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -131,6 +131,13 @@
     "author-mystery-dialogue-verbatim-9be9025",
     "automatic-blog-message-without-submit",
     "earned-blog-link-persists-after-draft-edits",
-    "formal-chapter-completion-separate-from-blog-discovery"
+    "formal-chapter-completion-separate-from-blog-discovery",
+    "chapter-four-viety-pixel-installer-entry",
+    "four-formal-nora-reviews-required-for-download",
+    "64px-viety-icon-at-128px-crisp-edges",
+    "minimal-classic-window-with-segmented-progress",
+    "download-pauses-on-close-and-wechat",
+    "persistent-download-resume-and-legacy-save-entry",
+    "no-real-software-download"
   ]
 }

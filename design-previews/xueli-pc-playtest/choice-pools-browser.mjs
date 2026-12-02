@@ -62,7 +62,7 @@ try {
   await expect(page.locator('.chapter-continuation')).toHaveCount(0);
   await page.locator('#nora-authorSurname').selectOption('parker');await page.reload();
   await expect(page.locator('#nora-authorSurname')).toHaveValue('parker');await expect(page.locator('.chapter-continuation')).toHaveCount(0);
-  await page.locator('#nora-form button[type=submit]').click();await expect(page.locator('.chapter-continuation')).toBeVisible();
+  await page.locator('#nora-form button[type=submit]').click();await expect(page.locator('.chapter-continuation')).toBeVisible();await expect(page.locator('.viety-installer')).toBeVisible();await page.locator('[data-viety-close]').click();
   await noNewsRead();expect(Object.keys((await snapshot()).nora.reviews)).toEqual(['1','2','3','4']);
   await page.clock.runFor(180000);await expect(page.locator('#root')).toBeVisible();
   const assertMessages=async()=>{
