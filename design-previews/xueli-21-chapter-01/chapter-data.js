@@ -6,6 +6,9 @@ import { CHAPTER_THREE_DOCUMENTS, BLOG_DOCUMENTS } from './chapter-three-data.js
 export const CONTENT_REVISION = 'snowley-chapters-01-04-issue-5';
 
 export const ASSETS = {
+  "photo-paul-highway": {"zh":"公路命案新闻图片","en":"Highway homicide news photograph"},
+  "photo-undercover-dormitory": {"zh":"员工宿舍新闻图片","en":"Staff dormitory news photograph"},
+  "photo-paul-interviewer": {"zh":"面试官新闻图片","en":"Interviewer news photograph"},
   "photo-hotel-cleared-room": {"zh":"旅馆新闻配图","en":"Hotel news photograph"},
   "photo-hotel-fifth-floor": {"zh":"旅馆外观照片","en":"Hotel exterior photograph"},
   "photo-hotel-open-day": {"zh":"静水旅馆开放日照片","en":"Stillwater Hotel open-day photograph"},

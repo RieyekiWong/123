@@ -13,7 +13,8 @@ export const VIETY_QUESTIONS=[
   {id:5,fields:['officerSurname','officerGiven'],prompt:text('谁负责调查保罗·米勒的命案？','Who is investigating Paul Miller’s homicide?')},
 ];
 const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
-export const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false});
+export const VIETY_GUIDE_DELAY=5*60*1000;
+export const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false,enteredAt:null,guideReady:false});
 const sanitize=raw=>Object.fromEntries(fields.map(field=>[field,typeof raw?.[field]==='string'?raw[field].slice(0,500):'']));
 function matches(state,id,draft){
   if(!vietyStarted(state)||!draft||typeof draft!=='object')return false;
@@ -26,19 +27,30 @@ function matches(state,id,draft){
   return false;
 }
 export const vietyQuestionVerified=(state,id)=>matches(state,id,state.viety?.reviews?.[id]);
+export const visibleVietyQuestions=state=>vietyStarted(state)?VIETY_QUESTIONS.filter(q=>q.id<5||state.read.includes('CH4-13')||vietyQuestionVerified(state,5)):[];
 export const vietyComplete=state=>VIETY_QUESTIONS.every(q=>vietyQuestionVerified(state,q.id));
+export const vietyGuideReady=state=>vietyStarted(state)&&state.viety?.guideReady===true;
+export function advanceVietyGuideClock(state,now=Date.now()){
+  if(!vietyStarted(state)||!state.viety?.launchSeen||!Number.isFinite(now)||now<0)return false;
+  let changed=false;
+  if(!Number.isFinite(state.viety.enteredAt)){state.viety.enteredAt=now;changed=true;}
+  if(!state.viety.guideReady&&now-state.viety.enteredAt>=VIETY_GUIDE_DELAY){state.viety.guideReady=true;changed=true;}
+  return changed;
+}
 export function restoreViety(raw,state){
   const out={...freshViety(),draft:sanitize(raw?.draft)};
   if(!vietyStarted(state))return out;
   for(const q of VIETY_QUESTIONS)if(matches(state,q.id,raw?.reviews?.[q.id]))out.reviews[q.id]=sanitize(raw.reviews[q.id]);
   out.launchSeen=raw?.launchSeen===true;
+  out.enteredAt=Number.isFinite(raw?.enteredAt)&&raw.enteredAt>=0?raw.enteredAt:null;
+  out.guideReady=out.launchSeen&&out.enteredAt!==null&&raw?.guideReady===true;
   out.endPromptShown=raw?.endPromptShown===true&&VIETY_QUESTIONS.every(q=>matches(state,q.id,out.reviews[q.id]));
   return out;
 }
 export function submitViety(state){
   if(!vietyStarted(state))return {state,ok:false,errors:VIETY_QUESTIONS.map(q=>q.id),milestones:[]};
   const viety=restoreViety(state.viety,state),next={...state,viety},errors=[],milestones=[];
-  for(const q of VIETY_QUESTIONS){
+  for(const q of visibleVietyQuestions(next)){
     if(matches(next,q.id,viety.draft)){
       if(!vietyQuestionVerified(state,q.id))milestones.push({id:'viety-'+String(q.id).padStart(2,'0'),verified:true});
       viety.reviews[q.id]=Object.fromEntries(q.fields.map(field=>[field,viety.draft[field]]));
@@ -54,7 +66,7 @@ const choices={
   programme:[option('新生计划','新生计划','New Life Programme',['New Life Program']),option('记忆星期日','记忆星期日','Memory Sunday'),option('记忆修复服务','记忆修复服务','Memory restoration service'),option('免费心理教育项目','免费心理教育项目','Free psychological education programme')],
 };
 export function vietyAnswerOptions(state,field){
-  if(!vietyStarted(state))return [];
+  if(!visibleVietyQuestions(state).some(q=>q.fields.includes(field)))return [];
   if(!['officerSurname','officerGiven'].includes(field))return choices[field]||[];
   const surname=field==='officerSurname',pool=new Map(noraNameOptions(state,surname?'authorSurname':'authorGiven').map(o=>[o.id,o]));
   for(const [sid,sz,se,gid,gz,ge] of [['reed','里德','Reed','matthew','马修','Matthew'],['hudson','哈德森','Hudson','thomas','托马斯','Thomas'],['mercer','默瑟','Mercer','daniel','丹尼尔','Daniel'],['miller','米勒','Miller','paul','保罗','Paul']]){

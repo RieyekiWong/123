@@ -1,6 +1,6 @@
 import { availableChapter as unlockedChapter, vietyStarted, freshViety, restoreViety } from './viety-model.js';
 import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
-import { freshAnnie, restoreAnnie, sanitizeAnnieDraft } from './annie-model.js';
+import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, ANNIE_REQUIRED_IDS, ANNIE_BACKFILL_IDS } from './annie-model.js';
 import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraBlogAvailable } from './nora-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
 import { freshVietyInstall, restoreVietyInstall } from './viety-installer.js';
@@ -236,7 +236,7 @@ export function hydrate(value) {
   state.deferredRead=ids([...(Array.isArray(value.deferredRead)?value.deferredRead:[]),...requestedRead.filter(id=>!state.read.includes(id))]);
   state.annie = restoreAnnie(value.annie,state);
   const reviews={...value.deferredAnnieReviews,...value.annie?.reviews};
-  state.deferredAnnieReviews=Object.fromEntries(Object.entries(reviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.annie.reviews[id]).map(([id,draft])=>[id,sanitizeAnnieDraft(draft)]));
+  state.deferredAnnieReviews=Object.fromEntries(Object.entries(reviews).filter(([id,draft])=>[...ANNIE_REQUIRED_IDS,...ANNIE_BACKFILL_IDS].includes(Number(id)) && draft && typeof draft==='object' && !state.annie.reviews[id]).map(([id,draft])=>[id,sanitizeAnnieDraft(draft)]));
   state.nora=restoreNora(value.nora,state);
   state.vietyInstall=restoreVietyInstall(value.vietyInstall,state);
   state.viety=restoreViety(value.viety,state);
