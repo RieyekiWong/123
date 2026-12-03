@@ -760,7 +760,10 @@ export const CHAPTER_FOUR_DOCUMENTS = [
     },
     "searchTerms": [
       "托马斯哈德森",
-      "Thomas Hudson"
+      "Thomas Hudson",
+      "丹尼尔·默瑟",
+      "丹尼尔默瑟",
+      "Daniel Mercer"
     ]
   },
   {
@@ -907,7 +910,9 @@ export const CHAPTER_FOUR_DOCUMENTS = [
       "New Life Program",
       "保罗米勒",
       "Paul Miller"
-    ]
+    ],
+    "figure": "photo-paul-interviewer",
+    "photoAfterParagraph": 4
   },
   {
     "id": "CH4-13",
@@ -984,6 +989,191 @@ export const CHAPTER_FOUR_DOCUMENTS = [
       "Paul Miller",
       "马修里德",
       "Matthew Reed"
+    ],
+    "figure": "photo-paul-highway"
+  },
+  {
+    "id": "CH4-14",
+    "contentId": "CH4-14",
+    "chapter": 4,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "publicationType": "independent_news",
+    "folderId": "snowley-evening",
+    "unlockRule": "chapter-04-open",
+    "kind": "news",
+    "featured": false,
+    "approvalStatus": "APPROVED_COPY",
+    "date": "2007-03-16",
+    "dateLabel": {
+      "zh": "2007年3月16日",
+      "en": "16 March 2007"
+    },
+    "title": {
+      "zh": "免费包吃住？记者卧底员工宿舍",
+      "en": "Free Meals and Accommodation? A Reporter Goes Undercover at the Staff Dormitory"
+    },
+    "origin": {
+      "zh": "雪梨镇晚报",
+      "en": "Snowley Evening News"
+    },
+    "author": {
+      "zh": "记者：维拉·陈",
+      "en": "Reporter: Vera Chen"
+    },
+    "file": "snowley-chapter-four-news-14.html",
+    "paragraphs": {
+      "zh": [
+        "「新生计划」号称免费提供食宿，本报记者决定假扮求职者，亲自体验三天。",
+        "宿舍位于雪梨镇旧湖区松林路47号，是一栋三层旧楼。",
+        "白天一切正常。住客们打牌、聊天，一起吃吃饭啥的。",
+        "但到了晚上十点，所有人都必须回房间。",
+        "第二天凌晨两点，记者被走廊里的脚步声吵醒。",
+        "透过门缝，她看到三名住客拖着行李箱，在工作人员的带领下离开了酒店。",
+        "第二天早上，那三人的床铺就已经空了。",
+        "记者询问宿舍管理员，对方表示他们已经成功找到工作，提前搬走了。",
+        "「找到工作为什么要半夜搬家？」",
+        "管理员笑着回答：",
+        "「年轻人嘛，着急上班！」",
+        "截至发稿时，项目负责人尚未回应记者关于夜间人员转移的任何问题。"
+      ],
+      "en": [
+        "The New Life Programme claims to provide free meals and accommodation, so our reporter decided to pose as a job seeker and try it for three days.",
+        "The dormitory is a three-storey old building at 47 Pinewood Road, Old Lake District, Snowley.",
+        "Everything was normal during the day. Residents played cards, chatted and ate together.",
+        "But at ten at night, everyone had to return to their rooms.",
+        "At two the next morning, the reporter was woken by footsteps in the corridor.",
+        "Through the gap in her door, she saw three residents dragging suitcases as staff led them out of the hotel.",
+        "By the next morning, the three beds were already empty.",
+        "When the reporter asked the dormitory manager, he said they had found jobs and moved out early.",
+        "“Why would someone who found a job move out in the middle of the night?”",
+        "The manager answered with a smile:",
+        "“Young people, you know. Eager to get to work!”",
+        "At the time of publication, those responsible for the programme had not responded to any of the reporter’s questions about people being moved during the night."
+      ]
+    },
+    "searchTerms": [
+      "新生计划",
+      "New Life Programme",
+      "New Life Program"
+    ],
+    "figure": "photo-undercover-dormitory",
+    "photoAfterParagraph": 2
+  },
+  {
+    "id": "CH4-15",
+    "contentId": "CH4-15",
+    "chapter": 4,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "publicationType": "independent_news",
+    "folderId": "weekly",
+    "unlockRule": "chapter-04-open",
+    "kind": "news",
+    "featured": false,
+    "approvalStatus": "APPROVED_COPY",
+    "date": "2005-11-18",
+    "dateLabel": {
+      "zh": "2005年11月18日",
+      "en": "18 November 2005"
+    },
+    "title": {
+      "zh": "破鞋卖出3000美元？买家称穿上就能转运！",
+      "en": "Worn-out Shoes Sell for $3,000? Buyer Claims They Bring Good Luck!"
+    },
+    "origin": {
+      "zh": "雪梨镇周刊",
+      "en": "Snowley Weekly"
+    },
+    "author": {
+      "zh": "雪梨镇周刊",
+      "en": "Snowley Weekly"
+    },
+    "file": "snowley-chapter-four-news-15.html",
+    "paragraphs": {
+      "zh": [
+        "一双鞋底磨平、鞋头开裂的旧皮鞋，竟然在慈善拍卖会上卖出了3000美元！",
+        "昨晚，湖区就业援助基金会举办年度慈善拍卖会，现场最受关注的拍品竟然是一双穿了多年的旧皮鞋。",
+        "工作人员介绍，这双鞋由一名曾接受就业援助的男子捐赠。据说，他穿着这双鞋参加了位体教的活动后，人生就开始大转运。",
+        "现场有人开玩笑说，这简直是位体教的「转运神鞋」。",
+        "没想到竞价从20美元一路涨到了3000美元！",
+        "最终，一名不愿透露姓名的商人拍下了这双鞋。",
+        "记者询问他为什么愿意花这么多钱。",
+        "「如果穿上它就能发大财，3000美元算个屁！」",
+        "基金会工作人员表示，鞋子的原主人是托马斯·哈德森，全部拍卖所得将用于帮助其他失业者。",
+        "至于这双鞋是不是真的能带来好运，恐怕只有新主人知道了。"
+      ],
+      "en": [
+        "A pair of old leather shoes with worn-flat soles and cracked toes sold for an astonishing $3,000 at a charity auction!",
+        "Last night, the Lake District Employment Assistance Foundation held its annual charity auction. The item that drew the most attention was a pair of leather shoes that had been worn for years.",
+        "Staff explained that the shoes had been donated by a man who had received employment assistance. Apparently, after he wore them to a Viety Church event, his luck began to turn around.",
+        "Someone at the auction joked that they were the Viety Church’s “miracle lucky shoes”.",
+        "Unexpectedly, bidding climbed all the way from $20 to $3,000!",
+        "A businessman who declined to give his name eventually bought the shoes.",
+        "A reporter asked why he was willing to spend so much.",
+        "“If wearing them can make me rich, what the hell is $3,000!”",
+        "Foundation staff said that the shoes’ original owner was Thomas Hudson and that all the auction proceeds would go towards helping other unemployed people.",
+        "As for whether the shoes really bring good luck, perhaps only their new owner knows."
+      ]
+    },
+    "searchTerms": [
+      "湖区就业援助基金会",
+      "Lake District Employment Assistance Foundation"
+    ]
+  },
+  {
+    "id": "CH4-16",
+    "contentId": "CH4-16",
+    "chapter": 4,
+    "sourceType": "public_web",
+    "entryPoint": "browser",
+    "publicationType": "independent_news",
+    "folderId": "snowley-evening",
+    "unlockRule": "chapter-04-open",
+    "kind": "news",
+    "featured": false,
+    "approvalStatus": "APPROVED_COPY",
+    "date": "2006-06-22",
+    "dateLabel": {
+      "zh": "2006年6月22日",
+      "en": "22 June 2006"
+    },
+    "title": {
+      "zh": "老板竟是自己人？百万工程合同引爆小镇争议！",
+      "en": "The Boss Is One of Them? Million-dollar Contract Sparks Controversy in Town!"
+    },
+    "origin": {
+      "zh": "雪梨镇晚报",
+      "en": "Snowley Evening News"
+    },
+    "author": {
+      "zh": "雪梨镇晚报",
+      "en": "Snowley Evening News"
+    },
+    "file": "snowley-chapter-four-news-16.html",
+    "paragraphs": {
+      "zh": [
+        "雪梨镇最近一笔价值120万美元的公共设施维护合同，引起了不少居民的不满。",
+        "中标企业是湖区设施管理公司。有居民质疑，这家公司已经连续多年拿下镇上的维护工程，其他企业根本没有竞争机会。",
+        "记者随后查阅了该公司的公开注册资料，发现了一个十分有趣的事实。",
+        "湖区设施管理公司78%的投票权由位体教持有。",
+        "换句话说，镇上这些公共工程，居然是由一家宗教组织控制的企业负责。",
+        "面对记者质问，公司负责人表示，位体教长期支持社区建设，双方合作完全合法。",
+        "“难道宗教组织就不能做生意了吗？我们想行善都不可以！”"
+      ],
+      "en": [
+        "A recent $1.2 million public facilities maintenance contract in Snowley has left many residents unhappy.",
+        "The winning bidder was the Lake District Facilities Management Company. Some residents questioned how the company had won the town’s maintenance projects for years in a row, leaving other businesses with no real chance to compete.",
+        "Reporters then checked the company’s public registration records and discovered a very interesting fact.",
+        "The Viety Church holds 78% of the voting rights in the Lake District Facilities Management Company.",
+        "In other words, these public works in town were being handled by a company controlled by a religious organisation.",
+        "When challenged by reporters, the company’s representative said the Viety Church had long supported community development and that their cooperation was entirely legal.",
+        "“Can’t a religious organisation do business? Can’t we even do good!”"
+      ]
+    },
+    "searchTerms": [
+      "湖区设施管理公司",
+      "Lake District Facilities Management Company"
     ]
   }
 ];

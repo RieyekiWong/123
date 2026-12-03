@@ -36,3 +36,13 @@
 五楼抓奸新闻使用用户提供的 `pixel_art_large (3)拷貝3.png.zip` 原图，保存为 `hotel-fifth-floor.png`，尺寸2048×1536，SHA-256为 `da412f73e9eccfbb915ce623271d44675ddaedaf1e9d63567d47d8c09d686be1`。放在描述房间空无一人、窗户大开的段落之后；沿用正文宽度和点击放大，不添加图注、不裁切或重新压缩。
 
 行李不翼而飞新闻使用用户提供的 `pixel_art_large (3)拷貝4.png.zip`，按用户要求裁去顶部蓝色招牌，使用1198×1313裁剪版本 `hotel-cleared-room.png`，SHA-256为 `f8d1536320d66b96bd636f750d3c546f9e719a53fb61a88c8d19a93dcf65557f`。原始上传图尺寸1200×1815，SHA-256为 `a366aa582febc4a03b965cba07e41a60d7fa982110fe7db78eedc2a6443527be`。配图位于警方将男子带离旅馆的段落后，不添加图注。
+
+第四章追加用户原图，均直接取自 ZIP 内的 PNG，未改动像素、裁切或重新压缩，不添加图注：
+
+| 资料 | 文件 | 原上传 ZIP | 尺寸 | PNG SHA256 |
+| --- | --- | --- | --- | --- |
+| CH4-13 | `paul-highway.png` | `pixel_art_large (3)拷貝5.png.zip` | 749 × 500 | `c9b9debfe5cb7e563455cd884262cdc3e88d38ae64d227eb7e2111d2123886ac` |
+| CH4-14 | `undercover-dormitory.png` | `pixel_art_large (3)拷貝6.png.zip` | 1100 × 733 | `122d64afa5e1e8f31db76d2575433139b467f575df16b701ec6ecb246ed7c6c5` |
+| CH4-12 | `paul-interviewer.png` | `pixel_art_large (3)拷貝7.png.zip` | 3000 × 2048 | `484d464846edfac89b5c131d264990361a920f73426952b695a628036f024993` |
+
+命案图在正文前，宿舍图在第2段后，面试官图在第4段后；沿用现有新闻宽度和800%放大。

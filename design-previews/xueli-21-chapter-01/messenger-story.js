@@ -66,6 +66,9 @@
     ['谢谢你，但。。', 'Thank you, but..'],
     ['谢谢你', 'Thank you'],
   ]);
+  lines('xueli.chapter-04-company','wcr_new',[
+    ['你还记得之前查过的那家公司吗\n\n好像是......湖区设施管理公司\n\n我觉得你可能会找到点新东西','Do you remember that company you looked into before\n\nI think it was...... the Lake District Facilities Management Company\n\nI think you might find something new'],
+  ]);
   // Sent only after the first Annie answer is formally verified.
   // Terse and task-focused, unlike the warmer message before it.
   lines('xueli.annie-01', 'wcr_new', [

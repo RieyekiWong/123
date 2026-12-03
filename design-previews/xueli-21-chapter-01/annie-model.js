@@ -17,6 +17,7 @@ export const ANNIE_QUESTIONS = [
   {id:11,fields:[],requiresPrerequisites:54},
 ];
 export const ANNIE_REQUIRED_IDS = [1,2,3,4];
+export const ANNIE_BACKFILL_IDS = [5,6];
 const fields = [...ANNIE_QUESTIONS.flatMap(q=>q.fields),'officer'];
 export function freshAnnie() { return {draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}}; }
 export function sanitizeAnnieDraft(raw) {
@@ -30,7 +31,9 @@ function matches(state,id,draft) {
   if(id===2)return ['湖区设施管理公司','lakedistrictfacilitiesmanagementcompany'].includes(d.company);
   if(id===3)return ['约半年','半年','约六个月','六个月','约6个月','6个月','halfa year','halfayear','abouthalfayear','sixmonths','aboutsixmonths','6months','about6months'].map(norm).includes(d.tenure);
   if(id===4)return ['面包店经营者','面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'].includes(d.occupation);
-  // Later evidence has not been authored. Drafts never become verified answers.
+  if(id===5)return ['雪梨镇旧湖区松林路47号','47PinewoodRoadOldLakeDistrictSnowley','47PinewoodRoadSnowleyOldLakeDistrict','SnowleyOldLakeDistrict47PinewoodRoad'].map(norm).includes(d.dormitory);
+  if(id===6)return ['位体教','vietychurch'].includes(d.controller);
+  // Questions 7–9 still have no approved answers.
   return false;
 }
 export function annieQuestionVerified(state,id) { return matches(state,id,state.annie?.reviews?.[id]); }
@@ -39,6 +42,7 @@ export function unlockedChapter(state) { return !chapter2Started(state) ? 1 : an
 export function restoreAnnie(raw,state) {
   const out={draft:sanitizeAnnieDraft(raw?.draft),reviews:{}};
   for(const id of ANNIE_REQUIRED_IDS)if(matches(state,id,raw?.reviews?.[id]))out.reviews[id]=sanitizeAnnieDraft(raw.reviews[id]);
+  if(annieComplete({...state,annie:out}))for(const id of ANNIE_BACKFILL_IDS)if(matches(state,id,raw?.reviews?.[id]))out.reviews[id]=sanitizeAnnieDraft(raw.reviews[id]);
   return out;
 }
 export function submitAnnie(state) {
@@ -52,6 +56,12 @@ export function submitAnnie(state) {
     } else errors.push(id);
   }
   const next={...state,annie};
+  if(annieComplete(state))for(const id of ANNIE_BACKFILL_IDS){
+    const keys=ANNIE_QUESTIONS.find(q=>q.id===id).fields;
+    if(!keys.some(f=>annie.draft[f].trim()))continue;
+    if(matches(next,id,annie.draft))annie.reviews[id]=Object.fromEntries(keys.map(f=>[f,annie.draft[f]]));
+    else errors.push(id);
+  }
   return {state:next,ok:annieComplete(next),errors,milestones};
 }
 // The full candidate pool is available immediately; research determines the answer, not unlocks.
@@ -109,7 +119,7 @@ const answerChoices={
     option('新闻记者','新闻记者','News reporter',['weekly','profile','NEWS-007','NEWS-011','NEWS-012','NEWS-034']),
     option('设施维护助理','设施维护助理','Facilities maintenance assistant',['NEWS-017']),
   ],
-  dormitory:[oldLake,birch,riverbend],
+  dormitory:[oldLake,birch,riverbend,option('雪梨镇旧湖区松林路47号','雪梨镇旧湖区松林路47号','47 Pinewood Road, Old Lake District, Snowley',['CH4-14'],['47 Pinewood Road, Snowley Old Lake District','Snowley Old Lake District 47 Pinewood Road'])],
   controller:[lakeCompany,viety,riverbend],
   destination:[riverbend,oldLake,bluebird],
   records:[

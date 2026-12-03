@@ -2,6 +2,7 @@ import { chapter1Verified } from './chapter-access.js';
 import { CHAPTER_MAIL, announceChapter, chapterVerified } from './chapter-mail.js';
 import { annieQuestionVerified } from './annie-model.js';
 import { noraBlogAvailable, noraComplete } from './nora-model.js';
+import { advanceVietyGuideClock, vietyGuideReady } from './viety-model.js';
 export const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
 export function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, notify = () => {} }) {
@@ -18,7 +19,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -146,6 +147,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   }
   function sync() {
     const state = getState(), active = state.workspace === 'chat';
+    if(advanceVietyGuideClock(state))persist();
     if (state.chatLayout !== 1) {
       const saved = chat.storyState();
       if (saved.request === 'accepted' && saved.conversation === 'wcr_new' && !'？？？'.includes(state.chatSearch.trim().toLowerCase())) state.chatSearch = '';
@@ -227,7 +229,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       dialog.querySelector('button').onclick = () => dialog.close(); dialog.onclose = () => dialog.remove(); document.body.append(dialog); dialog.showModal();
     }
   }, true);
-  const timer = setInterval(updateBadge, 300);
+  const timer = setInterval(()=>{if(advanceVietyGuideClock(getState())){persist();if(vietyGuideReady(getState()))completeChapter('chapter-04-company');}updateBadge();},300);
   window.addEventListener('pagehide', () => { rememberChat(); persist(); clearInterval(timer); });
   return {
     sync,

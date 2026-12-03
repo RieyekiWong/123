@@ -1,8 +1,8 @@
 {
-  "version": "chapters-01-04-v28-original-search-only",
+  "version": "chapters-01-04-v29-extra-news-and-timed-guide",
   "sourceBranch": "feature/snowley-chapter-three",
-  "sourceCommit": "9dac0911813ffdb2cb6009998bab401b1f9fce6a",
+  "sourceCommit": "13d14586e54ae695a82441735e558e094c37eebd",
   "entry": "notebook-v1.html",
-  "report": "VIETY-SEARCH.zh-CN.md",
-  "checks": "viety-single-search-checks.json"
+  "report": "CHAPTER-04-EXTRA.zh-CN.md",
+  "checks": "chapter-four-extra-checks.json"
 }
