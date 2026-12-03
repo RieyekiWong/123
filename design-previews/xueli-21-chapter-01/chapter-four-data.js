@@ -760,7 +760,10 @@ export const CHAPTER_FOUR_DOCUMENTS = [
     },
     "searchTerms": [
       "托马斯哈德森",
-      "Thomas Hudson"
+      "Thomas Hudson",
+      "丹尼尔·默瑟",
+      "丹尼尔默瑟",
+      "Daniel Mercer"
     ]
   },
   {
