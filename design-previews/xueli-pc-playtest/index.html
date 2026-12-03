@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zqb3MVnwGNaMjdVlMcZrKp/a7CZPG+ievA/b0IuHfGw='; style-src 'sha256-2YSpysct4UoC+d2ZN0ZhwggJ0CGE+aCVRBytOf0UGrE=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yjfRV6XK9TN5+sPomYVfPI2kHBZS22zL6QBSmtwseGo='; style-src 'sha256-uAt51cEojorskrGHZC5OEIiDRTLTmWl3fL8CRtTlY3g=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -58,13 +58,11 @@
 .viety-public-header h1 {margin:0;font:28px/1.5 Silkscreen,Fusion,monospace;}
 .viety-public-header p {margin:0;font-size:18px;}
 .viety-public-nav {display:flex;gap:24px;padding:18px 0;}
-.viety-public-app>.search-form {margin:0 0 28px;}
 .viety-public-intro h2 {font-size:24px;margin:0 0 18px;}
 .viety-featured {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
 .viety-public-app .viety-source {padding:18px 22px;border:var(--edge);background:var(--paper);}
 .viety-public-app .viety-source h2 {font-size:21px;line-height:1.7;}
 .viety-source .pending-copy {margin:10px 0 0;color:#766970;font-size:16px;}
-.viety-public-app .search-results {padding:4px 0;}
 .viety-public-app .reader {padding:24px 0;max-width:100%;}
 .pending-source .pending-copy {padding:18px 22px;background:#edf1e1;border-left:4px solid var(--teal);}
 .viety-completion {margin-top:28px;padding:20px 24px;}
@@ -6311,7 +6309,7 @@ const VIETY_QUESTIONS=[
   {id:5,fields:['officerSurname','officerGiven'],prompt:text('谁负责调查保罗·米勒的命案？','Who is investigating Paul Miller’s homicide?')},
 ];
 const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
-const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,searchShown:false,query:'',endPromptShown:false});
+const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false});
 const sanitize=raw=>Object.fromEntries(fields.map(field=>[field,typeof raw?.[field]==='string'?raw[field].slice(0,500):'']));
 function matches(state,id,draft){
   if(!vietyStarted(state)||!draft||typeof draft!=='object')return false;
@@ -6329,8 +6327,7 @@ function restoreViety(raw,state){
   const out={...freshViety(),draft:sanitize(raw?.draft)};
   if(!vietyStarted(state))return out;
   for(const q of VIETY_QUESTIONS)if(matches(state,q.id,raw?.reviews?.[q.id]))out.reviews[q.id]=sanitize(raw.reviews[q.id]);
-  out.launchSeen=raw?.launchSeen===true;out.searchShown=raw?.searchShown===true;
-  out.query=typeof raw?.query==='string'?raw.query.slice(0,120):'';
+  out.launchSeen=raw?.launchSeen===true;
   out.endPromptShown=raw?.endPromptShown===true&&VIETY_QUESTIONS.every(q=>matches(state,q.id,out.reviews[q.id]));
   return out;
 }
@@ -6426,16 +6423,12 @@ const {CHAPTER_FOUR_DOCUMENTS}=xueliModule7;
 const {VIETY_ICON_FILE}=xueliModule12;
 const {VIETY_QUESTIONS,vietyStarted,vietyComplete,vietyQuestionVerified,vietyAnswerOptions,vietyChoiceId}=xueliModule1;
 
-function vietyAppView({state,t,local,escape,readerView,search}){
+function vietyAppView({state,t,local,escape,readerView}){
   if(!vietyStarted(state))return '';
   const sourceLabel=doc=>doc.publicationType==='official'?t('官方资料','Official publication'):t('独立新闻','Independent reporting');
   const result=doc=>`<article class="search-result viety-source" data-source-type="${doc.publicationType||'independent_news'}"><p class="result-meta">${escape(local(doc.origin))}   ${sourceLabel(doc)}   ${escape(local(doc.dateLabel)||doc.date)}</p><h2><button class="text-button" data-open="${doc.id}">${escape(local(doc.title))}</button></h2>${doc.approvalStatus==='NEEDS_APPROVED_COPY'?`<p class="pending-copy">${t('正文待补充','Full text pending')}</p>`:''}</article>`;
-  const header=`<header class="viety-public-header"><img src="${escape(globalThis.XueliAssets?.[VIETY_ICON_FILE]||VIETY_ICON_FILE)}" width="64" height="64" alt=""><div><h1>VIETY</h1><p>${t('位体教公开资料','Viety Church public information')}</p></div></header><nav class="viety-public-nav"><button class="text-button" data-viety-home>${t('公开介绍','Public information')}</button><button class="text-button" data-case-chapter="4" data-viety-casebook>${t('调查笔记','Investigation notes')}</button></nav><form id="viety-search-form" class="search-form" role="search"><label class="sr-only" for="viety-query">${t('资料检索','Search publications')}</label><input id="viety-query" name="vietyQuery" type="search" value="${escape(state.viety.query)}" placeholder="${t('输入完整名称','Enter a full name')}" autocomplete="off" maxlength="120"><button type="submit">${t('检索','Search')}</button></form>`;
+  const header=`<header class="viety-public-header"><img src="${escape(globalThis.XueliAssets?.[VIETY_ICON_FILE]||VIETY_ICON_FILE)}" width="64" height="64" alt=""><div><h1>VIETY</h1><p>${t('位体教公开资料','Viety Church public information')}</p></div></header><nav class="viety-public-nav"><button class="text-button" data-viety-home>${t('公开介绍','Public information')}</button><button class="text-button" data-case-chapter="4" data-viety-casebook>${t('调查笔记','Investigation notes')}</button></nav>`;
   if(state.doc)return `<section class="viety-public-app">${header}${readerView(CHAPTER_FOUR_DOCUMENTS.find(doc=>doc.id===state.doc))}</section>`;
-  if(state.viety.searchShown){
-    const docs=search(state,state.viety.query);
-    return `<section class="viety-public-app">${header}<section class="search-results"><h2>${t('检索：','Search: ')}${escape(state.viety.query)}</h2><p>${docs.length} ${t('份资料','sources')}</p>${docs.map(result).join('')||`<p>${t('没有找到相关公开资料。','No matching public sources found.')}</p>`}</section></section>`;
-  }
   return `<section class="viety-public-app">${header}<section class="viety-public-intro"><h2>${t('公开介绍与社区服务','Public information and community services')}</h2><div class="viety-featured">${CHAPTER_FOUR_DOCUMENTS.filter(doc=>doc.featured).map(result).join('')}</div></section></section>`;
 }
 
@@ -7055,7 +7048,7 @@ function readingLocation(state) {
   if(state.doc) return `doc:${state.doc}`;
   if(state.app==='files') return `folder:${state.folder}`;
   if(state.app==='browser') return state.searchShown ? `search:${state.query}` : 'home';
-  if(state.app==='viety')return state.viety.searchShown?`search:${state.viety.query}`:'home';
+  if(state.app==='viety')return 'home';
   return 'index';
 }
 // Each program owns its reader and positions, including folder and search lists.
@@ -7266,7 +7259,7 @@ function hydrate(value) {
       for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
         const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
           app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening'].includes(key.slice(7)) :
-          ['browser','viety'].includes(app) ? key==='home' || key.startsWith('search:') && key.length<=127 : key==='index';
+          app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : app==='viety'?key==='home':key==='index';
         if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
       }
     }
@@ -8124,7 +8117,7 @@ function readerView(doc) {
     const range=doc.listRanges?.find(([start,end])=>i>=start&&i<end);
     return range?`${i===range[0]?'<ul>':''}<li>${searchableText(p)}</li>${i===range[1]-1?'</ul>':''}`:`<p>${searchableText(p)}</p>`;
   };
-  return `${['files','mail'].includes(state.app) ? `<button class="notebook-shortcut" data-action="toggle-notebook">${t('打开调查笔记', 'Open investigation notes')}</button>` : ''}<nav class="browser-nav" aria-label="${t('阅读工具', 'Reading tools')}"><button class="text-button" data-action="back-to-index">${state.app === 'files' ? t('← 文件夹', '← Files') : state.app === 'mail' ? t('← 邮件列表', '← Mail') : t('← 返回检索', '← Search')}</button><button data-app="notebook">${t("笔记本", "Notebook")}</button><div class="reading-controls"><span>${t('字号', 'Text')}</span><button data-size="-2" aria-label="${t('缩小正文', 'Smaller text')}" ${state.readerSize === 18 ? 'disabled' : ''}>A−</button><button data-size="2" aria-label="${t('放大正文', 'Larger text')}" ${state.readerSize === 24 ? 'disabled' : ''}>A+</button></div></nav><article class="reader" data-document="${doc.id}" data-kind="${doc.kind}">${isWeekly ? `<div class="masthead"><strong>${escape(sourceName(doc).split(' / ')[0])}</strong><small>${doc.kind === 'news' ? '' : t('周末慢一点，镇上也一样。', 'A little time for the town.') + '<br>'}${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</small></div>` : ''}<header class="article-header"><p class="article-kicker">${escape(sourceName(doc).replace(/\s+[\/—–]\s+/g,' '))}</p><div class="article-heading ${storyImages[doc.figure] ? 'article-heading-with-photo' : ''}">${doc.figure && !storyImages[doc.figure] ? art(doc.figure) : ''}<div><h1 tabindex="-1">${escape(local(doc.heading||doc.title))}</h1>${doc.deck ? `<p class="deck">${searchableText(local(doc.deck))}</p>` : ''}<p class="byline">${escape(local(doc.author))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</p></div></div>${!photoBelowBody && !photoInline ? photoMarkup : ''}${!photoInline ? captionMarkup : ''}</header>${doc.mail ? `<dl class="mail-headers"><div><dt>${t('发件人', 'From')}</dt><dd>${escape(doc.mail.from)}</dd></div><div><dt>${t('收件人', 'To')}</dt><dd>${escape(doc.mail.to)}</dd></div><div><dt>${t('日期', 'Date')}</dt><dd>${escape(doc.mail.sent)}   ${t('星期日', 'Sunday')}</dd></div><div><dt>${t('主题', 'Subject')}</dt><dd>${escape(local(doc.title))}</dd></div></dl>` : ''}<div class="article-body">${paragraphs.map((p,i) => `${bodyParagraph(p,i)}${photoInline && i+1 === doc.photoAfterParagraph ? photoMarkup + captionMarkup : ''}`).join('')}</div>${photoBelowBody && storyImages[doc.figure] ? articlePhoto(doc) : ''}${doc.status ? `<aside class="mail-status" aria-label="${t('本机邮件查看器状态', 'Local mail viewer status')}"><small>${t('本机留存状态', 'LOCAL COPY STATUS')}</small><p>${escape(local(doc.status))}</p></aside>` : ''}<footer class="article-end"><p>${escape(doc.file)}</p>${doc.id === INTRO_ID ? `<button class="text-button" data-action="minimize">${t('返回桌面','Return to desktop')}</button>` : ''}${doc.id === 'weekly' ? `<div class="related-reading"><p>${local(UI_COPY.optional)}</p><button class="text-button" data-open="letter">${escape(local(BY_ID.letter.title))}</button></div>` : ''}</footer></article>`;
+  return `${['files','mail'].includes(state.app) ? `<button class="notebook-shortcut" data-action="toggle-notebook">${t('打开调查笔记', 'Open investigation notes')}</button>` : ''}<nav class="browser-nav" aria-label="${t('阅读工具', 'Reading tools')}"><button class="text-button" data-action="back-to-index">${state.app === 'files' ? t('← 文件夹', '← Files') : state.app === 'mail' ? t('← 邮件列表', '← Mail') : state.app==='viety'?t('← 公开介绍','← Public information'):t('← 返回检索', '← Search')}</button><button data-app="notebook">${t("笔记本", "Notebook")}</button><div class="reading-controls"><span>${t('字号', 'Text')}</span><button data-size="-2" aria-label="${t('缩小正文', 'Smaller text')}" ${state.readerSize === 18 ? 'disabled' : ''}>A−</button><button data-size="2" aria-label="${t('放大正文', 'Larger text')}" ${state.readerSize === 24 ? 'disabled' : ''}>A+</button></div></nav><article class="reader" data-document="${doc.id}" data-kind="${doc.kind}">${isWeekly ? `<div class="masthead"><strong>${escape(sourceName(doc).split(' / ')[0])}</strong><small>${doc.kind === 'news' ? '' : t('周末慢一点，镇上也一样。', 'A little time for the town.') + '<br>'}${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</small></div>` : ''}<header class="article-header"><p class="article-kicker">${escape(sourceName(doc).replace(/\s+[\/—–]\s+/g,' '))}</p><div class="article-heading ${storyImages[doc.figure] ? 'article-heading-with-photo' : ''}">${doc.figure && !storyImages[doc.figure] ? art(doc.figure) : ''}<div><h1 tabindex="-1">${escape(local(doc.heading||doc.title))}</h1>${doc.deck ? `<p class="deck">${searchableText(local(doc.deck))}</p>` : ''}<p class="byline">${escape(local(doc.author))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}</p></div></div>${!photoBelowBody && !photoInline ? photoMarkup : ''}${!photoInline ? captionMarkup : ''}</header>${doc.mail ? `<dl class="mail-headers"><div><dt>${t('发件人', 'From')}</dt><dd>${escape(doc.mail.from)}</dd></div><div><dt>${t('收件人', 'To')}</dt><dd>${escape(doc.mail.to)}</dd></div><div><dt>${t('日期', 'Date')}</dt><dd>${escape(doc.mail.sent)}   ${t('星期日', 'Sunday')}</dd></div><div><dt>${t('主题', 'Subject')}</dt><dd>${escape(local(doc.title))}</dd></div></dl>` : ''}<div class="article-body">${paragraphs.map((p,i) => `${bodyParagraph(p,i)}${photoInline && i+1 === doc.photoAfterParagraph ? photoMarkup + captionMarkup : ''}`).join('')}</div>${photoBelowBody && storyImages[doc.figure] ? articlePhoto(doc) : ''}${doc.status ? `<aside class="mail-status" aria-label="${t('本机邮件查看器状态', 'Local mail viewer status')}"><small>${t('本机留存状态', 'LOCAL COPY STATUS')}</small><p>${escape(local(doc.status))}</p></aside>` : ''}<footer class="article-end"><p>${escape(doc.file)}</p>${doc.id === INTRO_ID ? `<button class="text-button" data-action="minimize">${t('返回桌面','Return to desktop')}</button>` : ''}${doc.id === 'weekly' ? `<div class="related-reading"><p>${local(UI_COPY.optional)}</p><button class="text-button" data-open="letter">${escape(local(BY_ID.letter.title))}</button></div>` : ''}</footer></article>`;
 }
 function browserView() {
   return `${searchToolbar()}${state.doc ? readerView(BY_ID[state.doc]) : state.searchShown ? resultsView() : searchHome()}`;
@@ -8174,7 +8167,7 @@ function render({ focus = false, restore = true } = {}) {
   if(startVietyInstall(state))persist();
   if(state.workspace==='computer'&&vietyStarted(state)&&!state.viety.launchSeen){state=switchReadingApp(state,'viety');state.viety.launchSeen=true;state.vietyInstall.open=false;persist();}
   const unlocked = ['files',...(vietyStarted(state)?['viety']:[]),'mail','browser','casebook','notebook'];
-  const names = { chat: chatView, files: filesView, mail: mailView, browser: browserView, notebook: clippingsView, casebook: casebookView, viety:()=>vietyAppView({state,t,local,escape,readerView,search:(s,q)=>search(s,q).filter(doc=>doc.chapter===4)}) };
+  const names = { chat: chatView, files: filesView, mail: mailView, browser: browserView, notebook: clippingsView, casebook: casebookView, viety:()=>vietyAppView({state,t,local,escape,readerView}) };
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
   document.body.className = state.lang === 'en' ? 'en' : '';
   const activeBlog = state.app !== 'desktop' && BY_ID[state.doc]?.kind === 'blog' ? BY_ID[state.doc] : null;
@@ -8266,7 +8259,7 @@ root.addEventListener('click', event => {
   if(web){event.preventDefault();goWebsite(web.dataset.webUrl);return;}
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
-  if(button.hasAttribute('data-viety-home')){rememberScroll();state.doc=null;state.viety.searchShown=false;state.viety.query='';state=rememberReadingView(state,0);persist();render({restore:false});return;}
+  if(button.hasAttribute('data-viety-home')){rememberScroll();state.doc=null;state=rememberReadingView(state,0);persist();render({restore:false});return;}
   if(button.hasAttribute('data-viety-casebook')&&vietyStarted(state)){rememberScroll();state.casebookChapter=4;state=switchReadingApp(state,'casebook');persist();render({focus:true,restore:false});return;}
   if (button.dataset.caseChapter) { const chapter = Number(button.dataset.caseChapter); if (chapter >= 1 && chapter <= unlockedChapter(state)) { rememberScroll(); state.casebookChapter = chapter; persist(); render({focus:true,restore:false}); } return; }
   if (button.dataset.folder) { rememberScroll(); state.folder = button.dataset.folder; state.doc = null; state=rememberReadingView(state); persist(); render(); return; }
@@ -8313,7 +8306,6 @@ root.addEventListener('click', event => {
 root.addEventListener('keydown', desktopClick.keydown);
 root.addEventListener('input', event => {
   const input = event.target;
-  if(input.name==='vietyQuery'){state.viety.query=input.value.slice(0,120);persist();}
   if (input.dataset.annieField && Object.hasOwn(state.annie.draft,input.dataset.annieField)) { state.annie.draft[input.dataset.annieField] = input.value.slice(0,500); annieFeedback = null; root.querySelector('#annie-feedback')?.remove(); persist(); }
   if (input.id === 'note-draft') { state.noteDraft = input.value.slice(0, 10000); persist(); }
   if (input.name === 'query') { state.query = input.value.slice(0, 120); persist(); }
@@ -8337,7 +8329,6 @@ root.addEventListener('change', event => {
 });
 root.addEventListener('submit', event => {
   event.preventDefault();
-  if(event.target.id==='viety-search-form'&&vietyStarted(state)){rememberScroll();state.viety.query=String(new FormData(event.target).get('vietyQuery')||'').trim().slice(0,120);state.viety.searchShown=true;state.doc=null;state=rememberReadingView(state,0);persist();render({focus:true,restore:false});return;}
   if(event.target.id==='viety-case-form'){rememberScroll();const result=submitViety(state);state=result.state;vietyFeedback=result;if(result.ok&&!state.viety.endPromptShown){state.viety.endPromptShown=true;announce(t('下一位调查人物：马修·里德','Next person to investigate: Matthew Reed'));}persist();render();root.querySelector(result.ok?'#viety-complete':'#viety-feedback')?.scrollIntoView({block:'nearest'});return;}
   if (event.target.id === 'search-form') return doSearch(new FormData(event.target).get('query'));
   if(event.target.id==='nora-form') {

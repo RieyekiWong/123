@@ -68,7 +68,7 @@ function readingLocation(state) {
   if(state.doc) return `doc:${state.doc}`;
   if(state.app==='files') return `folder:${state.folder}`;
   if(state.app==='browser') return state.searchShown ? `search:${state.query}` : 'home';
-  if(state.app==='viety')return state.viety.searchShown?`search:${state.viety.query}`:'home';
+  if(state.app==='viety')return 'home';
   return 'index';
 }
 // Each program owns its reader and positions, including folder and search lists.
@@ -279,7 +279,7 @@ export function hydrate(value) {
       for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
         const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
           app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening'].includes(key.slice(7)) :
-          ['browser','viety'].includes(app) ? key==='home' || key.startsWith('search:') && key.length<=127 : key==='index';
+          app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : app==='viety'?key==='home':key==='index';
         if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
       }
     }

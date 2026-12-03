@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-04-v27-viety-public-app",
+  "version": "chapters-01-04-v28-original-search-only",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -146,11 +146,15 @@
     "manual-full-name-clue-search-through-thirteen-sources",
     "official-software-and-independent-newspaper-readers",
     "five-fixed-pool-correctness-only-questions",
-    "separate-viety-reader-query-and-scroll-memory",
+    "separate-viety-reader-and-scroll-memory",
     "completed-installation-opens-public-app",
     "viety-icon-right-of-files",
     "remote-control-only-desktop-heading",
     "paul-homicide-to-matthew-chapter-five-handoff",
-    "author-939b21d-interview-deletion-preserved"
+    "author-939b21d-interview-deletion-preserved",
+    "viety-without-search-controls-or-results",
+    "all-public-lookups-use-original-source-search",
+    "retire-legacy-viety-query-without-overwriting-browser",
+    "viety-reader-back-to-public-introductions"
   ]
 }

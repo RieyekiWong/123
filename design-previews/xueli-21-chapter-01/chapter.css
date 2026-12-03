@@ -48,13 +48,11 @@
 .viety-public-header h1 {margin:0;font:28px/1.5 Silkscreen,Fusion,monospace;}
 .viety-public-header p {margin:0;font-size:18px;}
 .viety-public-nav {display:flex;gap:24px;padding:18px 0;}
-.viety-public-app>.search-form {margin:0 0 28px;}
 .viety-public-intro h2 {font-size:24px;margin:0 0 18px;}
 .viety-featured {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;}
 .viety-public-app .viety-source {padding:18px 22px;border:var(--edge);background:var(--paper);}
 .viety-public-app .viety-source h2 {font-size:21px;line-height:1.7;}
 .viety-source .pending-copy {margin:10px 0 0;color:#766970;font-size:16px;}
-.viety-public-app .search-results {padding:4px 0;}
 .viety-public-app .reader {padding:24px 0;max-width:100%;}
 .pending-source .pending-copy {padding:18px 22px;background:#edf1e1;border-left:4px solid var(--teal);}
 .viety-completion {margin-top:28px;padding:20px 24px;}

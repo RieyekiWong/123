@@ -13,7 +13,7 @@ export const VIETY_QUESTIONS=[
   {id:5,fields:['officerSurname','officerGiven'],prompt:text('谁负责调查保罗·米勒的命案？','Who is investigating Paul Miller’s homicide?')},
 ];
 const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
-export const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,searchShown:false,query:'',endPromptShown:false});
+export const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false});
 const sanitize=raw=>Object.fromEntries(fields.map(field=>[field,typeof raw?.[field]==='string'?raw[field].slice(0,500):'']));
 function matches(state,id,draft){
   if(!vietyStarted(state)||!draft||typeof draft!=='object')return false;
@@ -31,8 +31,7 @@ export function restoreViety(raw,state){
   const out={...freshViety(),draft:sanitize(raw?.draft)};
   if(!vietyStarted(state))return out;
   for(const q of VIETY_QUESTIONS)if(matches(state,q.id,raw?.reviews?.[q.id]))out.reviews[q.id]=sanitize(raw.reviews[q.id]);
-  out.launchSeen=raw?.launchSeen===true;out.searchShown=raw?.searchShown===true;
-  out.query=typeof raw?.query==='string'?raw.query.slice(0,120):'';
+  out.launchSeen=raw?.launchSeen===true;
   out.endPromptShown=raw?.endPromptShown===true&&VIETY_QUESTIONS.every(q=>matches(state,q.id,out.reviews[q.id]));
   return out;
 }
