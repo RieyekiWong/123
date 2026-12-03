@@ -4,7 +4,7 @@ import { unlockedChapter as priorChapter } from './annie-model.js';
 const text=(zh,en)=>({zh,en});
 const norm=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
 export const vietyStarted=state=>noraComplete(state)&&state.vietyInstall?.started===true&&state.vietyInstall.progress===100;
-export const availableChapter=state=>vietyStarted(state)?4:priorChapter(state);
+export const availableChapter=state=>vietyComplete(state)?5:vietyStarted(state)?4:priorChapter(state);
 export const VIETY_QUESTIONS=[
   {id:1,fields:['initiation'],prompt:text('位体教新成员正式入教的仪式叫什么？','What is the ceremony for formally joining the Viety Church called?')},
   {id:2,fields:['recording'],prompt:text('位体教将教徒在坦言礼中留下的录音称为什么？','What does the Viety Church call the recordings members leave during the Confession Rite?')},

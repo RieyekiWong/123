@@ -1,3 +1,5 @@
+import {matthewStarted,policeAttachmentAvailable,policeInstalled} from './matthew-model.js';
+import {CHAPTER_FIVE_NEWS} from './chapter-five-data.js';
 import { chapter1Verified } from './chapter-access.js';
 import { CHAPTER_MAIL, announceChapter, chapterVerified } from './chapter-mail.js';
 import { annieQuestionVerified } from './annie-model.js';
@@ -5,7 +7,7 @@ import { noraBlogAvailable, noraComplete } from './nora-model.js';
 import { advanceVietyGuideClock, vietyGuideReady } from './viety-model.js';
 export const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
-export function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, notify = () => {} }) {
+export function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {} }) {
   const host = document.querySelector('#wechat-host');
   const root = document.querySelector('#root');
   const tabs = document.querySelector('#workspace-tabs');
@@ -19,7 +21,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -62,6 +64,24 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       log.append(card);if(atBottom)log.scrollTop=log.scrollHeight;
     }
     card.querySelector('button').disabled=connecting;
+  }
+  function chapterFiveAttachments(){
+    if(!mounted)return;
+    const log=host.querySelector('.chat-messages');if(!log)return;
+    const state=getState(),snapshot=chat.storyState();
+    const specs=[
+      {kind:'news',batch:'xueli.chapter-05',available:matthewStarted(state),title:CHAPTER_FIVE_NEWS[0].title[state.lang],label:t('新闻附件','News attachment'),action:t('打开','Open'),attr:'data-ch5-news'},
+      {kind:'terminal',batch:'xueli.chapter-05-terminal',available:policeAttachmentAvailable(state),title:t('警局内部终端','Police terminal'),label:t('程序附件','Program attachment'),action:policeInstalled(state)?t('打开','Open'):t('安装','Install'),attr:'data-ch5-install'},
+    ];
+    for(const spec of specs){
+      let card=log.querySelector(`[data-ch5-attachment="${spec.kind}"]`);
+      if(snapshot.conversation!=='wcr_new'||!spec.available||!snapshot.delivered.includes(spec.batch)){card?.remove();continue;}
+      const key=state.lang+':'+spec.action;if(card?.dataset.key===key)continue;
+      const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;
+      if(!card){card=document.createElement('article');card.className='chapter-five-attachment';card.dataset.ch5Attachment=spec.kind;log.append(card);}
+      card.dataset.key=key;card.innerHTML=`<p>${spec.label}</p><h2>${esc(spec.title)}</h2><button ${spec.attr}>${spec.action}</button>`;
+      if(atBottom)log.scrollTop=log.scrollHeight;
+    }
   }
   function connectRemote() {
     if(connecting || !canConnect())return;
@@ -111,7 +131,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       notice.innerHTML = `<strong>${esc(title)}</strong><p>${snapshot.request === 'accepted' ? t('？？？发来了新的留言。回微信看看。', '？？？ has a new message. Check WeChat.') : t('微信有新的动态。回去查看。', 'There is something new in WeChat.')}</p><button data-open-chapter-mail>${t('查看微信留言 →', 'Read WeChat messages →')}</button> <button data-dismiss-chapter-mail>${t('稍后', 'Later')}</button>`;
     }
     }
-    connectionCard();
+    connectionCard();chapterFiveAttachments();
 
     const people = host.querySelector('[data-chat-action="people"]');
     if (people) {
@@ -205,6 +225,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   host.addEventListener('input', event => { if (event.target.id === 'chat-search') { rememberChat(); persist(); } });
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
+    queueMicrotask(updateBadge);
     const action = target.dataset.chatAction;
     if (action === 'people' || action === 'list') {
       event.preventDefault(); event.stopImmediatePropagation();
@@ -218,6 +239,8 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       openMystery(); return;
     }
     if (target.hasAttribute('data-mystery-chat')) { openMystery(); return; }
+    if(target.hasAttribute('data-ch5-news')&&matthewStarted(getState())){switchTo('computer');openSource('CH5-01');return;}
+    if(target.hasAttribute('data-ch5-install')&&policeAttachmentAvailable(getState())){switchTo('computer');installPolice();return;}
     if(target.hasAttribute('data-connect-remote')){connectRemote();return;}
     if (target.hasAttribute('data-case-language')) {
       event.preventDefault(); getState().lang = getState().lang === 'zh' ? 'en' : 'zh'; persist(); render(); return;

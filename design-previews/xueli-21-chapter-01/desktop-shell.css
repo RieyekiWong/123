@@ -167,3 +167,9 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=viety])>.desktop-icon[d
 /* Keep each original, coloured pixel object free of tiles or outer frames. */
 #root .native-desktop-art {width:72px;height:72px;border:0;background:transparent;box-shadow:none;}
 #root .native-desktop-art img {display:block;width:72px;height:72px;max-width:none;flex:none;image-rendering:pixelated;}
+
+body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[data-app=police] {grid-column:2;grid-row:2;}
+.chapter-five-attachment {max-width:420px;margin:18px 24px;padding:18px 22px;background:#fff;border:1px solid #d9ddd9;}
+.chapter-five-attachment p {margin:0 0 8px;color:#59695b;font-size:14px;}
+.chapter-five-attachment h2 {font:inherit;font-weight:bold;line-height:1.6;margin:0 0 14px;}
+.chapter-five-attachment button {padding:7px 22px;background:#e6f1e6;color:#245a30;border:1px solid #a9c8aa;cursor:pointer;}

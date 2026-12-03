@@ -1,0 +1,10 @@
+{
+  "version": "chapters-01-05-v30-evidence-records",
+  "sourceBranch": "feature/snowley-chapter-three",
+  "sourceCommit": "d05b85eb09fbe24acb27e88fd6763c81cf2c03fa",
+  "entry": "notebook-v1.html",
+  "report": "CHAPTER-05.zh-CN.md",
+  "checks": "chapter-five-checks.json",
+  "bundleSHA256": "85a740dbf1b09faffa2f580522d215ef9453025f333cb0c79bbec469c2b139f2",
+  "chapterFiveStatus": "confirmed opening, four evidence items and two approved questions"
+}

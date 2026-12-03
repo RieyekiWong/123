@@ -61,7 +61,7 @@
 - Initially show only the first four VIETY questions. Reading the homicide article CH4-13 reveals question five, with the full surname/given-name pools sorted by English. Merely searching the case is insufficient. Preserve valid fifth-question reviews from older saves, including their visible reviewed question. Available questions need no additional read conditions; drafts alone never certify reviews. All sixteen public sources are searchable at chapter entry independently of questions or messages. Private files, partial names, internal IDs and future archives remain excluded.
 - Send the one exact multiline mystery-contact message five minutes after the first chapter-four entry, independent of question two. Persist its start time, once-earned readiness and the existing chapter-mail/chat delivery keys. Refresh, language switches and WeChat visits must not restart it, duplicate it, force a workspace change, or gate news access. Keep the author's blank lines and punctuation; do not add the answer to Annie 6.
 - Use the three supplied chapter-four PNG originals without captions or pixel edits: CH4-13 before the article body, CH4-14 after paragraph two and CH4-12 after paragraph four. Keep normal article width and the existing image viewer. Preserve the Daniel Mercer to Thomas lookup added by `08f47e4`.
-- End chapter four with Paul Miller's homicide and the next person, Matthew Reed. No chapter-five content, secret internal files, supernatural notices or new mystery-contact messages are authorised by this task.
+- End chapter four with Paul Miller's homicide and the next person, Matthew Reed. The later author-approved chapter-five scope is specified below; preserve all earlier copy and chapter conditions.
 
 # Guided chapter-three lookup
 
@@ -70,3 +70,15 @@
 - Blog home and archive lists run from the oldest post to the newest: BLOG-01, BLOG-02, BLOG-03, BLOG-04. The contest post stays last; retain every article, comment and date.
 
 - The final user-authored mystery-contact dialogue is from `d4a5647` / `9be9025`. Preserve its complete Chinese and English text verbatim, including its punctuation, pauses and wording. Do not regenerate, polish, combine or paraphrase these messages. Validate delivery against each authored batch and its stable message keys.
+
+
+# Chapter five confirmed opening
+
+- Use the author's Chapter Five PDF for the first three news articles and the exact subsequent Frank Davis article for the optional fourth. Preserve all Chinese wording and paragraph punctuation, including apparent typos. English must follow the same copy without additional story facts. The Frank article changes no notebook answer or progression rule.
+- Five formal VIETY reviews unlock chapter five. The exact supplied mystery-contact opening supplies the first news attachment; do not invent an installer speech. A neutral program attachment after the third news provides the simulated police terminal. Keep both attachments and notifications persistent and once-only without forcing a WeChat switch.
+- News one requires an actual saved filing action into My Documents / Unresolved cases after reading. Other public documents retain the existing automatic filing after reading. Never change a source's public/private provenance because it has been read or filed.
+- The police terminal has only Case files, Evidence records and Internal mail. Leave unauthored cases and mail empty. Its separate evidence index is never part of the public browser search collection. Keep its document, query and scroll separate from other apps.
+- The latest author explicitly approved EV-0716 black wallet (In storage), EV-0717 car keys (Returned), EV-0718 gas station surveillance videotape (Lost) and the existing EV-0719 silver pocket recorder (Destroyed). EV searches return all four, and full codes and current states appear in each detail page. Preserve EV-0719's four history rows verbatim; do not invent histories, owners or case numbers for the three new items.
+- The author requested short item descriptions, then removed the gas-station argument association. Its entire description is now “加油站监控系统保存的录像带。” with the matching short English translation. Do not restore the deleted sentence.
+- Question one retains fixed 2007 and separate blank, complete month 1–12 / day 1–31 dropdowns; correct date is June 2. Question two is a single choice with the four plain item names; the gas station videotape is correct. No option includes state information and no hidden reading conditions apply to correct answers. Preserve both reviews, drafts, old single-question saves, all earlier progress, audio and music.
+- Only these two of six eventual Matthew questions are authorised. Do not invent questions 3–6 or unlock chapter six until their content is confirmed.

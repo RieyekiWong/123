@@ -1,0 +1,20 @@
+{
+  "authorPDF": "第五章.pdf",
+  "authorPDFSHA256": "360a45e4318d37199ca9acd7a9f3db6f4356890e302cab97c79314857bd49a44",
+  "handoff": "第五章_Codex交接_当前已确认内容.md",
+  "handoffSHA256": "64ad09e69529d44cb5505dc660f722fe86224ff9421fd7859f83d98b82810c51",
+  "pdfSupersedesHandoffNewsCopy": true,
+  "remainingQuestionsUnapproved": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "approvedEvidence": [
+    "EV-0716",
+    "EV-0717",
+    "EV-0718",
+    "EV-0719"
+  ],
+  "laterUserUpdate": "Author subsequently approved EV-0716–0718, all four current statuses and evidence question two. EV-0719 history stays unchanged."
+}

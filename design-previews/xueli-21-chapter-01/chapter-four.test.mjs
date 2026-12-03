@@ -77,7 +77,7 @@ test('available answers need no additional reading; the fifth waits for the homi
  let s=chapterFourState();Object.assign(s.viety.draft,answers);const opening=submitViety(s);assert.equal(opening.ok,false);assert.deepEqual(opening.errors,[]);assert.equal(Object.keys(opening.state.viety.reviews).length,4);s=openDocument(s,'CH4-13');Object.assign(s.viety.draft,answers);assert.equal(vietyComplete(s),false);assert.equal(vietyComplete(roundtrip(s)),false);
  const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
  for(const field of fields){const bad=structuredClone(s);bad.viety.draft[field]='incorrect';assert.equal(submitViety(bad).ok,false,field);}
- const result=submitViety(s);assert.equal(result.ok,true);assert.equal(result.milestones.length,5);s=result.state;assert.equal(vietyComplete(s),true);assert.equal(availableChapter(s),4);
+ const result=submitViety(s);assert.equal(result.ok,true);assert.equal(result.milestones.length,5);s=result.state;assert.equal(vietyComplete(s),true);assert.equal(availableChapter(s),5);
  assert.deepEqual(s.read.filter(id=>id.startsWith('CH4-')),['CH4-13']);assert.equal(submitViety(s).milestones.length,0);
  const en=openDocument(chapterFourState(),'CH4-13');Object.assign(en.viety.draft,{initiation:'First Meeting Rite',recording:'Testimony Recording',archive:'Lake District Records Preservation Center',programme:'New Life Program',officerSurname:'Reed',officerGiven:'Matthew'});assert.equal(submitViety(en).ok,true);assert.equal(vietyChoiceId(en,'programme'),'新生计划');
 });
@@ -86,7 +86,7 @@ test('chapter-four answers, independent app reading positions and real sources s
  s=openDocument(s,'CH4-07','viety');s=rememberReadingView(s,210);s=openDocument(s,'CH4-13');s=rememberReadingView(s,330);s.read.reverse();s=roundtrip(s);
  assert.equal(vietyComplete(s),true);assert.ok(s.read.includes('CH4-13'));assert.ok(s.read.includes('CH4-07'));assert.equal(s.doc,'CH4-13');assert.equal(readingPosition(s),330);
  s=switchReadingApp(s,'viety');assert.equal(s.doc,'CH4-07');assert.equal(readingPosition(s),210);assert.equal(s.query,'保罗米勒');assert.equal('query' in s.viety,false);assert.equal('searchShown' in s.viety,false);assert.equal(s.viety.launchSeen,true);
- for(const id of ['NEWS-085','NEWS-102','human-resources','kitchen-video','CH5-01'])assert.equal(canRead(s,id),false);
+ for(const id of ['NEWS-085','NEWS-102','human-resources','kitchen-video','CH6-01'])assert.equal(canRead(s,id),false);
 });
 test('Annie’s newest approved 2012 interview keeps the deletion in both languages',()=>{
  assert.doesNotMatch(BY_ID['NEWS-024'].paragraphs.zh.join(''),/记者帮我联系上他的母亲|她也在找儿子/);

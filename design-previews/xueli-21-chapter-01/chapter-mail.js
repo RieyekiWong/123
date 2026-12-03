@@ -1,6 +1,7 @@
 import { annieComplete } from './annie-model.js';
 import { noraBlogAvailable, noraComplete } from './nora-model.js';
 import { vietyGuideReady } from './viety-model.js';
+import {matthewStarted,policeAttachmentAvailable} from './matthew-model.js';
 /* Register actual completed chapters here; never infer progress from a message. */
 export const CHAPTER_MAIL = {
   'chapter-01': { batch: 'xueli.local-file', title: { zh: '第一章调查已完成', en: 'Chapter one reviewed' } },
@@ -8,9 +9,11 @@ export const CHAPTER_MAIL = {
   'chapter-03-blog': { batch:'xueli.nora-blog', title:{zh:'？？？发来了一条链接',en:'？？？ sent a link'} },
   'chapter-03': { batch:'xueli.chapter-03', title:{zh:'第三章调查已完成',en:'Chapter three reviewed'} },
   'chapter-04-company': {batch:'xueli.chapter-04-company',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
+  'chapter-05':{batch:'xueli.chapter-05',title:{zh:'？？？发来一个新闻附件',en:'？？？ sent a news attachment'}},
+  'chapter-05-terminal':{batch:'xueli.chapter-05-terminal',title:{zh:'？？？发来一个程序附件',en:'？？？ sent a program attachment'}},
 };
 export function chapterVerified(state, id) {
-  return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' ? annieComplete(state) : id === 'chapter-03-blog' ? noraBlogAvailable(state) : id === 'chapter-04-company'?vietyGuideReady(state):id === 'chapter-03' && noraComplete(state);
+  return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' ? annieComplete(state) : id === 'chapter-03-blog' ? noraBlogAvailable(state) : id === 'chapter-04-company'?vietyGuideReady(state):id==='chapter-05'?matthewStarted(state):id==='chapter-05-terminal'?policeAttachmentAvailable(state):id === 'chapter-03' && noraComplete(state);
 }
 export function announceChapter(state, id) {
   if (!CHAPTER_MAIL[id] || !chapterVerified(state, id)) return false;
