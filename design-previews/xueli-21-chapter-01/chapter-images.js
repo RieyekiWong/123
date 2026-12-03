@@ -1,5 +1,7 @@
 // Uploaded originals. Their aspect ratios are independent of the old placeholder tiles.
 export const storyImages = Object.freeze({
+  'photo-intercepted-bus':{file:'art/intercepted-bus.png',width:3000,height:1987},
+  'photo-gas-station-missing':{file:'art/gas-station-missing.png',width:3000,height:2000},
   'photo-recorder-help':{file:'art/recorder-help.png',width:1692,height:1142},
   'photo-paul-highway': {file:'art/paul-highway.png',width:749,height:500},
   'photo-undercover-dormitory': {file:'art/undercover-dormitory.png',width:1100,height:733},

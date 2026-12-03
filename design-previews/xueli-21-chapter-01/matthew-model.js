@@ -1,6 +1,7 @@
 import {globalPersonNameOptions} from './person-name-options.js';
 import {vietyComplete} from './viety-model.js';
 import {POLICE_RECORDS,POLICE_DOCUMENTS} from './chapter-five-data.js';
+import {legacyPoliceInstalled,policeDownloadComplete} from './police-installer.js';
 
 export const MATTHEW_REQUIRED_IDS=[1,2,3,4,5,6];
 const text=(zh,en)=>({zh,en});
@@ -18,9 +19,9 @@ export const MATTHEW_QUESTIONS=[
 const fieldNames=MATTHEW_QUESTIONS.flatMap(q=>q.fields);
 export const matthewStarted=state=>vietyComplete(state);
 export const caseFolderAvailable=state=>matthewStarted(state)&&state.read.includes('CH5-01');
-// Existing installed v30 terminals remain usable; new installations follow the real filing action.
-export const policeAttachmentAvailable=state=>matthewStarted(state)&&(state.read.includes('CH5-01')&&state.matthew?.filedSources?.includes('CH5-01')||state.matthew?.terminalInstalled===true&&state.read.includes('CH5-03'));
-export const policeInstalled=state=>policeAttachmentAvailable(state)&&state.matthew?.terminalInstalled===true;
+// The author now requests automatic download after chapter four. Filing remains independent.
+export const policeAttachmentAvailable=state=>matthewStarted(state);
+export const policeInstalled=state=>matthewStarted(state)&&state.matthew?.terminalInstalled===true&&(policeDownloadComplete(state)||legacyPoliceInstalled(state));
 export const policeWorkNoticeAvailable=state=>policeInstalled(state)&&state.read.includes('CH5-MAIL-0711')&&state.matthew.mail0711Read===true;
 const freshLookup=()=>({query:'',searchShown:false});
 export const freshMatthew=()=>({draft:Object.fromEntries(fieldNames.map(f=>[f,''])),reviews:{},filedSources:[],terminalInstalled:false,section:'cases',query:'',searchShown:false,sectionQueries:{cases:freshLookup(),evidence:freshLookup(),mail:freshLookup()},mail0711Read:false});
@@ -54,7 +55,7 @@ export function restoreMatthew(raw,state){
  if(!matthewStarted(state))return out;
  for(const q of MATTHEW_QUESTIONS){const reviewed=draft(raw?.reviews?.[q.id]);if(answerCorrect(state,reviewed,q.id))out.reviews[q.id]=Object.fromEntries(q.fields.map(field=>[field,reviewed[field]]));}
  out.filedSources=Array.isArray(raw?.filedSources)&&raw.filedSources.includes('CH5-01')&&state.read.includes('CH5-01')?['CH5-01']:[];
- out.terminalInstalled=raw?.terminalInstalled===true&&(out.filedSources.length>0||state.read.includes('CH5-03'));
+ out.terminalInstalled=policeDownloadComplete(state)||legacyPoliceInstalled(state,raw);
  out.section=['cases','evidence','mail'].includes(raw?.section)?raw.section:'cases';
  const lookup=value=>({query:typeof value?.query==='string'?value.query.slice(0,120):'',searchShown:value?.searchShown===true});
  for(const section of ['cases','evidence','mail'])out.sectionQueries[section]=lookup(raw?.sectionQueries?.[section]);
@@ -73,7 +74,7 @@ export function fileChapterFiveNews(state,id,folder){
  return {...state,matthew:{...state.matthew,filedSources:[...state.matthew.filedSources,id]}};
 }
 export function installPoliceTerminal(state){
- if(!policeAttachmentAvailable(state)||policeInstalled(state))return state;
+ if(!policeDownloadComplete(state)||policeInstalled(state))return state;
  return {...state,matthew:{...state.matthew,terminalInstalled:true,section:'cases'}};
 }
 export function switchPoliceSection(state,section){

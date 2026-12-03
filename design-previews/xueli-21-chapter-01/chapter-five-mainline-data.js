@@ -113,6 +113,8 @@ export const CHAPTER_FIVE_PUBLIC=[
   },
   {
     "id": "CH5-07",
+    "figure":"photo-intercepted-bus",
+    "photoAfterParagraph":3,
     "contentId": "CH5-07",
     "chapter": 5,
     "sourceType": "public_web",

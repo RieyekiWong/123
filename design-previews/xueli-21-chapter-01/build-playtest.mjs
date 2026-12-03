@@ -8,7 +8,7 @@ const repo=fileURLToPath(new URL('../../', import.meta.url));
 const base=path.join(repo,'design-previews/xueli-21-chapter-01');
 const out=path.resolve(process.argv[2] || path.join(repo, 'design-previews/xueli-pc-playtest/index.html'));
 const read=f=>fs.readFileSync(f,'utf8');
-const types={'.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.ttf':'font/ttf'};
+const types={'.svg':'image/svg+xml','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.woff2':'font/woff2','.ttf':'font/ttf','.wav':'audio/wav'};
 const musicLibrary=await import(path.join(base,'music-library.js'));
 const musicFlag=process.argv.indexOf('--music-dir');
 const musicRoot=musicFlag>=0?path.resolve(process.argv[musicFlag+1]):path.join(base,'audio/music');
@@ -30,6 +30,8 @@ for(const name of ['site-media.js','chat-data.js','chat-personas.js','chat-photo
 const assetPaths=new Set(['assets/emblem.svg']);
 const vietyInstaller=await import(path.join(base,'viety-installer.js'));
 assetPaths.add(vietyInstaller.VIETY_ICON_FILE);
+const downloadAudio=await import(path.join(base,'download-audio.js'));
+assetPaths.add(downloadAudio.DOWNLOAD_COMPLETE_FILE);
 for(const photo of context.StillwaterChatPhotos)assetPaths.add(photo.file);
 for(const photo of context.StillwaterMedia.photos)assetPaths.add('assets/'+photo.file);
 const iconModule=await import(path.join(base,'reuse/ready-icons.js'));
@@ -39,7 +41,7 @@ for(const value of Object.values(desktopIcons.DESKTOP_PROGRAM_ICONS))assetPaths.
 const artModule=await import(path.join(base,'chapter-images.js'));
 for(const image of Object.values(artModule.storyImages))assetPaths.add(image.file);
 const assetMap={};
-for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/')||file.startsWith('desktop-icons/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
+for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/')||file.startsWith('desktop-icons/')||file.startsWith('audio/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
 let css=['chapter.css','../../chat-style.css','desktop-shell.css'].map(name=>{
   const file=path.join(base,name);
   return read(file).replace(/url\(['"]?([^'")]+)['"]?\)/g,(_m,url)=>`url("${data(path.resolve(path.dirname(file),url))}")`);

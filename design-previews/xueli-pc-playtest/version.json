@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-05-v31-six-mainline-questions",
+  "version": "chapters-01-05-v32-side-stories-and-police-download",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -184,7 +184,6 @@
     "eleven-verbatim-additional-pdf-documents",
     "exact-author-supplied-0711-supplemental-mail",
     "three-separate-private-police-search-indices",
-    "actual-filing-enables-terminal-installation",
     "preserve-v30-installed-terminals",
     "finish-mail-before-once-only-help-and-notice",
     "exact-help-pauses-and-two-cries",
@@ -193,11 +192,24 @@
     "annie-seven-scheduled-old-lake-destination",
     "annie-eight-global-matthew-reed-choice",
     "cross-chapter-annie-seven-eight-backfill",
-    "user-supplied-recorder-original-photo-inline-and-zoom"
+    "user-supplied-recorder-original-photo-inline-and-zoom",
+    "three-verbatim-optional-chapter-five-public-stories",
+    "cat-story-to-public-cat-burglar-notice",
+    "independent-georgia-james-name-search",
+    "reuse-original-gas-station-photo-after-paragraph-two",
+    "original-intercepted-bus-photo-after-paragraph-three",
+    "automatic-police-download-after-five-formal-fourth-chapter-reviews",
+    "same-viety-pixel-installer-and-persistent-resume",
+    "same-family-original-32px-star-pixel-police-terminal-icon",
+    "police-icon-directly-below-viety",
+    "found-kenney-cc0-download-completion-sound",
+    "single-completion-sound-respects-existing-mute",
+    "background-music-continuous-through-installs",
+    "preserve-v30-v31-installed-police-terminals"
   ],
   "chapterFive": {
     "status": "complete-mainline",
-    "approvedNews": 8,
+    "approvedNews": 11,
     "approvedEvidence": 4,
     "approvedInternalDocuments": 8,
     "availableQuestions": [
@@ -210,6 +222,8 @@
     ],
     "pendingQuestions": [],
     "chapterSixUnlock": "all-six-formal-reviews",
-    "chapterSixStoryAdded": false
+    "chapterSixStoryAdded": false,
+    "optionalSideNews": 3,
+    "policeInstallation": "automatic-pixel-download-after-chapter-four"
   }
 }

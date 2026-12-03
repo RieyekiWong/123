@@ -1,3 +1,4 @@
+import {CHAPTER_FIVE_SIDE_NEWS} from './chapter-five-side-data.js';
 import {CHAPTER_FIVE_PUBLIC,POLICE_MAINLINE_DOCUMENTS} from './chapter-five-mainline-data.js';
 
 // Author PDF supplies news 1–3; the subsequent user message supplies the optional Frank profile.
@@ -342,7 +343,7 @@ for(const record of POLICE_RECORDS){
   record.paragraphs={zh:record.description?[record.description.zh]:[],en:record.description?[record.description.en]:[]};
 }
 
-export const CHAPTER_FIVE_NEWS=[...OPENING_NEWS,...CHAPTER_FIVE_PUBLIC];
+export const CHAPTER_FIVE_NEWS=[...OPENING_NEWS,...CHAPTER_FIVE_PUBLIC,...CHAPTER_FIVE_SIDE_NEWS];
 export const POLICE_DOCUMENTS=[...POLICE_RECORDS,...POLICE_MAINLINE_DOCUMENTS];
 
 export const CHAPTER_FIVE_SEARCH_RULES=Object.fromEntries(CHAPTER_FIVE_NEWS.map(doc=>[doc.id,{alternatives:doc.searchTerms.map(term=>[[term]]),marks:doc.searchTerms}]));

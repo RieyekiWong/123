@@ -23,6 +23,8 @@ import { createWorkspace } from './desktop-shell.js';
 import { reuseById } from './reuse/ready-icons.js';
 import { DESKTOP_PROGRAM_ICONS, FOLDER_ICON_IDS } from './desktop-program-icons.js';
 import { createVietyInstaller, startVietyInstall } from './viety-installer.js';
+import {createPoliceInstaller,startPoliceInstall} from './police-installer.js';
+import {createDownloadSound} from './download-audio.js';
 
 const root = document.querySelector('#root');
 const announcement = document.querySelector('#announcement');
@@ -67,7 +69,9 @@ const musicControls=createMusicControls({manager:music,getLanguage:()=>state.lan
 let workspace;
 let photoViewer;
 let vietyInstaller;
+let policeInstaller;
 const desktopClick = createDesktopClick({ enabled: () => state.workspace === 'computer' && state.clickSound, notificationsEnabled: () => state.clickSound });
+const downloadSound=createDownloadSound({enabled:()=>state.workspace==='computer'&&state.clickSound});
 function persist() {
   if (saveBlocked) return;
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(state)); }
@@ -97,7 +101,7 @@ const sourceName = doc => local(doc.origin);
 function chatView() {
   return `<button data-app="chat">${t('返回微信','Return to WeChat')}</button>`;
 }
-const FOLDERS = { personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁老王','The Wang Next Door'],viety:['位体教公开资料','Viety public publications'],'ohio-life':['俄亥俄生活报','Ohio Life'],'snowley-evening':['雪梨镇晚报','Snowley Evening News'],'unresolved-cases':['未结案件','Unresolved cases'] };
+const FOLDERS = { personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁老王','The Wang Next Door'],viety:['位体教公开资料','Viety public publications'],'ohio-life':['俄亥俄生活报','Ohio Life'],'snowley-evening':['雪梨镇晚报','Snowley Evening News'],'police-public':['警局公开资料','Public police notices'],'unresolved-cases':['未结案件','Unresolved cases'] };
 // Filing is already recorded by openDocument; this is a transient receipt only.
 const filingNotice=document.createElement('aside');
 filingNotice.id='file-added-notice';filingNotice.hidden=true;
@@ -250,6 +254,7 @@ function casebookView() {
 function render({ focus = false, restore = true } = {}) {
   photoViewer?.close();
   if(startVietyInstall(state))persist();
+  if(startPoliceInstall(state))persist();
   if(state.workspace==='computer'&&vietyStarted(state)&&!state.viety.launchSeen){state=switchReadingApp(state,'viety');state.viety.launchSeen=true;state.vietyInstall.open=false;persist();}
   const unlocked = ['files',...(vietyStarted(state)?['viety']:[]),...(policeInstalled(state)?['police']:[]),'mail','browser','casebook','notebook'];
   const names = { chat: chatView, files: filesView, mail: mailView, browser: browserView, notebook: clippingsView, casebook: casebookView, viety:()=>vietyAppView({state,t,local,escape,readerView}),police:()=>policeTerminalView({state,t,local,escape}) };
@@ -272,7 +277,7 @@ function render({ focus = false, restore = true } = {}) {
     panel.innerHTML = `<header><strong>${t('笔记本', 'Notebook')}</strong><button data-app="notebook" aria-label="${t('关闭笔记本', 'Close notebook')}">×</button></header>${clippingsView()}`;
     root.querySelector('.desktop-layout').append(panel);
   }
-  workspace?.sync();musicControls.sync();vietyInstaller?.sync();
+  workspace?.sync();musicControls.sync();vietyInstaller?.sync();policeInstaller?.sync();
   requestAnimationFrame(checkPoliceMailEnd);
   if(state.workspace!=='computer')hideFilingNotice();
   else if(!filingNotice.hidden)filingNotice.textContent=filingMessage(filingNotice.dataset.folder);
@@ -293,6 +298,10 @@ function checkPoliceMailEnd(){
 function openViety(){
   if(!vietyStarted(state))return;
   rememberScroll();state=switchReadingApp(state,'viety');state.viety.launchSeen=true;state.vietyInstall.open=false;persist();render({focus:true});
+}
+function openPolice(){
+  if(!policeInstalled(state)){policeInstaller.open();return;}
+  rememberScroll();state=switchReadingApp(state,'police');persist();render({focus:true});
 }
 function switchApp(app) {
   if (app === 'chat') { workspace.openMessages(); return; }
@@ -347,6 +356,7 @@ root.addEventListener('click', event => {
 }, true);
 root.addEventListener('click', event => {
   if(event.target.closest('[data-viety-open]')){if(vietyStarted(state))openViety();else vietyInstaller.open();return;}
+  if(event.target.closest('[data-police-open]')){openPolice();return;}
   const web=event.target.closest('[data-web-url]');
   if(web){event.preventDefault();goWebsite(web.dataset.webUrl);return;}
   const button = event.target.closest('button');
@@ -464,7 +474,8 @@ root.addEventListener('scroll', event => {
   if (event.target.matches('.notebook-panel')) { state.notebookScroll = event.target.scrollTop; persist(); }
 }, true);
 window.addEventListener('pagehide', () => { rememberScroll(); persist(); });
-vietyInstaller=createVietyInstaller({root,getState:()=>state,persist,t,escape,onInstalled:openViety});
+vietyInstaller=createVietyInstaller({root,getState:()=>state,persist,t,escape,onCompleted:()=>downloadSound.play(),onInstalled:openViety});
+policeInstaller=createPoliceInstaller({root,getState:()=>state,persist,t,escape,onCompleted:()=>downloadSound.play(),onInstalled(){state=installPoliceTerminal(state);openPolice();}});
 photoViewer = createPhotoViewer({ root, t, escape, getPhoto(id) {
   const doc = BY_ID[id], image = storyImages[doc?.figure];
   if (state.doc !== id || !canRead(state, id) || !image) return null;
@@ -475,7 +486,7 @@ function startWorkspace() {
   state.introSeen = true; persist();
   if(introReplay){const url=new URL(location.href);url.searchParams.delete('intro');history.replaceState(null,'',url.pathname+url.search+url.hash);}
   document.querySelector('#workspace-tabs').hidden=false;
-  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, openWebsite:goWebsite, installPolice(){rememberScroll();state=installPoliceTerminal(state);if(!policeInstalled(state))return;state=switchReadingApp(state,'police');persist();render({focus:true});}, notify: desktopClick.notify });
+  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, openWebsite:goWebsite, installPolice:openPolice, notify: desktopClick.notify });
   render();
 }
 function startIntro() {

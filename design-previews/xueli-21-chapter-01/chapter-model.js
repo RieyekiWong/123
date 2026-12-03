@@ -5,6 +5,7 @@ import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, ANNIE_REQUIRED_IDS, ANNIE
 import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraBlogAvailable } from './nora-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
 import { freshVietyInstall, restoreVietyInstall } from './viety-installer.js';
+import {freshPoliceInstall,restorePoliceInstall} from './police-installer.js';
 import { publicQueryScore } from './search-rules.js';
 import { blogDocumentForUrl } from './blog-address.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
@@ -23,7 +24,7 @@ export function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
     lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', appViews: freshReadingViews(), clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
-    annie: freshAnnie(), nora: freshNora(), viety: freshViety(), matthew:freshMatthew(), vietyInstall: freshVietyInstall(), deferredNoraReviews: {}, casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
+    annie: freshAnnie(), nora: freshNora(), viety: freshViety(), matthew:freshMatthew(), vietyInstall: freshVietyInstall(), policeInstall:freshPoliceInstall(), deferredNoraReviews: {}, casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
 
 export function unlockedApps(state) {
@@ -239,6 +240,7 @@ export function hydrate(value) {
     state.nora=restoreNora(value.nora,state);
     state.vietyInstall=restoreVietyInstall(value.vietyInstall,state);
     state.viety=restoreViety(value.viety,state);
+    state.policeInstall=restorePoliceInstall(value.policeInstall,state,value.matthew);
     state.matthew=restoreMatthew(value.matthew,state);
     const next=requestedRead.filter(id=>canRead(state,id)&&BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY');
     if(next.every(id=>state.read.includes(id)))break;
@@ -252,12 +254,13 @@ export function hydrate(value) {
   state.nora=restoreNora(value.nora,state);
   state.vietyInstall=restoreVietyInstall(value.vietyInstall,state);
   state.viety=restoreViety(value.viety,state);
+  state.policeInstall=restorePoliceInstall(value.policeInstall,state,value.matthew);
   state.matthew=restoreMatthew(value.matthew,state);
   const noraReviews={...value.deferredNoraReviews,...value.nora?.reviews};
   state.deferredNoraReviews=Object.fromEntries(Object.entries(noraReviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.nora.reviews[id]).map(([id,draft])=>[id,sanitizeNoraDraft(draft)]));
   state.casebookChapter = [1,2,3,4,5].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
-  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','unresolved-cases'].includes(value.folder) ? value.folder : '';
+  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases'].includes(value.folder) ? value.folder : '';
   if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder)&&!(state.folder==='unresolved-cases'&&caseFolderAvailable(state)))state.folder='';
   state.clippingsOpen=value.clippingsOpen===true;
   const validNote = n=>n && typeof n.text==='string' && sourceById(n.source);
@@ -293,7 +296,7 @@ export function hydrate(value) {
     if(saved?.scroll && typeof saved.scroll==='object' && !Array.isArray(saved.scroll)) {
       for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
         const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
-          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','unresolved-cases'].includes(key.slice(7)) :
+          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases'].includes(key.slice(7)) :
           app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : app==='viety'?key==='home':app==='police'?key.startsWith('section:')&&key.length<160:key==='index';
         if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
       }

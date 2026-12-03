@@ -13,4 +13,4 @@ export function chapterFiveFixture(){
  let s=openDocument(chapterFourFixture(),'CH4-13');
  Object.assign(s.viety.draft,{initiation:'初识礼',recording:'见证录音',archive:'湖区资料保存中心',programme:'新生计划',officerSurname:'reed',officerGiven:'matthew'});s=submitViety(s).state;return {...s,app:'casebook',doc:null,casebookChapter:5};
 }
-export const terminalFixture=()=>{let s=openDocument(chapterFiveFixture(),'CH5-01');s=fileChapterFiveNews(s,'CH5-01','unresolved-cases');return installPoliceTerminal(s);};
+export const terminalFixture=()=>{let s=openDocument(chapterFiveFixture(),'CH5-01');s=fileChapterFiveNews(s,'CH5-01','unresolved-cases');s.policeInstall={started:true,open:false,progress:100};return installPoliceTerminal(s);};

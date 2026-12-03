@@ -1,0 +1,13 @@
+{
+  "name": "Interface Sounds 1.0",
+  "author": "Kenney",
+  "url": "https://kenney.nl/assets/interface-sounds",
+  "mirror": "https://github.com/Calinou/kenney-interface-sounds",
+  "commit": "4596a49eaf5a533948d49a47467f606bcdea70ff",
+  "license": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "file": "install-complete.wav",
+  "upstreamPath": "addons/kenney_interface_sounds/confirmation_002.wav",
+  "sha256": "b23339f3fdcd9f54520ca73caa3a9ae93ecfb3675acdaf1468990feb5d55d5fa",
+  "changes": "None. Original WAV used for simulated VIETY and police terminal download completion."
+}
