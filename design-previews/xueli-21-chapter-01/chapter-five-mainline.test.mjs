@@ -29,8 +29,8 @@ test('all police bodies stay out of public result and folder collections, includ
  for(const d of POLICE_DOCUMENTS)for(const q of [d.id,d.file,d.title.zh,d.title.en])assert.ok(search(s,q).every(result=>result.sourceType==='public_web'),q);assert.ok(fileDocuments(s).every(d=>d.sourceType!=='police_record'));
  for(const d of POLICE_DOCUMENTS){assert.equal(canRead(chapterFourFixture(),d.id),false);assert.equal(canRead(chapterFiveFixture(),d.id),false);}
 });
-test('new installation requires actual filing but installed legacy v30 saves keep their terminal',()=>{
- let s=openDocument(chapterFiveFixture(),'CH5-03');assert.equal(installPoliceTerminal(s),s);assert.equal(policeInstalled(s),false);s=openDocument(s,'CH5-01');s=fileChapterFiveNews(s,'CH5-01','unresolved-cases');assert.equal(policeInstalled(installPoliceTerminal(s)),true);
+test('new installation requires finished download and installed legacy v30 saves keep their terminal',()=>{
+ let s=openDocument(chapterFiveFixture(),'CH5-03');assert.equal(installPoliceTerminal(s),s);assert.equal(policeInstalled(s),false);s=openDocument(s,'CH5-01');s=fileChapterFiveNews(s,'CH5-01','unresolved-cases');assert.equal(installPoliceTerminal(s),s);s.policeInstall={started:true,open:false,progress:100};assert.equal(policeInstalled(installPoliceTerminal(s)),true);
  const legacy=openDocument(chapterFiveFixture(),'CH5-03');legacy.matthew.terminalInstalled=true;assert.equal(policeInstalled(roundtrip(legacy)),true);assert.deepEqual(roundtrip(legacy).matthew.filedSources,[]);
 });
 test('the notice and exact help message wait for finishing the 0711 email, never notebook answers',()=>{

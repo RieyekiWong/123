@@ -1,15 +1,25 @@
 {
-  "version": "chapters-01-05-v31-six-mainline-questions",
+  "version": "chapters-01-05-v32-side-stories-and-police-download",
   "sourceBranch": "feature/snowley-chapter-three",
-  "sourceCommit": "2a285d1ef317f8a6bee2ceb9081f9183906894e5",
+  "sourceCommit": "2fbc81f6212b9af6c190ebd689444b812a43434e",
   "entry": "notebook-v1.html",
-  "report": "CHAPTER-05-MAINLINE.zh-CN.md",
-  "checks": "chapter-five-mainline-checks.json",
-  "bundleSHA256": "46b1441a15630e0202adcc51a23056d95a1c908c60727f118b8214a1c0a5e5bc",
-  "chapterFiveStatus": "complete six-question mainline",
-  "annieBackfill": [
-    7,
-    8
+  "report": "CHAPTER-05-SIDE-INSTALL.zh-CN.md",
+  "checks": "chapter-five-side-install-checks.json",
+  "bundleSHA256": "6ce1a55765c58582ef8b92f93a7ffb9dd5007305a9833512722b56e15ae03ea7",
+  "completeChapters": [
+    1,
+    2,
+    3,
+    4,
+    5
   ],
-  "recorderPhoto": "original user PNG after paragraph two"
+  "chapterFiveStatus": "complete six-question mainline plus three approved optional public stories",
+  "policeDownload": "automatic pixel installer after five formal chapter-four reviews",
+  "policeIcon": "original 32px Star Pixel network-server, directly below VIETY",
+  "completionSound": "Kenney Interface Sounds confirmation_002.wav, original CC0 source, honours interaction mute",
+  "newImages": [
+    "original gas station photo after paragraph two",
+    "original intercepted bus photo after paragraph three"
+  ],
+  "allPriorProgressAndAudioRetained": true
 }

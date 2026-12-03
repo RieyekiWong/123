@@ -96,6 +96,15 @@
         32
       ],
       "sha256": "026d07d336cb27beb2a39f398df7288380c3e6e478940f8e272523e8dc2f6f07"
+    },
+    {
+      "file": "network-server.png",
+      "upstreamPath": "src/SPI/places/32/network-server.png",
+      "nativeSize": [
+        32,
+        32
+      ],
+      "sha256": "e471e4768b41eea4a475c9b1605d202297c3e0fd369de61455d46ef871fc87cb"
     }
   ]
 }

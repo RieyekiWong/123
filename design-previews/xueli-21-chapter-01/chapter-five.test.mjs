@@ -12,7 +12,7 @@ const roundtrip=s=>hydrate(JSON.parse(JSON.stringify(s)));
 const render=(fn,s,lang='zh',extra={})=>fn({state:{...s,lang},t:(zh,en)=>lang==='zh'?zh:en,local:v=>v?.[lang]??'',escape:v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),...extra});
 const five=(s,q)=>search(s,q).filter(d=>d.chapter===5).map(d=>d.id);
 test('all four author-approved Chinese articles remain exact and directly translated',()=>{
- assert.equal(CHAPTER_FIVE_NEWS.length,8);
+ assert.equal(CHAPTER_FIVE_NEWS.length,11);
  for(const d of CHAPTER_FIVE_NEWS.slice(0,4)){assert.equal(d.title.zh,approved[d.id].title);assert.deepEqual(d.paragraphs.zh,approved[d.id].paragraphs);assert.equal(d.paragraphs.en.length,d.paragraphs.zh.length);assert.ok(d.paragraphs.en.every(Boolean));}
  assert.match(CHAPTER_FIVE_NEWS[2].paragraphs.zh.join(''),/令人感动奇怪的是/);assert.match(CHAPTER_FIVE_NEWS[2].paragraphs.zh.join(''),/EV-什么什么/);assert.doesNotMatch(JSON.stringify(CHAPTER_FIVE_NEWS),/EV-0719/);
  const f=CHAPTER_FIVE_NEWS[3];assert.equal(f.date,'2004-08-19');assert.equal(f.paragraphs.zh.length,20);assert.match(f.paragraphs.zh[3],/介绍，哪怕：$/);assert.match(f.paragraphs.zh[0],/列入到永久黑名单/);
@@ -38,8 +38,8 @@ test('news one is filed by an actual saved folder action only after reading',()=
 test('all four evidence items have exactly the approved identity and status',()=>{
  assert.deepEqual(POLICE_RECORDS.map(r=>({code:r.evidenceCode,title:r.title.zh,status:r.status.zh})),evidence.records);assert.deepEqual(POLICE_RECORDS.find(r=>r.evidenceCode==='EV-0719').history,evidence.recorderHistory);assert.ok(POLICE_RECORDS.slice(0,3).every(r=>!r.owner&&r.history.length===0));assert.ok(POLICE_RECORDS.every(r=>r.sourceType==='police_record'&&!PUBLIC_WEB_DOCUMENTS.includes(r)));
 });
-test('terminal installation follows the filed news; internal EV prefix finds four without knowing their numbers',()=>{
- let s=chapterFiveFixture();assert.equal(installPoliceTerminal(s),s);s=openDocument(s,'CH5-01');assert.equal(policeInstalled(s),false);s=fileChapterFiveNews(s,'CH5-01','unresolved-cases');s=installPoliceTerminal(s);assert.equal(policeInstalled(s),true);assert.equal(installPoliceTerminal(s),s);
+test('terminal installation waits for completed download; internal EV prefix finds four without knowing their numbers',()=>{
+ let s=chapterFiveFixture();assert.equal(installPoliceTerminal(s),s);s=openDocument(s,'CH5-01');assert.equal(policeInstalled(s),false);s=fileChapterFiveNews(s,'CH5-01','unresolved-cases');assert.equal(installPoliceTerminal(s),s);s.policeInstall={started:true,open:false,progress:100};s=installPoliceTerminal(s);assert.equal(policeInstalled(s),true);assert.equal(installPoliceTerminal(s),s);
  for(const q of ['EV','ev','EV-','EV-07','EV 07'])assert.deepEqual(searchPoliceEvidence(s,q).map(r=>r.evidenceCode),['EV-0716','EV-0717','EV-0718','EV-0719']);
  for(const r of POLICE_RECORDS){for(const q of [r.evidenceCode,r.title.zh,r.title.en])assert.deepEqual(searchPoliceEvidence(s,q).map(d=>d.id),[r.id],q);}
  for(const q of ['保罗·米勒','Paul Miller','录音机','recorder'])assert.deepEqual(searchPoliceEvidence(s,q).map(r=>r.evidenceCode),['EV-0719']);for(const q of ['','   ','--','EV-9999'])assert.deepEqual(searchPoliceEvidence(s,q),[]);

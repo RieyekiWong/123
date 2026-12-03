@@ -31,7 +31,7 @@ try {
   await expect(panel.locator('[role=progressbar]')).toHaveAttribute('aria-valuenow','0');await expect(panel.locator('button')).toHaveCount(1);
   await expect.poll(()=>panel.locator('img').evaluate(img=>[img.naturalWidth,img.naturalHeight,img.width,img.height])).toEqual([32,32,128,128]);
   expect(await panel.locator('img').evaluate(img=>getComputedStyle(img).imageRendering)).toMatch(/pixelated|crisp-edges/);
-  for(const selector of ['.viety-installer','.viety-install-titlebar','.viety-install-progress']) {
+  for(const selector of ['.viety-installer','.viety-installer .viety-install-titlebar','.viety-installer .viety-install-progress']) {
    expect(await page.locator(selector).evaluate(el=>[getComputedStyle(el).borderRadius,getComputedStyle(el).backgroundImage,getComputedStyle(el).filter])).toEqual(['0px','none','none']);
   }
   await page.clock.runFor(1600);await expect(panel.locator('[role=progressbar]')).toHaveAttribute('aria-valuenow','20');await expect(panel.locator('i.filled')).toHaveCount(3);

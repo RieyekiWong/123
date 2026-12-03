@@ -1,0 +1,24 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';import {createHash} from 'node:crypto';import {CHAPTER_FIVE_SIDE_NEWS} from './chapter-five-side-data.js';import {chapterFourFixture,chapterFiveFixture} from './chapter-five-fixtures.mjs';import {search,openDocument,fileDocuments,hydrate} from './chapter-model.js';import {submitMatthew,matthewComplete} from './matthew-model.js';
+const approved=JSON.parse(readFileSync(new URL('handoff/chapter-05/approved-side-copy.zh.json',import.meta.url)));const find=(s,q)=>search(s,q).map(d=>d.id);
+test('three optional public stories keep every approved paragraph, date, source and deliberate quirk',()=>{
+ assert.equal(CHAPTER_FIVE_SIDE_NEWS.length,3);for(const d of CHAPTER_FIVE_SIDE_NEWS){assert.equal(d.title.zh,approved[d.id].title);assert.equal(d.date,approved[d.id].date);assert.equal(d.origin.zh,approved[d.id].origin);assert.deepEqual(d.paragraphs.zh,approved[d.id].paragraphs);assert.equal(d.paragraphs.en.length,d.paragraphs.zh.length);assert.equal(d.sourceType,'public_web');assert.equal(d.entryPoint,'browser');assert.equal(d.chapter,5);assert.equal(d.optional,true);}
+ const [cat,wanted,gas]=CHAPTER_FIVE_SIDE_NEWS;assert.equal(cat.paragraphs.zh[5],'「人老了，这么看得清楚嘛！」');assert.equal(cat.paragraphs.zh.at(-1),'据悉，警局正在严厉寻找猫咪大盗，我相信他们很快就能找到了。');assert.ok(wanted.paragraphs.zh.includes('作案工具： 一辆带轮子的购物车，五把枪，六根猫条。'));assert.equal(gas.paragraphs.zh[3],'但他本人已经不见了，并且。没有留下任何字条表示他去了哪里。');assert.equal(wanted.origin.zh,'雪梨镇警察局');
+});
+test('all six specified Chinese keywords and the corresponding complete English topics resolve independently',()=>{
+ const s=chapterFiveFixture();for(const [q,id]of [['爱丽·皮特','CH5-SIDE-01'],['爱丽 皮特','CH5-SIDE-01'],['爱丽皮特','CH5-SIDE-01'],['Ellie Pitt','CH5-SIDE-01'],['找猫','CH5-SIDE-01'],['Finding cats','CH5-SIDE-01'],['猫咪大盗','CH5-SIDE-02'],['Cat burglar','CH5-SIDE-02'],['宠物猫失踪','CH5-SIDE-02'],['Missing pet cats','CH5-SIDE-02'],['乔治亚·詹姆斯','CH5-SIDE-03'],['乔治亚詹姆斯','CH5-SIDE-03'],['Georgia James','CH5-SIDE-03'],['加油站负责人失踪','CH5-SIDE-03'],['Gas station manager missing','CH5-SIDE-03']])assert.ok(find(s,q).includes(id),q);
+ assert.deepEqual(find(s,'爱丽·皮特').filter(id=>id.startsWith('CH5-SIDE')),['CH5-SIDE-01']);assert.deepEqual(find(s,'乔治亚·詹姆斯').filter(id=>id.startsWith('CH5-SIDE')),['CH5-SIDE-03']);for(const q of ['爱丽','皮特','Ellie','Pitt','乔治亚','詹姆斯','Georgia','James','猫'])assert.deepEqual(find(s,q),[],q);
+ for(const q of ['爱丽·皮特','找猫','猫咪大盗','宠物猫失踪','乔治亚·詹姆斯','加油站负责人失踪'])assert.deepEqual(find(chapterFourFixture(),q),[]);
+});
+test('the cat story supplies the next literal keyword without requiring an extra quest or hidden read flag',()=>{
+ const [cat]=CHAPTER_FIVE_SIDE_NEWS;assert.ok(cat.paragraphs.zh.join('').includes('猫咪大盗'));const s=chapterFiveFixture();assert.deepEqual(find(s,'猫咪大盗'),['CH5-SIDE-02']);assert.deepEqual(find(openDocument(s,'CH5-SIDE-01'),'猫咪大盗'),['CH5-SIDE-02']);
+});
+test('the saved gas-station original is reused unchanged and no caption or unrelated attachment is introduced',()=>{
+ const gas=CHAPTER_FIVE_SIDE_NEWS[2];assert.equal(gas.figure,'photo-gas-station-missing');assert.equal(gas.photoAfterParagraph,2);assert.equal(gas.caption,undefined);assert.equal(createHash('sha256').update(readFileSync(new URL('art/gas-station-missing.png',import.meta.url))).digest('hex'),'e36405b4113bb17d5e62350e9c1ff5c69c3c68b9e7534a99de6689f628b73bca');
+});
+test('reading all optional stories does not grant a mainline review, chapter completion or a mystery trigger',()=>{
+ const before=chapterFiveFixture();let s=before;for(const d of CHAPTER_FIVE_SIDE_NEWS)s=openDocument(s,d.id);assert.deepEqual(s.matthew,before.matthew);assert.deepEqual(s.annie,before.annie);assert.deepEqual(s.nora,before.nora);assert.deepEqual(s.viety,before.viety);assert.deepEqual(s.chapterMail,before.chapterMail);assert.equal(matthewComplete(s),false);assert.ok(fileDocuments(s).some(d=>d.id==='CH5-SIDE-02'&&d.folderId==='police-public'));assert.ok(hydrate(JSON.parse(JSON.stringify(s))).read.includes('CH5-SIDE-03'));
+ Object.assign(s.matthew.draft,{month:'6',day:'2',missingEvidence:'gas-station-tape',recipientSurname:'price',recipientGiven:'alan',withdrawalSurname:'cole',withdrawalGiven:'brian',busOwner:'lake-facilities',assistedRite:'technological-baptism'});assert.equal(submitMatthew(s).ok,true);
+});
+test('existing same-topic public results remain alongside their old peers',()=>{
+ const s=chapterFiveFixture();assert.deepEqual(find(s,'马修·里德').filter(id=>id.startsWith('CH5-')).sort(),['CH5-01','CH5-07']);assert.deepEqual(find(s,'雪梨镇警察局').filter(id=>id.startsWith('CH5-')),['CH5-05']);assert.ok(find(s,'保罗·米勒').includes('CH4-13'));assert.ok(find(s,'保罗·米勒').includes('CH5-01'));for(const q of ['EV','0711','043','CP-0602','07-0526','photo-notes.txt'])assert.deepEqual(find(s,q),[],q);
+});
