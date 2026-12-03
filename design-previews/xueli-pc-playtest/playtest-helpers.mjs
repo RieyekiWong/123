@@ -45,7 +45,7 @@ export async function openPersonalNote(page) {
 
 // Only these authored personal names may contain middle dots in this playtest.
 export function expectNameOnlyMiddleDots(text) {
-  const names=['弗兰克·戴维斯','维拉·陈','丹尼尔·默瑟','托马斯·哈德森','马修·里德','朱恩·沃德','安妮·沃克','露西·沃克','保罗·米勒','玛莎·格林','玛格丽特·沃斯','玛格丽特·希尔','詹姆斯·波特','诺拉·贝尔','丹尼尔·布鲁克斯','诺尔·帕克','范迪塞尔·龙','艾达·里德','罗伯特·沃尔什','安妮·贝克'];
+  const names=['艾伦·普莱斯','布莱恩·科尔','弗兰克·戴维斯','维拉·陈','丹尼尔·默瑟','托马斯·哈德森','马修·里德','朱恩·沃德','安妮·沃克','露西·沃克','保罗·米勒','玛莎·格林','玛格丽特·沃斯','玛格丽特·希尔','詹姆斯·波特','诺拉·贝尔','丹尼尔·布鲁克斯','诺尔·帕克','范迪塞尔·龙','艾达·里德','罗伯特·沃尔什','安妮·贝克'];
   const rest=names.reduce((value,name)=>value.replaceAll(name,''),String(text));
   expect(rest).not.toContain('\u00b7');
 }

@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-05-v30-evidence-records",
+  "version": "chapters-01-05-v31-six-mainline-questions",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -179,22 +179,37 @@
     "fixed-year-separate-month-day-question",
     "second-plain-evidence-choice-question",
     "both-evidence-reviews-and-legacy-save-retention",
-    "unauthored-remaining-questions-and-chapter-six-closed"
+    "all-six-author-approved-matthew-questions",
+    "all-six-required-for-chapter-six-unlock",
+    "eleven-verbatim-additional-pdf-documents",
+    "exact-author-supplied-0711-supplemental-mail",
+    "three-separate-private-police-search-indices",
+    "actual-filing-enables-terminal-installation",
+    "preserve-v30-installed-terminals",
+    "finish-mail-before-once-only-help-and-notice",
+    "exact-help-pauses-and-two-cries",
+    "private-authored-work-notice-attachment",
+    "shared-complete-person-name-library",
+    "annie-seven-scheduled-old-lake-destination",
+    "annie-eight-global-matthew-reed-choice",
+    "cross-chapter-annie-seven-eight-backfill",
+    "user-supplied-recorder-original-photo-inline-and-zoom"
   ],
   "chapterFive": {
-    "status": "confirmed-opening",
-    "approvedNews": 4,
+    "status": "complete-mainline",
+    "approvedNews": 8,
     "approvedEvidence": 4,
+    "approvedInternalDocuments": 8,
     "availableQuestions": [
       1,
-      2
-    ],
-    "pendingQuestions": [
+      2,
       3,
       4,
       5,
       6
     ],
-    "chapterSixLocked": true
+    "pendingQuestions": [],
+    "chapterSixUnlock": "all-six-formal-reviews",
+    "chapterSixStoryAdded": false
   }
 }

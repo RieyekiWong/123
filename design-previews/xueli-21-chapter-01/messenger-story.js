@@ -72,6 +72,7 @@
   lines('xueli.chapter-05','wcr_new',[
     ['找到你了，我需要你的帮.....\n\n我这里有一篇新闻\n\n你先看看\n\n看完以后，把它放进「我的文档」里的「未结案件」文件夹\n\n别删掉\n\n我们之后还会用到它','Found you, I need your hel.....\n\nI have a news article here\n\nHave a look first\n\nAfter you read it, put it in the “Unresolved cases” folder in “My Documents”\n\nDon’t delete it\n\nWe’ll need it again'],
   ]);
+  lines('xueli.chapter-05-work-notice','wcr_new',[["你有没有觉得很奇怪\n\n救我......\n\n怎么每次查到最后都有这个...湖区设施管理公司\n\n之前的公共工程是他们\n\n现在连那辆巴士也是他们的\n\n我翻到了一份旧文件\n\n救救我......\n\n你看看警察局到底在帮谁做事","Do you find it strange\n\nSave me......\n\nHow does it always end with this... Lake District Facilities Management Company\n\nThe public works before were theirs\n\nNow even that bus belongs to them\n\nI found an old document\n\nPlease save me......\n\nHave a look at who the police are really working for"]]);
   batches['xueli.chapter-05-terminal']={room:'wcr_new',keys:[]};
   // Sent only after the first Annie answer is formally verified.
   // Terse and task-focused, unlike the warmer message before it.

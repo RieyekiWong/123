@@ -64,7 +64,7 @@ test('the guide is due five minutes after chapter entry, independent of question
 test('the real messenger sends the exact multiline final dialogue once and preserves old authored messages',()=>{
  const c=messenger(),D=c.StillwaterStoryData,M=c.StillwaterChatModel,batch=D.batches['xueli.chapter-04-company'];assert.equal(CHAPTER_MAIL['chapter-04-company'].batch,'xueli.chapter-04-company');assert.equal(batch.room,'wcr_new');assert.equal(batch.keys.length,1);
  assert.equal(D.messages[batch.keys[0]].text[0],approved.dialogue);assert.equal(D.messages[batch.keys[0]].text[0].split('\n\n').length,3);assert.ok(!D.messages[batch.keys[0]].text[0].includes('位体教'));
- const previous=Object.entries(D.messages).filter(([id])=>!id.startsWith('xueli.chapter-04-company.')&&!id.startsWith('xueli.chapter-05.')).sort(([a],[b])=>a<b?-1:a>b?1:0);assert.equal(createHash('sha256').update(JSON.stringify(previous)).digest('hex'),approved.previousMessageCopySHA256);
+ const previous=Object.entries(D.messages).filter(([id])=>!id.startsWith('xueli.chapter-04-company.')&&!id.startsWith('xueli.chapter-05')).sort(([a],[b])=>a<b?-1:a>b?1:0);assert.equal(createHash('sha256').update(JSON.stringify(previous)).digest('hex'),approved.previousMessageCopySHA256);
  let s=M.fresh();s.story.request='accepted';s.story.delivered.push('xueli.accepted');M.deliver(s,'xueli.chapter-04-company');s=M.hydrate(JSON.parse(JSON.stringify(s)));for(let i=0;i<50;i++)M.advance(s,100,{chatActive:false});M.deliver(s,'xueli.chapter-04-company');for(let i=0;i<50;i++)M.advance(s,100,{chatActive:false});assert.equal(s.messages.filter(m=>m.key===batch.keys[0]).length,1);
 });
 test('three uploaded originals keep their PNG bytes, dimensions and article positions without captions',()=>{

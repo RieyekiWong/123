@@ -1,0 +1,827 @@
+{
+  "baseline": "d05b85e",
+  "questions": [
+    {
+      "id": 1,
+      "fields": [
+        "surname",
+        "given"
+      ],
+      "prompt": {
+        "zh": "安妮一直寻找的妹妹叫什么名字？",
+        "en": "What is the full name of the sister Annie has been looking for?"
+      }
+    },
+    {
+      "id": 2,
+      "fields": [
+        "company"
+      ],
+      "prompt": {
+        "zh": "1996年和2007年的招聘活动涉及哪家相同企业？",
+        "en": "Which company was involved in the recruitment in both 1996 and 2007?"
+      }
+    },
+    {
+      "id": 3,
+      "fields": [
+        "tenure"
+      ],
+      "prompt": {
+        "zh": "露西失联前在这家公司工作了多久？",
+        "en": "Approximately how long did Lucy work for the company before contact was lost?"
+      }
+    },
+    {
+      "id": 4,
+      "fields": [
+        "occupation"
+      ],
+      "prompt": {
+        "zh": "安妮的职业是什么？",
+        "en": "What is Annie’s occupation?"
+      }
+    },
+    {
+      "id": 5,
+      "fields": [
+        "dormitory"
+      ],
+      "prompt": {
+        "zh": "员工宿舍的准确地点在哪里？",
+        "en": "What is the exact location of the staff dormitory?"
+      }
+    },
+    {
+      "id": 6,
+      "fields": [
+        "controller"
+      ],
+      "prompt": {
+        "zh": "招聘公司的实际控制方是谁？",
+        "en": "Who actually controls the recruitment company?"
+      }
+    },
+    {
+      "id": 9,
+      "fields": [
+        "records"
+      ],
+      "prompt": {
+        "zh": "安妮在2019年调查什么记录而受到关注？",
+        "en": "What records was Annie investigating in 2019 that drew attention?"
+      }
+    },
+    {
+      "id": 10,
+      "fields": [],
+      "requiresPrerequisites": 54
+    },
+    {
+      "id": 11,
+      "fields": [],
+      "requiresPrerequisites": 54
+    }
+  ],
+  "requiredIds": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "pools": {
+    "surname": [
+      {
+        "id": "cole",
+        "label": {
+          "zh": "科尔",
+          "en": "Cole"
+        },
+        "aliases": [
+          "科尔",
+          "Cole"
+        ]
+      },
+      {
+        "id": "green",
+        "label": {
+          "zh": "格林",
+          "en": "Green"
+        },
+        "aliases": [
+          "格林",
+          "Green"
+        ]
+      },
+      {
+        "id": "miller",
+        "label": {
+          "zh": "米勒",
+          "en": "Miller"
+        },
+        "aliases": [
+          "米勒",
+          "Miller"
+        ]
+      },
+      {
+        "id": "reed",
+        "label": {
+          "zh": "里德",
+          "en": "Reed"
+        },
+        "aliases": [
+          "里德",
+          "Reed"
+        ]
+      },
+      {
+        "id": "walker",
+        "label": {
+          "zh": "沃克",
+          "en": "Walker"
+        },
+        "aliases": [
+          "沃克",
+          "Walker"
+        ]
+      },
+      {
+        "id": "ward",
+        "label": {
+          "zh": "沃德",
+          "en": "Ward"
+        },
+        "aliases": [
+          "沃德",
+          "Ward"
+        ]
+      }
+    ],
+    "given": [
+      {
+        "id": "ada",
+        "label": {
+          "zh": "艾达",
+          "en": "Ada"
+        },
+        "aliases": [
+          "艾达",
+          "Ada"
+        ]
+      },
+      {
+        "id": "annie",
+        "label": {
+          "zh": "安妮",
+          "en": "Annie"
+        },
+        "aliases": [
+          "安妮",
+          "Annie"
+        ]
+      },
+      {
+        "id": "june",
+        "label": {
+          "zh": "朱恩",
+          "en": "June"
+        },
+        "aliases": [
+          "朱恩",
+          "June"
+        ]
+      },
+      {
+        "id": "lucy",
+        "label": {
+          "zh": "露西",
+          "en": "Lucy"
+        },
+        "aliases": [
+          "露西",
+          "Lucy"
+        ]
+      },
+      {
+        "id": "margaret",
+        "label": {
+          "zh": "玛格丽特",
+          "en": "Margaret"
+        },
+        "aliases": [
+          "玛格丽特",
+          "Margaret"
+        ]
+      },
+      {
+        "id": "martha",
+        "label": {
+          "zh": "玛莎",
+          "en": "Martha"
+        },
+        "aliases": [
+          "玛莎",
+          "Martha"
+        ]
+      },
+      {
+        "id": "paul",
+        "label": {
+          "zh": "保罗",
+          "en": "Paul"
+        },
+        "aliases": [
+          "保罗",
+          "Paul"
+        ]
+      }
+    ],
+    "company": [
+      {
+        "id": "湖区设施管理公司",
+        "label": {
+          "zh": "湖区设施管理公司",
+          "en": "Lake District Facilities Management Company"
+        },
+        "seen": [
+          "NEWS-007",
+          "NEWS-017",
+          "NEWS-018",
+          "NEWS-024"
+        ],
+        "aliases": [
+          "湖区设施管理公司",
+          "Lake District Facilities Management Company"
+        ],
+        "all": []
+      },
+      {
+        "id": "青鸟照相馆",
+        "label": {
+          "zh": "青鸟照相馆",
+          "en": "Bluebird Photo"
+        },
+        "seen": [
+          "profile",
+          "directory",
+          "reply"
+        ],
+        "aliases": [
+          "青鸟照相馆",
+          "Bluebird Photo",
+          "Bluebird Photo Studio"
+        ],
+        "all": []
+      },
+      {
+        "id": "河湾社区中心",
+        "label": {
+          "zh": "河湾社区中心",
+          "en": "Riverbend Community Centre"
+        },
+        "seen": [
+          "NEWS-007",
+          "NEWS-017"
+        ],
+        "aliases": [
+          "河湾社区中心",
+          "Riverbend Community Centre"
+        ],
+        "all": []
+      },
+      {
+        "id": "位体教",
+        "label": {
+          "zh": "位体教",
+          "en": "Viety Church"
+        },
+        "seen": [
+          "NEWS-004",
+          "NEWS-011",
+          "NEWS-012"
+        ],
+        "aliases": [
+          "位体教",
+          "Viety Church"
+        ],
+        "all": []
+      },
+      {
+        "id": "湖区就业援助基金会",
+        "label": {
+          "zh": "湖区就业援助基金会",
+          "en": "Lake District Employment Assistance Foundation"
+        },
+        "seen": [],
+        "aliases": [
+          "湖区就业援助基金会",
+          "Lake District Employment Assistance Foundation"
+        ],
+        "all": []
+      },
+      {
+        "id": "雪梨镇图书馆",
+        "label": {
+          "zh": "雪梨镇图书馆",
+          "en": "Snowley Town Library"
+        },
+        "seen": [],
+        "aliases": [
+          "雪梨镇图书馆",
+          "Snowley Town Library"
+        ],
+        "all": []
+      },
+      {
+        "id": "沃克面包店",
+        "label": {
+          "zh": "沃克面包店",
+          "en": "Walker Bakery"
+        },
+        "seen": [],
+        "aliases": [
+          "沃克面包店",
+          "Walker Bakery"
+        ],
+        "all": []
+      }
+    ],
+    "tenure": [
+      {
+        "id": "约一个月",
+        "label": {
+          "zh": "约一个月",
+          "en": "About one month"
+        },
+        "seen": [
+          "NEWS-018"
+        ],
+        "aliases": [
+          "约一个月",
+          "About one month",
+          "一个月",
+          "onemonth"
+        ],
+        "all": []
+      },
+      {
+        "id": "约半年",
+        "label": {
+          "zh": "约半年",
+          "en": "About six months"
+        },
+        "seen": [
+          "NEWS-007",
+          "NEWS-018",
+          "NEWS-024"
+        ],
+        "aliases": [
+          "约半年",
+          "About six months",
+          "半年",
+          "约六个月",
+          "六个月",
+          "约6个月",
+          "6个月",
+          "halfayear",
+          "abouthalfayear",
+          "sixmonths",
+          "aboutsixmonths",
+          "6months",
+          "about6months"
+        ],
+        "all": []
+      },
+      {
+        "id": "约十一年",
+        "label": {
+          "zh": "约十一年",
+          "en": "About eleven years"
+        },
+        "seen": [
+          "NEWS-007"
+        ],
+        "aliases": [
+          "约十一年",
+          "About eleven years",
+          "十一年",
+          "elevenyears"
+        ],
+        "all": []
+      },
+      {
+        "id": "约十六年",
+        "label": {
+          "zh": "约十六年",
+          "en": "About sixteen years"
+        },
+        "seen": [
+          "NEWS-024"
+        ],
+        "aliases": [
+          "约十六年",
+          "About sixteen years",
+          "十六年",
+          "sixteenyears"
+        ],
+        "all": []
+      },
+      {
+        "id": "约三个月",
+        "label": {
+          "zh": "约三个月",
+          "en": "About three months"
+        },
+        "seen": [],
+        "aliases": [
+          "约三个月",
+          "About three months"
+        ],
+        "all": []
+      },
+      {
+        "id": "约一年",
+        "label": {
+          "zh": "约一年",
+          "en": "About one year"
+        },
+        "seen": [],
+        "aliases": [
+          "约一年",
+          "About one year"
+        ],
+        "all": []
+      },
+      {
+        "id": "约两年",
+        "label": {
+          "zh": "约两年",
+          "en": "About two years"
+        },
+        "seen": [],
+        "aliases": [
+          "约两年",
+          "About two years"
+        ],
+        "all": []
+      }
+    ],
+    "occupation": [
+      {
+        "id": "餐馆经营者",
+        "label": {
+          "zh": "餐馆经营者",
+          "en": "Restaurant owner"
+        },
+        "seen": [],
+        "aliases": [
+          "餐馆经营者",
+          "Restaurant owner"
+        ],
+        "all": []
+      },
+      {
+        "id": "学校教师",
+        "label": {
+          "zh": "学校教师",
+          "en": "School teacher"
+        },
+        "seen": [],
+        "aliases": [
+          "学校教师",
+          "School teacher"
+        ],
+        "all": []
+      },
+      {
+        "id": "医院护士",
+        "label": {
+          "zh": "医院护士",
+          "en": "Hospital nurse"
+        },
+        "seen": [],
+        "aliases": [
+          "医院护士",
+          "Hospital nurse"
+        ],
+        "all": []
+      },
+      {
+        "id": "图书馆管理员",
+        "label": {
+          "zh": "图书馆管理员",
+          "en": "Librarian"
+        },
+        "seen": [],
+        "aliases": [
+          "图书馆管理员",
+          "Librarian"
+        ],
+        "all": []
+      },
+      {
+        "id": "社区志愿者",
+        "label": {
+          "zh": "社区志愿者",
+          "en": "Community volunteer"
+        },
+        "seen": [],
+        "aliases": [
+          "社区志愿者",
+          "Community volunteer"
+        ],
+        "all": []
+      },
+      {
+        "id": "旅馆员工",
+        "label": {
+          "zh": "旅馆员工",
+          "en": "Hotel employee"
+        },
+        "seen": [],
+        "aliases": [
+          "旅馆员工",
+          "Hotel employee"
+        ],
+        "all": []
+      },
+      {
+        "id": "杂货店经营者",
+        "label": {
+          "zh": "杂货店经营者",
+          "en": "Grocery shop owner"
+        },
+        "seen": [],
+        "aliases": [
+          "杂货店经营者",
+          "Grocery shop owner"
+        ],
+        "all": []
+      },
+      {
+        "id": "面包店经营者",
+        "label": {
+          "zh": "面包店经营者",
+          "en": "Bakery owner"
+        },
+        "seen": [
+          "NEWS-034"
+        ],
+        "aliases": [
+          "面包店经营者",
+          "Bakery owner",
+          "面包店店主",
+          "经营面包店",
+          "沃克面包店经营者",
+          "沃克面包店店主",
+          "bakeryowner",
+          "bakeryoperator",
+          "ownerofwalkerbakery"
+        ],
+        "all": [
+          "NEWS-024"
+        ]
+      },
+      {
+        "id": "照相馆经营者",
+        "label": {
+          "zh": "照相馆经营者",
+          "en": "Photography shop owner"
+        },
+        "seen": [
+          "profile",
+          "directory",
+          "reply"
+        ],
+        "aliases": [
+          "照相馆经营者",
+          "Photography shop owner"
+        ],
+        "all": []
+      },
+      {
+        "id": "新闻记者",
+        "label": {
+          "zh": "新闻记者",
+          "en": "News reporter"
+        },
+        "seen": [
+          "weekly",
+          "profile",
+          "NEWS-007",
+          "NEWS-011",
+          "NEWS-012",
+          "NEWS-034"
+        ],
+        "aliases": [
+          "新闻记者",
+          "News reporter"
+        ],
+        "all": []
+      },
+      {
+        "id": "设施维护助理",
+        "label": {
+          "zh": "设施维护助理",
+          "en": "Facilities maintenance assistant"
+        },
+        "seen": [
+          "NEWS-017"
+        ],
+        "aliases": [
+          "设施维护助理",
+          "Facilities maintenance assistant"
+        ],
+        "all": []
+      }
+    ],
+    "dormitory": [
+      {
+        "id": "雪梨镇旧湖区",
+        "label": {
+          "zh": "雪梨镇旧湖区",
+          "en": "Snowley Old Lake District"
+        },
+        "seen": [
+          "NEWS-017",
+          "NEWS-018"
+        ],
+        "aliases": [
+          "雪梨镇旧湖区",
+          "Snowley Old Lake District",
+          "旧湖区",
+          "Old Lake District"
+        ],
+        "all": []
+      },
+      {
+        "id": "桦树街6号",
+        "label": {
+          "zh": "桦树街6号",
+          "en": "6 Birch Street"
+        },
+        "seen": [
+          "directory",
+          "reply"
+        ],
+        "aliases": [
+          "桦树街6号",
+          "6 Birch Street",
+          "桦树街 6 号"
+        ],
+        "all": []
+      },
+      {
+        "id": "河湾社区中心",
+        "label": {
+          "zh": "河湾社区中心",
+          "en": "Riverbend Community Centre"
+        },
+        "seen": [
+          "NEWS-007",
+          "NEWS-017"
+        ],
+        "aliases": [
+          "河湾社区中心",
+          "Riverbend Community Centre"
+        ],
+        "all": []
+      },
+      {
+        "id": "雪梨镇旧湖区松林路47号",
+        "label": {
+          "zh": "雪梨镇旧湖区松林路47号",
+          "en": "47 Pinewood Road, Old Lake District, Snowley"
+        },
+        "seen": [
+          "CH4-14"
+        ],
+        "aliases": [
+          "雪梨镇旧湖区松林路47号",
+          "47 Pinewood Road, Old Lake District, Snowley",
+          "47 Pinewood Road, Snowley Old Lake District",
+          "Snowley Old Lake District 47 Pinewood Road"
+        ],
+        "all": []
+      }
+    ],
+    "controller": [
+      {
+        "id": "湖区设施管理公司",
+        "label": {
+          "zh": "湖区设施管理公司",
+          "en": "Lake District Facilities Management Company"
+        },
+        "seen": [
+          "NEWS-007",
+          "NEWS-017",
+          "NEWS-018",
+          "NEWS-024"
+        ],
+        "aliases": [
+          "湖区设施管理公司",
+          "Lake District Facilities Management Company"
+        ],
+        "all": []
+      },
+      {
+        "id": "位体教",
+        "label": {
+          "zh": "位体教",
+          "en": "Viety Church"
+        },
+        "seen": [
+          "NEWS-004",
+          "NEWS-011",
+          "NEWS-012"
+        ],
+        "aliases": [
+          "位体教",
+          "Viety Church"
+        ],
+        "all": []
+      },
+      {
+        "id": "河湾社区中心",
+        "label": {
+          "zh": "河湾社区中心",
+          "en": "Riverbend Community Centre"
+        },
+        "seen": [
+          "NEWS-007",
+          "NEWS-017"
+        ],
+        "aliases": [
+          "河湾社区中心",
+          "Riverbend Community Centre"
+        ],
+        "all": []
+      }
+    ],
+    "records": [
+      {
+        "id": "招聘广告",
+        "label": {
+          "zh": "招聘广告",
+          "en": "Recruitment adverts"
+        },
+        "seen": [
+          "NEWS-017",
+          "NEWS-024"
+        ],
+        "aliases": [
+          "招聘广告",
+          "Recruitment adverts"
+        ],
+        "all": []
+      },
+      {
+        "id": "寻人启事",
+        "label": {
+          "zh": "寻人启事",
+          "en": "Missing-person notices"
+        },
+        "seen": [
+          "NEWS-018",
+          "NEWS-024"
+        ],
+        "aliases": [
+          "寻人启事",
+          "Missing-person notices"
+        ],
+        "all": []
+      },
+      {
+        "id": "失踪者家属来信",
+        "label": {
+          "zh": "失踪者家属来信",
+          "en": "Letters from missing people’s families"
+        },
+        "seen": [
+          "NEWS-024"
+        ],
+        "aliases": [
+          "失踪者家属来信",
+          "Letters from missing people’s families"
+        ],
+        "all": []
+      },
+      {
+        "id": "录像带",
+        "label": {
+          "zh": "录像带",
+          "en": "Videotapes"
+        },
+        "seen": [
+          "NEWS-004"
+        ],
+        "aliases": [
+          "录像带",
+          "Videotapes"
+        ],
+        "all": []
+      }
+    ]
+  }
+}
