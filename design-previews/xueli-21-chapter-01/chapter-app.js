@@ -1,6 +1,6 @@
-import { availableChapter as unlockedChapter, vietyStarted, submitViety } from './viety-model.js';
+import { vietyStarted, submitViety } from './viety-model.js';
 import { vietyAppView, vietyCasebookView } from './viety-view.js';
-import {matthewStarted,caseFolderAvailable,policeInstalled,installPoliceTerminal,fileChapterFiveNews,submitMatthew} from './matthew-model.js';
+import {matthewStarted,finishPoliceMail,switchPoliceSection,caseFolderAvailable,policeInstalled,installPoliceTerminal,fileChapterFiveNews,submitMatthew} from './matthew-model.js';
 import {matthewCasebookView,policeTerminalView} from './matthew-view.js';
 import { MUSIC_LIBRARY } from './music-library.js';
 import { AVAILABLE_MUSIC } from './music-files.js';
@@ -17,7 +17,7 @@ import { openBrowserUrl } from './blog-router.js';
 import { storyImages, createPhotoViewer } from './chapter-images.js';
 import { CHOICE_OPTIONS, unmappedDraft } from './notebook-choices.js';
 import { ASSETS, BY_ID, HINTS, UI_COPY, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, sourceById } from './chapter-data.js';
-import { SAVE_KEY, fresh, hydrate, unlockedApps, openDocument, search, canRead, fileDocuments, isInternetDocument, rememberReadingView, readingPosition, switchReadingApp, submitChoices, objective, FEEDBACK } from './chapter-model.js';
+import { availableChapter as unlockedChapter, SAVE_KEY, fresh, hydrate, unlockedApps, openDocument, search, canRead, fileDocuments, isInternetDocument, rememberReadingView, readingPosition, switchReadingApp, submitChoices, objective, FEEDBACK } from './chapter-model.js';
 import { createDesktopClick } from './desktop-audio.js';
 import { createWorkspace } from './desktop-shell.js';
 import { reuseById } from './reuse/ready-icons.js';
@@ -144,7 +144,7 @@ function chooseCaseFolder(id){
   dialog.querySelector('[data-cancel-case-folder]').onclick=close;
   dialog.querySelector('[data-confirm-case-folder]').onclick=()=>{
     rememberScroll();const next=fileChapterFiveNews(state,id,'unresolved-cases');if(next===state)return;
-    state=next;state=switchReadingApp(state,'files');state.folder='unresolved-cases';state.doc=null;state=rememberReadingView(state,0);close();persist();render({focus:true});showFilingNotice('unresolved-cases');
+    state=next;workspace.completeChapter('chapter-05-terminal');state=switchReadingApp(state,'files');state.folder='unresolved-cases';state.doc=null;state=rememberReadingView(state,0);close();persist();render({focus:true});showFilingNotice('unresolved-cases');
   };
   dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();
 }
@@ -273,6 +273,7 @@ function render({ focus = false, restore = true } = {}) {
     root.querySelector('.desktop-layout').append(panel);
   }
   workspace?.sync();musicControls.sync();vietyInstaller?.sync();
+  requestAnimationFrame(checkPoliceMailEnd);
   if(state.workspace!=='computer')hideFilingNotice();
   else if(!filingNotice.hidden)filingNotice.textContent=filingMessage(filingNotice.dataset.folder);
   if(state.workspace==='computer') {
@@ -283,6 +284,11 @@ function render({ focus = false, restore = true } = {}) {
     const target = pane?.querySelector('h1') || pane;
     target?.focus({ preventScroll: true });
   }
+}
+function checkPoliceMailEnd(){
+  if(state.workspace!=='computer'||root.hidden||state.app!=='police'||state.doc!=='CH5-MAIL-0711'||state.matthew.mail0711Read)return;
+  const pane=root.querySelector('.window-content');if(!pane||pane.scrollTop+pane.clientHeight<pane.scrollHeight-12)return;
+  const next=finishPoliceMail(state);if(next===state)return;state=next;persist();workspace?.completeChapter('chapter-05-work-notice');
 }
 function openViety(){
   if(!vietyStarted(state))return;
@@ -299,6 +305,7 @@ function switchApp(app) {
 }
 function goDocument(id, app) {
   rememberScroll();
+  if(BY_ID[id]?.policeSection&&canRead(state,id))state=switchPoliceSection(state,BY_ID[id].policeSection);
   const newlyFiled=isInternetDocument(BY_ID[id]) && BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY' && !BY_ID[id].manualFiling && !state.read.includes(id);
   const next = openDocument(state, id, app==='files'?'files':state.app==='viety'&&BY_ID[id]?.publicationType==='official'?'viety':undefined);
   if (next === state) return;
@@ -345,12 +352,12 @@ root.addEventListener('click', event => {
   const button = event.target.closest('button');
   if (!button || button.disabled) return;
   if(button.dataset.fileCaseNews){chooseCaseFolder(button.dataset.fileCaseNews);return;}
-  if(button.dataset.policeSection&&policeInstalled(state)){rememberScroll();state.matthew.section=button.dataset.policeSection;state.doc=null;state=rememberReadingView(state);persist();render();return;}
+  if(button.dataset.policeSection&&policeInstalled(state)){rememberScroll();state=switchPoliceSection(state,button.dataset.policeSection);persist();render();return;}
   if(button.dataset.policeRecord){goDocument(button.dataset.policeRecord,'police');return;}
-  if(button.hasAttribute('data-police-back')){rememberScroll();state.matthew.section='evidence';state.doc=null;state=rememberReadingView(state);persist();render();return;}
+  if(button.hasAttribute('data-police-back')){rememberScroll();state.doc=null;state=rememberReadingView(state);persist();render();return;}
   if(button.hasAttribute('data-viety-home')){rememberScroll();state.doc=null;state=rememberReadingView(state,0);persist();render({restore:false});return;}
   if(button.hasAttribute('data-viety-casebook')&&vietyStarted(state)){rememberScroll();state.casebookChapter=4;state=switchReadingApp(state,'casebook');persist();render({focus:true,restore:false});return;}
-  if (button.dataset.caseChapter) { const chapter = Number(button.dataset.caseChapter); if (chapter >= 1 && chapter <= unlockedChapter(state)) { rememberScroll(); state.casebookChapter = chapter; persist(); render({focus:true,restore:false}); } return; }
+  if (button.dataset.caseChapter) { const chapter = Number(button.dataset.caseChapter); if (chapter >= 1 && chapter <= Math.min(5,unlockedChapter(state))) { rememberScroll(); state.casebookChapter = chapter; persist(); render({focus:true,restore:false}); } return; }
   if (button.dataset.folder) { rememberScroll(); state.folder = button.dataset.folder; state.doc = null; state=rememberReadingView(state); persist(); render(); return; }
   if (button.dataset.file) return goDocument(button.dataset.file, 'files');
   if (button.dataset.removeClipping !== undefined) { state.clippings.splice(Number(button.dataset.removeClipping), 1); persist(); render(); return; }
@@ -453,7 +460,7 @@ root.addEventListener('submit', event => {
 });
 root.addEventListener('scroll', event => {
   if(state.workspace !== 'computer' || root.hidden)return;
-  if (event.target.matches('.window-content')) { rememberScroll(); persist(); }
+  if (event.target.matches('.window-content')) { rememberScroll();checkPoliceMailEnd(); persist(); }
   if (event.target.matches('.notebook-panel')) { state.notebookScroll = event.target.scrollTop; persist(); }
 }, true);
 window.addEventListener('pagehide', () => { rememberScroll(); persist(); });

@@ -1,5 +1,7 @@
+import {CHAPTER_FIVE_PUBLIC,POLICE_MAINLINE_DOCUMENTS} from './chapter-five-mainline-data.js';
+
 // Author PDF supplies news 1–3; the subsequent user message supplies the optional Frank profile.
-export const CHAPTER_FIVE_NEWS = [
+const OPENING_NEWS = [
   {
     "id": "CH5-01",
     "contentId": "CH5-01",
@@ -61,6 +63,8 @@ export const CHAPTER_FIVE_NEWS = [
   },
   {
     "id": "CH5-02",
+    "figure": "photo-recorder-help",
+    "photoAfterParagraph": 2,
     "contentId": "CH5-02",
     "chapter": 5,
     "sourceType": "public_web",
@@ -337,5 +341,8 @@ for(const record of POLICE_RECORDS){
   if(evidenceDescriptions[record.evidenceCode])record.description=evidenceDescriptions[record.evidenceCode];
   record.paragraphs={zh:record.description?[record.description.zh]:[],en:record.description?[record.description.en]:[]};
 }
+
+export const CHAPTER_FIVE_NEWS=[...OPENING_NEWS,...CHAPTER_FIVE_PUBLIC];
+export const POLICE_DOCUMENTS=[...POLICE_RECORDS,...POLICE_MAINLINE_DOCUMENTS];
 
 export const CHAPTER_FIVE_SEARCH_RULES=Object.fromEntries(CHAPTER_FIVE_NEWS.map(doc=>[doc.id,{alternatives:doc.searchTerms.map(term=>[[term]]),marks:doc.searchTerms}]));

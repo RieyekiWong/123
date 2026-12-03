@@ -1,10 +1,15 @@
 {
-  "version": "chapters-01-05-v30-evidence-records",
+  "version": "chapters-01-05-v31-six-mainline-questions",
   "sourceBranch": "feature/snowley-chapter-three",
-  "sourceCommit": "d05b85eb09fbe24acb27e88fd6763c81cf2c03fa",
+  "sourceCommit": "2a285d1ef317f8a6bee2ceb9081f9183906894e5",
   "entry": "notebook-v1.html",
-  "report": "CHAPTER-05.zh-CN.md",
-  "checks": "chapter-five-checks.json",
-  "bundleSHA256": "85a740dbf1b09faffa2f580522d215ef9453025f333cb0c79bbec469c2b139f2",
-  "chapterFiveStatus": "confirmed opening, four evidence items and two approved questions"
+  "report": "CHAPTER-05-MAINLINE.zh-CN.md",
+  "checks": "chapter-five-mainline-checks.json",
+  "bundleSHA256": "46b1441a15630e0202adcc51a23056d95a1c908c60727f118b8214a1c0a5e5bc",
+  "chapterFiveStatus": "complete six-question mainline",
+  "annieBackfill": [
+    7,
+    8
+  ],
+  "recorderPhoto": "original user PNG after paragraph two"
 }

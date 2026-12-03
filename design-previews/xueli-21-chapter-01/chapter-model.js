@@ -1,5 +1,5 @@
-import { availableChapter as unlockedChapter, vietyStarted, freshViety, restoreViety } from './viety-model.js';
-import {matthewStarted,caseFolderAvailable,freshMatthew,restoreMatthew,policeInstalled} from './matthew-model.js';
+import { availableChapter as priorChapter, vietyStarted, freshViety, restoreViety } from './viety-model.js';
+import {matthewStarted,matthewComplete,policeWorkNoticeAvailable,caseFolderAvailable,freshMatthew,restoreMatthew,policeInstalled} from './matthew-model.js';
 import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
 import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, ANNIE_REQUIRED_IDS, ANNIE_BACKFILL_IDS } from './annie-model.js';
 import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraBlogAvailable } from './nora-model.js';
@@ -10,6 +10,8 @@ import { blogDocumentForUrl } from './blog-address.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
 import { ANSWER_ALIASES, BY_ID, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
 
+export const availableChapter=state=>matthewComplete(state)?6:priorChapter(state);
+const unlockedChapter=availableChapter;
 export const SAVE_KEY = 'stillwater-xueli-sample:v1';
 export const APPS = ['chat', 'files', 'mail', 'browser', 'casebook', 'notebook', 'viety', 'police'];
 export const READING_APPS = ['files', 'mail', 'browser', 'viety', 'police'];
@@ -41,6 +43,7 @@ export function sourceUnlocked(state, doc) {
     return noraStarted(state) && state.read.includes('hotel-open-day');
   if (doc.unlockRule === 'chapter-04-open') return vietyStarted(state);
   if (doc.unlockRule === 'chapter-05-open') return matthewStarted(state);
+  if(doc.unlockRule==='police-notice-available')return policeWorkNoticeAvailable(state);
   if (doc.unlockRule === 'police-terminal-installed') return policeInstalled(state);
   if (doc.unlockRule === 'always') return true;
   if (doc.unlockRule === 'note-read') return state.read.includes('note');

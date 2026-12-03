@@ -12,8 +12,8 @@ const roundtrip=s=>hydrate(JSON.parse(JSON.stringify(s)));
 const render=(fn,s,lang='zh',extra={})=>fn({state:{...s,lang},t:(zh,en)=>lang==='zh'?zh:en,local:v=>v?.[lang]??'',escape:v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),...extra});
 const five=(s,q)=>search(s,q).filter(d=>d.chapter===5).map(d=>d.id);
 test('all four author-approved Chinese articles remain exact and directly translated',()=>{
- assert.equal(CHAPTER_FIVE_NEWS.length,4);
- for(const d of CHAPTER_FIVE_NEWS){assert.equal(d.title.zh,approved[d.id].title);assert.deepEqual(d.paragraphs.zh,approved[d.id].paragraphs);assert.equal(d.paragraphs.en.length,d.paragraphs.zh.length);assert.ok(d.paragraphs.en.every(Boolean));}
+ assert.equal(CHAPTER_FIVE_NEWS.length,8);
+ for(const d of CHAPTER_FIVE_NEWS.slice(0,4)){assert.equal(d.title.zh,approved[d.id].title);assert.deepEqual(d.paragraphs.zh,approved[d.id].paragraphs);assert.equal(d.paragraphs.en.length,d.paragraphs.zh.length);assert.ok(d.paragraphs.en.every(Boolean));}
  assert.match(CHAPTER_FIVE_NEWS[2].paragraphs.zh.join(''),/令人感动奇怪的是/);assert.match(CHAPTER_FIVE_NEWS[2].paragraphs.zh.join(''),/EV-什么什么/);assert.doesNotMatch(JSON.stringify(CHAPTER_FIVE_NEWS),/EV-0719/);
  const f=CHAPTER_FIVE_NEWS[3];assert.equal(f.date,'2004-08-19');assert.equal(f.paragraphs.zh.length,20);assert.match(f.paragraphs.zh[3],/介绍，哪怕：$/);assert.match(f.paragraphs.zh[0],/列入到永久黑名单/);
 });
@@ -38,8 +38,8 @@ test('news one is filed by an actual saved folder action only after reading',()=
 test('all four evidence items have exactly the approved identity and status',()=>{
  assert.deepEqual(POLICE_RECORDS.map(r=>({code:r.evidenceCode,title:r.title.zh,status:r.status.zh})),evidence.records);assert.deepEqual(POLICE_RECORDS.find(r=>r.evidenceCode==='EV-0719').history,evidence.recorderHistory);assert.ok(POLICE_RECORDS.slice(0,3).every(r=>!r.owner&&r.history.length===0));assert.ok(POLICE_RECORDS.every(r=>r.sourceType==='police_record'&&!PUBLIC_WEB_DOCUMENTS.includes(r)));
 });
-test('terminal installation follows the third news; internal EV prefix finds four without knowing their numbers',()=>{
- let s=chapterFiveFixture();assert.equal(installPoliceTerminal(s),s);s=openDocument(s,'CH5-03');assert.equal(policeInstalled(s),false);s=installPoliceTerminal(s);assert.equal(policeInstalled(s),true);assert.equal(installPoliceTerminal(s),s);
+test('terminal installation follows the filed news; internal EV prefix finds four without knowing their numbers',()=>{
+ let s=chapterFiveFixture();assert.equal(installPoliceTerminal(s),s);s=openDocument(s,'CH5-01');assert.equal(policeInstalled(s),false);s=fileChapterFiveNews(s,'CH5-01','unresolved-cases');s=installPoliceTerminal(s);assert.equal(policeInstalled(s),true);assert.equal(installPoliceTerminal(s),s);
  for(const q of ['EV','ev','EV-','EV-07','EV 07'])assert.deepEqual(searchPoliceEvidence(s,q).map(r=>r.evidenceCode),['EV-0716','EV-0717','EV-0718','EV-0719']);
  for(const r of POLICE_RECORDS){for(const q of [r.evidenceCode,r.title.zh,r.title.en])assert.deepEqual(searchPoliceEvidence(s,q).map(d=>d.id),[r.id],q);}
  for(const q of ['保罗·米勒','Paul Miller','录音机','recorder'])assert.deepEqual(searchPoliceEvidence(s,q).map(r=>r.evidenceCode),['EV-0719']);for(const q of ['','   ','--','EV-9999'])assert.deepEqual(searchPoliceEvidence(s,q),[]);
@@ -68,12 +68,12 @@ test('question two uses the exact plain four-item pool in both languages with no
  for(const lang of ['zh','en']){const html=render(matthewCasebookView,chapterFiveFixture(),lang),options=html.match(/id="matthew-missingEvidence"[\s\S]*?<\/select>/)[0];assert.equal((options.match(/<option/g)||[]).length,5);assert.doesNotMatch(options,/保管|归还|遗失|销毁|In storage|Returned|Lost|Destroyed/);for(const o of MATTHEW_EVIDENCE_OPTIONS)assert.ok(options.includes(o.label[lang]));}
 });
 test('both evidence answers review without hidden read conditions and survive older saves',()=>{
- let s=chapterFiveFixture();assert.ok(!s.read.some(id=>id.startsWith('CH5-')));Object.assign(s.matthew.draft,{month:'6',day:'10',missingEvidence:'black-wallet'});let r=submitMatthew(s);assert.deepEqual(r.errors,[1,2]);assert.deepEqual(r.state.matthew.reviews,{});
- Object.assign(s.matthew.draft,{month:'6',day:'2',missingEvidence:'gas-station-tape'});r=submitMatthew(s);assert.deepEqual(r.errors,[]);assert.equal(matthewQuestionVerified(r.state,1),true);assert.equal(matthewQuestionVerified(r.state,2),true);assert.equal(matthewComplete(r.state),false);s=roundtrip(r.state);assert.equal(matthewQuestionVerified(s,1),true);assert.equal(matthewQuestionVerified(s,2),true);
+ let s=chapterFiveFixture();assert.ok(!s.read.some(id=>id.startsWith('CH5-')));Object.assign(s.matthew.draft,{month:'6',day:'10',missingEvidence:'black-wallet'});let r=submitMatthew(s);assert.deepEqual(r.errors,[1,2,3,4,5,6]);assert.deepEqual(r.state.matthew.reviews,{});
+ Object.assign(s.matthew.draft,{month:'6',day:'2',missingEvidence:'gas-station-tape'});r=submitMatthew(s);assert.deepEqual(r.errors,[3,4,5,6]);assert.equal(matthewQuestionVerified(r.state,1),true);assert.equal(matthewQuestionVerified(r.state,2),true);assert.equal(matthewComplete(r.state),false);s=roundtrip(r.state);assert.equal(matthewQuestionVerified(s,1),true);assert.equal(matthewQuestionVerified(s,2),true);
  const old=structuredClone(s);delete old.matthew.draft.missingEvidence;delete old.matthew.reviews[2];const restored=roundtrip(old);assert.equal(matthewQuestionVerified(restored,1),true);assert.equal(restored.matthew.draft.missingEvidence,'');assert.equal(matthewQuestionVerified(restored,2),false);
 });
 test('wrong alternatives fail, authoring placeholders cannot unlock a sixth chapter',()=>{
- for(const answer of ['black-wallet','car-keys','silver-recorder']){const s=chapterFiveFixture();Object.assign(s.matthew.draft,{month:'6',day:'2',missingEvidence:answer});const r=submitMatthew(s);assert.deepEqual(r.errors,[2]);assert.equal(matthewQuestionVerified(r.state,1),true);assert.equal(matthewQuestionVerified(r.state,2),false);}
+ for(const answer of ['black-wallet','car-keys','silver-recorder']){const s=chapterFiveFixture();Object.assign(s.matthew.draft,{month:'6',day:'2',missingEvidence:answer});const r=submitMatthew(s);assert.deepEqual(r.errors,[2,3,4,5,6]);assert.equal(matthewQuestionVerified(r.state,1),true);assert.equal(matthewQuestionVerified(r.state,2),false);}
  const s=chapterFiveFixture();s.matthew.reviews=Object.fromEntries([1,2,3,4,5,6].map(id=>[id,{month:'6',day:'2',missingEvidence:'gas-station-tape'}]));const restored=roundtrip(s);assert.deepEqual(Object.keys(restored.matthew.reviews),['1','2']);assert.equal(matthewComplete(restored),false);assert.equal(availableChapter(restored),5);assert.equal(canRead(restored,'human-resources'),false);
 });
 test('new public and police sources, query, folder and independent scroll restore regardless of read order',()=>{

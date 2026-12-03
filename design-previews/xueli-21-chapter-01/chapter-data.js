@@ -1,5 +1,5 @@
 import { CHAPTER_FOUR_DOCUMENTS } from './chapter-four-data.js';
-import { CHAPTER_FIVE_NEWS, POLICE_RECORDS } from './chapter-five-data.js';
+import { CHAPTER_FIVE_NEWS, POLICE_DOCUMENTS } from './chapter-five-data.js';
 import { INTRO_DOCUMENT } from './intro-note.js';
 import { CHAPTER_TWO_DOCUMENTS } from './chapter-two-data.js';
 import { CHAPTER_THREE_DOCUMENTS, BLOG_DOCUMENTS } from './chapter-three-data.js';
@@ -7,6 +7,7 @@ import { CHAPTER_THREE_DOCUMENTS, BLOG_DOCUMENTS } from './chapter-three-data.js
 export const CONTENT_REVISION = 'snowley-chapters-01-04-issue-5';
 
 export const ASSETS = {
+  "photo-recorder-help":{"zh":"录音机照片","en":"Recorder photograph"},
   "photo-paul-highway": {"zh":"公路命案新闻图片","en":"Highway homicide news photograph"},
   "photo-undercover-dormitory": {"zh":"员工宿舍新闻图片","en":"Staff dormitory news photograph"},
   "photo-paul-interviewer": {"zh":"面试官新闻图片","en":"Interviewer news photograph"},
@@ -678,7 +679,7 @@ export const HINTS = {
   ]
 };
 
-export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS, ...CHAPTER_THREE_DOCUMENTS, ...BLOG_DOCUMENTS, ...CHAPTER_FOUR_DOCUMENTS, ...CHAPTER_FIVE_NEWS, ...POLICE_RECORDS];
+export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS, ...CHAPTER_THREE_DOCUMENTS, ...BLOG_DOCUMENTS, ...CHAPTER_FOUR_DOCUMENTS, ...CHAPTER_FIVE_NEWS, ...POLICE_DOCUMENTS];
 export const BY_ID = Object.fromEntries(DOCUMENTS.map(doc => [doc.id, doc]));
 // In-game access rules only; static files are not encrypted or server protected.
 export const PUBLIC_WEB_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => doc.sourceType === 'public_web'));

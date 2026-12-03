@@ -1,3 +1,4 @@
+import {globalPersonNameOptions} from './person-name-options.js';
 import { chapter2Started } from './chapter-access.js';
 // Chapter two reviews are separate from Churen's appointment deductions.
 const text = (zh,en) => ({zh,en});
@@ -9,15 +10,15 @@ export const ANNIE_QUESTIONS = [
   {id:4,fields:['occupation'],prompt:text('安妮的职业是什么？','What is Annie’s occupation?')},
   {id:5,fields:['dormitory'],prompt:text('员工宿舍的准确地点在哪里？','What is the exact location of the staff dormitory?')},
   {id:6,fields:['controller'],prompt:text('招聘公司的实际控制方是谁？','Who actually controls the recruitment company?')},
-  {id:7,fields:['destination'],prompt:text('招聘巴士最终停在哪里？','Where does the recruitment bus finally stop?')},
-  {id:8,fields:['officerSurname','officerGiven'],prompt:text('当年处理招聘现场的警员是谁？','Which police officer dealt with the recruitment incident?')},
+  {id:7,fields:['destination'],prompt:text('2007年的招聘巴士被安排前往哪里？','Where was the recruitment bus scheduled to go in 2007?')},
+  {id:8,fields:['officerSurname','officerGiven'],prompt:text('当年负责处理招聘现场纠纷的警员是谁？','Which police officer was responsible for handling the recruitment dispute?')},
   {id:9,fields:['records'],prompt:text('安妮在2019年调查什么记录而受到关注？','What records was Annie investigating in 2019 that drew attention?')},
   // Reserved design slots only. No unapproved final questions or answers ship.
   {id:10,fields:[],requiresPrerequisites:54},
   {id:11,fields:[],requiresPrerequisites:54},
 ];
 export const ANNIE_REQUIRED_IDS = [1,2,3,4];
-export const ANNIE_BACKFILL_IDS = [5,6];
+export const ANNIE_BACKFILL_IDS = [5,6,7,8];
 const fields = [...ANNIE_QUESTIONS.flatMap(q=>q.fields),'officer'];
 export function freshAnnie() { return {draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}}; }
 export function sanitizeAnnieDraft(raw) {
@@ -33,7 +34,9 @@ function matches(state,id,draft) {
   if(id===4)return ['面包店经营者','面包店店主','经营面包店','沃克面包店经营者','沃克面包店店主','bakeryowner','bakeryoperator','ownerofwalkerbakery'].includes(d.occupation);
   if(id===5)return ['雪梨镇旧湖区松林路47号','47PinewoodRoadOldLakeDistrictSnowley','47PinewoodRoadSnowleyOldLakeDistrict','SnowleyOldLakeDistrict47PinewoodRoad'].map(norm).includes(d.dormitory);
   if(id===6)return ['位体教','vietychurch'].includes(d.controller);
-  // Questions 7–9 still have no approved answers.
+  if(id===7)return ['旧湖区','oldlakedistrict'].includes(d.destination);
+  if(id===8)return ['里德','reed'].includes(d.officerSurname)&&['马修','matthew'].includes(d.officerGiven);
+  // Question 9 still has no approved answer.
   return false;
 }
 export function annieQuestionVerified(state,id) { return matches(state,id,state.annie?.reviews?.[id]); }
@@ -121,7 +124,7 @@ const answerChoices={
   ],
   dormitory:[oldLake,birch,riverbend,option('雪梨镇旧湖区松林路47号','雪梨镇旧湖区松林路47号','47 Pinewood Road, Old Lake District, Snowley',['CH4-14'],['47 Pinewood Road, Snowley Old Lake District','Snowley Old Lake District 47 Pinewood Road'])],
   controller:[lakeCompany,viety,riverbend],
-  destination:[riverbend,oldLake,bluebird],
+  destination:[riverbend,option('旧湖区','旧湖区','Old Lake District',[]),bluebird],
   records:[
     option('招聘广告','招聘广告','Recruitment adverts',['NEWS-017','NEWS-024']),
     option('寻人启事','寻人启事','Missing-person notices',['NEWS-018','NEWS-024']),
@@ -131,6 +134,7 @@ const answerChoices={
 };
 export function annieAnswerOptions(state,field) {
   if(!visibleAnnieQuestions(state).some(q=>q.fields.includes(field)))return [];
+  if(['officerSurname','officerGiven'].includes(field))return globalPersonNameOptions(field);
   if(['surname','officerSurname'].includes(field))return annieNameOptions(state,'surname');
   if(['given','officerGiven'].includes(field))return annieNameOptions(state,'given');
   return answerChoices[field] || [];

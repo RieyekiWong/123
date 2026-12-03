@@ -1,4 +1,4 @@
-import {matthewStarted,policeAttachmentAvailable,policeInstalled} from './matthew-model.js';
+import {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable,policeInstalled} from './matthew-model.js';
 import {CHAPTER_FIVE_NEWS} from './chapter-five-data.js';
 import { chapter1Verified } from './chapter-access.js';
 import { CHAPTER_MAIL, announceChapter, chapterVerified } from './chapter-mail.js';
@@ -21,7 +21,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -70,6 +70,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     const log=host.querySelector('.chat-messages');if(!log)return;
     const state=getState(),snapshot=chat.storyState();
     const specs=[
+      {kind:'work-notice',batch:'xueli.chapter-05-work-notice',available:policeWorkNoticeAvailable(state),title:t('雪梨镇警察局｜内部工作通知','Snowley Police Department | Internal work notice'),label:t('文件附件','Document attachment'),action:t('打开','Open'),attr:'data-ch5-notice'},
       {kind:'news',batch:'xueli.chapter-05',available:matthewStarted(state),title:CHAPTER_FIVE_NEWS[0].title[state.lang],label:t('新闻附件','News attachment'),action:t('打开','Open'),attr:'data-ch5-news'},
       {kind:'terminal',batch:'xueli.chapter-05-terminal',available:policeAttachmentAvailable(state),title:t('警局内部终端','Police terminal'),label:t('程序附件','Program attachment'),action:policeInstalled(state)?t('打开','Open'):t('安装','Install'),attr:'data-ch5-install'},
     ];
@@ -239,6 +240,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       openMystery(); return;
     }
     if (target.hasAttribute('data-mystery-chat')) { openMystery(); return; }
+    if(target.hasAttribute('data-ch5-notice')&&policeWorkNoticeAvailable(getState())){switchTo('computer');openSource('CH5-NOTICE-0711');return;}
     if(target.hasAttribute('data-ch5-news')&&matthewStarted(getState())){switchTo('computer');openSource('CH5-01');return;}
     if(target.hasAttribute('data-ch5-install')&&policeAttachmentAvailable(getState())){switchTo('computer');installPolice();return;}
     if(target.hasAttribute('data-connect-remote')){connectRemote();return;}

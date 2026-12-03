@@ -1,0 +1,14 @@
+{
+  "pdf": "第五章 (1).pdf",
+  "pdfSHA256": "a62c8480863ee84f462876f84fdcaea9a0d31733e4e2cd21a3d2989f1ed7c718",
+  "handoffSHA256": "ccbf3483120c4c7d875c0e5ef2485d6e5b2c136fbb2a6b69e68da6ce6981e9f9",
+  "fixedQuestions": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "optionalPageNineNotImplemented": true
+}
