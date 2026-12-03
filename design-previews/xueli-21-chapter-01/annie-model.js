@@ -11,7 +11,7 @@ export const ANNIE_QUESTIONS = [
   {id:5,fields:['dormitory'],prompt:text('员工宿舍的准确地点在哪里？','What is the exact location of the staff dormitory?')},
   {id:6,fields:['controller'],prompt:text('招聘公司的实际控制方是谁？','Who actually controls the recruitment company?')},
   {id:7,fields:['destination'],prompt:text('2007年的招聘巴士被安排前往哪里？','Where was the recruitment bus scheduled to go in 2007?')},
-  {id:8,fields:['officerSurname','officerGiven'],prompt:text('当年负责处理招聘现场纠纷的警员是谁？','Which police officer was responsible for handling the recruitment dispute?')},
+  {id:8,fields:['officerSurname','officerGiven'],prompt:text('2007年7月11日，负责处理白色巴士拦截事件的警员是谁？','On 11 July 2007, which police officer handled the white bus interception?')},
   {id:9,fields:['records'],prompt:text('安妮在2019年调查什么记录而受到关注？','What records was Annie investigating in 2019 that drew attention?')},
   // Reserved design slots only. No unapproved final questions or answers ship.
   {id:10,fields:[],requiresPrerequisites:54},

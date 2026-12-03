@@ -1,11 +1,11 @@
 {
-  "version": "chapters-01-05-v32-side-stories-and-police-download",
+  "version": "chapters-01-05-v33-continuity-copy-fix",
   "sourceBranch": "feature/snowley-chapter-three",
-  "sourceCommit": "2fbc81f6212b9af6c190ebd689444b812a43434e",
+  "sourceCommit": "e05eee69e358ea018cdea0173c4ab9188c904b3e",
   "entry": "notebook-v1.html",
   "report": "CHAPTER-05-SIDE-INSTALL.zh-CN.md",
   "checks": "chapter-five-side-install-checks.json",
-  "bundleSHA256": "6ce1a55765c58582ef8b92f93a7ffb9dd5007305a9833512722b56e15ae03ea7",
+  "bundleSHA256": "18958ae077f7d6693c9f1b3df0f26b7b73f8b11a81f77c5742953b1fd36e2c40",
   "completeChapters": [
     1,
     2,
@@ -21,5 +21,30 @@
     "original gas station photo after paragraph two",
     "original intercepted bus photo after paragraph three"
   ],
-  "allPriorProgressAndAudioRetained": true
+  "allPriorProgressAndAudioRetained": true,
+  "latestCopyCorrection": {
+    "sourceFiles": [
+      "annie-model.js",
+      "chapter-five-mainline-data.js",
+      "chapter-two-data.js"
+    ],
+    "annieEightPrompt": "2007年7月11日，负责处理白色巴士拦截事件的警员是谁？",
+    "sameAnswer": "里德 / 马修",
+    "busDepartureSentence": "最终，安妮被带离现场，白色巴士随后驶离现场。",
+    "interviewOpeningAdded": "本次采访于2012年通过网络电话完成，记者并未与安妮·沃克本人见面。",
+    "interviewDate": "2012-09-13",
+    "otherGameContentAndRulesUnchanged": true,
+    "testBaselinesUpdatedWithUserApproval": true,
+    "previewUnitTests": {
+      "passed": 200,
+      "failed": 0
+    },
+    "rootUnitTests": {
+      "passed": 156,
+      "failed": 0
+    },
+    "browserFlowCount": 8,
+    "rootBuild": "passed",
+    "bundleMatchesOnlyRequestedCopyChanges": true
+  }
 }

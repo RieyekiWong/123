@@ -143,7 +143,7 @@ export const CHAPTER_FIVE_PUBLIC=[
         "「你们根本不知道自己要去哪里！」",
         "司机随后报警。",
         "赶到现场的警员马修·里德要求安妮立即离开道路，双方发生了激烈争执。",
-        "最终，安妮被带离现场，白色巴士继续驶离雪梨镇。",
+        "最终，安妮被带离现场，白色巴士随后驶离现场。",
         "但警方表示，现场没有发现任何乘客求救，所以安妮该行为简直可以用疯子来形容。",
         "记者尝试联系安妮，截至发稿时尚未得到回应。"
       ],
@@ -154,7 +154,7 @@ export const CHAPTER_FIVE_PUBLIC=[
         "“You have no idea where you’re going!”",
         "The driver then called the police.",
         "Officer Matthew Reed arrived and ordered Annie to leave the road. A heated argument followed.",
-        "Annie was eventually taken away from the scene, and the white bus continued out of Snowley.",
+        "Annie was eventually taken away from the scene, and the white bus then left the scene.",
         "But the police said no passengers had been seen asking for help, so Annie’s behaviour could only be described as that of a lunatic.",
         "Reporters tried to contact Annie but had received no response at the time of publication."
       ]
