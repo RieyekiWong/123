@@ -4,6 +4,7 @@
 // Original PNG files are unmodified. Full credits and hashes are local.
 const icon=(file,palette,zh,en)=>({file:'desktop-icons/star-pixel/'+file,palette,label:{zh,en},nativeSize:32});
 export const DESKTOP_PROGRAM_ICONS={
+  'app-police':icon('folder-saved-search.png','sky','警局内部终端','Police terminal'),
   'app-viety':{file:'art/viety-app.png',palette:'mint',label:{zh:'VIETY',en:'VIETY'},nativeSize:32},
   'app-files':icon('folder.png','amber','文件','Files'),
   'app-mail':icon('applications-mail.png','coral','邮件','Mail'),
@@ -17,6 +18,7 @@ export const DESKTOP_PROGRAM_ICONS={
   'folder-interviews':icon('folder-image-people.png','mint','采访文件夹','Interviews folder'),
 };
 export const FOLDER_ICON_IDS={
+  'unresolved-cases':'folder-documents',
   personal:'folder-documents',unsorted:'folder-unsorted',weekly:'folder-bookmark',
   directory:'folder-search',interview:'folder-interviews',mail:'app-mail',
   'north-shore':'folder-bookmark',riverbend:'folder-bookmark',youth:'folder-bookmark',

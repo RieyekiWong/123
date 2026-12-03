@@ -1,4 +1,5 @@
 import { CHAPTER_FOUR_DOCUMENTS } from './chapter-four-data.js';
+import { CHAPTER_FIVE_NEWS, POLICE_RECORDS } from './chapter-five-data.js';
 import { INTRO_DOCUMENT } from './intro-note.js';
 import { CHAPTER_TWO_DOCUMENTS } from './chapter-two-data.js';
 import { CHAPTER_THREE_DOCUMENTS, BLOG_DOCUMENTS } from './chapter-three-data.js';
@@ -677,7 +678,7 @@ export const HINTS = {
   ]
 };
 
-export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS, ...CHAPTER_THREE_DOCUMENTS, ...BLOG_DOCUMENTS, ...CHAPTER_FOUR_DOCUMENTS];
+export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS, ...CHAPTER_THREE_DOCUMENTS, ...BLOG_DOCUMENTS, ...CHAPTER_FOUR_DOCUMENTS, ...CHAPTER_FIVE_NEWS, ...POLICE_RECORDS];
 export const BY_ID = Object.fromEntries(DOCUMENTS.map(doc => [doc.id, doc]));
 // In-game access rules only; static files are not encrypted or server protected.
 export const PUBLIC_WEB_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => doc.sourceType === 'public_web'));

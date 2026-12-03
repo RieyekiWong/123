@@ -1,0 +1,81 @@
+{
+  "records": [
+    {
+      "code": "EV-0716",
+      "title": "黑色钱包",
+      "status": "保管中"
+    },
+    {
+      "code": "EV-0717",
+      "title": "汽车钥匙",
+      "status": "已归还"
+    },
+    {
+      "code": "EV-0718",
+      "title": "加油站监控录像带",
+      "status": "已遗失"
+    },
+    {
+      "code": "EV-0719",
+      "title": "银色袖珍录音机",
+      "status": "已销毁"
+    }
+  ],
+  "recorderHistory": [
+    {
+      "date": "2007-05-26",
+      "action": {
+        "zh": "录音机送入证物室",
+        "en": "Recorder delivered to the evidence room"
+      },
+      "handler": {
+        "zh": "马修·里德",
+        "en": "Matthew Reed"
+      }
+    },
+    {
+      "date": "2007-06-02",
+      "action": {
+        "zh": "录音机被取走",
+        "en": "Recorder taken away"
+      },
+      "handler": {
+        "zh": "马修·里德",
+        "en": "Matthew Reed"
+      }
+    },
+    {
+      "date": "2007-06-07",
+      "action": {
+        "zh": "录音机被送回",
+        "en": "Recorder returned"
+      },
+      "handler": {
+        "zh": "未登记",
+        "en": "Not registered"
+      }
+    },
+    {
+      "date": "2007-06-10",
+      "action": {
+        "zh": "录音机已销毁",
+        "en": "Recorder destroyed"
+      },
+      "handler": {
+        "zh": "未登记",
+        "en": "Not registered"
+      }
+    }
+  ],
+  "questionTwo": {
+    "prompt": "除了保罗·米勒的录音机，还有哪件证物丢失了？",
+    "options": [
+      "黑色钱包",
+      "汽车钥匙",
+      "加油站监控录像带",
+      "银色袖珍录音机"
+    ],
+    "answer": "gas-station-tape"
+  },
+  "previousDocumentsSHA256": "b571e1b00cacd8541453b85dcb77cffecf8c6040c5a5c6a6779e7deb761a2309"
+}

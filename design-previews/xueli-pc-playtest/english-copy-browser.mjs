@@ -27,7 +27,7 @@ const storyContext=vm.createContext({});
 for(const file of ['../../site-media.js','../../chat-data.js','../../chat-personas.js','../../chat-protocol.js','../../chat-fallback.js','../../chat-model.js','../../chat-photos.js','../xueli-21-chapter-01/messenger-story.js'])vm.runInContext(readFileSync(new URL(file,import.meta.url),'utf8'),storyContext);
 const M=storyContext.StillwaterChatModel,story=JSON.parse(JSON.stringify(storyContext.StillwaterStoryData));
 const chatSeed=M.fresh();chatSeed.story.request='accepted';
-for(const id of Object.keys(story.batches).filter(id=>!['xueli.opening','xueli.remote-ready','xueli.chapter-04-company'].includes(id)))M.deliver(chatSeed,id);
+for(const id of Object.keys(story.batches).filter(id=>!id.startsWith('xueli.chapter-05')&&!['xueli.opening','xueli.remote-ready','xueli.chapter-04-company'].includes(id)))M.deliver(chatSeed,id);
 for(let i=0;i<5000;i++)M.advance(chatSeed,100,{chatActive:true});
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});
@@ -89,7 +89,7 @@ try{
    await page.locator(`[data-chat-room=${room}]`).first().click();
    expectNameOnlyMiddleDots(await page.locator('#wechat-host').innerText());
    const bubbles=(await page.locator('.chat-messages .chat-bubble').allTextContents()).map(clean);
-   for(const [id,message] of Object.entries(story.messages).filter(([id,message])=>message.room===room&&!id.startsWith('xueli.chapter-04-company.'))){
+   for(const [id,message] of Object.entries(story.messages).filter(([id,message])=>message.room===room&&!id.startsWith('xueli.chapter-04-company.')&&!id.startsWith('xueli.chapter-05.'))){
     expect(bubbles).toContain(clean(message.text[lang==='en'?1:0]));report.chatMessages.push({id,room,lang,bodyMatches:true});
    }
   }
