@@ -282,7 +282,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     ],
     "paragraphs": {
       "zh": [
-        "十六年前，安妮·沃克向妹妹露西推荐了一份高薪工作。半年后，露西失踪了。如今，安妮家中的餐桌上堆着招聘广告、寻人启事和其他失踪者家属寄来的信。",
+        "本次采访于2012年通过网络电话完成，记者并未与安妮·沃克本人见面。十六年前，安妮·沃克向妹妹露西推荐了一份高薪工作。半年后，露西失踪了。如今，安妮家中的餐桌上堆着招聘广告、寻人启事和其他失踪者家属寄来的信。",
         "记者： 你是什么时候发现，可能不止露西一个人失踪的？",
         "安妮： 2007年，我曾经去那边阻止过一辆招聘巴士。当时有个叫保罗·米勒的年轻人，坚持要上车。他说自己从俄亥俄州过来，已经辞掉了原来的工作。我后来一直记得他。",
         "记者： 你觉得这两件事有关吗？",
@@ -294,7 +294,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "采访结束时，安妮看了一眼时间，说自己还得赶回橡树街的店里帮忙。"
       ],
       "en": [
-        "Sixteen years ago, Annie Walker recommended a well-paying job to her younger sister, Lucy. Six months later, Lucy disappeared. Today, Annie's kitchen table is covered with job ads, missing-person flyers, and letters from families looking for their own loved ones.",
+        "This interview was conducted via an internet call in 2012; the reporter did not meet Annie Walker in person. Sixteen years ago, Annie Walker recommended a well-paying job to her younger sister, Lucy. Six months later, Lucy disappeared. Today, Annie's kitchen table is covered with job ads, missing-person flyers, and letters from families looking for their own loved ones.",
         "Reporter: When did you start to think Lucy might not be the only one?",
         "Annie: Back in 2007, I tried to stop a recruitment bus. A young man named Paul Miller insisted on getting on. He'd come all the way from Ohio and said he'd already quit his old job. I never forgot him.",
         "Reporter: Do you think the two cases are connected?",
