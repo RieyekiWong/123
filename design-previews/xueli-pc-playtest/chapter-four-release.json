@@ -1,8 +1,8 @@
 {
-  "version": "chapters-01-04-v27-viety-public-app",
+  "version": "chapters-01-04-v28-original-search-only",
   "sourceBranch": "feature/snowley-chapter-three",
-  "sourceCommit": "6dd1d9481a28e4e00edaec11accbbc101493dedc",
+  "sourceCommit": "9dac0911813ffdb2cb6009998bab401b1f9fce6a",
   "entry": "notebook-v1.html",
-  "report": "CHAPTER-04.zh-CN.md",
-  "checks": "chapter-four-checks.json"
+  "report": "VIETY-SEARCH.zh-CN.md",
+  "checks": "viety-single-search-checks.json"
 }

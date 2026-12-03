@@ -2,16 +2,12 @@ import { CHAPTER_FOUR_DOCUMENTS } from './chapter-four-data.js';
 import { VIETY_ICON_FILE } from './viety-installer.js';
 import { VIETY_QUESTIONS, vietyStarted, vietyComplete, vietyQuestionVerified, vietyAnswerOptions, vietyChoiceId } from './viety-model.js';
 
-export function vietyAppView({state,t,local,escape,readerView,search}){
+export function vietyAppView({state,t,local,escape,readerView}){
   if(!vietyStarted(state))return '';
   const sourceLabel=doc=>doc.publicationType==='official'?t('官方资料','Official publication'):t('独立新闻','Independent reporting');
   const result=doc=>`<article class="search-result viety-source" data-source-type="${doc.publicationType||'independent_news'}"><p class="result-meta">${escape(local(doc.origin))}   ${sourceLabel(doc)}   ${escape(local(doc.dateLabel)||doc.date)}</p><h2><button class="text-button" data-open="${doc.id}">${escape(local(doc.title))}</button></h2>${doc.approvalStatus==='NEEDS_APPROVED_COPY'?`<p class="pending-copy">${t('正文待补充','Full text pending')}</p>`:''}</article>`;
-  const header=`<header class="viety-public-header"><img src="${escape(globalThis.XueliAssets?.[VIETY_ICON_FILE]||VIETY_ICON_FILE)}" width="64" height="64" alt=""><div><h1>VIETY</h1><p>${t('位体教公开资料','Viety Church public information')}</p></div></header><nav class="viety-public-nav"><button class="text-button" data-viety-home>${t('公开介绍','Public information')}</button><button class="text-button" data-case-chapter="4" data-viety-casebook>${t('调查笔记','Investigation notes')}</button></nav><form id="viety-search-form" class="search-form" role="search"><label class="sr-only" for="viety-query">${t('资料检索','Search publications')}</label><input id="viety-query" name="vietyQuery" type="search" value="${escape(state.viety.query)}" placeholder="${t('输入完整名称','Enter a full name')}" autocomplete="off" maxlength="120"><button type="submit">${t('检索','Search')}</button></form>`;
+  const header=`<header class="viety-public-header"><img src="${escape(globalThis.XueliAssets?.[VIETY_ICON_FILE]||VIETY_ICON_FILE)}" width="64" height="64" alt=""><div><h1>VIETY</h1><p>${t('位体教公开资料','Viety Church public information')}</p></div></header><nav class="viety-public-nav"><button class="text-button" data-viety-home>${t('公开介绍','Public information')}</button><button class="text-button" data-case-chapter="4" data-viety-casebook>${t('调查笔记','Investigation notes')}</button></nav>`;
   if(state.doc)return `<section class="viety-public-app">${header}${readerView(CHAPTER_FOUR_DOCUMENTS.find(doc=>doc.id===state.doc))}</section>`;
-  if(state.viety.searchShown){
-    const docs=search(state,state.viety.query);
-    return `<section class="viety-public-app">${header}<section class="search-results"><h2>${t('检索：','Search: ')}${escape(state.viety.query)}</h2><p>${docs.length} ${t('份资料','sources')}</p>${docs.map(result).join('')||`<p>${t('没有找到相关公开资料。','No matching public sources found.')}</p>`}</section></section>`;
-  }
   return `<section class="viety-public-app">${header}<section class="viety-public-intro"><h2>${t('公开介绍与社区服务','Public information and community services')}</h2><div class="viety-featured">${CHAPTER_FOUR_DOCUMENTS.filter(doc=>doc.featured).map(result).join('')}</div></section></section>`;
 }
 
