@@ -289,7 +289,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "安妮： 我不知道。但他们都来过雪梨镇，都相信湖区设施管理公司能给自己一份好工作。公司说露西是自己辞职的，但我怎么都觉得不对劲。",
         "记者： 你现在还在做什么？",
         "安妮： 我把联系过我的家属都记在一本本子里。有时候他们打电话过来给我，可能也只是想找个人说说话，我都能理解的。",
-        "安妮拿出一张已经泛黄的照片。照片上的露西穿着一件红毛衣，正坐在姐姐家的餐桌旁。",
+        "采访结束后，记者收到了一封署名安妮·沃克的邮件，附件中是一张已经泛黄的照片。照片上的露西穿着一件红毛衣，正坐在姐姐家的餐桌旁。",
         "“这是她来雪梨镇后的第一个生日。”安妮说，“那时候我们都觉得，她终于正经一次，要好好生活了...”",
         "采访结束时，安妮看了一眼时间，说自己还得赶回橡树街的店里帮忙。"
       ],
@@ -301,7 +301,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
         "Annie: I don't know. But they both came to Snowley, and they both trusted Lake District Facilities Management Company to give them a decent job. The company told me Lucy had quit. Something about that has never felt right.",
         "Reporter: What are you doing now?",
         "Annie: I keep a notebook with the names of everyone who's contacted me. Sometimes a family member calls and they just need somebody to talk to. I get that.",
-        "Annie pulled out a faded photograph of Lucy in a red sweater, sitting at Annie's kitchen table.",
+        "After the interview, the reporter received an email signed Annie Walker, with a faded photograph attached. In the photograph, Lucy was wearing a red sweater and sitting at her sister’s kitchen table.",
         "“It was her first birthday after moving to Snowley,” Annie said. “Back then, we thought she was finally getting serious about life. That everything was going to work out...”",
         "At the end of the interview, Annie glanced at the time and said she had to get back to the shop on Oak Street to help out."
       ]

@@ -1,0 +1,63 @@
+{
+  "targetedUnitTests": 4,
+  "allPreviewUnitTests": 241,
+  "browserFlows": [
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "q9ExactBilingualPlaceQuestion": true,
+      "oneLocationSelect": true,
+      "wrongPlaceRejected": true,
+      "correctPlaceSavesAcrossRefreshAndLanguage": true,
+      "noChapterSixReadOrCompletionRequired": true,
+      "oldRecordsDraftPreserved": true,
+      "interviewExactOtherParagraphs": true,
+      "remoteInterviewAndDateRetained": true,
+      "noNewMailDocument": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "q9ExactBilingualPlaceQuestion": true,
+      "oneLocationSelect": true,
+      "wrongPlaceRejected": true,
+      "correctPlaceSavesAcrossRefreshAndLanguage": true,
+      "noChapterSixReadOrCompletionRequired": true,
+      "oldRecordsDraftPreserved": true,
+      "interviewExactOtherParagraphs": true,
+      "remoteInterviewAndDateRetained": true,
+      "noNewMailDocument": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "q9ExactBilingualPlaceQuestion": true,
+      "oneLocationSelect": true,
+      "wrongPlaceRejected": true,
+      "correctPlaceSavesAcrossRefreshAndLanguage": true,
+      "noChapterSixReadOrCompletionRequired": true,
+      "oldRecordsDraftPreserved": true,
+      "interviewExactOtherParagraphs": true,
+      "remoteInterviewAndDateRetained": true,
+      "noNewMailDocument": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "q9ExactBilingualPlaceQuestion": true,
+      "oneLocationSelect": true,
+      "wrongPlaceRejected": true,
+      "correctPlaceSavesAcrossRefreshAndLanguage": true,
+      "noChapterSixReadOrCompletionRequired": true,
+      "oldRecordsDraftPreserved": true,
+      "interviewExactOtherParagraphs": true,
+      "remoteInterviewAndDateRetained": true,
+      "noNewMailDocument": true,
+      "pageErrors": []
+    }
+  ],
+  "otherContent": "Original hash baseline retained, excluding only the approved new question and one photo paragraph"
+}

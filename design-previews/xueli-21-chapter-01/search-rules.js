@@ -1,5 +1,6 @@
 import { CHAPTER_FOUR_SEARCH_RULES } from './chapter-four-data.js';
 import { CHAPTER_FIVE_SEARCH_RULES } from './chapter-five-data.js';
+import {CHAPTER_SIX_SEARCH_RULES} from './chapter-six-data.js';
 // Public search recognises complete subjects and meaningful clue combinations.
 // Article bodies, internal IDs and filenames are not a catch-all search index.
 const compact=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
@@ -43,6 +44,11 @@ for(const term of ['苹果派','大赛','比赛','金苹果派','烘焙','博客
 export const PUBLIC_SEARCH_RULES = {
   ...CHAPTER_FOUR_SEARCH_RULES,
   ...CHAPTER_FIVE_SEARCH_RULES,
+  ...CHAPTER_SIX_SEARCH_RULES,
+  'CH4-14':{
+    alternatives:[...CHAPTER_FOUR_SEARCH_RULES['CH4-14'].alternatives,...person('维拉','陈','Vera','Chen')],
+    marks:[...CHAPTER_FOUR_SEARCH_RULES['CH4-14'].marks,'维拉陈','Vera Chen'],
+  },
   'hotel-open-day':{
     alternatives:[[hotel],[['静水','Stillwater'],['旅馆','hotel']],[['旅馆','hotel'],['周年','开放日','anniversary','open day']]],
     marks:[...hotel,'静水旅馆周年纪念开放日','Stillwater Hotel anniversary open day','诺拉贝尔','Nora Bell'],

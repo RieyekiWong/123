@@ -1,0 +1,32 @@
+[
+  {
+    "file": "dark-melancholic-atmosphere.mp3",
+    "uploadedFilename": "alengoa-dark-melancholic-atmosphere-483440.mp3",
+    "uploadedFileId": "file_00000000719881f6967dabc092697e47",
+    "minChapter": 5,
+    "bytes": 3863614,
+    "SHA256": "324b8e15f2692ec8d19cb7165ade6fd8f1932368504af4c90f41940fe15838d9",
+    "durationSeconds": 120.737938,
+    "originalBytesPreserved": true
+  },
+  {
+    "file": "atmospheric-mysterious-ambiance.mp3",
+    "uploadedFilename": "theojt-atmospheric-mysterious-ambiance-music-131952.mp3",
+    "uploadedFileId": "file_00000000757c81f684a6e68cd5e50131",
+    "minChapter": 5,
+    "bytes": 3667173,
+    "SHA256": "cfd429e1503a7f36acdf34b1422707405a45dd4ad67579437868caf7298c286e",
+    "durationSeconds": 114.599156,
+    "originalBytesPreserved": true
+  },
+  {
+    "file": "chill-synthwave-1.mp3",
+    "uploadedFilename": "foggysunrise-chill-synthwave-1-451092.mp3",
+    "uploadedFileId": "file_000000003da481f68097570c2058ac83",
+    "minChapter": 5,
+    "bytes": 9216835,
+    "SHA256": "8817f14e0fd5f69506ea1849e24363181661f0af32fc330ccf876b937c5b3769",
+    "durationSeconds": 288.026094,
+    "originalBytesPreserved": true
+  }
+]

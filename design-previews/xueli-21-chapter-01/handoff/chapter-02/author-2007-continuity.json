@@ -1,0 +1,42 @@
+{
+  "source": "Author’s two targeted chapter-two continuity corrections in this conversation",
+  "questionNine": {
+    "before": {
+      "id": 9,
+      "fields": [
+        "records"
+      ],
+      "prompt": {
+        "zh": "安妮在2019年调查什么记录而受到关注？",
+        "en": "What records was Annie investigating in 2019 that drew attention?"
+      }
+    },
+    "after": {
+      "id": 9,
+      "fields": [
+        "visitPlace"
+      ],
+      "prompt": {
+        "zh": "2007年，安妮·沃克前往哪里调查事件？",
+        "en": "Where did Annie Walker go to investigate in 2007?"
+      }
+    },
+    "correctAnswer": {
+      "zh": "静水旅馆",
+      "en": "Stillwater Hotel"
+    }
+  },
+  "photoParagraph": {
+    "sourceId": "NEWS-024",
+    "index": 7,
+    "before": {
+      "zh": "安妮拿出一张已经泛黄的照片。照片上的露西穿着一件红毛衣，正坐在姐姐家的餐桌旁。",
+      "en": "Annie pulled out a faded photograph of Lucy in a red sweater, sitting at Annie's kitchen table."
+    },
+    "after": {
+      "zh": "采访结束后，记者收到了一封署名安妮·沃克的邮件，附件中是一张已经泛黄的照片。照片上的露西穿着一件红毛衣，正坐在姐姐家的餐桌旁。",
+      "en": "After the interview, the reporter received an email signed Annie Walker, with a faded photograph attached. In the photograph, Lucy was wearing a red sweater and sitting at her sister’s kitchen table."
+    }
+  },
+  "unchangedDate": "2012-09-13"
+}

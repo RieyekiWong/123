@@ -12,14 +12,14 @@ export const ANNIE_QUESTIONS = [
   {id:6,fields:['controller'],prompt:text('招聘公司的实际控制方是谁？','Who actually controls the recruitment company?')},
   {id:7,fields:['destination'],prompt:text('2007年的招聘巴士被安排前往哪里？','Where was the recruitment bus scheduled to go in 2007?')},
   {id:8,fields:['officerSurname','officerGiven'],prompt:text('2007年7月11日，负责处理白色巴士拦截事件的警员是谁？','On 11 July 2007, which police officer handled the white bus interception?')},
-  {id:9,fields:['records'],prompt:text('安妮在2019年调查什么记录而受到关注？','What records was Annie investigating in 2019 that drew attention?')},
+  {id:9,fields:['visitPlace'],prompt:text('2007年，安妮·沃克前往哪里调查事件？','Where did Annie Walker go to investigate in 2007?')},
   // Reserved design slots only. No unapproved final questions or answers ship.
   {id:10,fields:[],requiresPrerequisites:54},
   {id:11,fields:[],requiresPrerequisites:54},
 ];
 export const ANNIE_REQUIRED_IDS = [1,2,3,4];
-export const ANNIE_BACKFILL_IDS = [5,6,7,8];
-const fields = [...ANNIE_QUESTIONS.flatMap(q=>q.fields),'officer'];
+export const ANNIE_BACKFILL_IDS = [5,6,7,8,9];
+const fields = [...ANNIE_QUESTIONS.flatMap(q=>q.fields),'officer','records'];
 export function freshAnnie() { return {draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{}}; }
 export function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
@@ -36,7 +36,7 @@ function matches(state,id,draft) {
   if(id===6)return ['位体教','vietychurch'].includes(d.controller);
   if(id===7)return ['旧湖区','oldlakedistrict'].includes(d.destination);
   if(id===8)return ['里德','reed'].includes(d.officerSurname)&&['马修','matthew'].includes(d.officerGiven);
-  // Question 9 still has no approved answer.
+  if(id===9)return ['静水旅馆','stillwaterhotel','hotel'].includes(d.visitPlace);
   return false;
 }
 export function annieQuestionVerified(state,id) { return matches(state,id,state.annie?.reviews?.[id]); }
@@ -125,12 +125,7 @@ const answerChoices={
   dormitory:[oldLake,birch,riverbend,option('雪梨镇旧湖区松林路47号','雪梨镇旧湖区松林路47号','47 Pinewood Road, Old Lake District, Snowley',['CH4-14'],['47 Pinewood Road, Snowley Old Lake District','Snowley Old Lake District 47 Pinewood Road'])],
   controller:[lakeCompany,viety,riverbend],
   destination:[riverbend,option('旧湖区','旧湖区','Old Lake District',[]),bluebird],
-  records:[
-    option('招聘广告','招聘广告','Recruitment adverts',['NEWS-017','NEWS-024']),
-    option('寻人启事','寻人启事','Missing-person notices',['NEWS-018','NEWS-024']),
-    option('失踪者家属来信','失踪者家属来信','Letters from missing people’s families',['NEWS-024']),
-    option('录像带','录像带','Videotapes',['NEWS-004']),
-  ],
+  visitPlace:[option('静水旅馆','静水旅馆','Stillwater Hotel',[],['hotel']),bluebird,riverbend,oldLake],
 };
 export function annieAnswerOptions(state,field) {
   if(!visibleAnnieQuestions(state).some(q=>q.fields.includes(field)))return [];

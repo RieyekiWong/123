@@ -1096,7 +1096,7 @@ svg,img {
 @media(prefers-reduced-motion:reduce){.intro-copy{transition:none;}.intro-copy p{transition-duration:.1s;}}
 
 /* Quiet filing receipt, independent of the message reminder at the lower left. */
-#file-added-notice {position:fixed;top:70px;right:24px;z-index:40;max-width:380px;padding:14px 20px;border:var(--edge);background:#e7f0dc;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:18px/1.5 Fusion,system-ui,sans-serif;pointer-events:none;overflow-wrap:anywhere;}
+#file-added-notice,#chapter-six-mail-notice {position:fixed;top:70px;right:24px;z-index:40;max-width:380px;padding:14px 20px;border:var(--edge);background:#e7f0dc;color:var(--ink);box-shadow:3px 3px 0 var(--ink);font:18px/1.5 Fusion,system-ui,sans-serif;pointer-events:none;overflow-wrap:anywhere;}
 
 /* Old-computer browser and the author's 2006 personal website. */
 .reader.outside-blog {max-width:1120px;margin:20px auto;background:#fffbed;border:2px solid var(--ink);padding:0;box-shadow:5px 5px 0 #a299b1;}
@@ -1152,3 +1152,25 @@ svg,img {
 .case-file-picker h2 {margin:0 0 18px;}
 .case-file-picker button {margin:12px 10px 0 0;}
 .case-folder-destination {padding-left:24px;border-left:3px solid var(--ink);}
+
+/* Vera's simulated personal site shares the existing low-resolution desktop palette. */
+.vera-site {margin:26px auto 40px;max-width:960px;padding:24px 30px;border:2px solid var(--ink);background:#e6ead9;font-family:Fusion,monospace;}
+.vera-site-header {padding:6px 0 18px;border-bottom:3px solid var(--teal);}
+.vera-site-header h1 {margin:0 0 10px;font-size:28px;}
+.vera-site-header p {overflow-wrap:anywhere;margin:8px 0;}
+.vera-site-login {max-width:560px;display:grid;gap:16px;margin:30px auto;padding:24px;border:2px solid var(--ink);background:var(--paper);}
+.vera-site-login label {font-size:22px;}
+.vera-site-login input {width:100%;min-width:0;padding:10px;border:2px solid var(--ink);background:#fffdf5;}
+.vera-site-login button {justify-self:start;}
+.vera-site-notes {display:grid;gap:16px;padding-top:12px;}
+.vera-site-notes article {padding:16px 22px;border:2px solid var(--ink);background:var(--paper);}
+.vera-site-notes h3,.vera-site-notes p {margin:6px 0;}
+.vera-note-unavailable {color:#756d7b;}
+.vera-site .reader {padding:28px 0;}
+.vera-choice-fields {grid-template-columns:repeat(2,minmax(0,1fr));}
+.vera-question-company {grid-column:1/-1;}
+.vera-casebook [data-question="1"] .vera-choice-fields>div:first-child {grid-column:1/-1;}
+
+#chapter-six-mail-notice {top:126px;background:#f8e6a1;z-index:41;}
+.chapter-six-entry-mails {display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;}
+.vera-casebook [data-question="4"] .vera-choice-fields {grid-template-columns:1fr;}

@@ -1,0 +1,52 @@
+{
+  "originalFiles": "All three uploaded MP3 SHA-256 hashes match source and playtest copies",
+  "managerTests": 25,
+  "browserFlows": [
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "actualUploadedFilesDecoded": [
+        "dark-melancholic-atmosphere",
+        "atmospheric-mysterious-ambiance",
+        "chill-synthwave-1"
+      ],
+      "chapterFourExcludesAllThree": true,
+      "chapterFiveAndSixIncludeSeven": true,
+      "liveProgressUpdatesPoolWithoutRestart": true,
+      "firstTiredAndOldFourRetained": true,
+      "randomGaps100to190Seconds": true,
+      "noConsecutiveRepeats": true,
+      "fadeAndVolume": true,
+      "mutePauseResumePosition": true,
+      "gameVisibilityPauseResume": true,
+      "hopeSpecificPlayAndRandomResume": true,
+      "singleUninterruptedManager": true,
+      "failedFileIsolatedWithoutStoppingGame": true,
+      "chapterSixSixQuestionsAndMailNoticeStillWork": true,
+      "pageErrors": [],
+      "failedMusicRequests": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "actualUploadedFilesDecoded": [
+        "dark-melancholic-atmosphere",
+        "atmospheric-mysterious-ambiance",
+        "chill-synthwave-1"
+      ],
+      "chapterFourExcludesAllThree": true,
+      "chapterFiveAndSixIncludeSeven": true,
+      "liveProgressUpdatesPoolWithoutRestart": true,
+      "firstTiredAndOldFourRetained": true,
+      "randomGaps100to190Seconds": true,
+      "noConsecutiveRepeats": true,
+      "fadeAndVolume": true,
+      "mutePauseResumePosition": true,
+      "gameVisibilityPauseResume": true,
+      "hopeSpecificPlayAndRandomResume": true,
+      "singleUninterruptedManager": true,
+      "failedFileIsolatedWithoutStoppingGame": true,
+      "chapterSixSixQuestionsAndMailNoticeStillWork": true,
+      "pageErrors": [],
+      "failedMusicRequests": []
+    }
+  ]
+}

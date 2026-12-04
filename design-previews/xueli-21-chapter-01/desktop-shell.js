@@ -1,3 +1,5 @@
+import {veraStarted,veraSiteAvailable,veraWarningAvailable} from './vera-model.js';
+import {VERA_SITE_URL} from './chapter-six-data.js';
 import {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable,policeInstalled} from './matthew-model.js';
 import {CHAPTER_FIVE_NEWS} from './chapter-five-data.js';
 import { chapter1Verified } from './chapter-access.js';
@@ -21,7 +23,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[]),...(!veraStarted(state)?['xueli.chapter-06-opening']:[]),...(!veraSiteAvailable(state)?['xueli.chapter-06-vera-site']:[]),...(!veraWarningAvailable(state)?['xueli.chapter-06-vera-draft']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -70,6 +72,9 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     const log=host.querySelector('.chat-messages');if(!log)return;
     const state=getState(),snapshot=chat.storyState();
     const specs=[
+      {kind:'annie-vera',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于雪梨镇失踪人员的线索','Leads About Missing People in Snowley'),label:t('安妮写给维拉的邮件','Annie’s email to Vera'),action:t('打开','Open'),attr:'data-ch6-opening-vera'},
+      {kind:'annie-price',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于我妹妹露西的失踪案','About My Sister Lucy’s Disappearance'),label:t('安妮写给普莱斯的邮件','Annie’s email to Price'),action:t('打开','Open'),attr:'data-ch6-opening-price'},
+      {kind:'vera-draft',batch:'xueli.chapter-06-vera-draft',available:veraWarningAvailable(state),title:t('请先不要联系普莱斯副局长！',"Please Don't Contact Deputy Chief Price Yet!"),label:t('邮件草稿','Email draft'),action:t('打开','Open'),attr:'data-ch6-vera-draft'},
       {kind:'work-notice',batch:'xueli.chapter-05-work-notice',available:policeWorkNoticeAvailable(state),title:t('雪梨镇警察局｜内部工作通知','Snowley Police Department | Internal work notice'),label:t('文件附件','Document attachment'),action:t('打开','Open'),attr:'data-ch5-notice'},
       {kind:'news',batch:'xueli.chapter-05',available:matthewStarted(state),title:CHAPTER_FIVE_NEWS[0].title[state.lang],label:t('新闻附件','News attachment'),action:t('打开','Open'),attr:'data-ch5-news'},
       {kind:'terminal',batch:'xueli.chapter-05-terminal',available:policeAttachmentAvailable(state),title:t('警局内部终端','Police terminal'),label:t('程序附件','Program attachment'),action:policeInstalled(state)?t('打开','Open'):t('安装','Install'),attr:'data-ch5-install'},
@@ -133,6 +138,11 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
     }
     connectionCard();chapterFiveAttachments();
+    if(veraSiteAvailable(state)&&snapshot.delivered.includes('xueli.chapter-06-vera-site')){
+      for(const bubble of host.querySelectorAll('.chat-bubble'))if(bubble.textContent.trim()===VERA_SITE_URL&&!bubble.querySelector('[data-vera-site-link]')){
+        const link=document.createElement('button');link.type='button';link.className='text-button';link.dataset.veraSiteLink='';link.textContent=VERA_SITE_URL;link.setAttribute('aria-label',t('打开维拉的私人网站','Open Vera’s personal website'));bubble.replaceChildren(link);
+      }
+    }
 
     const people = host.querySelector('[data-chat-action="people"]');
     if (people) {
@@ -240,6 +250,9 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       openMystery(); return;
     }
     if (target.hasAttribute('data-mystery-chat')) { openMystery(); return; }
+    if((target.hasAttribute('data-ch6-opening-vera')||target.hasAttribute('data-ch6-opening-price'))&&veraStarted(getState())){event.preventDefault();switchTo('computer');openSource(target.hasAttribute('data-ch6-opening-vera')?'CH6-MAIL-ANNIE':'CH6-MAIL-PRICE');return;}
+    if(target.hasAttribute('data-vera-site-link')&&veraSiteAvailable(getState())){event.preventDefault();switchTo('computer');openWebsite(VERA_SITE_URL);return;}
+    if(target.hasAttribute('data-ch6-vera-draft')&&veraWarningAvailable(getState())){event.preventDefault();switchTo('computer');openSource('CH6-MAIL-DRAFT');return;}
     if(target.hasAttribute('data-ch5-notice')&&policeWorkNoticeAvailable(getState())){switchTo('computer');openSource('CH5-NOTICE-0711');return;}
     if(target.hasAttribute('data-ch5-news')&&matthewStarted(getState())){switchTo('computer');openSource('CH5-01');return;}
     if(target.hasAttribute('data-ch5-install')&&policeAttachmentAvailable(getState())){switchTo('computer');installPolice();return;}

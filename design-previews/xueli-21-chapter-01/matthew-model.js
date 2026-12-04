@@ -1,6 +1,7 @@
 import {globalPersonNameOptions} from './person-name-options.js';
 import {vietyComplete} from './viety-model.js';
 import {POLICE_RECORDS,POLICE_DOCUMENTS} from './chapter-five-data.js';
+import {CHAPTER_SIX_POLICE} from './chapter-six-data.js';
 import {legacyPoliceInstalled,policeDownloadComplete} from './police-installer.js';
 
 export const MATTHEW_REQUIRED_IDS=[1,2,3,4,5,6];
@@ -89,11 +90,19 @@ export function finishPoliceMail(state){
 export function searchPoliceEvidence(state,query){
  if(!policeInstalled(state))return [];
  const q=String(query??'').normalize('NFKC').trim().toLowerCase();if(!norm(q))return [];
- return POLICE_RECORDS.filter(record=>/^ev(?:[-\s]?\d{0,4})?$/i.test(q)?norm(record.evidenceCode).startsWith(norm(q)):[record.title.zh,record.title.en,record.owner?.zh||'',record.owner?.en||''].some(term=>norm(term).includes(norm(q))));
+ return [...POLICE_RECORDS,...CHAPTER_SIX_POLICE.filter(d=>d.policeSection==='evidence'&&matthewComplete(state))].filter(record=>/^ev(?:[-\s]?\d)*(?:[-\s]\d*)?$/i.test(q)?norm(record.evidenceCode).startsWith(norm(q)):[record.title.zh,record.title.en,record.owner?.zh||'',record.owner?.en||''].some(term=>norm(term).includes(norm(q))));
 }
 export function searchPoliceDocuments(state,section,query){
  if(!policeInstalled(state))return [];
  if(section==='evidence')return searchPoliceEvidence(state,query);
  const key=norm(query);if(!key||!['cases','mail'].includes(section))return [];
- return POLICE_DOCUMENTS.filter(d=>d.policeSection===section&&(d.unlockRule!=='police-notice-available'||policeWorkNoticeAvailable(state))&&d.searchTerms.some(term=>norm(term)===key));
+ return [...POLICE_DOCUMENTS,...CHAPTER_SIX_POLICE].filter(d=>{
+  if(d.policeSection!==section||d.chapter===6&&(!matthewComplete(state)||section==='mail'&&state.chapterSix?.entered!==true)||d.unlockRule==='police-notice-available'&&!policeWorkNoticeAvailable(state))return false;
+  if(d.searchTerms.some(term=>norm(term)===key))return true;
+  // Full-text matching is confined to the newly unlocked records in the SAME private mailbox.
+  // Chapter-five indices and the public browser never use this collection or fallback.
+  if(d.chapter!==6||section!=='mail')return false;
+  const haystack=norm([d.title.zh,d.title.en,d.mail.from.zh,d.mail.from.en,d.mail.to.zh,d.mail.to.en,...d.paragraphs.zh,...d.paragraphs.en].join(' '));
+  return String(query).normalize('NFKC').trim().split(/\s+/u).map(norm).filter(Boolean).every(term=>haystack.includes(term));
+ });
 }

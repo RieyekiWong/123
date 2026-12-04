@@ -7,7 +7,7 @@ const queries=['王楚人','Wang Churen','W.C.','photo-notes.txt','王楚人 日
 test('A/D: public registry never indexes local names, filenames or local private email',()=>{
  assert.deepEqual(PUBLIC_WEB_DOCUMENTS.filter(d=>d.chapter===1).map(d=>d.id).sort(),['directory','letter','profile','weekly']);
  assert.equal(PUBLIC_WEB_DOCUMENTS.filter(d=>d.chapter===2).length,8);
- assert.deepEqual(PRIVATE_DOCUMENTS.map(d=>d.id).sort(),['diary','local-investigation-note','note','reply']);
+ assert.deepEqual(PRIVATE_DOCUMENTS.filter(d=>d.chapter<6).map(d=>d.id).sort(),['diary','local-investigation-note','note','reply']);
  for(const state of [fresh(),ready(),{...ready(),read:['note','diary','weekly','reply'],completed:true}])
   for(const q of queries) assert.deepEqual(search(state,q),[],q);
  for(const doc of DOCUMENTS) assert.ok(doc.sourceType && doc.entryPoint && doc.folderId && doc.unlockRule);
