@@ -1,7 +1,7 @@
 import {GUIDE_KEY,freshGuide,restoreGuide,guideTrack,syncGuideProgress,recordGuideSearch,guideCopy} from './investigation-guide-model.js';
 import {availableChapter} from './chapter-model.js';
 import {chapterLabel} from './chapter-names.js';
-export const HINT_EYE_FILE='reuse/pixelarticons/eye.svg';
+export const HINT_EYE_FILE='desktop-icons/silk/eye.png';
 export function createInvestigationGuide({getState}){
  let memo=freshGuide(),stamp='';try{memo=restoreGuide(JSON.parse(localStorage.getItem(GUIDE_KEY)));}catch{}
  const launcher=document.createElement('button');launcher.className='guide-launcher';launcher.dataset.guideOpen='';launcher.type='button';launcher.setAttribute('aria-haspopup','dialog');

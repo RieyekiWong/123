@@ -1,0 +1,21 @@
+{
+  "name": "Silk Icons",
+  "author": "Mark James",
+  "source": "http://www.famfamfam.com/lab/icons/silk/",
+  "mirror": "https://github.com/legacy-icons/famfamfam-silk",
+  "commit": "d6056f5c28e46c28403888ab7c013aced3928ec8",
+  "license": "CC-BY-2.5",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.5/",
+  "file": "eye.png",
+  "upstreamPath": "dist/png/eye.png",
+  "nativeSize": [
+    16,
+    16
+  ],
+  "displaySize": [
+    64,
+    64
+  ],
+  "sha256": "f47f678ea59f71416bc8ae35601a83d18a7396a6f16d2bf429a8897b3d0a57fc",
+  "changes": "None. The author-selected blue eye PNG is used unchanged, with its original colours and transparency. Displayed at four times its original size with pixelated CSS."
+}

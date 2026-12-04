@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-06-v37-complete",
+  "version": "chapters-01-06-v38-complete",
   "baselineCommit": "325e07d8f2fb5219697d8b06ce2f77467afe75bf",
   "chapterNames": {
     "1": {
@@ -47,13 +47,13 @@
     "bilingualTitlesCasesChatFlows": 4
   },
   "build": {
-    "bytes": 11001383,
+    "bytes": 11001812,
     "embeddedResources": 86,
     "originalMP3Files": 7,
     "entrySHA256": {
-      "index.html": "2a15e8271be2583666a53f225f30996158207e11e4b985dfc4443e6f59209bc8",
-      "notebook-v1.html": "2a15e8271be2583666a53f225f30996158207e11e4b985dfc4443e6f59209bc8",
-      "chapter-03.html": "2a15e8271be2583666a53f225f30996158207e11e4b985dfc4443e6f59209bc8"
+      "index.html": "cd95103652a673b97e84a381146ace2b255b8c403c13ab7f2932b8e6d2580087",
+      "notebook-v1.html": "cd95103652a673b97e84a381146ace2b255b8c403c13ab7f2932b8e6d2580087",
+      "chapter-03.html": "cd95103652a673b97e84a381146ace2b255b8c403c13ab7f2932b8e6d2580087"
     }
   },
   "guideFlows": [
@@ -62,6 +62,8 @@
       "lang": "zh",
       "allSixChapterEntryPoints": true,
       "pixel64EyeClearOfIconsAndTaskbar": true,
+      "selectedBlueEyeOriginal16px": true,
+      "originalColoursWithoutFilter": true,
       "threeImmediateUserChosenLevels": true,
       "hintsDoNotReadSubmitOrModifyGame": true,
       "closeReopenRefreshAndLanguage": true,
@@ -80,6 +82,8 @@
       "lang": "en",
       "allSixChapterEntryPoints": true,
       "pixel64EyeClearOfIconsAndTaskbar": true,
+      "selectedBlueEyeOriginal16px": true,
+      "originalColoursWithoutFilter": true,
       "threeImmediateUserChosenLevels": true,
       "hintsDoNotReadSubmitOrModifyGame": true,
       "closeReopenRefreshAndLanguage": true,
@@ -98,6 +102,8 @@
       "lang": "zh",
       "allSixChapterEntryPoints": true,
       "pixel64EyeClearOfIconsAndTaskbar": true,
+      "selectedBlueEyeOriginal16px": true,
+      "originalColoursWithoutFilter": true,
       "threeImmediateUserChosenLevels": true,
       "hintsDoNotReadSubmitOrModifyGame": true,
       "closeReopenRefreshAndLanguage": true,
@@ -116,6 +122,8 @@
       "lang": "en",
       "allSixChapterEntryPoints": true,
       "pixel64EyeClearOfIconsAndTaskbar": true,
+      "selectedBlueEyeOriginal16px": true,
+      "originalColoursWithoutFilter": true,
       "threeImmediateUserChosenLevels": true,
       "hintsDoNotReadSubmitOrModifyGame": true,
       "closeReopenRefreshAndLanguage": true,
@@ -187,5 +195,27 @@
       "refreshKeepsLatest": true,
       "pageErrors": []
     }
-  ]
+  ],
+  "iconUpdate": {
+    "selection": "blue single eye",
+    "source": "Silk Icons by Mark James",
+    "license": "CC-BY-2.5",
+    "originalPNGUnchanged": true,
+    "nativePixels": [
+      16,
+      16
+    ],
+    "displayPixels": [
+      64,
+      64
+    ],
+    "filter": "none",
+    "positionUnchanged": true,
+    "labelUnchanged": true,
+    "actualTests": {
+      "previewLogic": 365,
+      "bilingualGuideFlows": 4
+    },
+    "priorUnchangedTitleCaseAndChatChecksVersion": "chapters-01-06-v37-complete"
+  }
 }
