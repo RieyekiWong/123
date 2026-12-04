@@ -2,7 +2,7 @@
   "scope": "full-chapters-one-through-seven-preview",
   "publicationBranch": "preview/xueli-pc-playtest",
   "unitTests": {
-    "passed": 425,
+    "passed": 426,
     "failed": 0
   },
   "build": {
@@ -358,5 +358,67 @@
     "saveIsolation": true,
     "refreshPreservesDeadlineAndNoReplay": true,
     "pageErrors": []
+  },
+  "matchingSyntheticVoices": {
+    "approvedFirstVoiceUnchanged": true,
+    "clipTwoAndThreeMatchApprovedFirstEffect": true,
+    "processedFromOriginalUploads": true,
+    "rawAndPreviousRadioVersionsRetained": true,
+    "spokenWordsAndTempoUnchanged": true,
+    "allThreeActuallyDecodedAndPlayed": true,
+    "onlyAudioAssetChanges": [
+      {
+        "page": "full.html",
+        "onlyAudioAssetsChanged": [
+          "audio/voice/stephen_vitie_second.mp3",
+          "audio/voice/stephen_vitie_invitation.mp3"
+        ],
+        "runtimeCopyAndSavesUnchanged": true
+      },
+      {
+        "page": "chapter6-to-7.html",
+        "onlyAudioAssetsChanged": [
+          "audio/voice/stephen_vitie_second.mp3",
+          "audio/voice/stephen_vitie_invitation.mp3"
+        ],
+        "runtimeCopyAndSavesUnchanged": true
+      },
+      {
+        "page": "chapter7.html",
+        "onlyAudioAssetsChanged": [
+          "audio/voice/stephen_vitie_second.mp3",
+          "audio/voice/stephen_vitie_invitation.mp3"
+        ],
+        "runtimeCopyAndSavesUnchanged": true
+      },
+      {
+        "page": "chapter7-static.html",
+        "onlyAudioAssetsChanged": [
+          "audio/voice/stephen_vitie_second.mp3",
+          "audio/voice/stephen_vitie_invitation.mp3"
+        ],
+        "runtimeCopyAndSavesUnchanged": true
+      }
+    ],
+    "voiceFilesSHA256": {
+      "audio/voice/stephen_vitie_voice.mp3": "1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411",
+      "audio/voice/stephen_vitie_second.mp3": "4a93d7f938c25e30ee337921bc1aed34f88524b42e58fddca2fc453efcbb8a30",
+      "audio/voice/stephen_vitie_invitation.mp3": "c4645e79778676fae6c99265feb60fbf60c4a836c4568af0562655e5c23b758b"
+    },
+    "browserChecks": {
+      "directEntry": true,
+      "freshChapterSevenFromOpening": true,
+      "allSourcesInitiallyUnread": true,
+      "fullTrail": true,
+      "twentyMinuteDeadline": true,
+      "blackPineFarmOnly": true,
+      "allThreeEmbeddedVoicesDecodedAndHashesMatch": true,
+      "invitationAndBothRoutes": true,
+      "nineMessagesAndComputerGate": true,
+      "goldenSearch": true,
+      "saveIsolation": true,
+      "refreshPreservesDeadlineAndNoReplay": true,
+      "pageErrors": []
+    }
   }
 }

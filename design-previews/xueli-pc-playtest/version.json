@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-07-v42-automatic-static",
+  "version": "chapters-01-07-v43-matching-synthetic-voices",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -264,7 +264,8 @@
     "chapter-seven-investigation-apps-and-one-file-folder",
     "absolute-twenty-minute-countdown",
     "two-independent-cursors-once",
-    "chapter-seven-approved-2007-timeline"
+    "chapter-seven-approved-2007-timeline",
+    "three-matching-author-approved-synthetic-voices"
   ],
   "chapterFive": {
     "status": "complete-mainline",
@@ -483,7 +484,7 @@
       6,
       7
     ],
-    "voice": "author-approved-heavy-synthetic-and-static-first-clip",
+    "voice": "author-approved-heavy-synthetic-and-static-all-three-clips",
     "privateResearchArchives": 1,
     "vitieVisibleReadingSeconds": 15,
     "vitieVoices": 3,
@@ -508,6 +509,11 @@
       "usesExistingSoundPreference": true,
       "stopsOutsideChapterSeven": true,
       "embeddedLocalWav": true
+    },
+    "voiceFilesSHA256": {
+      "audio/voice/stephen_vitie_voice.mp3": "1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411",
+      "audio/voice/stephen_vitie_second.mp3": "4a93d7f938c25e30ee337921bc1aed34f88524b42e58fddca2fc453efcbb8a30",
+      "audio/voice/stephen_vitie_invitation.mp3": "c4645e79778676fae6c99265feb60fbf60c4a836c4568af0562655e5c23b758b"
     }
   },
   "sourceBranch": "feature/snowley-chapter-seven",
