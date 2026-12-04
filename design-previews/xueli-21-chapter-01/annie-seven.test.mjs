@@ -8,6 +8,6 @@ test('Annie seven accepts only the new destination without any fifth-chapter evi
  for(const value of ['旧湖区北岸维修站','北岸维修站','雪梨镇旧湖区','河湾社区中心','青鸟照相馆']){const bad=chapterFourFixture();bad.annie.draft.destination=value;const result=submitAnnie(bad);assert.equal(annieQuestionVerified(result.state,7),false,value);assert.ok(result.errors.includes(7));assert.equal(annieComplete(result.state),true);}
  const en=chapterFourFixture();en.annie.draft.destination='Old Lake District';assert.equal(annieQuestionVerified(submitAnnie(en).state,7),true);assert.deepEqual(ANNIE_REQUIRED_IDS,[1,2,3,4]);assert.equal(annieComplete(fresh()),false);
 });
-test('the other nine Annie questions, their pools and chapter requirements match the previous implementation',async()=>{
- const old=JSON.parse(readFileSync(new URL('handoff/chapter-05/annie-unchanged-baseline.json',import.meta.url)));assert.deepEqual(ANNIE_QUESTIONS.filter(q=>![7,8].includes(q.id)),old.questions);assert.deepEqual(ANNIE_REQUIRED_IDS,old.requiredIds);const state=chapterFourFixture();for(const [f,pool]of Object.entries(old.pools))assert.deepEqual(annieAnswerOptions(state,f),pool,f);
+test('Annie questions other than the subsequently revised seven, eight and nine, their pools and chapter requirements match the previous implementation',async()=>{
+ const old=JSON.parse(readFileSync(new URL('handoff/chapter-05/annie-unchanged-baseline.json',import.meta.url)));assert.deepEqual(ANNIE_QUESTIONS.filter(q=>![7,8,9].includes(q.id)),old.questions.filter(q=>q.id!==9));assert.deepEqual(ANNIE_REQUIRED_IDS,old.requiredIds);const state=chapterFourFixture();for(const [f,pool]of Object.entries(old.pools).filter(([f])=>f!=='records'))assert.deepEqual(annieAnswerOptions(state,f),pool,f);
 });

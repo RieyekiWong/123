@@ -1,0 +1,27 @@
+{
+  "authorFile": "author-vera-task.md",
+  "SHA256": "5762a1ac0ab390efa67ac319794ca685d78acbaea3c40003f2b86100ebd7b50c",
+  "scope": "Complete parallel Vera and Stillwater Hotel lines, six required questions; no unconfirmed future notes or seventh chapter story",
+  "completeAuthorFile": "author-complete-task.md",
+  "completeSHA256": "607105a5d3e40ed5a4de235137eec2979feae55549f795d663ce162cf6b75db8",
+  "latestMailboxClarification": "Keep both existing chapter-five internal mails and the original police-mail entry. Unlock only added chapter-six mail and full-text queries on first chapter-six entry; show 内部邮箱已解锁新邮件查询功能！ once.",
+  "sideCopy": "approved-side-copy.zh.json",
+  "sideSource": "Author’s two final optional news articles supplied in this conversation",
+  "images": [
+    {
+      "sourceFileId": "file_000000000ca081f6a33595fb694fec7f",
+      "path": "art/black-pine-office-2003.png",
+      "width": 667,
+      "height": 500,
+      "SHA256": "65b73b17150eb4dedd6154732b093406210a4aceb54d3730a2873c8d2733466c",
+      "replacesMistakenUpload": true
+    },
+    {
+      "sourceFileId": "file_0000000014f881f68549bb81a855443b",
+      "path": "art/chrysanthemum-hero-sequel.png",
+      "width": 1000,
+      "height": 1431,
+      "SHA256": "45cb1547b57c8c6f19f5f3475fbd2d49483481ca60c9850ef3dcbab9baa8c1de"
+    }
+  ]
+}

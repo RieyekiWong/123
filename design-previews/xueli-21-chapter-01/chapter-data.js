@@ -1,5 +1,6 @@
 import { CHAPTER_FOUR_DOCUMENTS } from './chapter-four-data.js';
 import { CHAPTER_FIVE_NEWS, POLICE_DOCUMENTS } from './chapter-five-data.js';
+import {CHAPTER_SIX_DOCUMENTS} from './chapter-six-data.js';
 import { INTRO_DOCUMENT } from './intro-note.js';
 import { CHAPTER_TWO_DOCUMENTS } from './chapter-two-data.js';
 import { CHAPTER_THREE_DOCUMENTS, BLOG_DOCUMENTS } from './chapter-three-data.js';
@@ -7,6 +8,8 @@ import { CHAPTER_THREE_DOCUMENTS, BLOG_DOCUMENTS } from './chapter-three-data.js
 export const CONTENT_REVISION = 'snowley-chapters-01-04-issue-5';
 
 export const ASSETS = {
+  "photo-chrysanthemum-sequel":{"zh":"菊花侠电影续作配图","en":"Chrysanthemum Hero sequel image"},
+  "photo-black-pine-office":{"zh":"黑松信息服务公司办公室宣传照","en":"Black Pine Information Services office photograph"},
   "photo-intercepted-bus":{"zh":"巴士新闻图片","en":"Bus news photograph"},
   "photo-gas-station-missing":{"zh":"深夜加油站照片","en":"Gas station at night"},
   "photo-recorder-help":{"zh":"录音机照片","en":"Recorder photograph"},
@@ -681,10 +684,10 @@ export const HINTS = {
   ]
 };
 
-export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS, ...CHAPTER_THREE_DOCUMENTS, ...BLOG_DOCUMENTS, ...CHAPTER_FOUR_DOCUMENTS, ...CHAPTER_FIVE_NEWS, ...POLICE_DOCUMENTS];
+export const DOCUMENTS = [...FIRST_CHAPTER_DOCUMENTS, INTRO_DOCUMENT, ...CHAPTER_TWO_DOCUMENTS, ...CHAPTER_THREE_DOCUMENTS, ...BLOG_DOCUMENTS, ...CHAPTER_FOUR_DOCUMENTS, ...CHAPTER_FIVE_NEWS, ...POLICE_DOCUMENTS, ...CHAPTER_SIX_DOCUMENTS];
 export const BY_ID = Object.fromEntries(DOCUMENTS.map(doc => [doc.id, doc]));
 // In-game access rules only; static files are not encrypted or server protected.
 export const PUBLIC_WEB_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => doc.sourceType === 'public_web'));
-export const PRIVATE_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => ['local_file', 'private_message'].includes(doc.sourceType)));
+export const PRIVATE_DOCUMENTS = Object.freeze(DOCUMENTS.filter(doc => ['local_file', 'private_message','private_web'].includes(doc.sourceType)));
 export const RETIRED_SOURCES = Object.freeze({});
 export const sourceById = id => BY_ID[id];

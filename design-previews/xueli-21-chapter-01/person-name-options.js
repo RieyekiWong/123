@@ -13,6 +13,7 @@ const people=[
  ['mercer','默瑟','Mercer','daniel','丹尼尔','Daniel'],['price','普莱斯','Price','alan','艾伦','Alan'],
  ['cole','科尔','Cole','brian','布莱恩','Brian'],['davis','戴维斯','Davis','frank','弗兰克','Frank'],
  ['pitt','皮特','Pitt','ellie','爱丽','Ellie'],['james','詹姆斯','James','georgia','乔治亚','Georgia'],
+ ['chen','陈','Chen','vera','维拉','Vera'],['harris','哈里斯','Harris','peter','彼得','Peter'],['dylan','迪伦','Dylan','stephen','斯蒂芬','Stephen'],
 ];
 const make=surname=>{
  const pool=new Map(CHOICE_OPTIONS[surname?'surname':'given'].map(o=>[o.id,o]));

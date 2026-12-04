@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-05-v33-continuity-copy-fix",
+  "version": "chapters-01-06-v34-complete",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -205,7 +205,43 @@
     "found-kenney-cc0-download-completion-sound",
     "single-completion-sound-respects-existing-mute",
     "background-music-continuous-through-installs",
-    "preserve-v30-v31-installed-police-terminals"
+    "preserve-v30-v31-installed-police-terminals",
+    "private-annie-mail-at-six-entry",
+    "exact-nine-line-website-message-on-peter-read",
+    "simulated-vera-personal-site-and-password",
+    "full-english-film-password-case-space-tolerance",
+    "plain-movie-title-without-password-highlighting",
+    "two-exact-protected-investigation-notes",
+    "private-web-notes-outside-public-search-index",
+    "two-empty-reserved-note-slots",
+    "existing-police-mp-1999-041-and-018-queries",
+    "correctness-only-vera-reviews",
+    "once-only-unsent-warning-draft-attachment",
+    "complete-parallel-vera-and-hotel-lines",
+    "two-opening-annie-email-attachments",
+    "six-correctness-only-required-questions-twelve-selectors",
+    "same-police-mail-preserves-both-chapter-five-emails",
+    "new-mail-query-unlock-on-six-entry-only",
+    "exact-once-new-mail-search-notice",
+    "three-new-private-mails-with-header-and-body-keywords",
+    "original-evidence-index-adds-ev-1996-083",
+    "hotel-legend-independent-of-witness-mail",
+    "positive-author-approved-stephen-dylan-profile",
+    "two-verbatim-optional-chapter-six-public-stories",
+    "black-pine-commercial-and-peter-results-together",
+    "sequel-separate-from-original-password-film",
+    "two-user-original-photos-no-captions-and-800-percent-zoom",
+    "first-five-chapter-data-hash-unchanged",
+    "chapter-six-ends-after-question-six",
+    "three-original-user-mp3s-available-from-chapter-five",
+    "seven-track-library-keeps-original-four",
+    "chapter-aware-next-draw-without-track-restart",
+    "game-visibility-pauses-track-and-gap",
+    "single-file-load-failure-isolated-from-random-pool",
+    "hope-specific-story-playback-hooks-preserved",
+    "annie-nine-2007-stillwater-hotel-place-answer",
+    "annie-nine-original-visibility-and-old-records-save-compatible",
+    "news-024-after-interview-email-photo-description"
   ],
   "chapterFive": {
     "status": "complete-mainline",
@@ -222,8 +258,60 @@
     ],
     "pendingQuestions": [],
     "chapterSixUnlock": "all-six-formal-reviews",
-    "chapterSixStoryAdded": false,
+    "chapterSixStoryAdded": true,
     "optionalSideNews": 3,
     "policeInstallation": "automatic-pixel-download-after-chapter-four"
+  },
+  "chapterSix": {
+    "status": "complete-mainline-with-two-optional-stories",
+    "publicNews": 7,
+    "websiteEntrances": 1,
+    "protectedNotes": 2,
+    "localMailFiles": 3,
+    "privatePoliceDocuments": 6,
+    "newInternalMails": 3,
+    "availableQuestions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "reservedNoteSlots": [
+      3,
+      4
+    ],
+    "hotelLineImplemented": true,
+    "parallelLinesIndependent": true,
+    "mailbox": "existing-police-mail",
+    "oldChapterFiveMailRetained": true,
+    "newMailUnlock": "first-actual-chapter-six-entry",
+    "completion": "all-six-formal-reviews",
+    "chapterSevenStoryAdded": false,
+    "optionalNews": 2,
+    "userOriginalPhotos": 2
+  },
+  "chapterMusic": {
+    "status": "all-three-user-originals-loaded",
+    "oldTracks": 4,
+    "newTracks": 3,
+    "newTracksMinChapter": 5,
+    "chaptersOneToFourPool": 4,
+    "chaptersFiveAndLaterPool": 7,
+    "gapSeconds": [
+      100,
+      190
+    ],
+    "pauseOnHiddenPage": true,
+    "hopeStoryHooksPreserved": true
+  },
+  "chapterTwoContinuity": {
+    "question9": "2007 hotel visit",
+    "correctPlace": "Stillwater Hotel",
+    "visibilityUnchanged": true,
+    "requiresChapterSix": false,
+    "news024PhotoDelivery": "email received after remote interview",
+    "dateUnchanged": "2012-09-13"
   }
 }

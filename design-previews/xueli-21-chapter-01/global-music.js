@@ -7,20 +7,23 @@ const finite=(n,fallback=0)=>Number.isFinite(n)?n:fallback;
 
 // One media element and one scheduler own all background music. UI renders do
 // not call this factory or change src. Effects retain their existing player.
-export function createMusicManager({tracks,available,audio,storage=null,random=Math.random,
+export function createMusicManager({tracks,available,audio,storage=null,random=Math.random,chapter=1,
   clock={now:()=>Date.now(),setTimeout:(f,ms)=>setTimeout(f,ms),clearTimeout:id=>clearTimeout(id)},fadeMs=2500}={}) {
   if(!tracks?.length || !audio)throw new Error('A music library and media element are required');
   const library=new Map(tracks.map(track=>[track.id,track]));
-  const files=new Set(available || []),first=tracks.find(track=>track.id==='tired') || tracks[0];
+  const files=new Set(available || []),failedFiles=new Set(),first=tracks.find(track=>track.id==='tired') || tracks[0];
   const listeners=new Set();
   let enabled=true,volume=MUSIC_DEFAULT_VOLUME,firstCompleted=false,lastId=null;
+  let currentChapter=Math.max(1,Math.trunc(finite(Number(chapter),1))),gamePaused=false;
+  const chapterAllows=track=>track&&currentChapter>=(track.minChapter||1);
+  const eligibleTracks=()=>tracks.filter(track=>files.has(track.id)&&!failedFiles.has(track.id)&&chapterAllows(track));
   let base={phase:'track',id:first.id,position:0,remaining:0},specific=null,mode='random',randomPaused=false;
   let started=false,playing=false,pending=false,blocked=false,failed=false,disposed=false;
   let generation=0,loadedRecord=null,pendingSeek=null,gapTimer=null,gapDeadline=0,fadeTimer=null,fadeLevel=1,lastSave=0;
   const later=(fn,ms)=>clock.setTimeout(fn,ms);
   const clear=id=>{if(id!==null)clock.clearTimeout(id);};
   const active=()=>mode==='specific'?specific:base;
-  const allowed=()=>started && enabled && !disposed && (mode==='specific' || !randomPaused);
+  const allowed=()=>started && enabled && !gamePaused && !disposed && (mode==='specific' || !randomPaused);
   const draw=()=>clamp(finite(random()),0,1);
   try {
     const raw=JSON.parse(storage?.getItem(MUSIC_SAVE_KEY) || 'null');
@@ -46,8 +49,8 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
   }
   function getState() {
     const a=active();
-    const status=!started?'idle':!enabled?'paused':mode==='random'&&randomPaused?'story-paused':failed?'unavailable':a.phase==='gap'?'waiting':a.phase==='ended'?'ended':!files.has(a.id)?'unavailable':blocked?'blocked':playing?'playing':pending?'loading':'ready';
-    return {enabled,volume,started,status,mode,randomPaused,firstCompleted,lastId,currentId:a.id,track:library.get(a.id)||null,
+    const status=!started?'idle':!enabled||gamePaused?'paused':mode==='random'&&randomPaused?'story-paused':failed?'unavailable':a.phase==='gap'?'waiting':a.phase==='ended'?'ended':!files.has(a.id)?'unavailable':blocked?'blocked':playing?'playing':pending?'loading':'ready';
+    return {enabled,volume,started,status,mode,randomPaused,gamePaused,chapter:currentChapter,eligibleIds:eligibleTracks().map(track=>track.id),unavailableIds:[...failedFiles],firstCompleted,lastId,currentId:a.id,track:library.get(a.id)||null,
       position:position(),gapRemainingMs:remaining(),randomGapRemainingMs:remaining(base),disposed};
   }
   function emit() {for(const listener of listeners)listener(getState());}
@@ -82,7 +85,7 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
     audio.pause();audio.src=library.get(a.id).src;loadedRecord=a;pendingSeek=a.position;seek();
   }
   function chooseNext() {
-    const pool=tracks.filter(track=>files.has(track.id)&&track.id!==lastId);
+    const pool=eligibleTracks().filter(track=>track.id!==lastId);
     if(!pool.length){failed=true;emit();return;}
     const track=pool[Math.min(pool.length-1,Math.floor(draw()*pool.length))];
     base={phase:'track',id:track.id,position:0,remaining:0};failed=false;blocked=false;kick();changed();
@@ -97,14 +100,23 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
     if(token!==generation || disposed)return;
     pending=false;playing=false;stopFade();
     blocked=error?.name==='NotAllowedError';failed=!blocked;
+    if(failed){recoverFailedTrack();return;}
     changed();
+  }
+  function recoverFailedTrack(){
+    const id=active().id;freeze();failedFiles.add(id);blocked=false;
+    // Failed story cues stay under story control. Failed random tracks are skipped
+    // after the usual silence, without retries or a second audio element.
+    if(mode==='specific'){failed=true;changed();return;}
+    lastId=id;base={phase:'gap',id:null,position:0,remaining:MUSIC_MIN_GAP_MS+Math.floor(draw()*(MUSIC_MAX_GAP_MS-MUSIC_MIN_GAP_MS))};
+    failed=eligibleTracks().length===0;if(!failed)schedule();changed();
   }
   function kick() {
     if(!allowed())return;
     const a=active();
     if(a.phase==='gap'){schedule();return;}
     if(a.phase==='ended'||playing||pending||blocked||failed)return;
-    if(!files.has(a.id)){emit();return;}
+    if(!files.has(a.id)||!chapterAllows(library.get(a.id))){emit();return;}
     configure(a);fadeLevel=0;applyVolume();pending=true;
     const token=++generation;
     let attempt;
@@ -125,7 +137,7 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
   }
   function mediaError() {
     if(active()?.phase!=='track' || loadedRecord!==active())return;
-    freeze();failed=true;blocked=false;changed();
+    recoverFailedTrack();
   }
   function timeUpdate() {if(clock.now()-lastSave>=5000)persist();}
   audio.preload='none';audio.loop=false;applyVolume();
@@ -135,6 +147,7 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
     restart(){
       if(disposed)return getState();
       freeze();base={phase:'track',id:first.id,position:0,remaining:0};
+      failedFiles.clear();
       specific=null;mode='random';randomPaused=false;firstCompleted=false;lastId=null;
       loadedRecord=null;pendingSeek=null;blocked=false;failed=false;started=true;
       kick();changed();return getState();
@@ -146,9 +159,25 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
       if(next){blocked=false;failed=false;kick();}changed();
     },
     setVolume(value){if(!Number.isFinite(value)||disposed)return;volume=clamp(value,0,1);applyVolume();changed();},
+    setChapter(value){
+      const next=Math.max(1,Math.trunc(finite(Number(value),1)));if(disposed||currentChapter===next)return;
+      currentChapter=next;
+      // Advancing chapters updates the NEXT draw without interrupting a song or its quiet interval.
+      // Returning to an earlier unlocked range must never keep an ineligible random song queued.
+      if(base.phase==='track'&&!chapterAllows(library.get(base.id))){
+        if(mode==='random')freeze();
+        base={phase:'gap',id:null,position:0,remaining:MUSIC_MIN_GAP_MS+Math.floor(draw()*(MUSIC_MAX_GAP_MS-MUSIC_MIN_GAP_MS))};
+        if(mode==='random'){failed=false;blocked=false;kick();}
+      }
+      changed();
+    },
+    setPaused(value){
+      const next=Boolean(value);if(disposed||gamePaused===next)return;
+      if(next)freeze();gamePaused=next;if(!next)kick();changed();
+    },
     pauseRandom(){if(disposed || randomPaused)return;if(mode==='random')freeze();randomPaused=true;changed();},
     playTrack(id){
-      if(disposed || !library.has(id) || !files.has(id))return false;
+      if(disposed || !library.has(id) || !files.has(id) || failedFiles.has(id) || !chapterAllows(library.get(id)))return false;
       freeze();randomPaused=true;mode='specific';specific={phase:'track',id,position:0,remaining:0};blocked=false;failed=false;kick();changed();return true;
     },
     resumeRandom(){
@@ -162,19 +191,21 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
   return api;
 }
 
-export function getGlobalMusic({tracks,available}) {
+export function getGlobalMusic({tracks,available,chapter=1}) {
   const key=Symbol.for('snowley.globalMusic');
   if(globalThis[key] && !globalThis[key].getState().disposed)return globalThis[key];
   let storage=null;try{storage=globalThis.localStorage;}catch{}
   const audio=document.createElement('audio');audio.id='global-music-player';audio.hidden=true;document.body.append(audio);
-  const manager=createMusicManager({tracks,available,audio,storage});
+  const manager=createMusicManager({tracks,available,audio,storage,chapter});
   const unlock=event=>{
     if(!event.isTrusted || event.repeat || event.target?.closest?.('[data-music-toggle]'))return;
     manager.unlock();
   };
   document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);
+  const visibility=()=>manager.setPaused(document.hidden);
+  document.addEventListener('visibilitychange',visibility);visibility();
   window.addEventListener('pagehide',manager.persist);
-  const dispose=manager.dispose;manager.dispose=()=>{dispose();document.removeEventListener('pointerdown',unlock,true);document.removeEventListener('keydown',unlock,true);window.removeEventListener('pagehide',manager.persist);audio.remove();if(globalThis[key]===manager)delete globalThis[key];};
+  const dispose=manager.dispose;manager.dispose=()=>{dispose();document.removeEventListener('pointerdown',unlock,true);document.removeEventListener('keydown',unlock,true);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',manager.persist);audio.remove();if(globalThis[key]===manager)delete globalThis[key];};
   globalThis[key]=manager;globalThis.SnowleyMusic=manager;
   return manager;
 }

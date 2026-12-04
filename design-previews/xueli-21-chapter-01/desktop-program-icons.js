@@ -18,6 +18,7 @@ export const DESKTOP_PROGRAM_ICONS={
   'folder-interviews':icon('folder-image-people.png','mint','采访文件夹','Interviews folder'),
 };
 export const FOLDER_ICON_IDS={
+  'vera-private':'folder-documents','commercial-weekly':'folder-bookmark',entertainment:'folder-bookmark','snowley-folklore':'folder-bookmark','snowley-profiles':'folder-bookmark',
   'police-public':'folder-documents',
   'unresolved-cases':'folder-documents',
   personal:'folder-documents',unsorted:'folder-unsorted',weekly:'folder-bookmark',

@@ -1,6 +1,7 @@
 import { availableChapter as priorChapter, vietyStarted, freshViety, restoreViety } from './viety-model.js';
 import {matthewStarted,matthewComplete,policeWorkNoticeAvailable,caseFolderAvailable,freshMatthew,restoreMatthew,policeInstalled} from './matthew-model.js';
 import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
+import {freshChapterSix,restoreChapterSix,chapterSixMailAvailable} from './chapter-six-model.js';
 import { freshAnnie, restoreAnnie, sanitizeAnnieDraft, ANNIE_REQUIRED_IDS, ANNIE_BACKFILL_IDS } from './annie-model.js';
 import { freshNora, restoreNora, sanitizeNoraDraft, noraStarted, noraBlogAvailable } from './nora-model.js';
 import { restoreChapterMail } from './chapter-mail.js';
@@ -8,6 +9,8 @@ import { freshVietyInstall, restoreVietyInstall } from './viety-installer.js';
 import {freshPoliceInstall,restorePoliceInstall} from './police-installer.js';
 import { publicQueryScore } from './search-rules.js';
 import { blogDocumentForUrl } from './blog-address.js';
+import {veraDocumentForUrl} from './vera-address.js';
+import {freshVera,restoreVera,chapterSixAvailableLines,veraStarted,veraSiteAvailable,veraSiteAuthenticated,veraWarningAvailable} from './vera-model.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
 import { ANSWER_ALIASES, BY_ID, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
 
@@ -24,7 +27,7 @@ export function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
     lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', appViews: freshReadingViews(), clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
-    annie: freshAnnie(), nora: freshNora(), viety: freshViety(), matthew:freshMatthew(), vietyInstall: freshVietyInstall(), policeInstall:freshPoliceInstall(), deferredNoraReviews: {}, casebookChapter: 1, hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
+    annie: freshAnnie(), nora: freshNora(), viety: freshViety(), matthew:freshMatthew(), vera:freshVera(), chapterSix:freshChapterSix(), vietyInstall: freshVietyInstall(), policeInstall:freshPoliceInstall(), deferredNoraReviews: {}, casebookChapter: 1, casebookLine:'vera', hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
 
 export function unlockedApps(state) {
@@ -36,7 +39,7 @@ export function unlockedApps(state) {
   return list;
 }
 export function sourceUnlocked(state, doc) {
-  if (!doc || !['public_web', 'local_file', 'private_message','police_record'].includes(doc.sourceType)) return false;
+  if (!doc || !['public_web', 'local_file', 'private_message','police_record','private_web'].includes(doc.sourceType)) return false;
   if (!Number.isInteger(doc.chapter) || doc.chapter < 1 || doc.chapter > unlockedChapter(state)) return false;
   if (doc.chapter === 2 && !discoveredWebSource(state,doc.id)) return false;
   // The two Nora incidents become discoverable only after the anniversary programme is read.
@@ -44,6 +47,12 @@ export function sourceUnlocked(state, doc) {
     return noraStarted(state) && state.read.includes('hotel-open-day');
   if (doc.unlockRule === 'chapter-04-open') return vietyStarted(state);
   if (doc.unlockRule === 'chapter-05-open') return matthewStarted(state);
+  if(doc.unlockRule==='chapter-06-vera-open')return veraStarted(state);
+  if(doc.unlockRule==='chapter-06-mail')return chapterSixMailAvailable(state)&&policeInstalled(state);
+  if(doc.unlockRule==='chapter-06-police')return veraStarted(state)&&policeInstalled(state);
+  if(doc.unlockRule==='vera-site-link')return veraSiteAvailable(state);
+  if(doc.unlockRule==='vera-site-authenticated')return veraSiteAuthenticated(state);
+  if(doc.unlockRule==='vera-warning-available')return veraWarningAvailable(state);
   if(doc.unlockRule==='police-notice-available')return policeWorkNoticeAvailable(state);
   if (doc.unlockRule === 'police-terminal-installed') return policeInstalled(state);
   if (doc.unlockRule === 'always') return true;
@@ -57,11 +66,12 @@ export function sourceUnlocked(state, doc) {
 }
 export function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
 export function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
+export const isBrowserDocument=doc=>isInternetDocument(doc)||doc?.sourceType==='private_web';
 export function publicSearchDocuments(state) {
   return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc));
 }
 export function fileDocuments(state) {
-  return [...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc) && (doc.entryPoint !== 'mail' || state.read.includes(doc.id))),
+  return [...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc) && (!(doc.entryPoint==='mail'||doc.sourceType==='private_web') || state.read.includes(doc.id))),
     ...PUBLIC_WEB_DOCUMENTS.filter(doc => doc.approvalStatus!=='NEEDS_APPROVED_COPY' && state.read.includes(doc.id) && sourceUnlocked(state, doc) && (!doc.manualFiling||state.matthew.filedSources.includes(doc.id)))];
 }
 function readingSourceAllowed(state, app, id) {
@@ -69,7 +79,7 @@ function readingSourceAllowed(state, app, id) {
   const doc=BY_ID[id];
   if (app==='viety') return vietyStarted(state)&&doc.chapter===4&&doc.publicationType==='official';
   if (app==='police') return policeInstalled(state)&&doc.sourceType==='police_record';
-  if (app==='browser') return isInternetDocument(doc);
+  if (app==='browser') return isBrowserDocument(doc);
   if (app==='mail') return doc.entryPoint==='mail';
   return app==='files' && fileDocuments(state).some(file=>file.id===id);
 }
@@ -105,7 +115,7 @@ export function switchReadingApp(state, app) {
 }
 export function openDocument(state, id, requestedApp) {
   if (!canRead(state, id)) return state;
-  let next = { ...rememberReadingView(state), app: isInternetDocument(BY_ID[id]) ? 'browser' : BY_ID[id].entryPoint === 'mail' ? 'mail' : BY_ID[id].entryPoint==='police'?'police':'files', previousDoc: state.doc, doc: id,
+  let next = { ...rememberReadingView(state), app: isBrowserDocument(BY_ID[id]) ? 'browser' : BY_ID[id].entryPoint === 'mail' ? 'mail' : BY_ID[id].entryPoint==='police'?'police':'files', previousDoc: state.doc, doc: id,
     read: BY_ID[id].approvalStatus==='NEEDS_APPROVED_COPY'?[...state.read]:[...new Set([...state.read, id])], trail: [...state.trail, state.doc].filter(Boolean).slice(-20) };
   if(readingSourceAllowed(next,requestedApp,id)) next.app=requestedApp;
   next=rememberReadingView(next);
@@ -135,7 +145,7 @@ export function search(state, rawQuery) {
   const query=limited(rawQuery,120).trim();
   if(!normalize(query)||!unlockedApps(state).includes('browser'))return [];
   if(/^https?:\/\//i.test(query)) {
-    const page=blogDocumentForUrl(query);
+    const page=veraDocumentForUrl(query)||blogDocumentForUrl(query);
     return page&&isInternetDocument(page)&&canRead(state,page.id)?[page]:[];
   }
   // In chapter three, repeating the plain hotel search reveals one newly indexed programme.
@@ -235,13 +245,15 @@ export function hydrate(value) {
   // Revalidate reviews between discovery passes: chapter-three reads depend on
   // Annie's formal reviews, and the blog and contest depend on Nora's earned link.
   // This restores a genuine save regardless of its read-array ordering.
-  for(let pass=0;pass<12;pass++) {
+  for(let pass=0;pass<16;pass++) {
     state.annie=restoreAnnie(value.annie,state);
     state.nora=restoreNora(value.nora,state);
     state.vietyInstall=restoreVietyInstall(value.vietyInstall,state);
     state.viety=restoreViety(value.viety,state);
     state.policeInstall=restorePoliceInstall(value.policeInstall,state,value.matthew);
     state.matthew=restoreMatthew(value.matthew,state);
+    state.vera=restoreVera(value.vera,state);
+    state.chapterSix=restoreChapterSix(value.chapterSix,state);
     const next=requestedRead.filter(id=>canRead(state,id)&&BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY');
     if(next.every(id=>state.read.includes(id)))break;
     state.read=[...new Set([...state.read,...next])];
@@ -256,11 +268,14 @@ export function hydrate(value) {
   state.viety=restoreViety(value.viety,state);
   state.policeInstall=restorePoliceInstall(value.policeInstall,state,value.matthew);
   state.matthew=restoreMatthew(value.matthew,state);
+  state.vera=restoreVera(value.vera,state);
+    state.chapterSix=restoreChapterSix(value.chapterSix,state);
   const noraReviews={...value.deferredNoraReviews,...value.nora?.reviews};
   state.deferredNoraReviews=Object.fromEntries(Object.entries(noraReviews).filter(([id,draft])=>[1,2,3,4].includes(Number(id)) && draft && typeof draft==='object' && !state.nora.reviews[id]).map(([id,draft])=>[id,sanitizeNoraDraft(draft)]));
-  state.casebookChapter = [1,2,3,4,5].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;
+  state.casebookChapter = [1,2,3,4,5,6].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;
+  state.casebookLine=chapterSixAvailableLines(state).some(line=>line.id===value.casebookLine)?value.casebookLine:'vera';
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
-  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases'].includes(value.folder) ? value.folder : '';
+  state.folder = ['personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles'].includes(value.folder) ? value.folder : '';
   if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder)&&!(state.folder==='unresolved-cases'&&caseFolderAvailable(state)))state.folder='';
   state.clippingsOpen=value.clippingsOpen===true;
   const validNote = n=>n && typeof n.text==='string' && sourceById(n.source);
@@ -280,7 +295,7 @@ export function hydrate(value) {
   if (state.workspace === 'computer' && state.app === 'chat') state.app = 'desktop';
   state.doc = canRead(state, value.doc) ? value.doc : null;
   if(state.doc&&BY_ID[state.doc].sourceType==='police_record')state.app='police';
-  if (state.doc && state.app === 'browser' && !isInternetDocument(BY_ID[state.doc])) state.app = BY_ID[state.doc].entryPoint === 'mail' ? 'mail' : BY_ID[state.doc].entryPoint==='police'?'police':'files';
+  if (state.doc && state.app === 'browser' && !isBrowserDocument(BY_ID[state.doc])) state.app = BY_ID[state.doc].entryPoint === 'mail' ? 'mail' : BY_ID[state.doc].entryPoint==='police'?'police':'files';
   if (value.doc && !state.doc) { state.query=''; state.searchShown=false; }
   state.previousDoc = canRead(state, value.previousDoc) ? value.previousDoc : null;
   state.trail = ids(value.trail).filter(id => canRead(state, id)).slice(-20);
@@ -296,7 +311,7 @@ export function hydrate(value) {
     if(saved?.scroll && typeof saved.scroll==='object' && !Array.isArray(saved.scroll)) {
       for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
         const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
-          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases'].includes(key.slice(7)) :
+          app==='files' ? key.startsWith('folder:') && ['','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles'].includes(key.slice(7)) :
           app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : app==='viety'?key==='home':app==='police'?key.startsWith('section:')&&key.length<160:key==='index';
         if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
       }
@@ -305,11 +320,11 @@ export function hydrate(value) {
   // Older saves had one shared document. Preserve it in its original program.
   if(!value.appViews) {
     for(const [id,top] of Object.entries(state.scroll)) {
-      const app=isInternetDocument(BY_ID[id])?'browser':BY_ID[id]?.entryPoint==='mail'?'mail':'files';
+      const app=isBrowserDocument(BY_ID[id])?'browser':BY_ID[id]?.entryPoint==='mail'?'mail':'files';
       if(readingSourceAllowed(state,app,id)) state.appViews[app].scroll[`doc:${id}`]=top;
     }
     if(state.doc) {
-      const app=READING_APPS.includes(state.app)?state.app:isInternetDocument(BY_ID[state.doc])?'browser':BY_ID[state.doc].entryPoint==='mail'?'mail':'files';
+      const app=READING_APPS.includes(state.app)?state.app:isBrowserDocument(BY_ID[state.doc])?'browser':BY_ID[state.doc].entryPoint==='mail'?'mail':'files';
       if(readingSourceAllowed(state,app,state.doc)) {
         state.appViews[app].doc=state.doc;
         if(Number.isFinite(state.scroll[state.doc])) state.appViews[app].scroll[`doc:${state.doc}`]=state.scroll[state.doc];

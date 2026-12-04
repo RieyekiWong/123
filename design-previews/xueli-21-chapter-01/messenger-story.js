@@ -74,6 +74,9 @@
   ]);
   lines('xueli.chapter-05-work-notice','wcr_new',[["你有没有觉得很奇怪\n\n救我......\n\n怎么每次查到最后都有这个...湖区设施管理公司\n\n之前的公共工程是他们\n\n现在连那辆巴士也是他们的\n\n我翻到了一份旧文件\n\n救救我......\n\n你看看警察局到底在帮谁做事","Do you find it strange\n\nSave me......\n\nHow does it always end with this... Lake District Facilities Management Company\n\nThe public works before were theirs\n\nNow even that bus belongs to them\n\nI found an old document\n\nPlease save me......\n\nHave a look at who the police are really working for"]]);
   batches['xueli.chapter-05-terminal']={room:'wcr_new',keys:[]};
+  lines('xueli.chapter-06-vera-site','wcr_new',[["你找到彼得·哈里斯了", "You found Peter Harris"], ["这个名字怎么这么熟悉", "Why does that name sound so familiar"], ["我记得有人以前也调查过他", "I remember somebody else investigated him before"], ["好像是一个记者", "I think it was a reporter"], ["维拉·陈", "Vera Chen"], ["她有一个私人网站，里面可能还留着当年的调查笔记", "She has a personal website. Her investigation notes from back then might still be there"], ["http://vera-chen.home.test/", "http://vera-chen.home.test/"], ["我只记得网址，密码却怎么也想不起来了", "I only remember the address. I just can't remember the password"], ["我的密码究竟是什么呢......", "What on earth is my password......"]]);
+  batches['xueli.chapter-06-opening']={room:'wcr_new',keys:[]};
+  batches['xueli.chapter-06-vera-draft']={room:'wcr_new',keys:[]};
   // Sent only after the first Annie answer is formally verified.
   // Terse and task-focused, unlike the warmer message before it.
   lines('xueli.annie-01', 'wcr_new', [

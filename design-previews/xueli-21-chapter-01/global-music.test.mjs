@@ -17,14 +17,14 @@ class Media {
  end(){this.currentTime=this.duration;this.paused=true;this.listeners.get('ended')?.();}
 }
 const flush=()=>Promise.resolve();
-function setup({random=()=>0,available=MUSIC_LIBRARY.map(t=>t.id),saved=null,storageThrows=false}={}) {
+function setup({random=()=>0,available=MUSIC_LIBRARY.map(t=>t.id),saved=null,storageThrows=false,chapter=1}={}) {
  const clock=new Clock(),audio=new Media(),savedValues=new Map(saved?[[MUSIC_SAVE_KEY,JSON.stringify(saved)]]:[]);
  const storage={getItem:k=>savedValues.get(k),setItem:(k,v)=>{if(storageThrows)throw Error('full');savedValues.set(k,v);}};
- const music=createMusicManager({tracks:MUSIC_LIBRARY,available,audio,storage,clock,random});return {clock,audio,music,savedValues};
+ const music=createMusicManager({tracks:MUSIC_LIBRARY,available,audio,storage,clock,random,chapter});return {clock,audio,music,savedValues};
 }
 test('the four named tracks use local MP3 paths and retain author and source credits',()=>{
- assert.deepEqual(MUSIC_LIBRARY.map(t=>t.title),['Tired','Loaded','Hope','Twilight Blur']);
- for(const t of MUSIC_LIBRARY){assert.equal(t.author,'SergeQuadrado');assert.match(t.src,/^audio\/music\/.+\.mp3$/);assert.match(t.source,/^https:\/\/pixabay.com\/music\//);}
+ assert.deepEqual(MUSIC_LIBRARY.slice(0,4).map(t=>t.title),['Tired','Loaded','Hope','Twilight Blur']);
+ for(const t of MUSIC_LIBRARY.slice(0,4)){assert.equal(t.author,'SergeQuadrado');assert.match(t.src,/^audio\/music\/.+\.mp3$/);assert.match(t.source,/^https:\/\/pixabay.com\/music\//);}
 });
 test('Tired is first, default volume is 25%, and playback fades in without reloading the source',async()=>{
  const {music,audio,clock}=setup();assert.equal(audio.plays.length,0);music.start();music.start();music.unlock();await flush();
@@ -124,4 +124,32 @@ test('providing other tracks alone cannot replace the required first Tired',()=>
 });
 test('a one-track library never loops the same song when the silence ends',async()=>{
  const {music,audio,clock}=setup({available:['tired']});music.start();await flush();audio.end();clock.advance(MUSIC_MIN_GAP_MS);assert.equal(music.getState().status,'unavailable');assert.equal(audio.plays.length,1);assert.equal(clock.tasks.size,0);
+});
+test('the three new local paths are unique and gated at chapter five, without invented credits or audio webpages',()=>{
+ const newTracks=MUSIC_LIBRARY.slice(4);assert.equal(newTracks.length,3);assert.equal(new Set(MUSIC_LIBRARY.map(t=>t.id)).size,7);
+ assert.deepEqual(newTracks.map(t=>t.src),['audio/music/dark-melancholic-atmosphere.mp3','audio/music/atmospheric-mysterious-ambiance.mp3','audio/music/chill-synthwave-1.mp3']);
+ for(const t of newTracks){assert.equal(t.minChapter,5);assert.ok(!t.src.startsWith('http'));}
+});
+test('chapters one to four cannot draw late music, while five and six can draw each new track and retain the old four',async()=>{
+ const original=MUSIC_LIBRARY.slice(0,4).map(t=>t.id),late=MUSIC_LIBRARY.slice(4).map(t=>t.id);
+ for(const chapter of [1,2,3,4]){const {music,audio,clock}=setup({chapter,random:()=>1});assert.deepEqual(music.getState().eligibleIds,original);music.start();await flush();for(let i=0;i<5;i++){audio.end();clock.advance(MUSIC_MAX_GAP_MS);await flush();assert.ok(!late.includes(music.getState().currentId));}}
+ for(const chapter of [5,6])for(const index of [3,4,5]){const draw=(index+.25)/6,{music,audio,clock}=setup({chapter,random:()=>draw});assert.equal(music.getState().eligibleIds.length,7);for(const id of original)assert.ok(music.getState().eligibleIds.includes(id));music.start();await flush();assert.equal(music.getState().currentId,'tired');audio.end();clock.advance(MUSIC_MAX_GAP_MS);await flush();assert.equal(music.getState().currentId,late[index-3]);}
+});
+test('chapter advancement updates the next random draw without resetting the current song, gap, volume or story override',async()=>{
+ const {music,audio,clock}=setup({chapter:4,random:()=>1});music.start();await flush();audio.currentTime=37;music.setVolume(.37);const writes=audio.srcWrites,plays=audio.plays.length;music.setChapter(5);assert.equal(audio.currentTime,37);assert.equal(audio.srcWrites,writes);assert.equal(audio.plays.length,plays);assert.equal(music.getState().eligibleIds.length,7);music.setChapter(5);assert.equal(audio.srcWrites,writes);
+ audio.end();clock.advance(15000);const remaining=music.getState().gapRemainingMs;music.setChapter(6);assert.equal(music.getState().gapRemainingMs,remaining);clock.advance(remaining);await flush();assert.equal(music.getState().currentId,'chill-synthwave-1');
+ music.pauseRandom();music.playTrack('hope');await flush();audio.currentTime=28;music.setChapter(5);assert.equal(music.getState().mode,'specific');assert.equal(music.getState().currentId,'hope');assert.equal(audio.currentTime,28);music.resumeRandom();await flush();assert.equal(music.getState().currentId,'chill-synthwave-1');
+});
+test('game pause freezes track and silence, and resume preserves manual mute and Hope override state',async()=>{
+ const {music,audio,clock}=setup({chapter:5});music.start();await flush();audio.currentTime=22;music.setPaused(true);assert.equal(audio.paused,true);assert.equal(music.getState().status,'paused');const writes=audio.srcWrites;clock.advance(500000);music.setPaused(false);await flush();assert.equal(audio.currentTime,22);assert.equal(audio.srcWrites,writes);
+ audio.end();clock.advance(9000);music.setPaused(true);const gap=music.getState().gapRemainingMs;clock.advance(500000);assert.equal(music.getState().gapRemainingMs,gap);music.setPaused(false);clock.advance(gap);await flush();assert.equal(music.getState().currentId,'loaded');
+ music.playTrack('hope');await flush();audio.currentTime=13;music.setPaused(true);music.setEnabled(false);music.setPaused(false);assert.equal(music.getState().status,'paused');assert.equal(music.getState().mode,'specific');music.setEnabled(true);await flush();assert.equal(audio.currentTime,13);assert.equal(music.getState().currentId,'hope');music.resumeRandom();await flush();assert.equal(music.getState().currentId,'loaded');
+});
+test('missing new files are excluded from the real pool in chapter five and media errors do not throw or create a second player',async()=>{
+ const {music,audio,clock}=setup({chapter:5,available:MUSIC_LIBRARY.slice(0,4).map(t=>t.id),random:()=>1});assert.equal(music.getState().eligibleIds.length,4);music.start();await flush();for(let i=0;i<4;i++){audio.end();clock.advance(MUSIC_MAX_GAP_MS);await flush();assert.ok(!MUSIC_LIBRARY.slice(4).some(t=>t.src===audio.src));}
+ const badId=music.getState().currentId;assert.doesNotThrow(()=>audio.listeners.get('error')());assert.equal(music.getState().status,'waiting');assert.equal(audio.paused,true);assert.ok(!music.getState().eligibleIds.includes(badId));assert.deepEqual(music.getState().unavailableIds,[badId]);clock.advance(MUSIC_MAX_GAP_MS);await flush();assert.equal(music.getState().status,'playing');assert.notEqual(music.getState().currentId,badId);
+});
+test('late music still has a quiet interval after each ending and never repeats; chapter rollback excludes it',async()=>{
+ const {music,audio,clock}=setup({chapter:5,random:()=>1});music.start();await flush();let previous='tired';for(let i=0;i<12;i++){audio.end();const gap=music.getState().gapRemainingMs;assert.ok(gap>=100000&&gap<=190000);clock.advance(gap-1);assert.equal(music.getState().status,'waiting');clock.advance(1);await flush();assert.notEqual(music.getState().currentId,previous);previous=music.getState().currentId;}
+ music.playTrack('tired');await flush();music.resumeRandom();await flush();music.setChapter(4);assert.ok(music.getState().eligibleIds.every(id=>!MUSIC_LIBRARY.slice(4).some(t=>t.id===id)));clock.advance(MUSIC_MAX_GAP_MS);await flush();assert.ok(MUSIC_LIBRARY.slice(0,4).some(t=>t.id===music.getState().currentId));
 });
