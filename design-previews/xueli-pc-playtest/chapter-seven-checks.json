@@ -2,7 +2,7 @@
   "scope": "full-chapters-one-through-seven-preview",
   "publicationBranch": "preview/xueli-pc-playtest",
   "unitTests": {
-    "passed": 413,
+    "passed": 417,
     "failed": 0
   },
   "build": {
@@ -256,5 +256,53 @@
     }
   ],
   "goodEndingAuthored": false,
-  "chapterEightBodyAuthored": false
+  "chapterEightBodyAuthored": false,
+  "chapterEightEntry": [
+    {
+      "mode": "preview",
+      "lang": "zh",
+      "passed": true,
+      "exactNineLines": false,
+      "chatGateUntilComplete": false,
+      "goldPixelIconAndCornerStar": true,
+      "oldProgressAndRefreshSafe": true,
+      "pageErrors": []
+    },
+    {
+      "mode": "timeout",
+      "lang": "zh",
+      "passed": true,
+      "exactNineLines": true,
+      "chatGateUntilComplete": true,
+      "goldPixelIconAndCornerStar": true,
+      "oldProgressAndRefreshSafe": true,
+      "pageErrors": []
+    },
+    {
+      "mode": "legacy",
+      "lang": "en",
+      "passed": true,
+      "exactNineLines": true,
+      "chatGateUntilComplete": true,
+      "goldPixelIconAndCornerStar": true,
+      "oldProgressAndRefreshSafe": true,
+      "pageErrors": []
+    }
+  ],
+  "blackPineFarmScopeTested": true,
+  "directChapterSevenReview": {
+    "directEntry": true,
+    "freshChapterSevenFromOpening": true,
+    "allSourcesInitiallyUnread": true,
+    "fullTrail": true,
+    "twentyMinuteDeadline": true,
+    "blackPineFarmOnly": true,
+    "allThreeEmbeddedVoicesDecodedAndHashesMatch": true,
+    "invitationAndBothRoutes": true,
+    "nineMessagesAndComputerGate": true,
+    "goldenSearch": true,
+    "saveIsolation": true,
+    "refreshPreservesDeadlineAndNoReplay": true,
+    "pageErrors": []
+  }
 }

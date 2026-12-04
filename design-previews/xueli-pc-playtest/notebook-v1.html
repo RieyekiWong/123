@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9CM5C1/VPV4SttsopN7xrj61XCUrUZWCrJDvIT1Bh0U='; style-src 'sha256-MQ8SFYZ1cTi8312xacaFfMUxgSd73imAKrJTvJoX24M=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data: https://rieyekiwong.github.io; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lj0XAD1MxZI7u6BM6zcpcyrlmEgx6CsOkQKonV1kgVM='; style-src 'sha256-LmroatmL0frkyNshxcHJ95xDquBYgKYwH5UYysCoEZY=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data: https://rieyekiwong.github.io; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>雪梨镇 第一至第七章试玩</title>
 <link rel="icon" href="data:,">
@@ -1513,6 +1513,11 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=viety])>.desktop-icon[d
 #root .native-desktop-art {width:72px;height:72px;border:0;background:transparent;box-shadow:none;}
 #root .native-desktop-art img {display:block;width:72px;height:72px;max-width:none;flex:none;image-rendering:pixelated;}
 
+#root .native-desktop-art.upgraded-search-art{position:relative;overflow:visible;}
+#root .upgraded-search-art img{filter:sepia(1) saturate(4) hue-rotate(359deg) brightness(1.2);}
+#root .upgraded-search-art .search-upgrade-star{position:absolute;top:-4px;right:-2px;width:22px;height:22px;overflow:visible;pointer-events:none;}
+#root .desktop-icon:has(.upgraded-search-art) .icon-label{color:#5b3507;background:#ffe49a;}
+
 body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[data-app=police] {grid-column:2;grid-row:2;}
 .chapter-five-attachment {max-width:420px;margin:18px 24px;padding:18px 22px;background:#fff;border:1px solid #d9ddd9;}
 .chapter-five-attachment p {margin:0 0 8px;color:#59695b;font-size:14px;}
@@ -2618,6 +2623,36 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
   globalThis.StillwaterChatPhotos.push({...photo,id,file:'assets/'+photo.file,display:'CSS square crop; file bytes unchanged'});
 }
 
+// Editable chapter-eight entry copy. Edit these ordinary strings to revise the
+// dialogue; delivery order and the return-to-computer gate follow the list.
+globalThis.SnowleyChapterEightCopy = {
+  browserName: { zh: '无敌搜索', en: 'Invincible Search' },
+  reconnect: {
+    zh: [
+      '你还在吗',
+      '太好了',
+      '终于能联系上你了',
+      '听着',
+      '他刚才为了控制这台电脑，自大的打开了一个通往内部系统的入口',
+      '那个入口短时间内不会关闭',
+      '或许我们能找到什么打败他的线索',
+      '现在好了',
+      '快拯救我......他们吧',
+    ],
+    en: [
+      'Are you still there',
+      'Thank goodness',
+      'I can finally reach you',
+      'Listen',
+      'Just now, to control this computer, he arrogantly opened an entrance to an internal system',
+      'That entrance will stay open for a little while',
+      'Perhaps we can find a clue to defeating him',
+      'There we go',
+      'Hurry, save me...... them',
+    ],
+  },
+};
+
 /* Authored opening for the isolated chapter. Uses the existing messenger model;
    neither the production chat save nor the investigation answers are imported. */
 (() => {
@@ -2747,7 +2782,8 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
   // Author-supplied Chapter Seven panic, one exact line per message.
   lines('xueli.chapter-07-opening','wcr_new',[["等等", "Wait"], ["你刚刚查到了谁？", "Who did you just find?"], ["斯蒂芬......迪伦？", "Stephen...... Dylan?"], ["不可能", "Impossible"], ["他怎么还在这里", "How is he still here"], ["不不不不不不不", "No no no no no no no"], ["你听我说", "Listen to me"], ["千万别让他知道你在调查这些东西", "Whatever you do, don’t let him know you’re investigating any of this"], ["我不想再被他找到", "I don’t want him to find me again"]]);
   lines('xueli.chapter-07-countdown','gg',[["奇怪，怎么电脑开始出现倒计时了？", "That’s strange. Why has a countdown appeared on the computer?"]]);
-  lines('xueli.chapter-08-reconnect','wcr_new',[["你还在吗","Are you still there"],["太好了","Thank goodness"],["我终于能联系上你了","I can finally reach you"],["听着","Listen"],["他现在控制着这台电脑","He is controlling this computer now"],["我正在想办法把控制权抢回来","I am trying to take back control"],["但我...我们需要你的帮助","But I... we need your help"]]);
+  const reconnectCopy=globalThis.SnowleyChapterEightCopy?.reconnect;
+  lines('xueli.chapter-08-reconnect','wcr_new',(reconnectCopy?.zh||[]).map((text,index)=>[text,reconnectCopy.en?.[index]||text]));
   D.people.wcr_new = { name: ['？？？', '？？？'] };
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
   globalThis.StillwaterChatPeople.order.unshift('wcr_new');
@@ -2772,6 +2808,14 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
       s.story.opening = { edition: 'snowley-remote-v1', presentation:2,elapsed: Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, raw.story?.opening?.edition === 'snowley-remote-v1' ? 86400000 : Math.max(0,s.messages.filter(m=>opening.includes(m.key)).length-1)*1500)) : 0,
         queue, remaining: Number.isFinite(remaining) ? Math.max(0, Math.min(remaining, 3500)) : 650 };
       restoreMessagePresentation(s,raw);
+      // Older saves may have finished the previous seven-line version. Keep
+      // every received message key and deliver only the newly added tail.
+      const id='xueli.chapter-08-reconnect',batch=batches[id];
+      if(batch.keys.length&&s.story.delivered.includes(id)&&batch.keys.some(key=>!s.messages.some(message=>message.key===key))){
+        s.story.delivered=s.story.delivered.filter(value=>value!==id);
+        if(!s.story.opening.queue.includes(id))s.story.opening.queue.unshift(id);
+        s.story.opening.remaining=650;
+      }
     },
     queueBatch(s, id, batch) {
       if (batch.room !== 'wcr_new') return false;
@@ -10803,6 +10847,7 @@ const chapterSevenEligible=state=>chapterSixQuestionVerified(state,6);
 const freshChapterSeven=()=>({enteredAt:null,startedAt:null,deadlineAt:null,openingPresented:false,openingNotified:false,desktopPresented:false,appsRevealed:false,urgentOpened:false,ggAnnounced:false,ggPresentedAt:null,lastProgressAt:null,phase:'idle',phaseStartedAt:null,automaticChoices:[],dropdownOpened:false,promptCharacters:0,typedCharacters:0,typingFocused:false,typingComplete:false,typingUpdatedAt:null,biographyOpened:false,expiryHookFired:false,voiceTriggered:false,vitie:freshChapterSevenVitie(),resolution:'controlled',invitation:freshChapterSevenInvitation(),draft:{impactPlace:'',buyer:'',ritual:''},reviews:{}});
 const chapterSevenEntered=state=>chapterSevenEligible(state)&&stamp(state.chapterSeven?.enteredAt)!==null;
 const chapterSevenControlRestored=state=>chapterSevenEntered(state)&&state.chapterSeven.resolution==='recovered';
+const chapterEightReconnectPending=(state,delivered=[])=>chapterSevenControlRestored(state)&&!delivered.includes('xueli.chapter-08-reconnect');
 const chapterSevenControlLocked=state=>chapterSevenEntered(state)&&!chapterSevenControlRestored(state);
 const chapterSevenEventActive=state=>chapterSevenEntered(state)&&state.chapterSeven.resolution==='controlled';
 const chapterSevenAppsRevealed=state=>chapterSevenEntered(state)&&state.chapterSeven.appsRevealed===true;
@@ -10881,7 +10926,7 @@ function chapterSevenQueryScore(doc,raw){
  if([doc.title.zh,doc.title.en].some(t=>compact(t)===key))return 8;
  if(doc.id===CHAPTER_SEVEN_METAL_NEWS)return isChapterSevenVitieQuery(raw)||key.includes('金属工艺展')||key.includes('metalcraft')?5:0;
  if(doc.id==='CH7-NEWS-METEORITE')return key.includes('陨石')||key.includes('meteorite')?5:0;
- if(doc.id==='CH7-NEWS-FARM')return key.includes('黑松农场')||key.includes('blackpinefarm')?5:0;
+ if(doc.id==='CH7-NEWS-FARM')return ['黑松','blackpine'].includes(key)||key.includes('黑松农场')||key.includes('blackpinefarm')?5:0;
  if(doc.id==='CH7-NEWS-NORTH-RIDGE')return key.includes('北岭')&&key.includes('土地')||key.includes('northridge')&&key.includes('land')?5:0;
  if(doc.id==='CH7-DYLAN-BIOGRAPHY')return isChapterSevenDylanQuery(raw)?5:0;
  const fullName=aliases=>aliases.some(alias=>key.includes(compact(alias)));
@@ -11012,8 +11057,8 @@ const chapterSevenVitieScriptResult=(state,query)=>chapterSevenCountdownStarted(
 
 const CHAPTER_SEVEN_INVITATION_VOICE_FILE='audio/voice/stephen_vitie_invitation.mp3';
 const CHAPTER_SEVEN_RECONNECT_LINES={
- zh:['你还在吗','太好了','我终于能联系上你了','听着','他现在控制着这台电脑','我正在想办法把控制权抢回来','但我...我们需要你的帮助'],
- en:['Are you still there','Thank goodness','I can finally reach you','Listen','He is controlling this computer now','I am trying to take back control','But I... we need your help'],
+ get zh(){return globalThis.SnowleyChapterEightCopy?.reconnect.zh||[];},
+ get en(){return globalThis.SnowleyChapterEightCopy?.reconnect.en||[];},
 };
 function freshChapterSevenInvitation(){return {voiceTriggered:false,voiceFinished:false,acceptedAt:null,recoveredAt:null,badEndingNotified:false,recoveryNotified:false};}
 function restoreChapterSevenInvitation(raw,vitie){
@@ -11050,7 +11095,7 @@ function acceptChapterSevenInvitation(state,now=Date.now()){
  return {...state,chapterSeven:{...state.chapterSeven,resolution:'bad',invitation:{...state.chapterSeven.invitation,acceptedAt:now}}};
 }
 
-return {CHAPTER_SEVEN_DURATION,CHAPTER_SEVEN_IDLE_HINT,SECOND_CURSOR_FILE,chapterSevenEligible,freshChapterSeven,chapterSevenEntered,chapterSevenControlRestored,chapterSevenControlLocked,chapterSevenEventActive,chapterSevenAppsRevealed,chapterSevenAppAllowed,chapterSevenSourceAllowed,chapterSevenCountdownStarted,chapterSevenDisconnected,restoreChapterSeven,enterChapterSeven,startChapterSevenCountdown,chapterSevenRemaining,chapterSevenClock,chapterSevenSourceAvailable,isChapterSevenDylanQuery,chapterSevenQueryScore,touchChapterSevenSource,beginChapterSevenEncounter,chapterSevenSpecialText,revealChapterSevenApps,openChapterSevenDropdown,automaticChapterSevenChoice,focusChapterSevenTyping,advanceChapterSevenTyping,finishChapterSevenTyping,chapterSevenEyeBlink,CHAPTER_SEVEN_HINT_IDS,chapterSevenHintCopy,chapterSevenHint,CHAPTER_SEVEN_TOTAL_QUESTIONS,CHAPTER_SEVEN_RESERVED_QUESTIONS,CHAPTER_SEVEN_QUESTIONS,CHAPTER_SEVEN_OPTIONS,chapterSevenQuestionVerified,submitChapterSeven,CHAPTER_SEVEN_VOICE_FILE,isChapterSevenVitieQuery,claimChapterSevenVoice,CHAPTER_SEVEN_METAL_NEWS,CHAPTER_SEVEN_VITIE_ARCHIVE,CHAPTER_SEVEN_VITIE_QUERY,CHAPTER_SEVEN_METAL_READING_MS,CHAPTER_SEVEN_SECOND_VOICE_FILE,freshChapterSevenVitie,restoreChapterSevenVitie,finishChapterSevenFirstVoice,chapterSevenMetalReaderActive,addChapterSevenMetalReading,claimChapterSevenSecondVoice,finishChapterSevenSecondVoice,beginChapterSevenVitieInput,advanceChapterSevenVitieInput,finishChapterSevenVitieInput,chapterSevenVitieScriptResult,CHAPTER_SEVEN_INVITATION_VOICE_FILE,CHAPTER_SEVEN_RECONNECT_LINES,freshChapterSevenInvitation,finishChapterSevenArchive,claimChapterSevenInvitationVoice,finishChapterSevenInvitationVoice,recoverChapterSevenControl,acceptChapterSevenInvitation};
+return {CHAPTER_SEVEN_DURATION,CHAPTER_SEVEN_IDLE_HINT,SECOND_CURSOR_FILE,chapterSevenEligible,freshChapterSeven,chapterSevenEntered,chapterSevenControlRestored,chapterEightReconnectPending,chapterSevenControlLocked,chapterSevenEventActive,chapterSevenAppsRevealed,chapterSevenAppAllowed,chapterSevenSourceAllowed,chapterSevenCountdownStarted,chapterSevenDisconnected,restoreChapterSeven,enterChapterSeven,startChapterSevenCountdown,chapterSevenRemaining,chapterSevenClock,chapterSevenSourceAvailable,isChapterSevenDylanQuery,chapterSevenQueryScore,touchChapterSevenSource,beginChapterSevenEncounter,chapterSevenSpecialText,revealChapterSevenApps,openChapterSevenDropdown,automaticChapterSevenChoice,focusChapterSevenTyping,advanceChapterSevenTyping,finishChapterSevenTyping,chapterSevenEyeBlink,CHAPTER_SEVEN_HINT_IDS,chapterSevenHintCopy,chapterSevenHint,CHAPTER_SEVEN_TOTAL_QUESTIONS,CHAPTER_SEVEN_RESERVED_QUESTIONS,CHAPTER_SEVEN_QUESTIONS,CHAPTER_SEVEN_OPTIONS,chapterSevenQuestionVerified,submitChapterSeven,CHAPTER_SEVEN_VOICE_FILE,isChapterSevenVitieQuery,claimChapterSevenVoice,CHAPTER_SEVEN_METAL_NEWS,CHAPTER_SEVEN_VITIE_ARCHIVE,CHAPTER_SEVEN_VITIE_QUERY,CHAPTER_SEVEN_METAL_READING_MS,CHAPTER_SEVEN_SECOND_VOICE_FILE,freshChapterSevenVitie,restoreChapterSevenVitie,finishChapterSevenFirstVoice,chapterSevenMetalReaderActive,addChapterSevenMetalReading,claimChapterSevenSecondVoice,finishChapterSevenSecondVoice,beginChapterSevenVitieInput,advanceChapterSevenVitieInput,finishChapterSevenVitieInput,chapterSevenVitieScriptResult,CHAPTER_SEVEN_INVITATION_VOICE_FILE,CHAPTER_SEVEN_RECONNECT_LINES,freshChapterSevenInvitation,finishChapterSevenArchive,claimChapterSevenInvitationVoice,finishChapterSevenInvitationVoice,recoverChapterSevenControl,acceptChapterSevenInvitation};
 })();
 const xueliModule1=(()=>{
 const {chapterSevenEventActive,chapterSevenControlRestored,chapterSevenClock,chapterSevenRemaining,finishChapterSevenArchive,claimChapterSevenInvitationVoice,finishChapterSevenInvitationVoice,recoverChapterSevenControl,acceptChapterSevenInvitation,CHAPTER_SEVEN_INVITATION_VOICE_FILE,CHAPTER_SEVEN_VITIE_ARCHIVE}=xueliModule2;
@@ -11719,7 +11764,8 @@ function search(state, rawQuery) {
     return canRead(state,programme.id)?[programme]:[];
   }
   // Apply source and discovery gates before matching any curated search rule.
-  return publicSearchDocuments(state).map(doc=>({doc,score:publicQueryScore(doc,query)}))
+  const farmOnly=chapterSevenControlLocked(state)&&['黑松','blackpine','黑松农场','blackpinefarm'].includes(normalize(query));
+  return publicSearchDocuments(state).filter(doc=>!farmOnly||doc.id==='CH7-NEWS-FARM').map(doc=>({doc,score:publicQueryScore(doc,query)}))
     .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);
 }
 
@@ -12885,7 +12931,7 @@ return {createDesktopClick};
 })();
 const xueliModule50=(()=>{
 const {veraStarted,veraSiteAvailable,veraWarningAvailable}=xueliModule4;
-const {chapterSevenEntered,chapterSevenControlLocked,chapterSevenControlRestored,chapterSevenCountdownStarted,chapterSevenDisconnected}=xueliModule2;
+const {chapterSevenEntered,chapterSevenControlLocked,chapterSevenControlRestored,chapterEightReconnectPending,chapterSevenCountdownStarted,chapterSevenDisconnected}=xueliModule2;
 const {CHAPTER_SEVEN_OPENING}=xueliModule10;
 const {VERA_SITE_URL}=xueliModule15;
 const {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable,policeInstalled}=xueliModule5;
@@ -12942,6 +12988,8 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     getRoute: () => mounted ? 'chat' : 'computer', isConversationVisible: () => !getState().directory,
     audio: { effect() {} }, onIncoming: messages => { if(messages.length){latestIncoming=messages.at(-1);messageDismissed=false;} updateBadge(); },
   });
+  const entryPending=()=>chapterEightReconnectPending(getState(),chat.storyState().delivered);
+  const computerLinks='[data-connect-remote],[data-ch6-opening-vera],[data-ch6-opening-price],[data-vera-site-link],[data-ch6-vera-draft],[data-ch5-notice],[data-ch5-news],[data-ch5-install]';
   const canConnect = () => getState().remoteConnected || chat.storyState().delivered.includes('xueli.remote-ready');
   function connectionCard() {
     if(!mounted)return;
@@ -12954,7 +13002,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
       card.innerHTML=`<h2>${t('远程连接：旧电脑','Remote connection: old computer')}</h2><dl><div><dt>${t('设备名称','Device')}</dt><dd>SNOWLEY-PC</dd></div><div><dt>${t('连接状态','Status')}</dt><dd>${t('可连接','Available')}</dd></div></dl><p>${t('GGbond 家中的电脑','Computer at GGbond’s home')}</p><button data-connect-remote>${t('连接','Connect')}</button>`;
       log.append(card);if(atBottom)log.scrollTop=log.scrollHeight;
     }
-    card.querySelector('button').disabled=connecting||chapterSevenControlLocked(getState());
+    card.querySelector('button').disabled=connecting||chapterSevenControlLocked(getState())||entryPending();
   }
   function chapterFiveAttachments(){
     if(!mounted)return;
@@ -12981,7 +13029,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     }
   }
   function connectRemote() {
-    if(connecting || !canConnect())return;
+    if(connecting || !canConnect()||chapterSevenControlLocked(getState())||entryPending())return;
     const attempt=++connectionAttempt;connecting=true;
     const overlay=document.createElement('section');overlay.className='remote-connecting';overlay.setAttribute('role','status');overlay.setAttribute('aria-live','polite');
     overlay.innerHTML=`<strong>${t('正在连接','Connecting')} SNOWLEY-PC</strong><div class="connection-progress" aria-hidden="true"><i></i></div>`;
@@ -13040,6 +13088,9 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     }
     if(chapterSevenControlLocked(state))notice.hidden=true;
     connectionCard();chapterFiveAttachments();chapterSevenPresence();
+    const waiting=entryPending();
+    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterSevenControlLocked(state)||waiting;
+    for(const button of host.querySelectorAll(computerLinks))button.disabled=waiting||chapterSevenControlLocked(state)||connecting;
     if(veraSiteAvailable(state)&&snapshot.delivered.includes('xueli.chapter-06-vera-site')){
       for(const bubble of host.querySelectorAll('.chat-bubble'))if(bubble.textContent.trim()===VERA_SITE_URL&&!bubble.querySelector('[data-vera-site-link]')){
         const link=document.createElement('button');link.type='button';link.className='text-button';link.dataset.veraSiteLink='';link.textContent=VERA_SITE_URL;link.setAttribute('aria-label',t('打开维拉的私人网站','Open Vera’s personal website'));bubble.replaceChildren(link);
@@ -13076,7 +13127,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     if (input) getState().chatSearch = input.value;
   }
   function switchTo(workspace,{scripted=false}={}) {
-    if(chapterSevenControlLocked(getState())&&!scripted)return;
+    if(chapterSevenControlLocked(getState())&&!scripted||workspace==='computer'&&entryPending())return;
     rememberScroll(); rememberChat();
     const state = getState();
     if(workspace==='computer' && !state.remoteConnected)return;
@@ -13085,7 +13136,13 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     persist(); render();
   }
   function sync() {
-    const state = getState(), active = state.workspace === 'chat';
+    const state = getState();
+    if(entryPending()){
+      const needsChat=state.workspace!=='chat'||chat.storyState().conversation!=='wcr_new';
+      if(state.workspace!=='chat'){rememberScroll();state.workspace='chat';persist();}
+      if(needsChat){state.directory=false;state.chatSearch='';chat.openRoom('wcr_new');persist();}
+    }
+    const active = state.workspace === 'chat';
     if(advanceVietyGuideClock(state))persist();
     if (state.chatLayout !== 1) {
       const saved = chat.storyState();
@@ -13101,7 +13158,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     tabs.querySelector('[data-workspace="computer"]').textContent = t('远程电脑','Remote computer');
     const chapterLocked=chapterSevenControlLocked(state);
     tabs.querySelector('[data-workspace="chat"]').disabled=chapterLocked;
-    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterLocked;
+    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterLocked||entryPending();
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
     tabs.querySelector(':scope > span').textContent = t('雪梨镇 试玩版', 'Snowley Playtest');
     if (!active && mounted) { rememberChat(); chat.leave(); mounted = false; }
@@ -13148,6 +13205,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
     if(chapterSevenControlLocked(getState())&&!target.hasAttribute('data-case-language')){event.preventDefault();event.stopImmediatePropagation();return;}
+    if(entryPending()&&target.matches(computerLinks)){event.preventDefault();event.stopImmediatePropagation();return;}
     queueMicrotask(updateBadge);
     const action = target.dataset.chatAction;
     if (action === 'people' || action === 'list') {
@@ -13396,7 +13454,7 @@ const {createChapterSevenVitieUI}=xueliModule26;
 const {createChapterSevenVoice}=xueliModule27;
 const {createInvestigationGuide}=xueliModule28;
 const {createChapterSevenUI,emergencyFileView,chapterSevenNotebookView}=xueliModule36;
-const {beginChapterSevenEncounter,chapterSevenEntered,chapterSevenControlLocked,chapterSevenEventActive,chapterSevenAppAllowed,chapterSevenSourceAllowed,submitChapterSeven,claimChapterSevenVoice,isChapterSevenDylanQuery,chapterSevenAppsRevealed,revealChapterSevenApps,finishChapterSevenFirstVoice,CHAPTER_SEVEN_VITIE_ARCHIVE}=xueliModule2;
+const {beginChapterSevenEncounter,chapterSevenEntered,chapterSevenControlLocked,chapterSevenControlRestored,chapterSevenEventActive,chapterSevenAppAllowed,chapterSevenSourceAllowed,submitChapterSeven,claimChapterSevenVoice,isChapterSevenDylanQuery,chapterSevenAppsRevealed,revealChapterSevenApps,finishChapterSevenFirstVoice,CHAPTER_SEVEN_VITIE_ARCHIVE}=xueliModule2;
 const {chapterTitle}=xueliModule9;
 const {vietyStarted,submitViety}=xueliModule19;
 const {vietyAppView,vietyCasebookView}=xueliModule37;
@@ -13495,7 +13553,12 @@ function rememberScroll() {
 function announce(message) { announcement.textContent = message; }
 function art(id, sizeClass = '') {
   const desktopIcon=DESKTOP_PROGRAM_ICONS[id];
-  if(desktopIcon)return `<span class="art native-desktop-art icon-${escape(desktopIcon.palette)} ${sizeClass}" data-asset="${escape(id)}" role="img" aria-label="${escape(local(desktopIcon.label))}"><img src="${escape(globalThis.XueliAssets?.[desktopIcon.file]||desktopIcon.file)}" width="72" height="72" alt="" draggable="false"></span>`;
+  if(desktopIcon){
+    const upgraded=id==='app-browser'&&chapterSevenControlRestored(state);
+    const label=upgraded?appName('browser'):local(desktopIcon.label);
+    const star=upgraded?'<svg class="search-upgrade-star" viewBox="0 0 11 11" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h1v3h1v1h1v1h3v1H8v1H7v1H6v3H5V8H4V7H3V6H0V5h3V4h1V3h1Z" fill="#fff0a3" stroke="#94610c" stroke-width="1" paint-order="stroke fill"/></svg>':'';
+    return `<span class="art native-desktop-art icon-${escape(upgraded?'gold':desktopIcon.palette)} ${upgraded?'upgraded-search-art':''} ${sizeClass}" data-asset="${escape(id)}" role="img" aria-label="${escape(label)}"><img src="${escape(globalThis.XueliAssets?.[desktopIcon.file]||desktopIcon.file)}" width="72" height="72" alt="" draggable="false">${star}</span>`;
+  }
   const approvedImage = storyImages[id];
   if (approvedImage) return `<span class="art story-art ${sizeClass}" data-asset="${escape(id)}" role="img" aria-label="${escape(local(ASSETS[id]))}"><img src="${escape(globalThis.XueliAssets[approvedImage.file]||approvedImage.file)}" width="${approvedImage.width}" height="${approvedImage.height}" alt="" draggable="false" decoding="async"></span>`;
   const ready = reuseById[id];
@@ -13504,7 +13567,7 @@ function art(id, sizeClass = '') {
   return `<span class="art art-${cols}x${rows} ${sizeClass}" data-asset="${escape(id)}" role="img" aria-label="${escape(t('需要画：', 'To draw: ') + local(ASSETS[id]))}" aria-description="${escape(local(UI_COPY.pendingArt))}"><strong>${t('需要画', 'To draw')}</strong><small>${64 * cols} × ${64 * rows}</small></span>`;
 }
 const APP_NAMES = { chat: ['微信', 'WeChat'], files: ['文件', 'Files'], mail: ['邮件', 'Mail'], browser: ['资料搜索', 'Source search'], notebook: ['笔记本', 'Notebook'], casebook: ['调查笔记', 'Casebook'], viety:['VIETY','VIETY'],police:['警局内部终端','Police terminal'] };
-const appName = app => APP_NAMES[app]?.[state.lang === 'en' ? 1 : 0] ?? '';
+const appName = app => app==='browser'&&chapterSevenControlRestored(state)?local(globalThis.SnowleyChapterEightCopy.browserName):APP_NAMES[app]?.[state.lang === 'en' ? 1 : 0] ?? '';
 const sourceName = doc => local(doc.origin);
 const mailParty=value=>typeof value==='string'?value:local(value);
 

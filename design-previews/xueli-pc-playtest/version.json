@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-07-v40-final-invitation",
+  "version": "chapters-01-07-v41-chapter-seven-review",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -491,7 +491,8 @@
     "researchIsPubliclySearchable": false,
     "finalInvitation": "one-join-button-shared-deadline",
     "badEnding": "state-and-event-interface-only",
-    "fullPreview": "chapters-one-through-seven"
+    "fullPreview": "chapters-one-through-seven",
+    "blackPineSearch": "chapter-seven-farm-only-after-existing-unlock"
   },
   "sourceBranch": "feature/snowley-chapter-seven",
   "publicationBranch": "preview/xueli-pc-playtest",
@@ -512,5 +513,25 @@
     "checkpointSaveKeysPreserved": true,
     "badEndingInterfaceOnly": true,
     "chapterEightEntryOnly": true
+  },
+  "chapterSevenReview": {
+    "entry": "chapter7.html",
+    "startsAt": "chapter-seven-opening",
+    "independentSaveKeys": true,
+    "refreshResumesSavedDeadline": true,
+    "allChapterSevenSourcesInitiallyUnread": true,
+    "allThreeVoicesEmbedded": true
+  },
+  "chapterEightEntry": {
+    "reconnectLines": 9,
+    "editableCopy": "chapter-eight-copy.js",
+    "computerReturnAfterFullBatch": true,
+    "searchIconName": {
+      "zh": "无敌搜索",
+      "en": "Invincible Search"
+    },
+    "goldPixelIcon": true,
+    "fourPointStar": true,
+    "actualSearchPermissionsChanged": false
   }
 }
