@@ -40,7 +40,7 @@ const desktopIcons=await import(path.join(base,'desktop-program-icons.js'));
 for(const value of Object.values(desktopIcons.DESKTOP_PROGRAM_ICONS))assetPaths.add(value.file);
 const artModule=await import(path.join(base,'chapter-images.js'));
 for(const image of Object.values(artModule.storyImages))assetPaths.add(image.file);
-assetPaths.add('reuse/pixelarticons/eye.svg');
+assetPaths.add('desktop-icons/silk/eye.png');
 const assetMap={};
 for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/')||file.startsWith('desktop-icons/')||file.startsWith('audio/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
 let css=['chapter.css','../../chat-style.css','desktop-shell.css'].map(name=>{
@@ -91,6 +91,9 @@ html=html.replace(/<meta http-equiv="Content-Security-Policy" content="[^"]+">/,
 html=html.replace('</head>',()=>`<link rel="icon" href="data:,">\n<style>${css}</style>\n</head>`);
 html=html.replace('</body>',()=>`<script>${js}</script>\n</body>`);
 fs.mkdirSync(path.dirname(out), {recursive:true});
+const eyeCredits=path.join(path.dirname(out),'licenses/silk');
+fs.mkdirSync(eyeCredits,{recursive:true});
+for(const name of ['SOURCE.json','LICENSE.txt'])fs.copyFileSync(path.join(base,'desktop-icons/silk',name),path.join(eyeCredits,name));
 if(html.match(/<script>([\s\S]*?)<\/script>/)?.[1]!==js)throw new Error('Embedded script changed during HTML assembly');
 fs.writeFileSync(out,html);
 if (path.basename(out)==='index.html')for(const name of ['notebook-v1.html','chapter-03.html'])fs.writeFileSync(path.join(path.dirname(out),name),html);

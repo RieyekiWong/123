@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-06-v37-complete",
+  "version": "chapters-01-06-v38-complete",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -258,7 +258,8 @@
     "guide-distinguishes-search-reading-and-formal-review",
     "independent-chapter-six-guide-lines",
     "guide-sidecar-save-and-level-reset",
-    "licensed-pixel-eye-guide-launcher"
+    "licensed-pixel-eye-guide-launcher",
+    "author-selected-original-blue-eye"
   ],
   "chapterFive": {
     "status": "complete-mainline",
@@ -424,12 +425,13 @@
     "storageKey": "stillwater-xueli-guide:v1",
     "modifiesGameProgress": false,
     "networkService": false,
-    "icon": "unmodified-pixelarticons-eye-MIT",
+    "icon": "unmodified-silk-blue-eye-CC-BY-2.5",
     "launcher": {
       "position": "above-the-question-left-aligned",
-      "eye": "bright-pink",
+      "eye": "original-blue",
       "label": "bright-yellow",
-      "displayPixels": 64
+      "displayPixels": 64,
+      "nativePixels": 16
     }
   }
 }
