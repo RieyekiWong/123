@@ -8,3 +8,7 @@
 - Validate with `npm run build`, `npm test`, and appropriate `--project=v2` Playwright checks. Default browser configuration targets the current edition only.
 
 - Chat is an independent local `stillwater-chat:v1` record. Preserve messages, drafts and reading positions on refresh/language changes; only confirmed game restart clears it. Fresh visitors start at `#chat`; existing case saves and explicit deep links keep their destination. Ad windows overlay the page without reserving space or transferring scrolling.
+
+# Punctuation
+
+- The user permits middle dots only inside personal names. Do not use middle dots as separators in Chinese or English UI labels, titles, status text, dates, credits, lists, articles, messages, or documentation. A separator between a person's name and an account or album description is not part of that person's name. Do not substitute another centred-dot glyph for a banned separator.
