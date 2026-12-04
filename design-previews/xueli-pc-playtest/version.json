@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-07-v39-confirmed",
+  "version": "chapters-01-07-v40-final-invitation",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -262,7 +262,7 @@
     "author-selected-original-blue-eye",
     "chapter-seven-author-approved-emergency",
     "chapter-seven-investigation-apps-and-one-file-folder",
-    "absolute-thirty-minute-countdown",
+    "absolute-twenty-minute-countdown",
     "two-independent-cursors-once",
     "chapter-seven-approved-2007-timeline"
   ],
@@ -448,7 +448,7 @@
     "status": "author-confirmed-scope",
     "entry": "formal-correct-chief-question-six",
     "opening": "nine-verbatim-panic-lines-then-disconnect-then-independent-GG",
-    "countdownMinutes": 30,
+    "countdownMinutes": 20,
     "countdown": "persisted-absolute-deadline",
     "permittedApps": [
       "files-emergency-only",
@@ -458,18 +458,18 @@
     ],
     "freeChat": false,
     "emergencyFile": "Files lists one emergency file only; historical files retained and locked",
-    "publicArticles": 8,
+    "publicArticles": 9,
     "ordinaryQuestionsAdded": 3,
     "specialOptions": [
       5,
       3
     ],
     "originalPlayerCursor": "visible-uncontrolled",
-    "secondCursor": "separate-64px-pixel-layer",
+    "secondCursor": "separate-20-by-28-pixel-arrow",
     "biographyDate": "2026-10-12",
     "biographyFinalAppearanceYear": 2007,
     "ascensionReport": "approved-full-copy-2007-11-03",
-    "futureTimeout": "hook-only-no-ending",
+    "futureTimeout": "restore-control-and-chapter-eight-entry-only",
     "chapterEightAdded": false,
     "oldFilesAndProgressRetained": true,
     "availableQuestions": [
@@ -483,8 +483,34 @@
       6,
       7
     ],
-    "voice": "unchanged-user-MP3-once-on-Vitie-search"
+    "voice": "user-approved-radio-effect-MP3-once-on-Vitie-search",
+    "privateResearchArchives": 1,
+    "vitieVisibleReadingSeconds": 15,
+    "vitieVoices": 3,
+    "vitieStorySearch": "VT_0x7F//R3D_A1#%9@!!_00██",
+    "researchIsPubliclySearchable": false,
+    "finalInvitation": "one-join-button-shared-deadline",
+    "badEnding": "state-and-event-interface-only",
+    "fullPreview": "chapters-one-through-seven"
   },
-  "sourceBranch": "feature/snowley-chapter-three",
-  "publicationBranch": "preview/xueli-pc-playtest"
+  "sourceBranch": "feature/snowley-chapter-seven",
+  "publicationBranch": "preview/xueli-pc-playtest",
+  "chapterSevenFinalInvitation": {
+    "fullChapters": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "countdownMinutes": 20,
+    "metalVisibleReadingSeconds": 15,
+    "embeddedVoiceFiles": 3,
+    "normalSaveKeysPreserved": true,
+    "checkpointSaveKeysPreserved": true,
+    "badEndingInterfaceOnly": true,
+    "chapterEightEntryOnly": true
+  }
 }
