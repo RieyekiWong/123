@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-06-v35-complete",
+  "version": "chapters-01-06-v36-complete",
   "baselineCommit": "8e40b7e0c15b5fc7bb220494beaa54f8a6737e2e",
   "tests": {
     "previewLogic": 250,
@@ -7,16 +7,18 @@
     "rootChatBrowser": 12,
     "newBilingualSourceAndBundleFlows": 4,
     "chapterFourBilingualFlows": 4,
-    "chapterFiveBilingualFlows": 4
+    "chapterFiveBilingualFlows": 4,
+    "postCopyUpdateLogic": 250,
+    "postCopyUpdateBilingualFlows": 4
   },
   "build": {
-    "entryBytes": 10940955,
+    "entryBytes": 10941104,
     "embeddedResources": 85,
     "originalLocalMP3s": 7,
     "entrySHA256": {
-      "index.html": "cbab57665abf6c7db46e83ebffd3daac673614879f2f04f04e67eebedb6c1add",
-      "notebook-v1.html": "cbab57665abf6c7db46e83ebffd3daac673614879f2f04f04e67eebedb6c1add",
-      "chapter-03.html": "cbab57665abf6c7db46e83ebffd3daac673614879f2f04f04e67eebedb6c1add"
+      "index.html": "c81079daf8738f3c85b49c54a0032ae901baed14f98f8f9f3a39f9f3d5ef2959",
+      "notebook-v1.html": "c81079daf8738f3c85b49c54a0032ae901baed14f98f8f9f3a39f9f3d5ef2959",
+      "chapter-03.html": "c81079daf8738f3c85b49c54a0032ae901baed14f98f8f9f3a39f9f3d5ef2959"
     }
   },
   "browserFlows": [
@@ -94,6 +96,56 @@
       "refreshLanguageAndWorkspacePreserved": true,
       "noForcedWechatSwitch": true,
       "noDuplicateHistoryOrAttachment": true,
+      "pageErrors": []
+    }
+  ],
+  "copyUpdateFlows": [
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "exactFourteenParagraphs": true,
+      "authorFooterLast": true,
+      "bilingualSwitchAndRefresh": true,
+      "both0711MailResultsStillAvailable": true,
+      "newChapterSixMailNoticeExact": true,
+      "noticeLanguageSwitchAndDuration": true,
+      "noticeOnceAcrossReload": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "exactFourteenParagraphs": true,
+      "authorFooterLast": true,
+      "bilingualSwitchAndRefresh": true,
+      "both0711MailResultsStillAvailable": true,
+      "newChapterSixMailNoticeExact": true,
+      "noticeLanguageSwitchAndDuration": true,
+      "noticeOnceAcrossReload": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "exactFourteenParagraphs": true,
+      "authorFooterLast": true,
+      "bilingualSwitchAndRefresh": true,
+      "both0711MailResultsStillAvailable": true,
+      "newChapterSixMailNoticeExact": true,
+      "noticeLanguageSwitchAndDuration": true,
+      "noticeOnceAcrossReload": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "exactFourteenParagraphs": true,
+      "authorFooterLast": true,
+      "bilingualSwitchAndRefresh": true,
+      "both0711MailResultsStillAvailable": true,
+      "newChapterSixMailNoticeExact": true,
+      "noticeLanguageSwitchAndDuration": true,
+      "noticeOnceAcrossReload": true,
       "pageErrors": []
     }
   ]

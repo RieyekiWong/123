@@ -566,7 +566,8 @@ export const POLICE_MAINLINE_DOCUMENTS=[
         "是否检查乘客身份： 否",
         "是否进入车内检查： 否",
         "案件状态： 已结案",
-        "结案原因： 道路纠纷"
+        "结案原因： 道路纠纷",
+        "请各位警员留意标注着0711的邮箱"
       ],
       "en": [
         "Case number: 0711",
@@ -581,7 +582,8 @@ export const POLICE_MAINLINE_DOCUMENTS=[
         "Were passengers’ identities checked: No",
         "Was the inside of the bus inspected: No",
         "Case status: Closed",
-        "Reason for closure: Road dispute"
+        "Reason for closure: Road dispute",
+        "All officers, please pay attention to the mailbox marked 0711."
       ]
     },
     "file": "ch5-case-0711.record",

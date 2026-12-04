@@ -14,11 +14,12 @@ test('all nine approved bodies preserve every Chinese paragraph and date with ma
  for(const [id,c]of Object.entries(fixture)){const d=BY_ID[id];assert.equal(d.title.zh,c.title,id);assert.equal(d.date,c.date,id);assert.deepEqual(d.paragraphs.zh,c.paragraphs,id);assert.equal(d.paragraphs.zh.length,d.paragraphs.en.length,id);assert.ok(d.paragraphs.en.every(Boolean));}
  assert.ok(BY_ID['CH6-MAIL-ANNIE'].paragraphs.zh.some(p=>p.includes('露西通过来到')));assert.ok(BY_ID['CH6-POLICE-MP-1999-041'].paragraphs.zh.includes('备注：该为同一警员就本案提交的重复申请'));assert.equal(BY_ID['CH6-VERA-NOTE-02'].paragraphs.zh[0],'我还是想多问一嘴彼得·哈里斯的事情');
 });
-test('earlier data remains byte-identical except the two subsequently authorised Annie continuity corrections',()=>{
+test('earlier data remains byte-identical apart from explicitly authorised continuity and police corrections',()=>{
  const approved=JSON.parse(read('handoff/chapter-02/author-2007-continuity.json')),documents=structuredClone(DOCUMENTS.filter(d=>d.chapter<6)),annie=structuredClone(ANNIE_QUESTIONS);
  for(const lang of ['zh','en']){assert.equal(BY_ID['NEWS-024'].paragraphs[lang][7],approved.photoParagraph.after[lang]);documents.find(d=>d.id==='NEWS-024').paragraphs[lang][7]=approved.photoParagraph.before[lang];}
  assert.deepEqual(annie.find(q=>q.id===9),approved.questionNine.after);annie[annie.findIndex(q=>q.id===9)]=approved.questionNine.before;
  const access=JSON.parse(read('handoff/chapter-05/0711-access-and-chat.json'));Object.assign(documents.find(d=>d.id==='CH5-NOTICE-0711'),access.noticeBefore);for(const [id,terms]of Object.entries(access.caseSearches))documents.find(d=>d.id===id).searchTerms=terms.before;
+ for(const lang of ['zh','en'])assert.equal(documents.find(d=>d.id==='CH5-CASE-0711').paragraphs[lang].pop(),access.dispatchFooter[lang]);
  const current=JSON.stringify({documents,annie,matthew:MATTHEW_QUESTIONS}),previous=JSON.parse(read('handoff/chapter-06/previous-game-data.json'));assert.equal(createHash('sha256').update(current).digest('hex'),previous.SHA256);assert.equal(documents.length,previous.documents);
 });
 test('six formal Matthew reviews gate every new source, selector, route, message and cached save',()=>{

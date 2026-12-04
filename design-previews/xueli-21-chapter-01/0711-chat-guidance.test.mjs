@@ -19,8 +19,9 @@ test('old fifth-chapter saves can open the notice without changing drafts, earli
  assert.deepEqual(restored.matthew.draft,before.matthew.draft);assert.deepEqual(restored.matthew.reviews,before.matthew.reviews);assert.equal(restored.noteDraft,before.noteDraft);assert.equal(restored.matthew.query,'0711');assert.equal(canRead(restored,'CH5-NOTICE-0711'),true);
  assert.deepEqual(searchPoliceDocuments(restored,'cases','0711').map(d=>d.id),['CH5-CASE-0711']);assert.equal(searchPoliceDocuments(restored,'evidence','EV').length,4);assert.deepEqual(searchPoliceDocuments(restored,'mail','CP-0602').map(d=>d.id),['CH5-MAIL-CP0602']);for(const q of ['0711','内部工作通知','internal work notice'])assert.deepEqual(search(restored,q),[]);
 });
-test('every article, internal body and investigation question stays exactly as before this patch',()=>{
+test('only authorised police metadata and the dispatch footer differ; investigation questions stay unchanged',()=>{
  const docs=structuredClone(DOCUMENTS),notice=docs.find(d=>d.id==='CH5-NOTICE-0711');assert.equal(notice.unlockRule,approved.noticeAfter.unlockRule);assert.deepEqual(notice.searchTerms,approved.noticeAfter.searchTerms);Object.assign(notice,approved.noticeBefore);for(const [id,terms]of Object.entries(approved.caseSearches))docs.find(d=>d.id===id).searchTerms=terms.before;
+ for(const lang of ['zh','en'])assert.equal(docs.find(d=>d.id==='CH5-CASE-0711').paragraphs[lang].pop(),approved.dispatchFooter[lang]);
  const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');assert.equal(hash(docs),approved.previousDocumentsSHA256);assert.equal(hash({annie:ANNIE_QUESTIONS,viety:VIETY_QUESTIONS,matthew:MATTHEW_QUESTIONS}),approved.previousQuestionsSHA256);
 });
 test('the four-question hint requires formal reviews, stays once-only and preserves the fifth-question reading gate',()=>{
