@@ -1,6 +1,6 @@
 import { annieComplete } from './annie-model.js';
 import { noraBlogAvailable, noraComplete } from './nora-model.js';
-import { vietyGuideReady } from './viety-model.js';
+import { vietyGuideReady,vietyHomicideGuideReady } from './viety-model.js';
 import {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable} from './matthew-model.js';
 import {veraStarted,veraSiteAvailable,veraWarningAvailable} from './vera-model.js';
 /* Register actual completed chapters here; never infer progress from a message. */
@@ -10,6 +10,7 @@ export const CHAPTER_MAIL = {
   'chapter-03-blog': { batch:'xueli.nora-blog', title:{zh:'？？？发来了一条链接',en:'？？？ sent a link'} },
   'chapter-03': { batch:'xueli.chapter-03', title:{zh:'第三章调查已完成',en:'Chapter three reviewed'} },
   'chapter-04-company': {batch:'xueli.chapter-04-company',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
+  'chapter-04-homicide':{batch:'xueli.chapter-04-homicide',title:{zh:'？？？发来一条调查提示',en:'？？？ sent an investigation hint'}},
   'chapter-05':{batch:'xueli.chapter-05',title:{zh:'？？？发来一个新闻附件',en:'？？？ sent a news attachment'}},
   'chapter-05-work-notice':{batch:'xueli.chapter-05-work-notice',title:{zh:'？？？发来一份内部通知',en:'？？？ sent an internal notice'}},
   'chapter-05-terminal':{batch:'xueli.chapter-05-terminal',title:{zh:'？？？发来一个程序附件',en:'？？？ sent a program attachment'}},
@@ -18,6 +19,7 @@ export const CHAPTER_MAIL = {
   'chapter-06-vera-draft':{batch:'xueli.chapter-06-vera-draft',title:{zh:'？？？发来一份邮件草稿',en:'？？？ sent an email draft'}},
 };
 export function chapterVerified(state, id) {
+  if(id==='chapter-04-homicide')return vietyHomicideGuideReady(state);
   if(id==='chapter-06-opening')return veraStarted(state);
   if(id==='chapter-06-vera-site')return veraSiteAvailable(state);
   if(id==='chapter-06-vera-draft')return veraWarningAvailable(state);

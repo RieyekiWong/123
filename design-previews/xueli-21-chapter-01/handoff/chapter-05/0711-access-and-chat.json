@@ -1,0 +1,67 @@
+{
+  "baselineCommit": "8e40b7e0c15b5fc7bb220494beaa54f8a6737e2e",
+  "previousDocumentsSHA256": "4fdd89b6e4b1e52715a9bd95785201c68c9515b0b692264bcccfab1c1a209b42",
+  "previousQuestionsSHA256": "a7dd0a1b8487bbe831f1d9527a36d25b7c9b6fc0cdd4e642dc11547b2c8aebdb",
+  "noticeBefore": {
+    "unlockRule": "police-notice-available",
+    "searchTerms": [
+      "内部工作通知",
+      "internal work notice"
+    ]
+  },
+  "noticeAfter": {
+    "unlockRule": "police-terminal-installed",
+    "searchTerms": [
+      "内部工作通知",
+      "internal work notice",
+      "0711"
+    ]
+  },
+  "paragraphBatches": [
+    "xueli.chapter-04-company",
+    "xueli.chapter-05",
+    "xueli.chapter-05-work-notice"
+  ],
+  "approvedGuide": {
+    "zh": [
+      "前四项调查已完成。还有一项需要确认。",
+      "请继续调查保罗·米勒的命案。"
+    ],
+    "en": [
+      "The first four items have been reviewed. There is one more thing to confirm.",
+      "Please continue investigating Paul Miller’s homicide."
+    ]
+  },
+  "caseSearches": {
+    "CH5-CASE-0526": {
+      "before": [
+        "保罗米勒",
+        "Paul Miller",
+        "07-0526"
+      ],
+      "after": [
+        "保罗米勒",
+        "Paul Miller",
+        "07-0526",
+        "马修里德",
+        "Matthew Reed",
+        "Reed Matthew"
+      ]
+    },
+    "CH5-CASE-0711": {
+      "before": [
+        "白色巴士",
+        "white bus",
+        "0711"
+      ],
+      "after": [
+        "白色巴士",
+        "white bus",
+        "0711",
+        "马修里德",
+        "Matthew Reed",
+        "Reed Matthew"
+      ]
+    }
+  }
+}

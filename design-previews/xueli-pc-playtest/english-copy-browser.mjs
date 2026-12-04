@@ -89,7 +89,7 @@ try{
    await page.locator(`[data-chat-room=${room}]`).first().click();
    expectNameOnlyMiddleDots(await page.locator('#wechat-host').innerText());
    const bubbles=(await page.locator('.chat-messages .chat-bubble').allTextContents()).map(clean);
-   for(const [id,message] of Object.entries(story.messages).filter(([id,message])=>message.room===room&&!id.startsWith('xueli.chapter-04-company.')&&!id.startsWith('xueli.chapter-05'))){
+   for(const [id,message] of Object.entries(story.messages).filter(([id,message])=>message.room===room&&message.kind!=='attachment'&&!id.startsWith('xueli.chapter-06')&&!id.startsWith('xueli.chapter-04-homicide.')&&!id.startsWith('xueli.chapter-04-company.')&&!id.startsWith('xueli.chapter-05'))){
     expect(bubbles).toContain(clean(message.text[lang==='en'?1:0]));report.chatMessages.push({id,room,lang,bodyMatches:true});
    }
   }

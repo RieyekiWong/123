@@ -173,3 +173,5 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[
 .chapter-five-attachment p {margin:0 0 8px;color:#59695b;font-size:14px;}
 .chapter-five-attachment h2 {font:inherit;font-weight:bold;line-height:1.6;margin:0 0 14px;}
 .chapter-five-attachment button {padding:7px 22px;background:#e6f1e6;color:#245a30;border:1px solid #a9c8aa;cursor:pointer;}
+
+.chat-message-content>.chapter-five-attachment {margin:12px 0 0;width:min(420px,100%);box-sizing:border-box;}

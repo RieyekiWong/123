@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-jxVBnEeYBKY6+u4SpZ5y44ipV0dTyQwZJvMdVPv4jwQ='; style-src 'sha256-ERXA43ld97iFLzV/aym1j3JrrxadoUnq1tAC0oLZ/V8=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GOz5DNrHVemprg9j11M8+NSk0Ab288povK2qx1MVS4c='; style-src 'sha256-Fih9l866hURuFpRCFUbvyQ54UoCWnW/S6IFXPN0N5M8=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -1518,6 +1518,8 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[
 .chapter-five-attachment p {margin:0 0 8px;color:#59695b;font-size:14px;}
 .chapter-five-attachment h2 {font:inherit;font-weight:bold;line-height:1.6;margin:0 0 14px;}
 .chapter-five-attachment button {padding:7px 22px;background:#e6f1e6;color:#245a30;border:1px solid #a9c8aa;cursor:pointer;}
+
+.chat-message-content>.chapter-five-attachment {margin:12px 0 0;width:min(420px,100%);box-sizing:border-box;}
 </style>
 </head>
 <body class="intro-pending">
@@ -2534,9 +2536,16 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
    neither the production chat save nor the investigation answers are imported. */
 (() => {
   const D = globalThis.StillwaterChatData;
-  const messages = {}, batches = {};
+  const messages = {}, batches = {},paragraphBatches=[],attachmentBatches=[];
   const lines = (id, room, copy) => {
-    const keys = copy.map(([zh, en], i) => {
+    const separate=room==='wcr_new'&&copy.some(pair=>pair.some(text=>/[\r\n]/.test(text)));
+    const paragraphs=separate?copy.flatMap(([zh,en])=>{
+      const z=zh.split(/\r?\n+/).filter(Boolean),e=en.split(/\r?\n+/).filter(Boolean);
+      if(z.length!==e.length)throw new Error(`Mismatched dialogue paragraphs: ${id}`);
+      return z.map((text,index)=>[text,e[index]]);
+    }):copy;
+    if(separate)paragraphBatches.push(id);
+    const keys = paragraphs.map(([zh, en], i) => {
       const key = `${id}.${i}`;
       messages[key] = { person: room, room, text: [zh, en] };
       return key;
@@ -2544,6 +2553,33 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
     batches[id] = { room, keys };
     return keys;
   };
+  const attachmentBatch=(id,copy)=>{
+    const keys=lines(id,'wcr_new',[copy]);messages[keys[0]].kind='attachment';attachmentBatches.push(id);
+  };
+  function restoreMessagePresentation(s,raw){
+    if(raw.story?.opening?.presentation===2)return;
+    const known=new Set(s.messages.map(m=>m.key));
+    // Preserve the old first message ID, history order, drafts, unread counts and
+    // delivery flags; expanding existing history must not produce new arrivals.
+    for(const id of paragraphBatches){
+      if(!s.story.delivered.includes(id))continue;
+      const index=s.messages.findIndex(m=>m.kind==='story'&&m.key===`${id}.0`);if(index<0)continue;
+      const original=s.messages[index],extra=[];
+      for(const key of batches[id].keys.slice(1))if(!known.has(key)){extra.push({...original,id:'m'+(++s.counter),key});known.add(key);}
+      s.messages.splice(index+1,0,...extra);
+    }
+    // Earlier versions stored empty attachment batches without a timeline item.
+    // Anchor these between their neighbouring delivered batches rather than
+    // collecting all earned attachments at the bottom of the conversation.
+    for(const id of attachmentBatches){
+      const key=batches[id].keys[0],position=s.story.delivered.indexOf(id);if(position<0||known.has(key))continue;
+      let index=-1;
+      for(let i=position-1;i>=0&&index<0;i--)index=s.messages.findLastIndex(m=>m.kind==='story'&&batches[s.story.delivered[i]]?.keys.includes(m.key));
+      if(index<0)index=s.messages.length-1;
+      const at=s.messages[index]?.at??s.messages[0].at;
+      s.messages.splice(index+1,0,{id:'m'+(++s.counter),kind:'story',key,conversation:'wcr_new',at});known.add(key);
+    }
+  }
   const opening = lines('xueli.opening', 'gg', [
     ['在吗？', 'Hey, you around?'],
     ['我在闲鱼买的那台旧电脑到了。', 'That old PC I bought on Xianyu finally arrived.'],
@@ -2598,6 +2634,10 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
     ['谢谢你，但。。', 'Thank you, but..'],
     ['谢谢你', 'Thank you'],
   ]);
+  lines('xueli.chapter-04-homicide','wcr_new',[
+    ['前四项调查已完成。还有一项需要确认。','The first four items have been reviewed. There is one more thing to confirm.'],
+    ['请继续调查保罗·米勒的命案。','Please continue investigating Paul Miller’s homicide.'],
+  ]);
   lines('xueli.chapter-04-company','wcr_new',[
     ['你还记得之前查过的那家公司吗\n\n好像是......湖区设施管理公司\n\n我觉得你可能会找到点新东西','Do you remember that company you looked into before\n\nI think it was...... the Lake District Facilities Management Company\n\nI think you might find something new'],
   ]);
@@ -2605,10 +2645,10 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
     ['找到你了，我需要你的帮.....\n\n我这里有一篇新闻\n\n你先看看\n\n看完以后，把它放进「我的文档」里的「未结案件」文件夹\n\n别删掉\n\n我们之后还会用到它','Found you, I need your hel.....\n\nI have a news article here\n\nHave a look first\n\nAfter you read it, put it in the “Unresolved cases” folder in “My Documents”\n\nDon’t delete it\n\nWe’ll need it again'],
   ]);
   lines('xueli.chapter-05-work-notice','wcr_new',[["你有没有觉得很奇怪\n\n救我......\n\n怎么每次查到最后都有这个...湖区设施管理公司\n\n之前的公共工程是他们\n\n现在连那辆巴士也是他们的\n\n我翻到了一份旧文件\n\n救救我......\n\n你看看警察局到底在帮谁做事","Do you find it strange\n\nSave me......\n\nHow does it always end with this... Lake District Facilities Management Company\n\nThe public works before were theirs\n\nNow even that bus belongs to them\n\nI found an old document\n\nPlease save me......\n\nHave a look at who the police are really working for"]]);
-  batches['xueli.chapter-05-terminal']={room:'wcr_new',keys:[]};
+  attachmentBatch('xueli.chapter-05-terminal',['警局内部终端','Police terminal']);
   lines('xueli.chapter-06-vera-site','wcr_new',[["你找到彼得·哈里斯了", "You found Peter Harris"], ["这个名字怎么这么熟悉", "Why does that name sound so familiar"], ["我记得有人以前也调查过他", "I remember somebody else investigated him before"], ["好像是一个记者", "I think it was a reporter"], ["维拉·陈", "Vera Chen"], ["她有一个私人网站，里面可能还留着当年的调查笔记", "She has a personal website. Her investigation notes from back then might still be there"], ["http://vera-chen.home.test/", "http://vera-chen.home.test/"], ["我只记得网址，密码却怎么也想不起来了", "I only remember the address. I just can't remember the password"], ["我的密码究竟是什么呢......", "What on earth is my password......"]]);
-  batches['xueli.chapter-06-opening']={room:'wcr_new',keys:[]};
-  batches['xueli.chapter-06-vera-draft']={room:'wcr_new',keys:[]};
+  attachmentBatch('xueli.chapter-06-opening',['邮件附件','Email attachments']);
+  attachmentBatch('xueli.chapter-06-vera-draft',['邮件草稿','Email draft']);
   // Sent only after the first Annie answer is formally verified.
   // Terse and task-focused, unlike the warmer message before it.
   lines('xueli.annie-01', 'wcr_new', [
@@ -2622,7 +2662,7 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
   globalThis.StillwaterChatPeople.order.unshift('wcr_new');
   globalThis.StillwaterChatPhotos.push({ id: 'wcr_new', file: 'assets/emblem.svg', source: 'assets/emblem.svg', author: '404 Studio', license: 'Existing project artwork', license_url: 'assets/emblem.svg' });
-  globalThis.StillwaterStoryData = { messages, batches };
+  globalThis.StillwaterStoryData = { messages, batches,paragraphBatches,attachmentBatches };
   globalThis.StillwaterChatStory = { entry: key => messages[key] || null, reply: () => null };
   globalThis.StillwaterChatOpeningView = { visible: () => true, invitation: () => {}, profile: () => '' };
   globalThis.StillwaterChatOpening = {
@@ -2630,7 +2670,7 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
     initialize(s) {
       s.messages = [{ id: 'm1', kind: 'story', key: opening[0], conversation: 'gg', at: s.messages[0].at }];
       s.ui.conversation = 'gg';
-      s.story.opening = { edition: 'snowley-remote-v1', elapsed: 0, queue: [], remaining: 650 };
+      s.story.opening = { edition: 'snowley-remote-v1', presentation:2,elapsed: 0, queue: [], remaining: 650 };
       return s;
     },
     hydrate(s, raw) {
@@ -2639,8 +2679,9 @@ for (const [id,person] of Object.entries(globalThis.StillwaterChatPeople.contact
       const queue = [...new Set((Array.isArray(rawQueue) ? rawQueue : []).filter(id => batches[id]?.room === 'wcr_new' && !s.story.delivered.includes(id)))];
       if (s.story.request === 'accepted' && !s.story.delivered.includes('xueli.accepted') && !queue.includes('xueli.accepted')) queue.unshift('xueli.accepted');
       const remaining = raw.story?.opening?.remaining;
-      s.story.opening = { edition: 'snowley-remote-v1', elapsed: Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, raw.story?.opening?.edition === 'snowley-remote-v1' ? 86400000 : Math.max(0,s.messages.filter(m=>opening.includes(m.key)).length-1)*1500)) : 0,
+      s.story.opening = { edition: 'snowley-remote-v1', presentation:2,elapsed: Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, raw.story?.opening?.edition === 'snowley-remote-v1' ? 86400000 : Math.max(0,s.messages.filter(m=>opening.includes(m.key)).length-1)*1500)) : 0,
         queue, remaining: Number.isFinite(remaining) ? Math.max(0, Math.min(remaining, 3500)) : 650 };
+      restoreMessagePresentation(s,raw);
     },
     queueBatch(s, id, batch) {
       if (batch.room !== 'wcr_new') return false;
@@ -2807,7 +2848,7 @@ globalThis.StillwaterChat = {
       const entry=message.entry||resolved(message);
       if(!entry)return '';
       const self=entry.person==='me';
-      return `<div class="chat-message ${self?'chat-message-self':''}" data-chat-message="${esc(message.id)}">${avatar(entry.person)}<div class="chat-message-content">${self?'':`<span class="chat-speaker">${esc(personName(entry.person))}</span>`}${entry.kind==='card'?shareCard():`<div class="chat-bubble">${entry.forwarded?`<span class="chat-forwarded-label">${t('转发自旧群聊','Forwarded from the older group chat')}</span>`:''}${esc(localized(entry.text))}${entry.photo?globalThis.StillwaterChatOpeningView?.photo(entry.photo,{t,esc})||'':''}${entry.contact==='wcr_old'?`<button class="chat-old-conversation-link" type="button" data-chat-room="wcr_old">${t('查看楚人的旧聊天','Open Churen’s older chat')}</button>`:''}${entry.storyImage?`<span class="chat-story-photo"><img src="${esc(entry.storyImage)}" alt="${t('旧湖区照片，2023 年留存','Old Lake photograph retained in 2023')}"><i aria-hidden="true"></i></span>`:''}${entry.image&&globalThis.StillwaterMedia.find(entry.image)?`<img class="chat-shared-photo" width="${globalThis.StillwaterMedia.find(entry.image).width}" height="${globalThis.StillwaterMedia.find(entry.image).height}" src="${esc(globalThis.XueliAssets["assets/"+globalThis.StillwaterMedia.find(entry.image).file])}" alt="${esc(localized(globalThis.StillwaterMedia.find(entry.image).alt))}" loading="lazy">`:''}</div>`}</div></div>`;
+      return `<div class="chat-message ${self?'chat-message-self':''}" data-chat-message="${esc(message.id)}"${message.kind==='story'?` data-story-key="${esc(message.key)}"`:''}>${avatar(entry.person)}<div class="chat-message-content">${self?'':`<span class="chat-speaker">${esc(personName(entry.person))}</span>`}${entry.kind==='card'?shareCard():entry.kind==='attachment'?'':`<div class="chat-bubble">${entry.forwarded?`<span class="chat-forwarded-label">${t('转发自旧群聊','Forwarded from the older group chat')}</span>`:''}${esc(localized(entry.text))}${entry.photo?globalThis.StillwaterChatOpeningView?.photo(entry.photo,{t,esc})||'':''}${entry.contact==='wcr_old'?`<button class="chat-old-conversation-link" type="button" data-chat-room="wcr_old">${t('查看楚人的旧聊天','Open Churen’s older chat')}</button>`:''}${entry.storyImage?`<span class="chat-story-photo"><img src="${esc(entry.storyImage)}" alt="${t('旧湖区照片，2023 年留存','Old Lake photograph retained in 2023')}"><i aria-hidden="true"></i></span>`:''}${entry.image&&globalThis.StillwaterMedia.find(entry.image)?`<img class="chat-shared-photo" width="${globalThis.StillwaterMedia.find(entry.image).width}" height="${globalThis.StillwaterMedia.find(entry.image).height}" src="${esc(globalThis.XueliAssets["assets/"+globalThis.StillwaterMedia.find(entry.image).file])}" alt="${esc(localized(globalThis.StillwaterMedia.find(entry.image).alt))}" loading="lazy">`:''}</div>`}</div></div>`;
     }
     function renderMessages(newMessages=false) {
       const area=root?.querySelector('.chat-messages');
@@ -4756,7 +4797,10 @@ const POLICE_MAINLINE_DOCUMENTS=[
     "searchTerms": [
       "保罗米勒",
       "Paul Miller",
-      "07-0526"
+      "07-0526",
+      "马修里德",
+      "Matthew Reed",
+      "Reed Matthew"
     ],
     "policeSection": "cases",
     "searchable": false
@@ -4990,7 +5034,10 @@ const POLICE_MAINLINE_DOCUMENTS=[
     "searchTerms": [
       "白色巴士",
       "white bus",
-      "0711"
+      "0711",
+      "马修里德",
+      "Matthew Reed",
+      "Reed Matthew"
     ],
     "policeSection": "cases",
     "searchable": false
@@ -5002,7 +5049,7 @@ const POLICE_MAINLINE_DOCUMENTS=[
     "sourceType": "police_record",
     "entryPoint": "police",
     "folderId": "police-mail",
-    "unlockRule": "police-notice-available",
+    "unlockRule": "police-terminal-installed",
     "kind": "police-document",
     "date": "2007-07-10",
     "title": {
@@ -5050,7 +5097,8 @@ const POLICE_MAINLINE_DOCUMENTS=[
     "file": "ch5-notice-0711.record",
     "searchTerms": [
       "内部工作通知",
-      "internal work notice"
+      "internal work notice",
+      "0711"
     ],
     "policeSection": "mail",
     "searchable": false
@@ -9249,7 +9297,7 @@ const VIETY_QUESTIONS=[
 ];
 const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
 const VIETY_GUIDE_DELAY=5*60*1000;
-const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false,enteredAt:null,guideReady:false});
+const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false,enteredAt:null,guideReady:false,homicideGuideReady:false});
 const sanitize=raw=>Object.fromEntries(fields.map(field=>[field,typeof raw?.[field]==='string'?raw[field].slice(0,500):'']));
 function matches(state,id,draft){
   if(!vietyStarted(state)||!draft||typeof draft!=='object')return false;
@@ -9265,6 +9313,7 @@ const vietyQuestionVerified=(state,id)=>matches(state,id,state.viety?.reviews?.[
 const visibleVietyQuestions=state=>vietyStarted(state)?VIETY_QUESTIONS.filter(q=>q.id<5||state.read.includes('CH4-13')||vietyQuestionVerified(state,5)):[];
 const vietyComplete=state=>VIETY_QUESTIONS.every(q=>vietyQuestionVerified(state,q.id));
 const vietyGuideReady=state=>vietyStarted(state)&&state.viety?.guideReady===true;
+const vietyHomicideGuideReady=state=>vietyStarted(state)&&state.viety?.homicideGuideReady===true&&[1,2,3,4].every(id=>vietyQuestionVerified(state,id));
 function advanceVietyGuideClock(state,now=Date.now()){
   if(!vietyStarted(state)||!state.viety?.launchSeen||!Number.isFinite(now)||now<0)return false;
   let changed=false;
@@ -9279,6 +9328,8 @@ function restoreViety(raw,state){
   out.launchSeen=raw?.launchSeen===true;
   out.enteredAt=Number.isFinite(raw?.enteredAt)&&raw.enteredAt>=0?raw.enteredAt:null;
   out.guideReady=out.launchSeen&&out.enteredAt!==null&&raw?.guideReady===true;
+  const reviewed={...state,viety:out};
+  out.homicideGuideReady=[1,2,3,4].every(id=>vietyQuestionVerified(reviewed,id))&&(raw?.homicideGuideReady===true||!vietyQuestionVerified(reviewed,5));
   out.endPromptShown=raw?.endPromptShown===true&&VIETY_QUESTIONS.every(q=>matches(state,q.id,out.reviews[q.id]));
   return out;
 }
@@ -9291,6 +9342,7 @@ function submitViety(state){
       viety.reviews[q.id]=Object.fromEntries(q.fields.map(field=>[field,viety.draft[field]]));
     }else errors.push(q.id);
   }
+  if([1,2,3,4].every(id=>vietyQuestionVerified(next,id))&&!vietyQuestionVerified(next,5))viety.homicideGuideReady=true;
   return {state:next,ok:vietyComplete(next),errors,milestones};
 }
 const option=(id,zh,en,aliases=[])=>({id,label:text(zh,en),aliases:[zh,en,...aliases]});
@@ -9311,7 +9363,7 @@ function vietyAnswerOptions(state,field){
 }
 const vietyChoiceId=(state,field,raw=state.viety?.draft?.[field])=>vietyAnswerOptions(state,field).find(o=>[o.id,...o.aliases].some(v=>norm(v)===norm(raw)))?.id||'';
 
-return {vietyStarted,availableChapter,VIETY_QUESTIONS,VIETY_GUIDE_DELAY,freshViety,vietyQuestionVerified,visibleVietyQuestions,vietyComplete,vietyGuideReady,advanceVietyGuideClock,restoreViety,submitViety,vietyAnswerOptions,vietyChoiceId};
+return {vietyStarted,availableChapter,VIETY_QUESTIONS,VIETY_GUIDE_DELAY,freshViety,vietyQuestionVerified,visibleVietyQuestions,vietyComplete,vietyGuideReady,vietyHomicideGuideReady,advanceVietyGuideClock,restoreViety,submitViety,vietyAnswerOptions,vietyChoiceId};
 })();
 const xueliModule17=(()=>{
 const {noraComplete}=xueliModule2;
@@ -9483,6 +9535,8 @@ const caseFolderAvailable=state=>matthewStarted(state)&&state.read.includes('CH5
 // The author now requests automatic download after chapter four. Filing remains independent.
 const policeAttachmentAvailable=state=>matthewStarted(state);
 const policeInstalled=state=>matthewStarted(state)&&state.matthew?.terminalInstalled===true&&(policeDownloadComplete(state)||legacyPoliceInstalled(state));
+// This controls the mystery contact's help/attachment delivery only. The notice
+// itself is searchable and readable as soon as the terminal is installed.
 const policeWorkNoticeAvailable=state=>policeInstalled(state)&&state.read.includes('CH5-MAIL-0711')&&state.matthew.mail0711Read===true;
 const freshLookup=()=>({query:'',searchShown:false});
 const freshMatthew=()=>({draft:Object.fromEntries(fieldNames.map(f=>[f,''])),reviews:{},filedSources:[],terminalInstalled:false,section:'cases',query:'',searchShown:false,sectionQueries:{cases:freshLookup(),evidence:freshLookup(),mail:freshLookup()},mail0711Read:false});
@@ -10261,7 +10315,7 @@ return {blogDocumentForUrl};
 const xueliModule36=(()=>{
 const {annieComplete}=xueliModule4;
 const {noraBlogAvailable,noraComplete}=xueliModule2;
-const {vietyGuideReady}=xueliModule1;
+const {vietyGuideReady,vietyHomicideGuideReady}=xueliModule1;
 const {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable}=xueliModule18;
 const {veraStarted,veraSiteAvailable,veraWarningAvailable}=xueliModule22;
 /* Register actual completed chapters here; never infer progress from a message. */
@@ -10271,6 +10325,7 @@ const CHAPTER_MAIL = {
   'chapter-03-blog': { batch:'xueli.nora-blog', title:{zh:'？？？发来了一条链接',en:'？？？ sent a link'} },
   'chapter-03': { batch:'xueli.chapter-03', title:{zh:'第三章调查已完成',en:'Chapter three reviewed'} },
   'chapter-04-company': {batch:'xueli.chapter-04-company',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
+  'chapter-04-homicide':{batch:'xueli.chapter-04-homicide',title:{zh:'？？？发来一条调查提示',en:'？？？ sent an investigation hint'}},
   'chapter-05':{batch:'xueli.chapter-05',title:{zh:'？？？发来一个新闻附件',en:'？？？ sent a news attachment'}},
   'chapter-05-work-notice':{batch:'xueli.chapter-05-work-notice',title:{zh:'？？？发来一份内部通知',en:'？？？ sent an internal notice'}},
   'chapter-05-terminal':{batch:'xueli.chapter-05-terminal',title:{zh:'？？？发来一个程序附件',en:'？？？ sent a program attachment'}},
@@ -10279,6 +10334,7 @@ const CHAPTER_MAIL = {
   'chapter-06-vera-draft':{batch:'xueli.chapter-06-vera-draft',title:{zh:'？？？发来一份邮件草稿',en:'？？？ sent an email draft'}},
 };
 function chapterVerified(state, id) {
+  if(id==='chapter-04-homicide')return vietyHomicideGuideReady(state);
   if(id==='chapter-06-opening')return veraStarted(state);
   if(id==='chapter-06-vera-site')return veraSiteAvailable(state);
   if(id==='chapter-06-vera-draft')return veraWarningAvailable(state);
@@ -10897,7 +10953,7 @@ const {chapter1Verified}=xueliModule3;
 const {CHAPTER_MAIL,announceChapter,chapterVerified}=xueliModule36;
 const {annieQuestionVerified}=xueliModule4;
 const {noraBlogAvailable,noraComplete}=xueliModule2;
-const {advanceVietyGuideClock,vietyGuideReady}=xueliModule1;
+const {advanceVietyGuideClock,vietyGuideReady,vietyHomicideGuideReady}=xueliModule1;
 const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
 function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {} }) {
@@ -10914,7 +10970,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[]),...(!veraStarted(state)?['xueli.chapter-06-opening']:[]),...(!veraSiteAvailable(state)?['xueli.chapter-06-vera-site']:[]),...(!veraWarningAvailable(state)?['xueli.chapter-06-vera-draft']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!vietyHomicideGuideReady(state)?['xueli.chapter-04-homicide']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[]),...(!veraStarted(state)?['xueli.chapter-06-opening']:[]),...(!veraSiteAvailable(state)?['xueli.chapter-06-vera-site']:[]),...(!veraWarningAvailable(state)?['xueli.chapter-06-vera-draft']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -10963,19 +11019,21 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     const log=host.querySelector('.chat-messages');if(!log)return;
     const state=getState(),snapshot=chat.storyState();
     const specs=[
-      {kind:'annie-vera',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于雪梨镇失踪人员的线索','Leads About Missing People in Snowley'),label:t('安妮写给维拉的邮件','Annie’s email to Vera'),action:t('打开','Open'),attr:'data-ch6-opening-vera'},
-      {kind:'annie-price',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于我妹妹露西的失踪案','About My Sister Lucy’s Disappearance'),label:t('安妮写给普莱斯的邮件','Annie’s email to Price'),action:t('打开','Open'),attr:'data-ch6-opening-price'},
-      {kind:'vera-draft',batch:'xueli.chapter-06-vera-draft',available:veraWarningAvailable(state),title:t('请先不要联系普莱斯副局长！',"Please Don't Contact Deputy Chief Price Yet!"),label:t('邮件草稿','Email draft'),action:t('打开','Open'),attr:'data-ch6-vera-draft'},
-      {kind:'work-notice',batch:'xueli.chapter-05-work-notice',available:policeWorkNoticeAvailable(state),title:t('雪梨镇警察局｜内部工作通知','Snowley Police Department | Internal work notice'),label:t('文件附件','Document attachment'),action:t('打开','Open'),attr:'data-ch5-notice'},
-      {kind:'news',batch:'xueli.chapter-05',available:matthewStarted(state),title:CHAPTER_FIVE_NEWS[0].title[state.lang],label:t('新闻附件','News attachment'),action:t('打开','Open'),attr:'data-ch5-news'},
-      {kind:'terminal',batch:'xueli.chapter-05-terminal',available:policeAttachmentAvailable(state),title:t('警局内部终端','Police terminal'),label:t('程序附件','Program attachment'),action:policeInstalled(state)?t('打开','Open'):t('安装','Install'),attr:'data-ch5-install'},
+      {kind:'annie-vera',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于雪梨镇失踪人员的线索','Leads About Missing People in Snowley'),label:t('安妮写给维拉的邮件','Annie’s email to Vera'),action:t('打开','Open'),anchor:'xueli.chapter-06-opening.0',attr:'data-ch6-opening-vera'},
+      {kind:'annie-price',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于我妹妹露西的失踪案','About My Sister Lucy’s Disappearance'),label:t('安妮写给普莱斯的邮件','Annie’s email to Price'),action:t('打开','Open'),anchor:'xueli.chapter-06-opening.0',attr:'data-ch6-opening-price'},
+      {kind:'vera-draft',batch:'xueli.chapter-06-vera-draft',available:veraWarningAvailable(state),title:t('请先不要联系普莱斯副局长！',"Please Don't Contact Deputy Chief Price Yet!"),label:t('邮件草稿','Email draft'),action:t('打开','Open'),anchor:'xueli.chapter-06-vera-draft.0',attr:'data-ch6-vera-draft'},
+      {kind:'work-notice',batch:'xueli.chapter-05-work-notice',available:policeWorkNoticeAvailable(state),title:t('雪梨镇警察局｜内部工作通知','Snowley Police Department | Internal work notice'),label:t('文件附件','Document attachment'),action:t('打开','Open'),anchor:'xueli.chapter-05-work-notice.5',attr:'data-ch5-notice'},
+      {kind:'news',batch:'xueli.chapter-05',available:matthewStarted(state),title:CHAPTER_FIVE_NEWS[0].title[state.lang],label:t('新闻附件','News attachment'),action:t('打开','Open'),anchor:'xueli.chapter-05.2',attr:'data-ch5-news'},
+      {kind:'terminal',batch:'xueli.chapter-05-terminal',available:policeAttachmentAvailable(state),title:t('警局内部终端','Police terminal'),label:t('程序附件','Program attachment'),action:policeInstalled(state)?t('打开','Open'):t('安装','Install'),anchor:'xueli.chapter-05-terminal.0',attr:'data-ch5-install'},
     ];
     for(const spec of specs){
       let card=log.querySelector(`[data-ch5-attachment="${spec.kind}"]`);
-      if(snapshot.conversation!=='wcr_new'||!spec.available||!snapshot.delivered.includes(spec.batch)){card?.remove();continue;}
+      const anchor=log.querySelector(`[data-story-key="${spec.anchor}"] .chat-message-content`);
+      if(snapshot.conversation!=='wcr_new'||!spec.available||!anchor){card?.remove();continue;}
       const key=state.lang+':'+spec.action;if(card?.dataset.key===key)continue;
       const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;
-      if(!card){card=document.createElement('article');card.className='chapter-five-attachment';card.dataset.ch5Attachment=spec.kind;log.append(card);}
+      if(!card){card=document.createElement('article');card.className='chapter-five-attachment';card.dataset.ch5Attachment=spec.kind;card.dataset.storyAnchor=spec.anchor;}
+      if(card.parentElement!==anchor)anchor.append(card);
       card.dataset.key=key;card.innerHTML=`<p>${spec.label}</p><h2>${esc(spec.title)}</h2><button ${spec.attr}>${spec.action}</button>`;
       if(atBottom)log.scrollTop=log.scrollHeight;
     }
