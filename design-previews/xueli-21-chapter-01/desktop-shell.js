@@ -49,7 +49,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
   } catch { /* The in-memory gate still applies, and the original is preserved. */ }
   const chat = globalThis.StillwaterChat.create({ t, esc, storageKey: CHAT_KEY,
-    assetBase: '../../', canPersist: () => chatWritable,
+    assetBase: '../../', canPersist: () => chatWritable,followUnreadOnOpen:true,
     getRoute: () => mounted ? 'chat' : 'computer', isConversationVisible: () => !getState().directory,
     audio: { effect() {} }, onIncoming: messages => { if(messages.length){latestIncoming=messages.at(-1);messageDismissed=false;} updateBadge(); },
   });

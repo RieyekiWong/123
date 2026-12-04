@@ -214,6 +214,12 @@
       "url": "https://raw.githubusercontent.com/halfmage/pixelarticons/c9ecc2da61afde85dbe539025e3d931c6152ad75/LICENSE",
       "sha256": "eb113ac5006542496193a0641f8e90dcaf392e5025540ba45c2ee042af3ae51d",
       "bytes": 1072
+    },
+    {
+      "file": "pixelarticons/eye.svg",
+      "url": "https://raw.githubusercontent.com/halfmage/pixelarticons/c9ecc2da61afde85dbe539025e3d931c6152ad75/svg/eye.svg",
+      "sha256": "6c06b1ee38261313b90ccc80aa8cd70c41ffd691cd013cd698a51a1989903b2e",
+      "bytes": 349
     }
   ]
 }

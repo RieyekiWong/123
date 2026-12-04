@@ -517,10 +517,7 @@ export const CHAPTER_SIX_DOCUMENTS=[
     "file": "ch6-police-mp-1999-041.txt",
     "policeSection": "cases",
     "searchTerms": [
-      "MP-1999-041",
-      "彼得哈里斯",
-      "Peter Harris",
-      "Harris Peter"
+      "MP-1999-041"
     ],
     "sectionHeadings": [
       5,

@@ -22,6 +22,7 @@ test('old fifth-chapter saves can open the notice without changing drafts, earli
 test('only authorised police metadata and the dispatch footer differ; investigation questions stay unchanged',()=>{
  const docs=structuredClone(DOCUMENTS),notice=docs.find(d=>d.id==='CH5-NOTICE-0711');assert.equal(notice.unlockRule,approved.noticeAfter.unlockRule);assert.deepEqual(notice.searchTerms,approved.noticeAfter.searchTerms);Object.assign(notice,approved.noticeBefore);for(const [id,terms]of Object.entries(approved.caseSearches))docs.find(d=>d.id===id).searchTerms=terms.before;
  for(const lang of ['zh','en'])assert.equal(docs.find(d=>d.id==='CH5-CASE-0711').paragraphs[lang].pop(),approved.dispatchFooter[lang]);
+ docs.find(d=>d.id===approved.peterCaseSearch.id).searchTerms=approved.peterCaseSearch.before;
  const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');assert.equal(hash(docs),approved.previousDocumentsSHA256);assert.equal(hash({annie:ANNIE_QUESTIONS,viety:VIETY_QUESTIONS,matthew:MATTHEW_QUESTIONS}),approved.previousQuestionsSHA256);
 });
 test('the four-question hint requires formal reviews, stays once-only and preserves the fifth-question reading gate',()=>{
