@@ -8,9 +8,9 @@ const read=p=>readFileSync(new URL(p,import.meta.url),'utf8'),approved=JSON.pars
 export const fullMatthewAnswers={month:'6',day:'2',missingEvidence:'gas-station-tape',recipientSurname:'price',recipientGiven:'alan',withdrawalSurname:'cole',withdrawalGiven:'brian',busOwner:'lake-facilities',assistedRite:'technological-baptism'};
 const all=[...CHAPTER_FIVE_NEWS,...POLICE_DOCUMENTS];
 const compact=s=>s.replace(/[\s\u200b]+/g,'');
-test('approved documents retain exact paragraphs and matching English with the author-requested bus departure correction',()=>{
+test('approved documents retain exact paragraphs and matching English with the author-requested bus departure correction and dispatch footer',()=>{
  const pdf=compact(read('handoff/chapter-05/author-final-pdf-layout.txt')).replace('最终，安妮被带离现场，白色巴士继续驶离雪梨镇。','最终，安妮被带离现场，白色巴士随后驶离现场。'),md=read('handoff/chapter-05/mainline-six-questions.md');assert.equal(Object.keys(approved).length,12);
- for(const [id,copy]of Object.entries(approved)){const d=all.find(d=>d.id===id);assert.equal(d.title.zh,copy.title);assert.deepEqual(d.paragraphs.zh,copy.paragraphs);assert.equal(d.paragraphs.zh.length,d.paragraphs.en.length);assert.ok(d.paragraphs.en.every(Boolean));if(id!=='CH5-MAIL-0711')assert.ok(pdf.includes(compact(d.paragraphs.zh.join(''))),id);else assert.equal(d.paragraphs.zh.join('\n\n'),md.match(/### 5.2[\s\S]*?```text\n([\s\S]*?)\n```/)[1]);}
+ for(const [id,copy]of Object.entries(approved)){const d=all.find(d=>d.id===id);assert.equal(d.title.zh,copy.title);assert.deepEqual(d.paragraphs.zh,copy.paragraphs);assert.equal(d.paragraphs.zh.length,d.paragraphs.en.length);assert.ok(d.paragraphs.en.every(Boolean));if(id!=='CH5-MAIL-0711')assert.ok(pdf.includes(compact((id==='CH5-CASE-0711'?d.paragraphs.zh.slice(0,-1):d.paragraphs.zh).join(''))),id);else assert.equal(d.paragraphs.zh.join('\n\n'),md.match(/### 5.2[\s\S]*?```text\n([\s\S]*?)\n```/)[1]);}
  assert.ok(all.find(d=>d.id==='CH5-CASE-0711').paragraphs.zh.includes('案件编号： 0711'));assert.ok(!JSON.stringify(POLICE_MAINLINE_DOCUMENTS).includes('07-0711'));assert.ok(all.find(d=>d.id==='CH5-NOTICE-0711').paragraphs.zh.includes('批准人：艾伦·普莱斯'));
 });
 test('public routes append news without replacing earlier matches or leaking police content',()=>{

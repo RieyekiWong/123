@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-06-v35-complete",
+  "version": "chapters-01-06-v36-complete",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -247,7 +247,9 @@
     "chapter-four-formal-four-review-homicide-hint",
     "separate-mystery-dialogue-paragraphs",
     "message-anchored-attachments",
-    "legacy-chat-presentation-migration"
+    "legacy-chat-presentation-migration",
+    "author-approved-0711-dispatch-mailbox-footer",
+    "author-approved-chapter-six-mail-access-notice"
   ],
   "chapterFive": {
     "status": "complete-mainline",
@@ -340,6 +342,14 @@
     "attachments": "original-send-position",
     "legacyChatPresentation": 2,
     "chapterFourHomicideGuide": "once-after-four-formal-reviews",
-    "chapterFourFifthQuestionGateUnchanged": true
+    "chapterFourFifthQuestionGateUnchanged": true,
+    "dispatch0711Footer": {
+      "zh": "请各位警员留意标注着0711的邮箱",
+      "en": "All officers, please pay attention to the mailbox marked 0711."
+    },
+    "chapterSixMailNotice": {
+      "zh": "警局内部邮件权限已经全部打开！",
+      "en": "All police internal mail permissions are now enabled!"
+    }
   }
 }

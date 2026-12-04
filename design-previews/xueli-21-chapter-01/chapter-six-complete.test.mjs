@@ -35,7 +35,7 @@ test('only new sixth-chapter mail is gated on actual entry; old mail and the thr
 test('new mail-query notice is persisted once, survives language/chat/save changes, and cannot bypass chapter gates',()=>{
  const fresh=chapterSixFixture();assert.equal(acknowledgeChapterSixMailNotice(fresh),fresh);let s=entered();assert.equal(s.chapterSix.mailQueryNoticeShown,false);s=acknowledgeChapterSixMailNotice(s);assert.equal(s.chapterSix.mailQueryNoticeShown,true);for(const lang of ['zh','en']){s={...roundtrip(s),lang,workspace:'chat'};assert.equal(acknowledgeChapterSixMailNotice(s),s);assert.equal(chapterSixMailAvailable(s),true);}
  const early=terminalFixture();early.chapterSix={...s.chapterSix};const clean=roundtrip(early);assert.equal(clean.chapterSix.entered,false);assert.equal(clean.chapterSix.mailQueryNoticeShown,false);assert.equal(chapterSixMailAvailable(clean),false);
- assert.ok(read('chapter-app.js').includes('内部邮箱已解锁新邮件查询功能！'));
+ assert.ok(read('chapter-app.js').includes('警局内部邮件权限已经全部打开！'));
 });
 test('the existing private mail search matches senders, recipients, subjects and body terms in both languages',()=>{
  const s=entered();for(const q of ['安妮·沃克','安妮 沃克','Annie Walker','普莱斯','Price','Alan Price','蓝色行李箱','blue suitcase'])assert.ok(searchPoliceDocuments(s,'mail',q).some(d=>d.id==='CH6-POLICE-MAIL-PRICE'),q);

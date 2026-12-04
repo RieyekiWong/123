@@ -116,7 +116,7 @@ let filingTimer;
 const mailQueryNotice=document.createElement('aside');mailQueryNotice.id='chapter-six-mail-notice';mailQueryNotice.hidden=true;mailQueryNotice.setAttribute('role','status');mailQueryNotice.setAttribute('aria-live','polite');document.body.append(mailQueryNotice);
 let mailQueryNoticeTimer;
 function hideMailQueryNotice(){clearTimeout(mailQueryNoticeTimer);mailQueryNotice.hidden=true;}
-function showMailQueryNotice(){mailQueryNotice.textContent=t('内部邮箱已解锁新邮件查询功能！','Internal mail has unlocked new mail search!');mailQueryNotice.hidden=false;mailQueryNoticeTimer=setTimeout(hideMailQueryNotice,4500);}
+function showMailQueryNotice(){mailQueryNotice.textContent=t('警局内部邮件权限已经全部打开！','All police internal mail permissions are now enabled!');mailQueryNotice.hidden=false;mailQueryNoticeTimer=setTimeout(hideMailQueryNotice,4500);}
 
 function filingMessage(folder) {
   const name=FOLDERS[folder]?.[state.lang==='en'?1:0];
@@ -302,7 +302,7 @@ function render({ focus = false, restore = true } = {}) {
   workspace?.sync();musicControls.sync();vietyInstaller?.sync();policeInstaller?.sync();
   requestAnimationFrame(checkPoliceMailEnd);
   if(showMailUnlock)showMailQueryNotice();
-  if(!mailQueryNotice.hidden)mailQueryNotice.textContent=t('内部邮箱已解锁新邮件查询功能！','Internal mail has unlocked new mail search!');
+  if(!mailQueryNotice.hidden)mailQueryNotice.textContent=t('警局内部邮件权限已经全部打开！','All police internal mail permissions are now enabled!');
   if(state.workspace!=='computer'){hideFilingNotice();hideMailQueryNotice();}
   else if(!filingNotice.hidden)filingNotice.textContent=filingMessage(filingNotice.dataset.folder);
   if(state.workspace==='computer') {

@@ -63,5 +63,13 @@
         "Reed Matthew"
       ]
     }
+  },
+  "dispatchFooter": {
+    "zh": "请各位警员留意标注着0711的邮箱",
+    "en": "All officers, please pay attention to the mailbox marked 0711."
+  },
+  "mailQueryNotice": {
+    "zh": "警局内部邮件权限已经全部打开！",
+    "en": "All police internal mail permissions are now enabled!"
   }
 }

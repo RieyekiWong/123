@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GOz5DNrHVemprg9j11M8+NSk0Ab288povK2qx1MVS4c='; style-src 'sha256-Fih9l866hURuFpRCFUbvyQ54UoCWnW/S6IFXPN0N5M8=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SnzVdkyC3qX4pWF6ZM/OPSgS15thMQWjbj2nDq833YM='; style-src 'sha256-Fih9l866hURuFpRCFUbvyQ54UoCWnW/S6IFXPN0N5M8=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>约好的下午 / Snowley</title>
 <link rel="icon" href="data:,">
@@ -5012,7 +5012,8 @@ const POLICE_MAINLINE_DOCUMENTS=[
         "是否检查乘客身份： 否",
         "是否进入车内检查： 否",
         "案件状态： 已结案",
-        "结案原因： 道路纠纷"
+        "结案原因： 道路纠纷",
+        "请各位警员留意标注着0711的邮箱"
       ],
       "en": [
         "Case number: 0711",
@@ -5027,7 +5028,8 @@ const POLICE_MAINLINE_DOCUMENTS=[
         "Were passengers’ identities checked: No",
         "Was the inside of the bus inspected: No",
         "Case status: Closed",
-        "Reason for closure: Road dispute"
+        "Reason for closure: Road dispute",
+        "All officers, please pay attention to the mailbox marked 0711."
       ]
     },
     "file": "ch5-case-0711.record",
@@ -11535,7 +11537,7 @@ let filingTimer;
 const mailQueryNotice=document.createElement('aside');mailQueryNotice.id='chapter-six-mail-notice';mailQueryNotice.hidden=true;mailQueryNotice.setAttribute('role','status');mailQueryNotice.setAttribute('aria-live','polite');document.body.append(mailQueryNotice);
 let mailQueryNoticeTimer;
 function hideMailQueryNotice(){clearTimeout(mailQueryNoticeTimer);mailQueryNotice.hidden=true;}
-function showMailQueryNotice(){mailQueryNotice.textContent=t('内部邮箱已解锁新邮件查询功能！','Internal mail has unlocked new mail search!');mailQueryNotice.hidden=false;mailQueryNoticeTimer=setTimeout(hideMailQueryNotice,4500);}
+function showMailQueryNotice(){mailQueryNotice.textContent=t('警局内部邮件权限已经全部打开！','All police internal mail permissions are now enabled!');mailQueryNotice.hidden=false;mailQueryNoticeTimer=setTimeout(hideMailQueryNotice,4500);}
 
 function filingMessage(folder) {
   const name=FOLDERS[folder]?.[state.lang==='en'?1:0];
@@ -11721,7 +11723,7 @@ function render({ focus = false, restore = true } = {}) {
   workspace?.sync();musicControls.sync();vietyInstaller?.sync();policeInstaller?.sync();
   requestAnimationFrame(checkPoliceMailEnd);
   if(showMailUnlock)showMailQueryNotice();
-  if(!mailQueryNotice.hidden)mailQueryNotice.textContent=t('内部邮箱已解锁新邮件查询功能！','Internal mail has unlocked new mail search!');
+  if(!mailQueryNotice.hidden)mailQueryNotice.textContent=t('警局内部邮件权限已经全部打开！','All police internal mail permissions are now enabled!');
   if(state.workspace!=='computer'){hideFilingNotice();hideMailQueryNotice();}
   else if(!filingNotice.hidden)filingNotice.textContent=filingMessage(filingNotice.dataset.folder);
   if(state.workspace==='computer') {
