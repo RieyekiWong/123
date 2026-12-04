@@ -1,6 +1,7 @@
 import {GUIDE_KEY,freshGuide,restoreGuide,guideTrack,syncGuideProgress,recordGuideSearch,guideCopy} from './investigation-guide-model.js';
 import {availableChapter} from './chapter-model.js';
 import {chapterLabel} from './chapter-names.js';
+import {chapterSevenEyeBlink,chapterSevenHint,chapterSevenEntered} from './chapter-seven-model.js';
 export const HINT_EYE_FILE='desktop-icons/silk/eye.png';
 export function createInvestigationGuide({getState}){
  let memo=freshGuide(),stamp='';try{memo=restoreGuide(JSON.parse(localStorage.getItem(GUIDE_KEY)));}catch{}
@@ -26,7 +27,12 @@ export function createInvestigationGuide({getState}){
   const icon=globalThis.XueliAssets?.[HINT_EYE_FILE]||HINT_EYE_FILE;
   if(launcher.dataset.language!==getState().lang){launcher.dataset.language=getState().lang;launcher.innerHTML=`<img src="${esc(icon)}" width="64" height="64" alt=""><span>${label}</span>`;}
   if(visible)placeLauncher();
+  launcher.classList.toggle('needs-chapter-seven-hint',visible&&chapterSevenEyeBlink(state));
   if(syncGuideProgress(state,memo))save();if(panel.hidden)return;
+  if(chapterSevenEntered(state)){
+   const hint=chapterSevenHint(state,state.lang),next='chapter7:'+state.lang+':'+(hint?.id||'opening');if(stamp===next)return;stamp=next;
+   panel.innerHTML=`<header class="guide-titlebar"><strong id="investigation-guide-title">${label}</strong><button type="button" data-guide-close aria-label="${t('关闭提示','Close guide')}">×</button></header><div class="guide-content"><label for="guide-chapter">${t('调查进度','Investigation')}</label><select id="guide-chapter" disabled><option value="7" selected>${esc(chapterLabel(7,state.lang))}</option></select><h2>${esc(chapterLabel(7,state.lang))}</h2>${hint?`<pre class="chapter-seven-hint-quote">${esc(hint.quote)}</pre><strong class="chapter-seven-hint-keyword">${esc(hint.keyword)}</strong>`:`<p>${t('紧急.txt','Emergency.txt')}</p>`}</div>`;return;
+  }
   const track=guideTrack(state,memo),lang=state.lang==='en'?'en':'zh',maximum=availableChapter(state),nextStamp=[lang,maximum,memo.selection,memo.line,track.step?.id,track.level,track.step?.operation.target&&memo.found[track.step.operation.target]].join(':');
   if(stamp===nextStamp)return;stamp=nextStamp;
   const copy=track.step?guideCopy(state,memo,track.step,lang):[],grades=[t('一级 模糊提示','Level 1: A nudge'),t('二级 方向提示','Level 2: Direction'),t('三级 明确提示','Level 3: Specific steps')];

@@ -15,7 +15,7 @@ export const freshGuide=()=>({schema:1,open:false,selection:'current',line:'vera
 export function restoreGuide(raw){
  const out=freshGuide();if(raw?.schema!==1)return out;
  out.recentDoc=BY_ID[raw.recentDoc]?raw.recentDoc:null;
- out.open=raw.open===true;out.selection=raw.selection==='current'||[1,2,3,4,5,6].includes(Number(raw.selection))?String(raw.selection):'current';out.line=raw.line==='hotel'?'hotel':'vera';
+ out.open=raw.open===true;out.selection=raw.selection==='current'||[1,2,3,4,5,6,7].includes(Number(raw.selection))?String(raw.selection):'current';out.line=raw.line==='hotel'?'hotel':'vera';
  for(const [track,value]of Object.entries(raw.tracks||{}))if(/^([1-5]:main|6:(vera|hotel))$/.test(track)&&GUIDE_STEPS.some(s=>s.id===value?.step))out.tracks[track]={step:value.step,level:Math.max(1,Math.min(3,Number(value.level)||1))};
  for(const id of Object.keys(raw.found||{}))if(BY_ID[id]&&raw.found[id]===true)out.found[id]=true;
  return out;

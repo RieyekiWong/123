@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-06-v38-complete",
+  "version": "chapters-01-07-v39-confirmed",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -259,7 +259,12 @@
     "independent-chapter-six-guide-lines",
     "guide-sidecar-save-and-level-reset",
     "licensed-pixel-eye-guide-launcher",
-    "author-selected-original-blue-eye"
+    "author-selected-original-blue-eye",
+    "chapter-seven-author-approved-emergency",
+    "chapter-seven-investigation-apps-and-one-file-folder",
+    "absolute-thirty-minute-countdown",
+    "two-independent-cursors-once",
+    "chapter-seven-approved-2007-timeline"
   ],
   "chapterFive": {
     "status": "complete-mainline",
@@ -306,7 +311,7 @@
     "oldChapterFiveMailRetained": true,
     "newMailUnlock": "first-actual-chapter-six-entry",
     "completion": "all-six-formal-reviews",
-    "chapterSevenStoryAdded": false,
+    "chapterSevenStoryAdded": true,
     "optionalNews": 2,
     "userOriginalPhotos": 2
   },
@@ -398,6 +403,10 @@
     "6": {
       "zh": "错投之信",
       "en": "The Misaddressed Letter"
+    },
+    "7": {
+      "zh": "突发事件",
+      "en": "Sudden Incident"
     }
   },
   "investigationGuide": {
@@ -433,5 +442,49 @@
       "displayPixels": 64,
       "nativePixels": 16
     }
-  }
+  },
+  "publication": "github-pages-preview",
+  "chapterSeven": {
+    "status": "author-confirmed-scope",
+    "entry": "formal-correct-chief-question-six",
+    "opening": "nine-verbatim-panic-lines-then-disconnect-then-independent-GG",
+    "countdownMinutes": 30,
+    "countdown": "persisted-absolute-deadline",
+    "permittedApps": [
+      "files-emergency-only",
+      "browser",
+      "casebook",
+      "notebook"
+    ],
+    "freeChat": false,
+    "emergencyFile": "Files lists one emergency file only; historical files retained and locked",
+    "publicArticles": 8,
+    "ordinaryQuestionsAdded": 3,
+    "specialOptions": [
+      5,
+      3
+    ],
+    "originalPlayerCursor": "visible-uncontrolled",
+    "secondCursor": "separate-64px-pixel-layer",
+    "biographyDate": "2026-10-12",
+    "biographyFinalAppearanceYear": 2007,
+    "ascensionReport": "approved-full-copy-2007-11-03",
+    "futureTimeout": "hook-only-no-ending",
+    "chapterEightAdded": false,
+    "oldFilesAndProgressRetained": true,
+    "availableQuestions": [
+      1,
+      2,
+      4
+    ],
+    "reservedQuestions": [
+      3,
+      5,
+      6,
+      7
+    ],
+    "voice": "unchanged-user-MP3-once-on-Vitie-search"
+  },
+  "sourceBranch": "feature/snowley-chapter-three",
+  "publicationBranch": "preview/xueli-pc-playtest"
 }

@@ -6,10 +6,11 @@ export const CHAPTER_NAMES = {
   4: {zh:'永恒之愿',en:'The Wish for Eternity'},
   5: {zh:'失踪证物',en:'Missing Evidence'},
   6: {zh:'错投之信',en:'The Misaddressed Letter'},
+  7: {zh:'突发事件',en:'Sudden Incident'},
 };
 export function chapterLabel(id,lang='zh') {
   const name=CHAPTER_NAMES[id];
   if(!name)return '';
-  return lang==='en'?`Chapter ${id}: ${name.en}`:`第${'一二三四五六'[id-1]}章：${name.zh}`;
+  return lang==='en'?`Chapter ${id}: ${name.en}`:`第${'一二三四五六七'[id-1]}章：${name.zh}`;
 }
 export const chapterTitle=(id,t)=>t(chapterLabel(id,'zh'),chapterLabel(id,'en'));

@@ -1,0 +1,29 @@
+.chapter-seven-clock[hidden],.chapter-seven-scene[hidden],.chapter-seven-second-cursor[hidden]{display:none!important;}
+.chapter-seven-clock{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:83;border:3px solid #473348;background:#ffd54c;color:#85344d;box-shadow:4px 4px 0 #473348;padding:6px 16px;font:32px/1.2 Silkscreen,Fusion,monospace;pointer-events:none;}
+.emergency-copy{white-space:pre-wrap;font:inherit;line-height:1.7;margin-top:28px;}
+.emergency-copy strong{font-weight:900;color:#166892;}
+.emergency-file-row{border:3px solid #ba4c64;background:#fff0b9;}
+.guide-launcher.needs-chapter-seven-hint img{animation:chapter-seven-eye-blink 1.2s steps(2,end) infinite;}
+@keyframes chapter-seven-eye-blink{0%,65%,100%{opacity:1;}66%,99%{opacity:.25;}}
+@media(prefers-reduced-motion:reduce){.guide-launcher.needs-chapter-seven-hint img{animation:none;outline:3px solid #d94b76;}}
+.chapter-seven-hint-quote{white-space:pre-wrap;line-height:1.8;font:inherit;}
+.chapter-seven-hint-keyword{display:block;color:#166892;font-size:22px;margin:18px 0;}
+.chapter-seven-scene{position:fixed;inset:0;z-index:90;background:#35263c40;display:grid;place-items:center;font-family:Fusion,monospace;cursor:default;}
+.chapter-seven-scene *{cursor:default;}
+.chapter-seven-note{width:min(620px,calc(100vw - 80px));border:3px solid #44334e;background:#f8edbb;box-shadow:6px 6px 0 #44334e;}
+.chapter-seven-note .window-title{display:flex;justify-content:space-between;align-items:center;background:#a9a4cc;border-bottom:3px solid #44334e;padding:12px 18px;}
+.chapter-seven-note .window-title p{margin:0;}
+.chapter-seven-note .window-title button{width:38px;height:34px;background:#fff9e9;border:3px solid #44334e;border-radius:0;color:#44334e;}
+.chapter-seven-questions{padding:28px 40px 34px;}
+.chapter-seven-questions h1{font-size:28px;margin:0 0 24px;}
+.chapter-seven-choices{display:grid;gap:12px;}
+.chapter-seven-choices button{font-family:inherit;font-size:23px;text-align:left;border:3px solid #44334e;border-radius:0;background:#fff9e9;color:#44334e;padding:12px 16px;box-shadow:3px 3px 0 #44334e;}
+.chapter-seven-choices .automatic-selected{background:#ffd54c;box-shadow:none;transform:translate(2px,2px);}
+.chapter-seven-second-cursor{position:fixed;z-index:92;width:64px;height:64px;object-fit:contain;image-rendering:pixelated;pointer-events:none;}
+.chapter-seven-presence,.chapter-seven-disconnected{color:#7a6679;font-size:15px;}
+.chapter-seven-disconnected{margin:12px 0;padding:6px 0;}
+
+/* Keep the existing eye/label inside the viewport when the linear objective is short. */
+#root .desktop.linear-chapter-seven .objective{width:clamp(250px,calc(50vw - 220px),490px);}
+#root .desktop.linear-chapter-seven .guide-launcher{width:max-content;}
+#root .desktop.linear-chapter-seven .guide-launcher span{white-space:nowrap;}

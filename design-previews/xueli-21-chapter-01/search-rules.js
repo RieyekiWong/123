@@ -1,6 +1,8 @@
 import { CHAPTER_FOUR_SEARCH_RULES } from './chapter-four-data.js';
 import { CHAPTER_FIVE_SEARCH_RULES } from './chapter-five-data.js';
 import {CHAPTER_SIX_SEARCH_RULES} from './chapter-six-data.js';
+import {chapterSevenQueryScore} from './chapter-seven-model.js';
+import {CHAPTER_SEVEN_SEARCH_RULES} from './chapter-seven-data.js';
 // Public search recognises complete subjects and meaningful clue combinations.
 // Article bodies, internal IDs and filenames are not a catch-all search index.
 const compact=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
@@ -45,6 +47,7 @@ export const PUBLIC_SEARCH_RULES = {
   ...CHAPTER_FOUR_SEARCH_RULES,
   ...CHAPTER_FIVE_SEARCH_RULES,
   ...CHAPTER_SIX_SEARCH_RULES,
+  ...CHAPTER_SEVEN_SEARCH_RULES,
   'CH4-14':{
     alternatives:[...CHAPTER_FOUR_SEARCH_RULES['CH4-14'].alternatives,...person('维拉','陈','Vera','Chen')],
     marks:[...CHAPTER_FOUR_SEARCH_RULES['CH4-14'].marks,'维拉陈','Vera Chen'],
@@ -124,6 +127,7 @@ export const PUBLIC_SEARCH_RULES = {
 };
 
 export function publicQueryScore(doc,raw) {
+  if(doc?.chapter===7)return chapterSevenQueryScore(doc,raw);
   if(doc?.sourceType!=='public_web'||!PUBLIC_SEARCH_RULES[doc.id])return 0;
   const query=String(raw??'').normalize('NFKC').trim(),key=compact(query);
   if(!key||incompleteNames.has(key)||broadTerms.has(key))return 0;
@@ -136,7 +140,12 @@ export function publicQueryScore(doc,raw) {
   }
   return score;
 }
-export function publicSearchMarks(id) {return PUBLIC_SEARCH_RULES[id]?.marks||[];}
+export function publicSearchMarks(id) {return ({
+  "CH7-NEWS-METEORITE":["雪梨镇陨石","黑松农场","Snowley meteorite","Black Pine Farm"],
+  "CH7-NEWS-FARM":["黑松农场","北岭土地管理公司","Black Pine Farm","North Ridge Land Management Company"],
+  "CH7-NEWS-NORTH-RIDGE":["北岭土地管理公司","斯蒂芬迪伦","North Ridge Land Management Company","Stephen Dylan"],
+  "CH7-DYLAN-BIOGRAPHY":["斯蒂芬迪伦","Stephen Dylan","升位","Ascension"]
+})[id]||PUBLIC_SEARCH_RULES[id]?.marks||[];}
 export function searchMarkPattern(term) {
   if(/[\p{Script=Han}]/u.test(term))return [...compact(term)].map(escape).join('[\\s\\u00b7]*');
   const words=term.normalize('NFKC').match(/[a-z0-9]+/gi)||[];
