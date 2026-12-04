@@ -124,6 +124,9 @@
     ['再看2007年河湾社区中心的招聘事件', 'Then look at the recruitment incident at Riverbend Community Center in 2007'],
     ['看看两次招聘有没有什么相同的地方', 'See if the two recruitment drives have anything in common'],
   ]);
+  // Author-supplied Chapter Seven panic, one exact line per message.
+  lines('xueli.chapter-07-opening','wcr_new',[["等等", "Wait"], ["你刚刚查到了谁？", "Who did you just find?"], ["斯蒂芬......迪伦？", "Stephen...... Dylan?"], ["不可能", "Impossible"], ["他怎么还在这里", "How is he still here"], ["不不不不不不不", "No no no no no no no"], ["你听我说", "Listen to me"], ["千万别让他知道你在调查这些东西", "Whatever you do, don’t let him know you’re investigating any of this"], ["我不想再被他找到", "I don’t want him to find me again"]]);
+  lines('xueli.chapter-07-countdown','gg',[["奇怪，怎么电脑开始出现倒计时了？", "That’s strange. Why has a countdown appeared on the computer?"]]);
   D.people.wcr_new = { name: ['？？？', '？？？'] };
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
   globalThis.StillwaterChatPeople.order.unshift('wcr_new');
@@ -152,9 +155,9 @@
     queueBatch(s, id, batch) {
       if (batch.room !== 'wcr_new') return false;
       const o = s.story.opening;
-      if (s.story.request === 'accepted' && !o.queue.includes(id)) {
+      if ((s.story.request === 'accepted'||id==='xueli.chapter-07-opening') && !o.queue.includes(id)) {
         if (!o.queue.length) o.remaining = 650;
-        o.queue.push(id);
+        if(id==='xueli.chapter-07-opening')o.queue.unshift(id);else o.queue.push(id);
       }
       return true;
     },
@@ -164,7 +167,7 @@
       // Deliver at most one line per tick, including while the old computer is
       // visible. Progress comes from retained message keys, never wall-clock
       // catch-up, so refreshing cannot replay a line or flood the conversation.
-      if (s.story.request === 'accepted' && o.queue.length) {
+      if ((s.story.request === 'accepted'||o.queue[0]==='xueli.chapter-07-opening') && o.queue.length && !globalThis.SnowleyChapterSevenChatOffline?.()) {
         const id = o.queue[0], batch = batches[id];
         const key = batch.keys.find(key => !s.messages.some(m => m.key === key));
         o.remaining = Math.max(0, o.remaining - dt);

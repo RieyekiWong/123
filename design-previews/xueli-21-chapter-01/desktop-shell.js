@@ -1,4 +1,6 @@
 import {veraStarted,veraSiteAvailable,veraWarningAvailable} from './vera-model.js';
+import {chapterSevenEntered,chapterSevenCountdownStarted,chapterSevenDisconnected} from './chapter-seven-model.js';
+import {CHAPTER_SEVEN_OPENING} from './chapter-seven-data.js';
 import {VERA_SITE_URL} from './chapter-six-data.js';
 import {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable,policeInstalled} from './matthew-model.js';
 import {CHAPTER_FIVE_NEWS} from './chapter-five-data.js';
@@ -18,12 +20,12 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   const notice = document.createElement('aside'); notice.id = 'chapter-mail-notice'; notice.hidden = true; notice.setAttribute('role', 'status'); notice.setAttribute('aria-live', 'polite'); tabs.after(notice);
   const dismissed = new Set();
   let mounted = false, badge = '', lastLang = '', lastDirectory = null;
-  let chatWritable = true;
+  let chatWritable = true,chapterSevenQueued=false;
   let connecting = false, connectionAttempt = 0, latestIncoming = null, messageDismissed = false;
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!vietyHomicideGuideReady(state)?['xueli.chapter-04-homicide']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[]),...(!veraStarted(state)?['xueli.chapter-06-opening']:[]),...(!veraSiteAvailable(state)?['xueli.chapter-06-vera-site']:[]),...(!veraWarningAvailable(state)?['xueli.chapter-06-vera-draft']:[])];
+    const blocked=['xueli.old-lake',...(!chapterSevenEntered(state)?['xueli.chapter-07-opening','xueli.chapter-07-countdown']:[]),...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!vietyHomicideGuideReady(state)?['xueli.chapter-04-homicide']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[]),...(!veraStarted(state)?['xueli.chapter-06-opening']:[]),...(!veraSiteAvailable(state)?['xueli.chapter-06-vera-site']:[]),...(!veraWarningAvailable(state)?['xueli.chapter-06-vera-draft']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -48,6 +50,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       }
     }
   } catch { /* The in-memory gate still applies, and the original is preserved. */ }
+  globalThis.SnowleyChapterSevenChatOffline=()=>chapterSevenDisconnected(getState());
   const chat = globalThis.StillwaterChat.create({ t, esc, storageKey: CHAT_KEY,
     assetBase: '../../', canPersist: () => chatWritable,followUnreadOnOpen:true,
     getRoute: () => mounted ? 'chat' : 'computer', isConversationVisible: () => !getState().directory,
@@ -65,7 +68,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       card.innerHTML=`<h2>${t('远程连接：旧电脑','Remote connection: old computer')}</h2><dl><div><dt>${t('设备名称','Device')}</dt><dd>SNOWLEY-PC</dd></div><div><dt>${t('连接状态','Status')}</dt><dd>${t('可连接','Available')}</dd></div></dl><p>${t('GGbond 家中的电脑','Computer at GGbond’s home')}</p><button data-connect-remote>${t('连接','Connect')}</button>`;
       log.append(card);if(atBottom)log.scrollTop=log.scrollHeight;
     }
-    card.querySelector('button').disabled=connecting;
+    card.querySelector('button').disabled=connecting||chapterSevenEntered(getState());
   }
   function chapterFiveAttachments(){
     if(!mounted)return;
@@ -114,6 +117,16 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     updateBadge();
     return first;
   }
+  function chapterSevenPresence(){
+    if(!mounted)return;
+    const state=getState(),snapshot=chat.storyState();
+    const last=host.querySelector('[data-story-key="xueli.chapter-07-opening.8"] .chat-message-content');
+    if(chapterSevenCountdownStarted(state)&&last&&!last.querySelector(".chapter-seven-disconnected")){const status=document.createElement("p");status.className="chapter-seven-disconnected";status.textContent=CHAPTER_SEVEN_OPENING.disconnected[state.lang];last.append(status);}
+    const heading=host.querySelector(".chat-heading");let presence=heading?.querySelector(".chapter-seven-presence");
+    if(snapshot.conversation!=="wcr_new"||!chapterSevenDisconnected(state)){presence?.remove();return;}
+    if(!presence&&heading){presence=document.createElement("span");presence.className="chapter-seven-presence";heading.append(presence);}
+    if(presence)presence.textContent=CHAPTER_SEVEN_OPENING.disconnected[state.lang];
+  }
   function updateBadge() {
     const state = getState(), snapshot = chat.storyState();
     const pending = snapshot.request === 'pending';
@@ -139,7 +152,8 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       notice.innerHTML = `<strong>${esc(title)}</strong><p>${snapshot.request === 'accepted' ? t('？？？发来了新的留言。回微信看看。', '？？？ has a new message. Check WeChat.') : t('微信有新的动态。回去查看。', 'There is something new in WeChat.')}</p><button data-open-chapter-mail>${t('查看微信留言 →', 'Read WeChat messages →')}</button> <button data-dismiss-chapter-mail>${t('稍后', 'Later')}</button>`;
     }
     }
-    connectionCard();chapterFiveAttachments();
+    if(chapterSevenEntered(state))notice.hidden=true;
+    connectionCard();chapterFiveAttachments();chapterSevenPresence();
     if(veraSiteAvailable(state)&&snapshot.delivered.includes('xueli.chapter-06-vera-site')){
       for(const bubble of host.querySelectorAll('.chat-bubble'))if(bubble.textContent.trim()===VERA_SITE_URL&&!bubble.querySelector('[data-vera-site-link]')){
         const link=document.createElement('button');link.type='button';link.className='text-button';link.dataset.veraSiteLink='';link.textContent=VERA_SITE_URL;link.setAttribute('aria-label',t('打开维拉的私人网站','Open Vera’s personal website'));bubble.replaceChildren(link);
@@ -154,6 +168,10 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
     const panel = host.querySelector('.friends-directory');
     if (panel && panel.dataset.request !== snapshot.request) directory();
+    if(chapterSevenEntered(state)){
+      for(const el of host.querySelectorAll('.chat-composer,.chat-rail,.chat-contact-list'))el.inert=true;
+      for(const el of host.querySelectorAll('[data-connect-remote]'))el.disabled=true;
+    }
   }
   function directory() {
     host.querySelector('.friends-directory')?.remove();
@@ -170,7 +188,8 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     const input = host.querySelector('#chat-search');
     if (input) getState().chatSearch = input.value;
   }
-  function switchTo(workspace) {
+  function switchTo(workspace,{scripted=false}={}) {
+    if(chapterSevenEntered(getState())&&!scripted)return;
     rememberScroll(); rememberChat();
     const state = getState();
     if(workspace==='computer' && !state.remoteConnected)return;
@@ -193,7 +212,9 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     tabs.querySelectorAll('[data-workspace]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.workspace === state.workspace)));
     tabs.querySelector('[data-workspace="chat"]').firstChild.textContent = active ? t('微信 ', 'WeChat ') : t('返回微信 ', 'Return to WeChat ');
     tabs.querySelector('[data-workspace="computer"]').textContent = t('远程电脑','Remote computer');
-    tabs.querySelector('[data-workspace="computer"]').disabled = !state.remoteConnected;
+    const chapterLocked=chapterSevenEntered(state);
+    tabs.querySelector('[data-workspace="chat"]').disabled=chapterLocked;
+    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterLocked;
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
     tabs.querySelector(':scope > span').textContent = t('雪梨镇 试玩版', 'Snowley Playtest');
     if (!active && mounted) { rememberChat(); chat.leave(); mounted = false; }
@@ -219,8 +240,9 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     if (latest) host.querySelector('[data-chat-action=latest]')?.click();
     updateBadge();
   }
-  function openMessages(room = null) {
-    switchTo('chat');
+  function openMessages(room = null,{scripted=false}={}) {
+    if(chapterSevenEntered(getState())&&!scripted)return;
+    switchTo('chat',{scripted});
     if(room){getState().directory=false;chat.openRoom(room);persist();sync();return;}
     if (chat.storyState().request === 'accepted') openMystery(true);
     else if (chat.storyState().request === 'pending') { getState().directory = true; persist(); sync(); }
@@ -238,6 +260,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   host.addEventListener('input', event => { if (event.target.id === 'chat-search') { rememberChat(); persist(); } });
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
+    if(chapterSevenEntered(getState())&&!target.hasAttribute('data-case-language')){event.preventDefault();event.stopImmediatePropagation();return;}
     queueMicrotask(updateBadge);
     const action = target.dataset.chatAction;
     if (action === 'people' || action === 'list') {
@@ -273,6 +296,17 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   window.addEventListener('pagehide', () => { rememberChat(); persist(); clearInterval(timer); });
   return {
     sync,
+    chapterSevenOpening(){
+      if(!chapterSevenEntered(getState()))return {delivered:false};
+      const before=chat.storyState().delivered.includes('xueli.chapter-07-opening');
+      if(!before&&!chapterSevenQueued){chat.deliverStory('xueli.chapter-07-opening');chapterSevenQueued=true;}
+      return {delivered:before||chat.storyState().delivered.includes('xueli.chapter-07-opening')};
+    },
+    chapterSevenCountdown(){
+      if(!chapterSevenCountdownStarted(getState()))return false;
+      const before=chat.storyState().delivered.includes('xueli.chapter-07-countdown');
+      chat.deliverStory('xueli.chapter-07-countdown');if(!before)notify();openMessages('gg',{scripted:true});updateBadge();return !before;
+    },
     completeSample() { return completeChapter('chapter-01'); },
     completeChapter, openMessages,
     // A formal Annie review and retained evidence are both required.
@@ -281,6 +315,6 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
       if (result?.id !== 'annie-01' || result?.verified !== true || result?.source !== 'NEWS-018' || !annieQuestionVerified(getState(),1) || chat.storyState().request !== 'accepted') return false;
       chat.deliverStory('xueli.annie-01'); updateBadge(); return true;
     },
-    reset() { try{localStorage.removeItem(CHAT_KEY+':before-progressive-discovery');}catch{} connectionAttempt++;connecting=false;latestIncoming=null;messageDismissed=false;document.querySelector('.remote-connecting')?.remove();dismissed.clear(); chatWritable = true; chat.reset(); mounted = false; lastDirectory = null; },
+    reset() { try{localStorage.removeItem(CHAT_KEY+':before-progressive-discovery');}catch{} chapterSevenQueued=false;connectionAttempt++;connecting=false;latestIncoming=null;messageDismissed=false;document.querySelector('.remote-connecting')?.remove();dismissed.clear(); chatWritable = true; chat.reset(); mounted = false; lastDirectory = null; },
   };
 }

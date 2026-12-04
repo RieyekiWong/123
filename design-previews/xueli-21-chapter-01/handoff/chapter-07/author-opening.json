@@ -1,0 +1,48 @@
+{
+  "lines": [
+    [
+      "等等",
+      "Wait"
+    ],
+    [
+      "你刚刚查到了谁？",
+      "Who did you just find?"
+    ],
+    [
+      "斯蒂芬......迪伦？",
+      "Stephen...... Dylan?"
+    ],
+    [
+      "不可能",
+      "Impossible"
+    ],
+    [
+      "他怎么还在这里",
+      "How is he still here"
+    ],
+    [
+      "不不不不不不不",
+      "No no no no no no no"
+    ],
+    [
+      "你听我说",
+      "Listen to me"
+    ],
+    [
+      "千万别让他知道你在调查这些东西",
+      "Whatever you do, don’t let him know you’re investigating any of this"
+    ],
+    [
+      "我不想再被他找到",
+      "I don’t want him to find me again"
+    ]
+  ],
+  "disconnected": {
+    "zh": "？？？已断开连接",
+    "en": "？？？ has disconnected"
+  },
+  "gg": [
+    "奇怪，怎么电脑开始出现倒计时了？",
+    "That’s strange. Why has a countdown appeared on the computer?"
+  ]
+}
