@@ -175,3 +175,25 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[
 .chapter-five-attachment button {padding:7px 22px;background:#e6f1e6;color:#245a30;border:1px solid #a9c8aa;cursor:pointer;}
 
 .chat-message-content>.chapter-five-attachment {margin:12px 0 0;width:min(420px,100%);box-sizing:border-box;}
+
+.guide-launcher[hidden],.investigation-guide[hidden] {display:none!important;}
+.objective {position:relative;}
+.guide-launcher {position:absolute;left:0;bottom:100%;z-index:64;display:flex;align-items:center;flex-direction:row;gap:10px;max-width:300px;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#40314d;cursor:pointer;}
+.guide-launcher img {width:64px;height:64px;flex:none;image-rendering:pixelated;filter:invert(38%) sepia(76%) saturate(2980%) hue-rotate(310deg) brightness(102%) contrast(101%);}
+.guide-launcher span {padding:4px 7px;background:#ffd54c;color:#55234f;font-size:17px;font-weight:bold;line-height:1.4;}
+.guide-launcher:focus-visible {outline:3px solid #287f82;outline-offset:5px;}
+.investigation-guide {position:fixed;right:22px;bottom:196px;width:min(440px,calc(100vw - 44px));max-height:calc(100vh - 280px);z-index:65;display:flex;flex-direction:column;border:3px solid #44334e;box-shadow:6px 6px 0 #44334e;background:#fff8e7;color:#40314d;}
+.guide-titlebar {display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:8px 12px;border-bottom:3px solid #44334e;background:#9fc8c2;}
+.guide-titlebar strong {font-size:18px;line-height:1.4;}
+.guide-titlebar button {min-width:34px;min-height:32px;padding:0 5px;font-size:22px;}
+.guide-content {padding:18px 20px;overflow:auto;overscroll-behavior:contain;font-size:16px;line-height:1.65;}
+.guide-content>label {display:block;margin-bottom:5px;}
+.guide-content>select {max-width:100%;width:100%;font:inherit;background:#fffdf5;color:inherit;border:2px solid #44334e;}
+.guide-content>h2 {margin:16px 0;font-size:20px;line-height:1.5;}
+.guide-lines {display:flex;flex-direction:column;gap:9px;margin:10px 0 18px;}
+.guide-lines button {font:inherit;line-height:1.5;}
+.guide-lines [aria-pressed=true] {background:#f6d77a;}
+.guide-level {padding:12px 0;border-top:2px solid #d5c8b4;}
+.guide-level h3 {margin:0 0 6px;font-size:17px;line-height:1.5;color:#287a7e;}
+.guide-level p {margin:0;}
+.guide-content [data-guide-more] {margin-top:15px;font:inherit;line-height:1.5;}

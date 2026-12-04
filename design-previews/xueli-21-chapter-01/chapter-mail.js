@@ -1,3 +1,4 @@
+import {chapterLabel} from './chapter-names.js';
 import { annieComplete } from './annie-model.js';
 import { noraBlogAvailable, noraComplete } from './nora-model.js';
 import { vietyGuideReady,vietyHomicideGuideReady } from './viety-model.js';
@@ -5,10 +6,10 @@ import {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable} from
 import {veraStarted,veraSiteAvailable,veraWarningAvailable} from './vera-model.js';
 /* Register actual completed chapters here; never infer progress from a message. */
 export const CHAPTER_MAIL = {
-  'chapter-01': { batch: 'xueli.local-file', title: { zh: '第一章调查已完成', en: 'Chapter one reviewed' } },
-  'chapter-02': { batch: 'xueli.chapter-02', title: { zh:'第二章前四题已核对', en:'Chapter two first four questions reviewed' } },
+  'chapter-01': { batch: 'xueli.local-file', title: { zh:chapterLabel(1)+' 调查已完成', en:chapterLabel(1,'en')+' reviewed' } },
+  'chapter-02': { batch: 'xueli.chapter-02', title: { zh:chapterLabel(2)+' 前四题已核对', en:chapterLabel(2,'en')+' first four questions reviewed' } },
   'chapter-03-blog': { batch:'xueli.nora-blog', title:{zh:'？？？发来了一条链接',en:'？？？ sent a link'} },
-  'chapter-03': { batch:'xueli.chapter-03', title:{zh:'第三章调查已完成',en:'Chapter three reviewed'} },
+  'chapter-03': { batch:'xueli.chapter-03', title:{zh:chapterLabel(3)+' 调查已完成',en:chapterLabel(3,'en')+' reviewed'} },
   'chapter-04-company': {batch:'xueli.chapter-04-company',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
   'chapter-04-homicide':{batch:'xueli.chapter-04-homicide',title:{zh:'？？？发来一条调查提示',en:'？？？ sent an investigation hint'}},
   'chapter-05':{batch:'xueli.chapter-05',title:{zh:'？？？发来一个新闻附件',en:'？？？ sent a news attachment'}},

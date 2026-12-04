@@ -71,5 +71,17 @@
   "mailQueryNotice": {
     "zh": "警局内部邮件权限已经全部打开！",
     "en": "All police internal mail permissions are now enabled!"
+  },
+  "peterCaseSearch": {
+    "id": "CH6-POLICE-MP-1999-041",
+    "before": [
+      "MP-1999-041",
+      "彼得哈里斯",
+      "Peter Harris",
+      "Harris Peter"
+    ],
+    "after": [
+      "MP-1999-041"
+    ]
   }
 }

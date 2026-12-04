@@ -40,6 +40,7 @@ const desktopIcons=await import(path.join(base,'desktop-program-icons.js'));
 for(const value of Object.values(desktopIcons.DESKTOP_PROGRAM_ICONS))assetPaths.add(value.file);
 const artModule=await import(path.join(base,'chapter-images.js'));
 for(const image of Object.values(artModule.storyImages))assetPaths.add(image.file);
+assetPaths.add('reuse/pixelarticons/eye.svg');
 const assetMap={};
 for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/')||file.startsWith('desktop-icons/')||file.startsWith('audio/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
 let css=['chapter.css','../../chat-style.css','desktop-shell.css'].map(name=>{

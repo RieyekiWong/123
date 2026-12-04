@@ -1,9 +1,13 @@
 /* Desktop messenger: fixed story + opt-in Worker AI + offline fallback. */
 globalThis.StillwaterChat = {
-  create({t,esc,getRoute,audio,onIncoming=()=>{},storageKey,initialState,canPersist=()=>true,formatRoute=route=>'#'+route,renderShareCard,assetBase='',isConversationVisible=()=>true}) {
+  create({t,esc,getRoute,audio,onIncoming=()=>{},storageKey,initialState,canPersist=()=>true,formatRoute=route=>'#'+route,renderShareCard,assetBase='',isConversationVisible=()=>true,followUnreadOnOpen=false}) {
     const D=globalThis.StillwaterChatData,M=globalThis.StillwaterChatModel;
     const key=storageKey||M.KEY;
-    let state=M.fresh(),root=null,lastTick=Date.now(),lastInput=0,lastFlush=0,saveTimer=null,aiNotice='',connectGeneration=0;
+    let state=M.fresh(),root=null,lastTick=Date.now(),lastInput=0,lastFlush=0,saveTimer=null,aiNotice='',connectGeneration=0,measuredHeight=0,measuredTop=0;
+    const layoutObserver=globalThis.ResizeObserver?new ResizeObserver(()=>{
+      const area=root?.querySelector('.chat-messages');
+      if(area&&state.ui.scroll[state.ui.conversation]?.bottom!==false){area.scrollTop=area.scrollHeight;rememberScroll();}
+    }):null;
     try {const raw=localStorage.getItem(key);state=M.hydrate(raw?JSON.parse(raw):initialState);} catch {}
     const localized=value=>Array.isArray(value)?t(...value):value;
     const personName=id=>localized((D.people||D.members)[id]?.name||id);
@@ -42,7 +46,10 @@ globalThis.StillwaterChat = {
     function rememberScroll() {
       const area=root?.querySelector('.chat-messages');
       if(!area)return;
+      const following=state.ui.scroll[state.ui.conversation]?.bottom!==false;
+      if(following&&area.scrollHeight>measuredHeight&&area.scrollTop>=measuredTop-1)area.scrollTop=area.scrollHeight;
       state.ui.scroll[state.ui.conversation]={top:Math.round(area.scrollTop),bottom:area.scrollHeight-area.clientHeight-area.scrollTop<64};
+      measuredHeight=area.scrollHeight;measuredTop=area.scrollTop;
     }
     function deferSave() {clearTimeout(saveTimer);saveTimer=setTimeout(persist,180);}
     function renderStatus() {
@@ -130,10 +137,13 @@ globalThis.StillwaterChat = {
         stamp=time;return divider+messageHTML(message);
       }).join('');
       area.scrollTop=scroll.bottom?area.scrollHeight:scroll.top;
+      measuredHeight=area.scrollHeight;measuredTop=area.scrollTop;
+      layoutObserver?.disconnect();layoutObserver?.observe(area);
+      for(const child of area.children)layoutObserver?.observe(child);
       const unread=state.ui.unread[id]||0;
       const jump=root.querySelector('[data-chat-action=latest]');
       jump.hidden=!unread||scroll.bottom;
-      jump.textContent=t('有新消息 回到底部','New messages Jump to latest');
+      jump.textContent=t(`${unread}条新消息 回到底部`,`${unread} new message${unread===1?'':'s'} Jump to latest`);
       if(isConversationVisible()&&scroll.bottom&&!(state.ui.list&&matchMedia('(max-width:720px)').matches))M.markRead(state,id);
     }
     function renderContacts() {
@@ -218,6 +228,7 @@ globalThis.StillwaterChat = {
     function submit(event) {if(event.target.matches('.chat-composer')) {event.preventDefault();send();}}
     function leave() {
       if(!root)return;
+      layoutObserver?.disconnect();
       root.querySelector('.chat-photo-dialog')?.close();
       rememberScroll();persist();
       root.removeEventListener('click',click);root.removeEventListener('input',input);root.removeEventListener('keydown',keydown);root.removeEventListener('submit',submit);
@@ -228,6 +239,7 @@ globalThis.StillwaterChat = {
     function openRoom(room) {
       if(!M.validRoom(room)||(room==='wcr_new'&&state.story.request!=='accepted'))return false;
       rememberScroll();state.ui.conversation=room;state.ui.list=false;
+      if(followUnreadOnOpen&&state.ui.unread[room])state.ui.scroll[room]={top:0,bottom:true};
       const parameters=new URLSearchParams(location.hash.split('?')[1]||'');
       if(getRoute()==='chat'&&parameters.has('room')){parameters.set('room',room);history.replaceState(null,'',location.pathname+location.search+formatRoute('chat?'+parameters.toString()));}
       if(root)renderConversation();persist();return true;
@@ -239,6 +251,7 @@ globalThis.StillwaterChat = {
       if(room&&room!==state.ui.conversation)openRoom(room);
       if(root===container&&container.querySelector('.chat-app'))return;
       leave();root=container;lastTick=Date.now();
+      if(followUnreadOnOpen&&state.ui.unread[state.ui.conversation])state.ui.scroll[state.ui.conversation]={top:0,bottom:true};
       const english=document.documentElement.lang!=='zh-CN';
       root.innerHTML=`<div class="chat-app" data-chat-list="${state.ui.list}">
         <nav class="chat-rail" aria-label="${t('聊天工具','Chat tools')}"><div class="chat-window-lights" aria-hidden="true"><i></i><i></i><i></i></div><span class="chat-own-avatar" title="Rieyeki">${avatar('me')}</span><button class="chat-rail-current" data-chat-action="list" aria-label="${t('会话列表','Conversations')}" title="${t('会话列表','Conversations')}">${icon('chat')}</button><button data-chat-action="people" aria-label="${t('查看群成员','View group members')}" title="${t('查看群成员','View group members')}">${icon('people')}</button><button data-chat-action="notes" aria-label="${t('已存消息','Saved messages')}" title="${t('已存消息','Saved messages')}">${icon('folder')}</button><button data-case-action="instructions" aria-label="${t('游玩说明','How to play')}" title="${t('游玩说明','How to play')}">${icon('info')}</button><button class="chat-rail-settings" data-case-action="save-settings" aria-label="${t('存档与重置','Saves & reset')}" title="${t('存档与重置','Saves & reset')}">${icon('settings')}</button></nav>

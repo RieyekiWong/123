@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-06-v36-complete",
+  "version": "chapters-01-06-v37-complete",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -249,7 +249,16 @@
     "message-anchored-attachments",
     "legacy-chat-presentation-migration",
     "author-approved-0711-dispatch-mailbox-footer",
-    "author-approved-chapter-six-mail-access-notice"
+    "author-approved-chapter-six-mail-access-notice",
+    "official-six-bilingual-chapter-titles",
+    "latest-message-follow-with-anchored-attachments",
+    "unread-conversation-opens-latest",
+    "peter-police-case-reference-only",
+    "local-three-level-investigation-guide",
+    "guide-distinguishes-search-reading-and-formal-review",
+    "independent-chapter-six-guide-lines",
+    "guide-sidecar-save-and-level-reset",
+    "licensed-pixel-eye-guide-launcher"
   ],
   "chapterFive": {
     "status": "complete-mainline",
@@ -350,6 +359,77 @@
     "chapterSixMailNotice": {
       "zh": "警局内部邮件权限已经全部打开！",
       "en": "All police internal mail permissions are now enabled!"
+    },
+    "peterCase": {
+      "id": "CH6-POLICE-MP-1999-041",
+      "query": "MP-1999-041",
+      "nameSearch": false,
+      "publicPeterNewsUnchanged": true
+    },
+    "chatLatest": {
+      "followWhileAtBottom": true,
+      "preserveManualHistoryWithUnreadJump": true,
+      "unreadReopenShowsLatest": true,
+      "attachmentAndResizeFollow": true
+    }
+  },
+  "chapterNames": {
+    "1": {
+      "zh": "午后之约",
+      "en": "The Afternoon Appointment"
+    },
+    "2": {
+      "zh": "寻妹启事",
+      "en": "Searching for Lucy"
+    },
+    "3": {
+      "zh": "夜班前台",
+      "en": "The Night Receptionist"
+    },
+    "4": {
+      "zh": "永恒之愿",
+      "en": "The Wish for Eternity"
+    },
+    "5": {
+      "zh": "失踪证物",
+      "en": "Missing Evidence"
+    },
+    "6": {
+      "zh": "错投之信",
+      "en": "The Misaddressed Letter"
+    }
+  },
+  "investigationGuide": {
+    "steps": 106,
+    "levelsPerStep": 3,
+    "chapterStepCounts": {
+      "1": 7,
+      "2": 22,
+      "3": 11,
+      "4": 17,
+      "5": 24,
+      "6": 25
+    },
+    "chapterTwo": {
+      "core": 10,
+      "crossChapterBackfill": 12
+    },
+    "chapterSix": {
+      "sharedEntry": 1,
+      "vera": 14,
+      "hotel": 10
+    },
+    "state": "actual-actions-and-formal-reviews",
+    "independentLineLevels": true,
+    "storageKey": "stillwater-xueli-guide:v1",
+    "modifiesGameProgress": false,
+    "networkService": false,
+    "icon": "unmodified-pixelarticons-eye-MIT",
+    "launcher": {
+      "position": "above-the-question-left-aligned",
+      "eye": "bright-pink",
+      "label": "bright-yellow",
+      "displayPixels": 64
     }
   }
 }

@@ -1,3 +1,4 @@
+import {CHAPTER_NAMES} from './chapter-names.js';
 import { CHAPTER_FOUR_DOCUMENTS } from './chapter-four-data.js';
 import { CHAPTER_FIVE_NEWS, POLICE_DOCUMENTS } from './chapter-five-data.js';
 import {CHAPTER_SIX_DOCUMENTS} from './chapter-six-data.js';
@@ -139,10 +140,7 @@ export const ANSWER_ALIASES = {
 };
 
 export const UI_COPY = {
-  "chapter": {
-    "zh": "约好的下午",
-    "en": "The Agreed Afternoon"
-  },
+  "chapter": CHAPTER_NAMES[1],
   "shared": {
     "zh": "远程连接 / SNOWLEY-PC",
     "en": "Remote connection / SNOWLEY-PC"

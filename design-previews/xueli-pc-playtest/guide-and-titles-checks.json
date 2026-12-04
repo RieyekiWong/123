@@ -1,0 +1,191 @@
+{
+  "version": "chapters-01-06-v37-complete",
+  "baselineCommit": "325e07d8f2fb5219697d8b06ce2f77467afe75bf",
+  "chapterNames": {
+    "1": {
+      "zh": "午后之约",
+      "en": "The Afternoon Appointment"
+    },
+    "2": {
+      "zh": "寻妹启事",
+      "en": "Searching for Lucy"
+    },
+    "3": {
+      "zh": "夜班前台",
+      "en": "The Night Receptionist"
+    },
+    "4": {
+      "zh": "永恒之愿",
+      "en": "The Wish for Eternity"
+    },
+    "5": {
+      "zh": "失踪证物",
+      "en": "Missing Evidence"
+    },
+    "6": {
+      "zh": "错投之信",
+      "en": "The Misaddressed Letter"
+    }
+  },
+  "guideStepCounts": {
+    "1": 7,
+    "2": 22,
+    "3": 11,
+    "4": 17,
+    "5": 24,
+    "6": 25
+  },
+  "totalGuideSteps": 106,
+  "levelsPerStep": 3,
+  "tests": {
+    "previewLogicTotal": 365,
+    "guideLogicIncluded": 115,
+    "thirdLevelActionsIncluded": 106,
+    "rootLogic": 156,
+    "rootChatBrowser": 12,
+    "bilingualGuideFlows": 4,
+    "bilingualTitlesCasesChatFlows": 4
+  },
+  "build": {
+    "bytes": 11001383,
+    "embeddedResources": 86,
+    "originalMP3Files": 7,
+    "entrySHA256": {
+      "index.html": "2a15e8271be2583666a53f225f30996158207e11e4b985dfc4443e6f59209bc8",
+      "notebook-v1.html": "2a15e8271be2583666a53f225f30996158207e11e4b985dfc4443e6f59209bc8",
+      "chapter-03.html": "2a15e8271be2583666a53f225f30996158207e11e4b985dfc4443e6f59209bc8"
+    }
+  },
+  "guideFlows": [
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "allSixChapterEntryPoints": true,
+      "pixel64EyeClearOfIconsAndTaskbar": true,
+      "threeImmediateUserChosenLevels": true,
+      "hintsDoNotReadSubmitOrModifyGame": true,
+      "closeReopenRefreshAndLanguage": true,
+      "newStepResetsToLevelOne": true,
+      "parallelLineLevelsIndependent": true,
+      "alreadyReadSourceStillGuidesNextAction": true,
+      "successfulSearchDifferentFromOpeningResult": true,
+      "EVClueNeverRepeated": true,
+      "both0711MailsNoReadingGate": true,
+      "noFutureChapterOptions": true,
+      "noExternalRequests": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "allSixChapterEntryPoints": true,
+      "pixel64EyeClearOfIconsAndTaskbar": true,
+      "threeImmediateUserChosenLevels": true,
+      "hintsDoNotReadSubmitOrModifyGame": true,
+      "closeReopenRefreshAndLanguage": true,
+      "newStepResetsToLevelOne": true,
+      "parallelLineLevelsIndependent": true,
+      "alreadyReadSourceStillGuidesNextAction": true,
+      "successfulSearchDifferentFromOpeningResult": true,
+      "EVClueNeverRepeated": true,
+      "both0711MailsNoReadingGate": true,
+      "noFutureChapterOptions": true,
+      "noExternalRequests": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "allSixChapterEntryPoints": true,
+      "pixel64EyeClearOfIconsAndTaskbar": true,
+      "threeImmediateUserChosenLevels": true,
+      "hintsDoNotReadSubmitOrModifyGame": true,
+      "closeReopenRefreshAndLanguage": true,
+      "newStepResetsToLevelOne": true,
+      "parallelLineLevelsIndependent": true,
+      "alreadyReadSourceStillGuidesNextAction": true,
+      "successfulSearchDifferentFromOpeningResult": true,
+      "EVClueNeverRepeated": true,
+      "both0711MailsNoReadingGate": true,
+      "noFutureChapterOptions": true,
+      "noExternalRequests": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "allSixChapterEntryPoints": true,
+      "pixel64EyeClearOfIconsAndTaskbar": true,
+      "threeImmediateUserChosenLevels": true,
+      "hintsDoNotReadSubmitOrModifyGame": true,
+      "closeReopenRefreshAndLanguage": true,
+      "newStepResetsToLevelOne": true,
+      "parallelLineLevelsIndependent": true,
+      "alreadyReadSourceStillGuidesNextAction": true,
+      "successfulSearchDifferentFromOpeningResult": true,
+      "EVClueNeverRepeated": true,
+      "both0711MailsNoReadingGate": true,
+      "noFutureChapterOptions": true,
+      "noExternalRequests": true,
+      "pageErrors": []
+    }
+  ],
+  "titleCaseAndChatFlows": [
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "sixExactChapterTitles": true,
+      "titleSwitchAndOldSaveProgress": true,
+      "EnglishNotebookScreenshots": false,
+      "peterCaseRequiresReference": true,
+      "allEightNewLinesFollowBottom": true,
+      "attachmentsAndDelayedGrowthFollowBottom": true,
+      "historyPreservedWithNewMessageButton": true,
+      "reopeningUnreadChatShowsLatest": true,
+      "refreshKeepsLatest": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "sixExactChapterTitles": true,
+      "titleSwitchAndOldSaveProgress": true,
+      "EnglishNotebookScreenshots": true,
+      "peterCaseRequiresReference": true,
+      "allEightNewLinesFollowBottom": true,
+      "attachmentsAndDelayedGrowthFollowBottom": true,
+      "historyPreservedWithNewMessageButton": true,
+      "reopeningUnreadChatShowsLatest": true,
+      "refreshKeepsLatest": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "sixExactChapterTitles": true,
+      "titleSwitchAndOldSaveProgress": true,
+      "EnglishNotebookScreenshots": false,
+      "peterCaseRequiresReference": true,
+      "allEightNewLinesFollowBottom": true,
+      "attachmentsAndDelayedGrowthFollowBottom": true,
+      "historyPreservedWithNewMessageButton": true,
+      "reopeningUnreadChatShowsLatest": true,
+      "refreshKeepsLatest": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "sixExactChapterTitles": true,
+      "titleSwitchAndOldSaveProgress": true,
+      "EnglishNotebookScreenshots": true,
+      "peterCaseRequiresReference": true,
+      "allEightNewLinesFollowBottom": true,
+      "attachmentsAndDelayedGrowthFollowBottom": true,
+      "historyPreservedWithNewMessageButton": true,
+      "reopeningUnreadChatShowsLatest": true,
+      "refreshKeepsLatest": true,
+      "pageErrors": []
+    }
+  ]
+}

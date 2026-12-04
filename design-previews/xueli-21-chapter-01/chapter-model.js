@@ -1,3 +1,4 @@
+import {chapterLabel} from './chapter-names.js';
 import { availableChapter as priorChapter, vietyStarted, freshViety, restoreViety } from './viety-model.js';
 import {matthewStarted,matthewComplete,policeWorkNoticeAvailable,caseFolderAvailable,freshMatthew,restoreMatthew,policeInstalled} from './matthew-model.js';
 import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
@@ -338,7 +339,7 @@ export function hydrate(value) {
 export function objective(state) {
   if (chapter1Verified(state)) {
     if (!chapter2Started(state)) return ['到我的文档里看看尚未整理的文件。','Look through the unsorted files in My Documents.'];
-    if (unlockedChapter(state)>=3) return ['第三章已开启，也可以回填之前的调查笔记。','Chapter three is open. You can also revisit earlier notes.'];
+    if (unlockedChapter(state)>=3) return [chapterLabel(3)+'已开启，也可以回填之前的调查笔记。',chapterLabel(3,'en')+' is open. You can also revisit earlier notes.'];
     return discoveryStage(state)===2 ? ['从本地线索中找出关键词，再到浏览器检索。','Take keywords from the local note and search in the browser.'] : ['对照读过的资料，继续调查。','Compare the sources you have read and keep investigating.'];
   }
   const key = state.completed ? 'newMessage' : !state.read.includes('note') ? 'start' :
