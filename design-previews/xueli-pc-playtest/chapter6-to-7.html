@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y15/zKlpsSYyLr4YN4Zalu16poVH16PbpIM5bFXO1og='; style-src 'sha256-rfGaysPqauEqXxiQF4ViPuKBaUXrhUSrhQfHnAw8rJI=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eC0Onf12WqIexy3zbPdSP7qKL/jqiEXUfse1Ns4uGbo='; style-src 'sha256-J/7lYATHGw32RL2jXiT8xfyJsi2JuGBdCOcS9FzNT/Y=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self'; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
-  <title>雪梨镇 第六章末至第七章 专项试玩</title>
+  <title>雪梨镇 第六章末至第七章 专项试玩 R2</title>
 <link rel="icon" href="data:,">
 <style>@font-face {
   font-family:Fusion;
@@ -1544,34 +1544,56 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[
 .guide-content [data-guide-more] {margin-top:15px;font:inherit;line-height:1.5;}
 
 .chapter-seven-clock[hidden],.chapter-seven-scene[hidden],.chapter-seven-second-cursor[hidden]{display:none!important;}
-.chapter-seven-clock{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:83;border:3px solid #473348;background:#ffd54c;color:#85344d;box-shadow:4px 4px 0 #473348;padding:6px 16px;font:32px/1.2 Silkscreen,Fusion,monospace;pointer-events:none;}
+.chapter-seven-clock{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:83;border:3px solid #df4141;background:#160709;color:#ff6868;box-shadow:4px 4px 0 #641b24;padding:8px 16px;min-width:190px;text-align:center;letter-spacing:3px;font:42px/1.2 Silkscreen,Fusion,monospace;pointer-events:none;}
+.chapter-seven-clock.is-critical{color:#fff0ed;background:#650e18;border-color:#ff5959;animation:chapter-seven-countdown-alert 1.2s steps(1,end) infinite;}
+@keyframes chapter-seven-countdown-alert{0%,49%{background:#650e18;color:#fff0ed;}50%,100%{background:#26070b;color:#ff6868;}}
 .emergency-copy{white-space:pre-wrap;font:inherit;line-height:1.7;margin-top:28px;}
 .emergency-copy strong{font-weight:900;color:#166892;}
 .emergency-file-row{border:3px solid #ba4c64;background:#fff0b9;}
-.guide-launcher.needs-chapter-seven-hint img{animation:chapter-seven-eye-blink 1.2s steps(2,end) infinite;}
-@keyframes chapter-seven-eye-blink{0%,65%,100%{opacity:1;}66%,99%{opacity:.25;}}
-@media(prefers-reduced-motion:reduce){.guide-launcher.needs-chapter-seven-hint img{animation:none;outline:3px solid #d94b76;}}
+.guide-launcher.needs-chapter-seven-hint img{animation:chapter-seven-eye-blink 1.2s steps(1,end) infinite;}
+@keyframes chapter-seven-eye-blink{0%,49%,100%{filter:none;opacity:1;}50%,99%{filter:brightness(0) invert(1);opacity:1;}}
+@media(prefers-reduced-motion:reduce){.guide-launcher.needs-chapter-seven-hint img{animation:none;outline:3px solid #fff;}.chapter-seven-clock.is-critical{animation:none;}}
 .chapter-seven-hint-quote{white-space:pre-wrap;line-height:1.8;font:inherit;}
 .chapter-seven-hint-keyword{display:block;color:#166892;font-size:22px;margin:18px 0;}
-.chapter-seven-scene{position:fixed;inset:0;z-index:90;background:#35263c40;display:grid;place-items:center;font-family:Fusion,monospace;cursor:default;}
+.chapter-seven-scene{z-index:90;cursor:default;}
 .chapter-seven-scene *{cursor:default;}
-.chapter-seven-note{width:min(620px,calc(100vw - 80px));border:3px solid #44334e;background:#f8edbb;box-shadow:6px 6px 0 #44334e;}
-.chapter-seven-note .window-title{display:flex;justify-content:space-between;align-items:center;background:#a9a4cc;border-bottom:3px solid #44334e;padding:12px 18px;}
-.chapter-seven-note .window-title p{margin:0;}
-.chapter-seven-note .window-title button{width:38px;height:34px;background:#fff9e9;border:3px solid #44334e;border-radius:0;color:#44334e;}
-.chapter-seven-questions{padding:28px 40px 34px;}
-.chapter-seven-questions h1{font-size:28px;margin:0 0 24px;}
-.chapter-seven-choices{display:grid;gap:12px;}
-.chapter-seven-choices button{font-family:inherit;font-size:23px;text-align:left;border:3px solid #44334e;border-radius:0;background:#fff9e9;color:#44334e;padding:12px 16px;box-shadow:3px 3px 0 #44334e;}
-.chapter-seven-choices .automatic-selected{background:#ffd54c;box-shadow:none;transform:translate(2px,2px);}
-.chapter-seven-second-cursor{position:fixed;z-index:92;width:64px;height:64px;object-fit:contain;image-rendering:pixelated;pointer-events:none;}
+.chapter-seven-controlled-field,.chapter-seven-typed-field{position:relative;}
+.chapter-seven-option-list{position:relative;z-index:3;background:#fff;border:1px solid #777;box-shadow:2px 2px 0 #2224;}
+.chapter-seven-option-list button{display:block;width:100%;text-align:left;padding:7px 10px;background:#fff;border:0;box-shadow:none;font:inherit;}
+.chapter-seven-option-list button:hover{background:#286fc1;color:#fff;}
+.chapter-seven-typed-field input{min-height:48px;background:#fff;}
+.chapter-seven-typed-field.typing-active::after{content:"";position:absolute;top:13px;left:calc(12px + var(--typed-width,0px));height:22px;border-left:2px solid var(--ink);pointer-events:none;}
+.chapter-seven-second-cursor{position:fixed;z-index:92;width:20px;height:28px;object-fit:contain;image-rendering:pixelated;filter:invert(1);pointer-events:none;}
 .chapter-seven-presence,.chapter-seven-disconnected{color:#7a6679;font-size:15px;}
 .chapter-seven-disconnected{margin:12px 0;padding:6px 0;}
 
-/* Keep the existing eye/label inside the viewport when the linear objective is short. */
+/* Keep the eye inside the viewport when the linear objective is short. */
 #root .desktop.linear-chapter-seven .objective{width:clamp(250px,calc(50vw - 220px),490px);}
 #root .desktop.linear-chapter-seven .guide-launcher{width:max-content;}
-#root .desktop.linear-chapter-seven .guide-launcher span{white-space:nowrap;}
+#root .desktop.linear-chapter-seven .guide-launcher span{display:none;}
+
+/* Chapter Seven keeps the active pixel apps, hint eye, timer and opened readers. */
+body[data-site=xueli]:has(#root .linear-chapter-seven){background:#000;}
+body[data-site=xueli] #root .desktop.linear-chapter-seven{background:#000;}
+body[data-site=xueli] #root .desktop.linear-chapter-seven::before{inset:0;background:#000;}
+body[data-site=xueli]:has(#root .linear-chapter-seven) #workspace-tabs{background:#000;border-color:#000;}
+body[data-site=xueli]:has(#root .linear-chapter-seven) #workspace-tabs>*{visibility:hidden;}
+body[data-site=xueli]:has(#root .linear-chapter-seven) #root .sample-strip,
+body[data-site=xueli] #root .linear-chapter-seven .desk-brand,
+body[data-site=xueli] #root .linear-chapter-seven .desk-sub,
+body[data-site=xueli]:has(#root .linear-chapter-seven) #root .taskbar>*{visibility:hidden;}
+body[data-site=xueli] #root .linear-chapter-seven .objective{background:transparent;border-color:transparent;box-shadow:none;color:transparent;}
+body[data-site=xueli] #root .linear-chapter-seven .objective>small{visibility:hidden;}
+body[data-site=xueli]:has(#root .linear-chapter-seven) #root .taskbar{background:#000;border-color:#000;box-shadow:none;}
+
+.chapter-seven-guide-log{display:flex;flex-direction:column;gap:14px;min-height:110px;}
+.chapter-seven-guide-bubble{align-self:flex-start;max-width:100%;margin:0;padding:10px 14px;background:#fffdf5;border:2px solid var(--ink);box-shadow:3px 3px 0 #b7b0a0;white-space:pre-wrap;}
+.chapter-seven-guide-log .chapter-seven-hint-keyword{font-size:inherit;font-weight:bold;color:#166892;margin:0;}
+.chapter-seven-guide-typing{display:flex;gap:5px;padding:6px 12px;}
+.chapter-seven-guide-typing i{width:4px;height:4px;background:#65566a;animation:chapter-seven-typing 1s steps(1,end) infinite;}
+.chapter-seven-guide-typing i:nth-child(2){animation-delay:.2s;}.chapter-seven-guide-typing i:nth-child(3){animation-delay:.4s;}
+@keyframes chapter-seven-typing{0%,49%{opacity:1;}50%,100%{opacity:.3;}}
+@media(prefers-reduced-motion:reduce){.chapter-seven-guide-typing i{animation:none;}}
 </style>
 </head>
 <body class="intro-pending">
@@ -1582,9 +1604,9 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[
   <noscript>这个独立调查样本需要 JavaScript。也可以直接阅读同目录的 CHAPTER-TEXT.zh-CN.md。</noscript>
 <script>// Local checkpoint only. Seed once into an isolated save; never overwrite an existing playthrough.
 (()=>{
-const key="snowley-local-transition-6to7:game:v1";
+const key="snowley-local-transition-6to7:game:v2";
 let first=false;
-try{if(!localStorage.getItem(key)){localStorage.setItem(key,"{\"schema\":1,\"contentRevision\":\"snowley-chapters-01-04-issue-5\",\"accessRevision\":\"progressive-discovery-v1\",\"legacyCompletion\":false,\"deferredRead\":[],\"deferredClippings\":[],\"deferredNote\":null,\"deferredAnnieReviews\":{},\"lang\":\"zh\",\"introSeen\":true,\"chatLayout\":1,\"clickSound\":true,\"workspace\":\"computer\",\"remoteConnected\":true,\"directory\":false,\"chatSearch\":\"\",\"notebookOpen\":false,\"notebookScroll\":0,\"app\":\"casebook\",\"read\":[\"note\",\"profile\",\"local-investigation-note\",\"CH4-13\",\"CH5-01\"],\"doc\":null,\"previousDoc\":null,\"folder\":\"\",\"appViews\":{\"files\":{\"doc\":\"local-investigation-note\",\"scroll\":{}},\"mail\":{\"doc\":null,\"scroll\":{}},\"browser\":{\"doc\":\"CH5-01\",\"scroll\":{}},\"viety\":{\"doc\":null,\"scroll\":{}},\"police\":{\"doc\":null,\"scroll\":{}}},\"clippingsOpen\":false,\"clippings\":[],\"noteDraft\":\"\",\"noteSource\":null,\"query\":\"\",\"searches\":[],\"searchShown\":false,\"draft\":{\"person\":\"June Ward\",\"place\":\"Bluebird Photo\",\"purpose\":\"Original staff photograph or negative\"},\"choices\":{\"surname\":\"ward\",\"given\":\"june\",\"place\":\"bluebird\",\"purpose\":\"group-photo\"},\"chapterMail\":{},\"annie\":{\"draft\":{\"surname\":\"walker\",\"given\":\"lucy\",\"company\":\"湖区设施管理公司\",\"tenure\":\"约半年\",\"occupation\":\"面包店经营者\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"},\"reviews\":{\"1\":{\"surname\":\"walker\",\"given\":\"lucy\",\"company\":\"\",\"tenure\":\"\",\"occupation\":\"\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"},\"2\":{\"surname\":\"\",\"given\":\"\",\"company\":\"湖区设施管理公司\",\"tenure\":\"\",\"occupation\":\"\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"},\"3\":{\"surname\":\"\",\"given\":\"\",\"company\":\"\",\"tenure\":\"约半年\",\"occupation\":\"\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"},\"4\":{\"surname\":\"\",\"given\":\"\",\"company\":\"\",\"tenure\":\"\",\"occupation\":\"面包店经营者\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"}}},\"nora\":{\"draft\":{\"employeeSurname\":\"bell\",\"employeeGiven\":\"nora\",\"position\":\"night-receptionist\",\"observation\":\"cleared-early\",\"authorSurname\":\"parker\",\"authorGiven\":\"noel\"},\"reviews\":{\"1\":{\"employeeSurname\":\"bell\",\"employeeGiven\":\"nora\",\"position\":\"\",\"observation\":\"\",\"authorSurname\":\"\",\"authorGiven\":\"\"},\"2\":{\"employeeSurname\":\"\",\"employeeGiven\":\"\",\"position\":\"night-receptionist\",\"observation\":\"\",\"authorSurname\":\"\",\"authorGiven\":\"\"},\"3\":{\"employeeSurname\":\"\",\"employeeGiven\":\"\",\"position\":\"\",\"observation\":\"cleared-early\",\"authorSurname\":\"\",\"authorGiven\":\"\"},\"4\":{\"employeeSurname\":\"\",\"employeeGiven\":\"\",\"position\":\"\",\"observation\":\"\",\"authorSurname\":\"parker\",\"authorGiven\":\"noel\"}},\"blogAnswers\":{\"employeeSurname\":\"bell\",\"employeeGiven\":\"nora\",\"position\":\"night-receptionist\",\"observation\":\"cleared-early\"}},\"viety\":{\"draft\":{\"initiation\":\"初识礼\",\"recording\":\"见证录音\",\"archive\":\"湖区资料保存中心\",\"programme\":\"新生计划\",\"officerSurname\":\"reed\",\"officerGiven\":\"matthew\"},\"reviews\":{\"1\":{\"initiation\":\"初识礼\",\"recording\":\"\",\"archive\":\"\",\"programme\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\"},\"2\":{\"initiation\":\"\",\"recording\":\"见证录音\",\"archive\":\"\",\"programme\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\"},\"3\":{\"initiation\":\"\",\"recording\":\"\",\"archive\":\"湖区资料保存中心\",\"programme\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\"},\"4\":{\"initiation\":\"\",\"recording\":\"\",\"archive\":\"\",\"programme\":\"新生计划\",\"officerSurname\":\"\",\"officerGiven\":\"\"},\"5\":{\"initiation\":\"\",\"recording\":\"\",\"archive\":\"\",\"programme\":\"\",\"officerSurname\":\"reed\",\"officerGiven\":\"matthew\"}},\"launchSeen\":true,\"endPromptShown\":false,\"enteredAt\":null,\"guideReady\":false,\"homicideGuideReady\":false},\"matthew\":{\"draft\":{\"month\":\"6\",\"day\":\"2\",\"missingEvidence\":\"gas-station-tape\",\"recipientSurname\":\"price\",\"recipientGiven\":\"alan\",\"withdrawalSurname\":\"cole\",\"withdrawalGiven\":\"brian\",\"busOwner\":\"lake-facilities\",\"assistedRite\":\"technological-baptism\"},\"reviews\":{\"1\":{\"month\":\"6\",\"day\":\"2\"},\"2\":{\"missingEvidence\":\"gas-station-tape\"},\"3\":{\"recipientSurname\":\"price\",\"recipientGiven\":\"alan\"},\"4\":{\"withdrawalSurname\":\"cole\",\"withdrawalGiven\":\"brian\"},\"5\":{\"busOwner\":\"lake-facilities\"},\"6\":{\"assistedRite\":\"technological-baptism\"}},\"filedSources\":[\"CH5-01\"],\"terminalInstalled\":true,\"section\":\"cases\",\"query\":\"\",\"searchShown\":false,\"sectionQueries\":{\"cases\":{\"query\":\"\",\"searchShown\":false},\"evidence\":{\"query\":\"\",\"searchShown\":false},\"mail\":{\"query\":\"\",\"searchShown\":false}},\"mail0711Read\":false},\"vera\":{\"draft\":{\"company\":\"black-pine\",\"personSurname\":\"harris\",\"personGiven\":\"peter\",\"helperSurname\":\"reed\",\"helperGiven\":\"matthew\",\"approverSurname\":\"price\",\"approverGiven\":\"alan\"},\"reviews\":{\"1\":{\"company\":\"black-pine\",\"personSurname\":\"harris\",\"personGiven\":\"peter\"},\"2\":{\"helperSurname\":\"reed\",\"helperGiven\":\"matthew\"},\"3\":{\"approverSurname\":\"price\",\"approverGiven\":\"alan\"}},\"siteUnlocked\":false},\"chapterSix\":{\"draft\":{\"destination\":\"hotel\",\"orderSurname\":\"price\",\"orderGiven\":\"alan\",\"chiefSurname\":\"dylan\",\"chiefGiven\":\"stephen\"},\"reviews\":{\"4\":{\"destination\":\"hotel\"},\"5\":{\"orderSurname\":\"price\",\"orderGiven\":\"alan\"}},\"entered\":true,\"mailQueryNoticeShown\":true},\"chapterSeven\":{\"enteredAt\":null,\"startedAt\":null,\"deadlineAt\":null,\"openingPresented\":false,\"openingNotified\":false,\"urgentOpened\":false,\"ggAnnounced\":false,\"ggPresentedAt\":null,\"lastProgressAt\":null,\"phase\":\"idle\",\"phaseStartedAt\":null,\"automaticChoices\":[],\"biographyOpened\":false,\"expiryHookFired\":false,\"voiceTriggered\":false,\"draft\":{\"impactPlace\":\"\",\"buyer\":\"\",\"ritual\":\"\"},\"reviews\":{}},\"vietyInstall\":{\"started\":true,\"open\":false,\"progress\":100},\"policeInstall\":{\"started\":true,\"open\":false,\"progress\":100},\"deferredNoraReviews\":{},\"casebookChapter\":6,\"casebookLine\":\"hotel\",\"hint\":0,\"completed\":true,\"storyDelivered\":true,\"scroll\":{},\"trail\":[\"note\",\"profile\",\"local-investigation-note\"],\"readerSize\":20}");localStorage.setItem("snowley-local-transition-6to7:chat:v1","{\"schema\":1,\"pacing\":2,\"social\":1,\"cursor\":1,\"remaining\":2600,\"elapsed\":300000,\"wallElapsed\":300000,\"hold\":0,\"counter\":72,\"requestCounter\":0,\"shared\":false,\"openedForum\":false,\"context\":{\"reading\":false,\"declined\":false},\"messages\":[{\"id\":\"m1\",\"kind\":\"story\",\"key\":\"xueli.opening.0\",\"conversation\":\"gg\",\"at\":1793698800000},{\"id\":\"m2\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.0\",\"conversation\":\"gg\"},{\"id\":\"m3\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.1\",\"conversation\":\"gg\"},{\"id\":\"m4\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.2\",\"conversation\":\"gg\"},{\"id\":\"m5\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.3\",\"conversation\":\"gg\"},{\"id\":\"m6\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.4\",\"conversation\":\"gg\"},{\"id\":\"m7\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.5\",\"conversation\":\"gg\"},{\"id\":\"m8\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.6\",\"conversation\":\"gg\"},{\"id\":\"m9\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.7\",\"conversation\":\"gg\"},{\"id\":\"m10\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.8\",\"conversation\":\"gg\"},{\"id\":\"m11\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.appointment-confirmed.0\",\"conversation\":\"gg\"},{\"id\":\"m12\",\"at\":1793698800700,\"kind\":\"story\",\"key\":\"xueli.accepted.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m13\",\"at\":1793698802200,\"kind\":\"story\",\"key\":\"xueli.accepted.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m14\",\"at\":1793698804200,\"kind\":\"story\",\"key\":\"xueli.accepted.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m15\",\"at\":1793698806300,\"kind\":\"story\",\"key\":\"xueli.accepted.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m16\",\"at\":1793698808400,\"kind\":\"story\",\"key\":\"xueli.accepted.4\",\"conversation\":\"wcr_new\"},{\"id\":\"m17\",\"at\":1793698811100,\"kind\":\"story\",\"key\":\"xueli.accepted.5\",\"conversation\":\"wcr_new\"},{\"id\":\"m18\",\"at\":1793698813400,\"kind\":\"story\",\"key\":\"xueli.accepted.6\",\"conversation\":\"wcr_new\"},{\"id\":\"m19\",\"at\":1793698815400,\"kind\":\"story\",\"key\":\"xueli.accepted.7\",\"conversation\":\"wcr_new\"},{\"id\":\"m20\",\"at\":1793698817500,\"kind\":\"story\",\"key\":\"xueli.accepted.8\",\"conversation\":\"wcr_new\"},{\"id\":\"m21\",\"at\":1793698819300,\"kind\":\"story\",\"key\":\"xueli.accepted.9\",\"conversation\":\"wcr_new\"},{\"id\":\"m22\",\"at\":1793698821500,\"kind\":\"story\",\"key\":\"xueli.accepted.10\",\"conversation\":\"wcr_new\"},{\"id\":\"m23\",\"at\":1793698823100,\"kind\":\"story\",\"key\":\"xueli.accepted.11\",\"conversation\":\"wcr_new\"},{\"id\":\"m24\",\"at\":1793698825100,\"kind\":\"story\",\"key\":\"xueli.accepted.12\",\"conversation\":\"wcr_new\"},{\"id\":\"m25\",\"at\":1793698827100,\"kind\":\"story\",\"key\":\"xueli.accepted.13\",\"conversation\":\"wcr_new\"},{\"id\":\"m26\",\"at\":1793698829100,\"kind\":\"story\",\"key\":\"xueli.local-file.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m27\",\"at\":1793698831200,\"kind\":\"story\",\"key\":\"xueli.local-file.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m28\",\"at\":1793698833800,\"kind\":\"story\",\"key\":\"xueli.chapter-02.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m29\",\"at\":1793698835900,\"kind\":\"story\",\"key\":\"xueli.chapter-02.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m30\",\"at\":1793698838000,\"kind\":\"story\",\"key\":\"xueli.chapter-02.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m31\",\"at\":1793698840000,\"kind\":\"story\",\"key\":\"xueli.nora-blog.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m32\",\"at\":1793698842000,\"kind\":\"story\",\"key\":\"xueli.nora-blog.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m33\",\"at\":1793698843800,\"kind\":\"story\",\"key\":\"xueli.nora-blog.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m34\",\"at\":1793698846200,\"kind\":\"story\",\"key\":\"xueli.nora-blog.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m35\",\"at\":1793698847900,\"kind\":\"story\",\"key\":\"xueli.chapter-03.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m36\",\"at\":1793698849600,\"kind\":\"story\",\"key\":\"xueli.chapter-03.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m37\",\"at\":1793698851200,\"kind\":\"story\",\"key\":\"xueli.chapter-04-homicide.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m38\",\"at\":1793698853400,\"kind\":\"story\",\"key\":\"xueli.chapter-04-homicide.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m39\",\"at\":1793698855400,\"kind\":\"story\",\"key\":\"xueli.chapter-04-company.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m40\",\"at\":1793698857400,\"kind\":\"story\",\"key\":\"xueli.chapter-04-company.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m41\",\"at\":1793698859500,\"kind\":\"story\",\"key\":\"xueli.chapter-04-company.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m42\",\"at\":1793698861500,\"kind\":\"story\",\"key\":\"xueli.chapter-05.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m43\",\"at\":1793698863600,\"kind\":\"story\",\"key\":\"xueli.chapter-05.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m44\",\"at\":1793698865400,\"kind\":\"story\",\"key\":\"xueli.chapter-05.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m45\",\"at\":1793698867000,\"kind\":\"story\",\"key\":\"xueli.chapter-05.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m46\",\"at\":1793698869500,\"kind\":\"story\",\"key\":\"xueli.chapter-05.4\",\"conversation\":\"wcr_new\"},{\"id\":\"m47\",\"at\":1793698871100,\"kind\":\"story\",\"key\":\"xueli.chapter-05.5\",\"conversation\":\"wcr_new\"},{\"id\":\"m48\",\"at\":1793698872900,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m49\",\"at\":1793698874700,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m50\",\"at\":1793698876500,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m51\",\"at\":1793698878900,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m52\",\"at\":1793698880700,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.4\",\"conversation\":\"wcr_new\"},{\"id\":\"m53\",\"at\":1793698882600,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.5\",\"conversation\":\"wcr_new\"},{\"id\":\"m54\",\"at\":1793698884400,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.6\",\"conversation\":\"wcr_new\"},{\"id\":\"m55\",\"at\":1793698886200,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.7\",\"conversation\":\"wcr_new\"},{\"id\":\"m56\",\"at\":1793698888200,\"kind\":\"story\",\"key\":\"xueli.chapter-05-terminal.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m57\",\"at\":1793698889900,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m58\",\"at\":1793698891700,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m59\",\"at\":1793698893500,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m60\",\"at\":1793698895400,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m61\",\"at\":1793698897100,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.4\",\"conversation\":\"wcr_new\"},{\"id\":\"m62\",\"at\":1793698898700,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.5\",\"conversation\":\"wcr_new\"},{\"id\":\"m63\",\"at\":1793698901100,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.6\",\"conversation\":\"wcr_new\"},{\"id\":\"m64\",\"at\":1793698903600,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.7\",\"conversation\":\"wcr_new\"},{\"id\":\"m65\",\"at\":1793698905800,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.8\",\"conversation\":\"wcr_new\"},{\"id\":\"m66\",\"at\":1793698907900,\"kind\":\"story\",\"key\":\"xueli.chapter-06-opening.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m67\",\"at\":1793698909500,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-draft.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m68\",\"at\":1793698911100,\"kind\":\"story\",\"key\":\"xueli.annie-01.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m69\",\"at\":1793698913300,\"kind\":\"story\",\"key\":\"xueli.annie-01.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m70\",\"at\":1793698915000,\"kind\":\"story\",\"key\":\"xueli.annie-01.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m71\",\"at\":1793698917000,\"kind\":\"story\",\"key\":\"xueli.annie-01.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m72\",\"at\":1793698919200,\"kind\":\"story\",\"key\":\"xueli.annie-01.4\",\"conversation\":\"wcr_new\"}],\"pending\":[],\"turns\":{},\"memories\":{},\"story\":{\"request\":\"accepted\",\"delivered\":[\"xueli.opening\",\"xueli.remote-ready\",\"xueli.appointment-confirmed\",\"xueli.accepted\",\"xueli.local-file\",\"xueli.chapter-02\",\"xueli.nora-blog\",\"xueli.chapter-03\",\"xueli.chapter-04-homicide\",\"xueli.chapter-04-company\",\"xueli.chapter-05\",\"xueli.chapter-05-work-notice\",\"xueli.chapter-05-terminal\",\"xueli.chapter-06-vera-site\",\"xueli.chapter-06-opening\",\"xueli.chapter-06-vera-draft\",\"xueli.annie-01\"],\"opening\":{\"edition\":\"snowley-remote-v1\",\"presentation\":2,\"elapsed\":300000,\"queue\":[],\"remaining\":2040}},\"proactive\":{\"remaining\":95000,\"index\":0},\"ui\":{\"conversation\":\"wcr_new\",\"list\":false,\"scroll\":{},\"drafts\":{},\"unread\":{},\"visited\":{\"group\":true}}}");first=true;}}catch{}
+try{if(!localStorage.getItem(key)){localStorage.setItem(key,"{\"schema\":1,\"contentRevision\":\"snowley-chapters-01-04-issue-5\",\"accessRevision\":\"progressive-discovery-v1\",\"legacyCompletion\":false,\"deferredRead\":[],\"deferredClippings\":[],\"deferredNote\":null,\"deferredAnnieReviews\":{},\"lang\":\"zh\",\"introSeen\":true,\"chatLayout\":1,\"clickSound\":true,\"workspace\":\"computer\",\"remoteConnected\":true,\"directory\":false,\"chatSearch\":\"\",\"notebookOpen\":false,\"notebookScroll\":0,\"app\":\"casebook\",\"read\":[\"note\",\"profile\",\"local-investigation-note\",\"CH4-13\",\"CH5-01\"],\"doc\":null,\"previousDoc\":null,\"folder\":\"\",\"appViews\":{\"files\":{\"doc\":\"local-investigation-note\",\"scroll\":{}},\"mail\":{\"doc\":null,\"scroll\":{}},\"browser\":{\"doc\":\"CH5-01\",\"scroll\":{}},\"viety\":{\"doc\":null,\"scroll\":{}},\"police\":{\"doc\":null,\"scroll\":{}}},\"clippingsOpen\":false,\"clippings\":[],\"noteDraft\":\"\",\"noteSource\":null,\"query\":\"\",\"searches\":[],\"searchShown\":false,\"draft\":{\"person\":\"June Ward\",\"place\":\"Bluebird Photo\",\"purpose\":\"Original staff photograph or negative\"},\"choices\":{\"surname\":\"ward\",\"given\":\"june\",\"place\":\"bluebird\",\"purpose\":\"group-photo\"},\"chapterMail\":{},\"annie\":{\"draft\":{\"surname\":\"walker\",\"given\":\"lucy\",\"company\":\"湖区设施管理公司\",\"tenure\":\"约半年\",\"occupation\":\"面包店经营者\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"},\"reviews\":{\"1\":{\"surname\":\"walker\",\"given\":\"lucy\",\"company\":\"\",\"tenure\":\"\",\"occupation\":\"\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"},\"2\":{\"surname\":\"\",\"given\":\"\",\"company\":\"湖区设施管理公司\",\"tenure\":\"\",\"occupation\":\"\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"},\"3\":{\"surname\":\"\",\"given\":\"\",\"company\":\"\",\"tenure\":\"约半年\",\"occupation\":\"\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"},\"4\":{\"surname\":\"\",\"given\":\"\",\"company\":\"\",\"tenure\":\"\",\"occupation\":\"面包店经营者\",\"dormitory\":\"\",\"controller\":\"\",\"destination\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\",\"visitPlace\":\"\",\"officer\":\"\",\"records\":\"\"}}},\"nora\":{\"draft\":{\"employeeSurname\":\"bell\",\"employeeGiven\":\"nora\",\"position\":\"night-receptionist\",\"observation\":\"cleared-early\",\"authorSurname\":\"parker\",\"authorGiven\":\"noel\"},\"reviews\":{\"1\":{\"employeeSurname\":\"bell\",\"employeeGiven\":\"nora\",\"position\":\"\",\"observation\":\"\",\"authorSurname\":\"\",\"authorGiven\":\"\"},\"2\":{\"employeeSurname\":\"\",\"employeeGiven\":\"\",\"position\":\"night-receptionist\",\"observation\":\"\",\"authorSurname\":\"\",\"authorGiven\":\"\"},\"3\":{\"employeeSurname\":\"\",\"employeeGiven\":\"\",\"position\":\"\",\"observation\":\"cleared-early\",\"authorSurname\":\"\",\"authorGiven\":\"\"},\"4\":{\"employeeSurname\":\"\",\"employeeGiven\":\"\",\"position\":\"\",\"observation\":\"\",\"authorSurname\":\"parker\",\"authorGiven\":\"noel\"}},\"blogAnswers\":{\"employeeSurname\":\"bell\",\"employeeGiven\":\"nora\",\"position\":\"night-receptionist\",\"observation\":\"cleared-early\"}},\"viety\":{\"draft\":{\"initiation\":\"初识礼\",\"recording\":\"见证录音\",\"archive\":\"湖区资料保存中心\",\"programme\":\"新生计划\",\"officerSurname\":\"reed\",\"officerGiven\":\"matthew\"},\"reviews\":{\"1\":{\"initiation\":\"初识礼\",\"recording\":\"\",\"archive\":\"\",\"programme\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\"},\"2\":{\"initiation\":\"\",\"recording\":\"见证录音\",\"archive\":\"\",\"programme\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\"},\"3\":{\"initiation\":\"\",\"recording\":\"\",\"archive\":\"湖区资料保存中心\",\"programme\":\"\",\"officerSurname\":\"\",\"officerGiven\":\"\"},\"4\":{\"initiation\":\"\",\"recording\":\"\",\"archive\":\"\",\"programme\":\"新生计划\",\"officerSurname\":\"\",\"officerGiven\":\"\"},\"5\":{\"initiation\":\"\",\"recording\":\"\",\"archive\":\"\",\"programme\":\"\",\"officerSurname\":\"reed\",\"officerGiven\":\"matthew\"}},\"launchSeen\":true,\"endPromptShown\":false,\"enteredAt\":null,\"guideReady\":false,\"homicideGuideReady\":false},\"matthew\":{\"draft\":{\"month\":\"6\",\"day\":\"2\",\"missingEvidence\":\"gas-station-tape\",\"recipientSurname\":\"price\",\"recipientGiven\":\"alan\",\"withdrawalSurname\":\"cole\",\"withdrawalGiven\":\"brian\",\"busOwner\":\"lake-facilities\",\"assistedRite\":\"technological-baptism\"},\"reviews\":{\"1\":{\"month\":\"6\",\"day\":\"2\"},\"2\":{\"missingEvidence\":\"gas-station-tape\"},\"3\":{\"recipientSurname\":\"price\",\"recipientGiven\":\"alan\"},\"4\":{\"withdrawalSurname\":\"cole\",\"withdrawalGiven\":\"brian\"},\"5\":{\"busOwner\":\"lake-facilities\"},\"6\":{\"assistedRite\":\"technological-baptism\"}},\"filedSources\":[\"CH5-01\"],\"terminalInstalled\":true,\"section\":\"cases\",\"query\":\"\",\"searchShown\":false,\"sectionQueries\":{\"cases\":{\"query\":\"\",\"searchShown\":false},\"evidence\":{\"query\":\"\",\"searchShown\":false},\"mail\":{\"query\":\"\",\"searchShown\":false}},\"mail0711Read\":false},\"vera\":{\"draft\":{\"company\":\"black-pine\",\"personSurname\":\"harris\",\"personGiven\":\"peter\",\"helperSurname\":\"reed\",\"helperGiven\":\"matthew\",\"approverSurname\":\"price\",\"approverGiven\":\"alan\"},\"reviews\":{\"1\":{\"company\":\"black-pine\",\"personSurname\":\"harris\",\"personGiven\":\"peter\"},\"2\":{\"helperSurname\":\"reed\",\"helperGiven\":\"matthew\"},\"3\":{\"approverSurname\":\"price\",\"approverGiven\":\"alan\"}},\"siteUnlocked\":false},\"chapterSix\":{\"draft\":{\"destination\":\"hotel\",\"orderSurname\":\"price\",\"orderGiven\":\"alan\",\"chiefSurname\":\"dylan\",\"chiefGiven\":\"stephen\"},\"reviews\":{\"4\":{\"destination\":\"hotel\"},\"5\":{\"orderSurname\":\"price\",\"orderGiven\":\"alan\"}},\"entered\":true,\"mailQueryNoticeShown\":true},\"chapterSeven\":{\"enteredAt\":null,\"startedAt\":null,\"deadlineAt\":null,\"openingPresented\":false,\"openingNotified\":false,\"urgentOpened\":false,\"ggAnnounced\":false,\"ggPresentedAt\":null,\"lastProgressAt\":null,\"phase\":\"idle\",\"phaseStartedAt\":null,\"automaticChoices\":[],\"biographyOpened\":false,\"expiryHookFired\":false,\"voiceTriggered\":false,\"draft\":{\"impactPlace\":\"\",\"buyer\":\"\",\"ritual\":\"\"},\"reviews\":{}},\"vietyInstall\":{\"started\":true,\"open\":false,\"progress\":100},\"policeInstall\":{\"started\":true,\"open\":false,\"progress\":100},\"deferredNoraReviews\":{},\"casebookChapter\":6,\"casebookLine\":\"hotel\",\"hint\":0,\"completed\":true,\"storyDelivered\":true,\"scroll\":{},\"trail\":[\"note\",\"profile\",\"local-investigation-note\"],\"readerSize\":20}");localStorage.setItem("snowley-local-transition-6to7:chat:v2","{\"schema\":1,\"pacing\":2,\"social\":1,\"cursor\":1,\"remaining\":2600,\"elapsed\":300000,\"wallElapsed\":300000,\"hold\":0,\"counter\":72,\"requestCounter\":0,\"shared\":false,\"openedForum\":false,\"context\":{\"reading\":false,\"declined\":false},\"messages\":[{\"id\":\"m1\",\"kind\":\"story\",\"key\":\"xueli.opening.0\",\"conversation\":\"gg\",\"at\":1793698800000},{\"id\":\"m2\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.0\",\"conversation\":\"gg\"},{\"id\":\"m3\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.1\",\"conversation\":\"gg\"},{\"id\":\"m4\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.2\",\"conversation\":\"gg\"},{\"id\":\"m5\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.3\",\"conversation\":\"gg\"},{\"id\":\"m6\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.4\",\"conversation\":\"gg\"},{\"id\":\"m7\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.5\",\"conversation\":\"gg\"},{\"id\":\"m8\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.6\",\"conversation\":\"gg\"},{\"id\":\"m9\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.7\",\"conversation\":\"gg\"},{\"id\":\"m10\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.opening.8\",\"conversation\":\"gg\"},{\"id\":\"m11\",\"at\":1793698800000,\"kind\":\"story\",\"key\":\"xueli.appointment-confirmed.0\",\"conversation\":\"gg\"},{\"id\":\"m12\",\"at\":1793698800700,\"kind\":\"story\",\"key\":\"xueli.accepted.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m13\",\"at\":1793698802200,\"kind\":\"story\",\"key\":\"xueli.accepted.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m14\",\"at\":1793698804200,\"kind\":\"story\",\"key\":\"xueli.accepted.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m15\",\"at\":1793698806300,\"kind\":\"story\",\"key\":\"xueli.accepted.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m16\",\"at\":1793698808400,\"kind\":\"story\",\"key\":\"xueli.accepted.4\",\"conversation\":\"wcr_new\"},{\"id\":\"m17\",\"at\":1793698811100,\"kind\":\"story\",\"key\":\"xueli.accepted.5\",\"conversation\":\"wcr_new\"},{\"id\":\"m18\",\"at\":1793698813400,\"kind\":\"story\",\"key\":\"xueli.accepted.6\",\"conversation\":\"wcr_new\"},{\"id\":\"m19\",\"at\":1793698815400,\"kind\":\"story\",\"key\":\"xueli.accepted.7\",\"conversation\":\"wcr_new\"},{\"id\":\"m20\",\"at\":1793698817500,\"kind\":\"story\",\"key\":\"xueli.accepted.8\",\"conversation\":\"wcr_new\"},{\"id\":\"m21\",\"at\":1793698819300,\"kind\":\"story\",\"key\":\"xueli.accepted.9\",\"conversation\":\"wcr_new\"},{\"id\":\"m22\",\"at\":1793698821500,\"kind\":\"story\",\"key\":\"xueli.accepted.10\",\"conversation\":\"wcr_new\"},{\"id\":\"m23\",\"at\":1793698823100,\"kind\":\"story\",\"key\":\"xueli.accepted.11\",\"conversation\":\"wcr_new\"},{\"id\":\"m24\",\"at\":1793698825100,\"kind\":\"story\",\"key\":\"xueli.accepted.12\",\"conversation\":\"wcr_new\"},{\"id\":\"m25\",\"at\":1793698827100,\"kind\":\"story\",\"key\":\"xueli.accepted.13\",\"conversation\":\"wcr_new\"},{\"id\":\"m26\",\"at\":1793698829100,\"kind\":\"story\",\"key\":\"xueli.local-file.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m27\",\"at\":1793698831200,\"kind\":\"story\",\"key\":\"xueli.local-file.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m28\",\"at\":1793698833800,\"kind\":\"story\",\"key\":\"xueli.chapter-02.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m29\",\"at\":1793698835900,\"kind\":\"story\",\"key\":\"xueli.chapter-02.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m30\",\"at\":1793698838000,\"kind\":\"story\",\"key\":\"xueli.chapter-02.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m31\",\"at\":1793698840000,\"kind\":\"story\",\"key\":\"xueli.nora-blog.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m32\",\"at\":1793698842000,\"kind\":\"story\",\"key\":\"xueli.nora-blog.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m33\",\"at\":1793698843800,\"kind\":\"story\",\"key\":\"xueli.nora-blog.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m34\",\"at\":1793698846200,\"kind\":\"story\",\"key\":\"xueli.nora-blog.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m35\",\"at\":1793698847900,\"kind\":\"story\",\"key\":\"xueli.chapter-03.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m36\",\"at\":1793698849600,\"kind\":\"story\",\"key\":\"xueli.chapter-03.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m37\",\"at\":1793698851200,\"kind\":\"story\",\"key\":\"xueli.chapter-04-homicide.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m38\",\"at\":1793698853400,\"kind\":\"story\",\"key\":\"xueli.chapter-04-homicide.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m39\",\"at\":1793698855400,\"kind\":\"story\",\"key\":\"xueli.chapter-04-company.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m40\",\"at\":1793698857400,\"kind\":\"story\",\"key\":\"xueli.chapter-04-company.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m41\",\"at\":1793698859500,\"kind\":\"story\",\"key\":\"xueli.chapter-04-company.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m42\",\"at\":1793698861500,\"kind\":\"story\",\"key\":\"xueli.chapter-05.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m43\",\"at\":1793698863600,\"kind\":\"story\",\"key\":\"xueli.chapter-05.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m44\",\"at\":1793698865400,\"kind\":\"story\",\"key\":\"xueli.chapter-05.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m45\",\"at\":1793698867000,\"kind\":\"story\",\"key\":\"xueli.chapter-05.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m46\",\"at\":1793698869500,\"kind\":\"story\",\"key\":\"xueli.chapter-05.4\",\"conversation\":\"wcr_new\"},{\"id\":\"m47\",\"at\":1793698871100,\"kind\":\"story\",\"key\":\"xueli.chapter-05.5\",\"conversation\":\"wcr_new\"},{\"id\":\"m48\",\"at\":1793698872900,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m49\",\"at\":1793698874700,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m50\",\"at\":1793698876500,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m51\",\"at\":1793698878900,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m52\",\"at\":1793698880700,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.4\",\"conversation\":\"wcr_new\"},{\"id\":\"m53\",\"at\":1793698882600,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.5\",\"conversation\":\"wcr_new\"},{\"id\":\"m54\",\"at\":1793698884400,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.6\",\"conversation\":\"wcr_new\"},{\"id\":\"m55\",\"at\":1793698886200,\"kind\":\"story\",\"key\":\"xueli.chapter-05-work-notice.7\",\"conversation\":\"wcr_new\"},{\"id\":\"m56\",\"at\":1793698888200,\"kind\":\"story\",\"key\":\"xueli.chapter-05-terminal.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m57\",\"at\":1793698889900,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m58\",\"at\":1793698891700,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m59\",\"at\":1793698893500,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m60\",\"at\":1793698895400,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m61\",\"at\":1793698897100,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.4\",\"conversation\":\"wcr_new\"},{\"id\":\"m62\",\"at\":1793698898700,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.5\",\"conversation\":\"wcr_new\"},{\"id\":\"m63\",\"at\":1793698901100,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.6\",\"conversation\":\"wcr_new\"},{\"id\":\"m64\",\"at\":1793698903600,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.7\",\"conversation\":\"wcr_new\"},{\"id\":\"m65\",\"at\":1793698905800,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-site.8\",\"conversation\":\"wcr_new\"},{\"id\":\"m66\",\"at\":1793698907900,\"kind\":\"story\",\"key\":\"xueli.chapter-06-opening.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m67\",\"at\":1793698909500,\"kind\":\"story\",\"key\":\"xueli.chapter-06-vera-draft.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m68\",\"at\":1793698911100,\"kind\":\"story\",\"key\":\"xueli.annie-01.0\",\"conversation\":\"wcr_new\"},{\"id\":\"m69\",\"at\":1793698913300,\"kind\":\"story\",\"key\":\"xueli.annie-01.1\",\"conversation\":\"wcr_new\"},{\"id\":\"m70\",\"at\":1793698915000,\"kind\":\"story\",\"key\":\"xueli.annie-01.2\",\"conversation\":\"wcr_new\"},{\"id\":\"m71\",\"at\":1793698917000,\"kind\":\"story\",\"key\":\"xueli.annie-01.3\",\"conversation\":\"wcr_new\"},{\"id\":\"m72\",\"at\":1793698919200,\"kind\":\"story\",\"key\":\"xueli.annie-01.4\",\"conversation\":\"wcr_new\"}],\"pending\":[],\"turns\":{},\"memories\":{},\"story\":{\"request\":\"accepted\",\"delivered\":[\"xueli.opening\",\"xueli.remote-ready\",\"xueli.appointment-confirmed\",\"xueli.accepted\",\"xueli.local-file\",\"xueli.chapter-02\",\"xueli.nora-blog\",\"xueli.chapter-03\",\"xueli.chapter-04-homicide\",\"xueli.chapter-04-company\",\"xueli.chapter-05\",\"xueli.chapter-05-work-notice\",\"xueli.chapter-05-terminal\",\"xueli.chapter-06-vera-site\",\"xueli.chapter-06-opening\",\"xueli.chapter-06-vera-draft\",\"xueli.annie-01\"],\"opening\":{\"edition\":\"snowley-remote-v1\",\"presentation\":2,\"elapsed\":300000,\"queue\":[],\"remaining\":2040}},\"proactive\":{\"remaining\":95000,\"index\":0},\"ui\":{\"conversation\":\"wcr_new\",\"list\":false,\"scroll\":{},\"drafts\":{},\"unread\":{},\"visited\":{\"group\":true}}}");first=true;}}catch{}
 if(first){const watch=new MutationObserver(()=>{const target=document.getElementById('chapter-six-question-6');if(!target)return;watch.disconnect();requestAnimationFrame(()=>target.scrollIntoView({block:'center'}));});watch.observe(document.body,{childList:true,subtree:true});}
 })();
 "use strict";
@@ -10556,16 +10578,18 @@ const SECOND_CURSOR_FILE='desktop-icons/serenity/arrow.png';
 const compact=value=>String(value??'').normalize('NFKC').toLowerCase().replace(/[\s\p{P}\p{S}]+/gu,'');
 const stamp=value=>Number.isFinite(value)&&value>0?value:null;
 const chapterSevenEligible=state=>chapterSixQuestionVerified(state,6);
-const freshChapterSeven=()=>({enteredAt:null,startedAt:null,deadlineAt:null,openingPresented:false,openingNotified:false,urgentOpened:false,ggAnnounced:false,ggPresentedAt:null,lastProgressAt:null,phase:'idle',phaseStartedAt:null,automaticChoices:[],biographyOpened:false,expiryHookFired:false,voiceTriggered:false,draft:{impactPlace:'',buyer:'',ritual:''},reviews:{}});
+const freshChapterSeven=()=>({enteredAt:null,startedAt:null,deadlineAt:null,openingPresented:false,openingNotified:false,desktopPresented:false,appsRevealed:false,urgentOpened:false,ggAnnounced:false,ggPresentedAt:null,lastProgressAt:null,phase:'idle',phaseStartedAt:null,automaticChoices:[],dropdownOpened:false,promptCharacters:0,typedCharacters:0,typingFocused:false,typingComplete:false,typingUpdatedAt:null,biographyOpened:false,expiryHookFired:false,voiceTriggered:false,draft:{impactPlace:'',buyer:'',ritual:''},reviews:{}});
 const chapterSevenEntered=state=>chapterSevenEligible(state)&&stamp(state.chapterSeven?.enteredAt)!==null;
-const chapterSevenAppAllowed=(state,app)=>!chapterSevenEntered(state)||['desktop','files','browser','casebook','notebook'].includes(app);
-const chapterSevenSourceAllowed=(state,doc)=>!chapterSevenEntered(state)||doc?.sourceType==='public_web'||doc?.id==='CH7-URGENT';
+const chapterSevenAppsRevealed=state=>chapterSevenEntered(state)&&state.chapterSeven.appsRevealed===true;
+const chapterSevenAppAllowed=(state,app)=>!chapterSevenEntered(state)||app==='desktop'||chapterSevenAppsRevealed(state)&&['files','browser','casebook','notebook'].includes(app);
+const chapterSevenSourceAllowed=(state,doc)=>!chapterSevenEntered(state)||chapterSevenAppsRevealed(state)&&(doc?.sourceType==='public_web'||doc?.id==='CH7-URGENT');
 const chapterSevenCountdownStarted=state=>chapterSevenEntered(state)&&stamp(state.chapterSeven?.startedAt)!==null;
 const chapterSevenDisconnected=(state,now=Date.now())=>chapterSevenCountdownStarted(state)&&now<state.chapterSeven.startedAt+12000;
 function restoreChapterSeven(raw,state){
  const out=freshChapterSeven();if(!chapterSevenEligible(state)||!stamp(raw?.enteredAt))return out;
  out.enteredAt=raw.enteredAt;
  for(const key of ['openingPresented','openingNotified','urgentOpened','ggAnnounced','biographyOpened','expiryHookFired','voiceTriggered'])out[key]=raw[key]===true;
+ out.desktopPresented=raw.desktopPresented===true||out.urgentOpened;
  if(stamp(raw.startedAt)&&raw.startedAt>=out.enteredAt){out.startedAt=raw.startedAt;out.deadlineAt=raw.startedAt+CHAPTER_SEVEN_DURATION;}
  if(out.voiceTriggered&&typeof raw.voicePending==='string')out.voicePending=raw.voicePending.slice(0,120);
  out.ggPresentedAt=out.startedAt?stamp(raw.ggPresentedAt):null;
@@ -10576,7 +10600,13 @@ function restoreChapterSeven(raw,state){
   out.automaticChoices=[{question:1,index:2}];
   for(let index=0;index<3;index++)if(choices[index+1]?.question===2&&choices[index+1]?.index===index)out.automaticChoices.push({question:2,index});else break;
  }
- out.phase=out.automaticChoices.length===4?'complete':out.automaticChoices.length?'question-2':raw.phase==='question-1'&&out.startedAt?'question-1':'idle';
+ const special=chapterSevenSpecialText(state.lang);
+ out.promptCharacters=Math.max(0,Math.min(special.prompt.length,Math.trunc(Number(raw.promptCharacters)||0)));
+ out.typedCharacters=Math.max(0,Math.min(special.answer.length,Math.trunc(Number(raw.typedCharacters)||0)));
+ out.typingFocused=raw.typingFocused===true;out.typingComplete=raw.typingComplete===true&&out.typedCharacters===special.answer.length;out.typingUpdatedAt=stamp(raw.typingUpdatedAt);
+ out.dropdownOpened=raw.dropdownOpened===true;
+ out.appsRevealed=raw.appsRevealed===true||out.urgentOpened||state.read.some(id=>CHAPTER_SEVEN_DOCUMENTS.some(d=>d.id===id))||out.automaticChoices.length>0;
+ out.phase=out.automaticChoices.length===4||raw.phase==='complete'&&out.typingComplete?'complete':out.automaticChoices.length?'question-2':raw.phase==='question-1'&&out.startedAt?'question-1':'idle';
  out.phaseStartedAt=out.phase==='idle'?null:stamp(raw.phaseStartedAt)||out.startedAt;
  if(out.phase!=='complete')out.biographyOpened=false;
  for(const field of ['impactPlace','buyer','ritual'])out.draft[field]=typeof raw?.draft?.[field]==='string'?raw.draft[field].slice(0,500):'';
@@ -10585,7 +10615,7 @@ function restoreChapterSeven(raw,state){
 }
 function enterChapterSeven(state,now=Date.now()){
  if(!chapterSevenEligible(state)||chapterSevenEntered(state))return state;
- return {...state,casebookChapter:7,chapterSeven:{...freshChapterSeven(),enteredAt:now,lastProgressAt:now}};
+ return {...state,casebookChapter:7,notebookOpen:false,clippingsOpen:false,chapterSeven:{...freshChapterSeven(),enteredAt:now,lastProgressAt:now}};
 }
 function startChapterSevenCountdown(state,now=Date.now()){
  if(!chapterSevenEntered(state)||chapterSevenCountdownStarted(state))return state;
@@ -10629,29 +10659,55 @@ function chapterSevenQueryScore(doc,raw){
 }
 function touchChapterSevenSource(state,id,now=Date.now()){
  if(!chapterSevenEntered(state)||!CHAPTER_SEVEN_DOCUMENTS.some(d=>d.id===id))return state;
- return {...state,chapterSeven:{...state.chapterSeven,lastProgressAt:now}};
+ return {...state,chapterSeven:{...state.chapterSeven,lastProgressAt:now,...(id==='CH7-URGENT'?{urgentOpened:true}:{})}};
 }
 function beginChapterSevenEncounter(state,query,now=Date.now()){
  if(!chapterSevenCountdownStarted(state)||state.chapterSeven.phase!=='idle'||!isChapterSevenDylanQuery(query)||!['CH7-NEWS-METEORITE','CH7-NEWS-FARM','CH7-NEWS-NORTH-RIDGE'].every(id=>state.read.includes(id)))return state;
- return {...state,chapterSeven:{...state.chapterSeven,phase:'question-1',phaseStartedAt:now,lastProgressAt:now}};
+ return {...state,notebookOpen:false,clippingsOpen:false,chapterSeven:{...state.chapterSeven,phase:'question-1',phaseStartedAt:now,lastProgressAt:now}};
+}
+const chapterSevenSpecialText=(lang='zh')=>({prompt:lang==='en'?'Who is Stephen Dylan!':'谁是斯蒂芬迪伦！',answer:lang==='en'?'I am Stephen Dylan!':'我就是斯蒂芬迪伦！'});
+function revealChapterSevenApps(state,now=Date.now()){
+ if(!chapterSevenCountdownStarted(state)||chapterSevenAppsRevealed(state))return state;
+ return {...state,chapterSeven:{...state.chapterSeven,appsRevealed:true,lastProgressAt:now}};
+}
+function openChapterSevenDropdown(state,{automatic=false}={}){
+ if(!automatic||state.chapterSeven.phase!=='question-1'||state.chapterSeven.dropdownOpened)return state;
+ return {...state,chapterSeven:{...state.chapterSeven,dropdownOpened:true}};
 }
 function automaticChapterSevenChoice(state,index,{automatic=false,now=Date.now()}={}){
- if(!automatic||!chapterSevenCountdownStarted(state))return state;
- const scene=state.chapterSeven;
- if(scene.phase==='question-1'&&index===2)return {...state,chapterSeven:{...scene,phase:'question-2',phaseStartedAt:now,automaticChoices:[{question:1,index:2}]}};
- const expected=scene.automaticChoices.length-1;
- if(scene.phase!=='question-2'||index!==expected||expected>2)return state;
- return {...state,chapterSeven:{...scene,phase:index===2?'complete':'question-2',automaticChoices:[...scene.automaticChoices,{question:2,index}],lastProgressAt:now}};
+ if(!automatic||!chapterSevenCountdownStarted(state)||state.chapterSeven.phase!=='question-1'||!state.chapterSeven.dropdownOpened||index!==2)return state;
+ return {...state,chapterSeven:{...state.chapterSeven,phase:'question-2',phaseStartedAt:now,automaticChoices:[{question:1,index:2}],typingUpdatedAt:now,promptCharacters:0,typedCharacters:0,typingFocused:false,typingComplete:false,lastProgressAt:now}};
 }
-const chapterSevenEyeBlink=(state,now=Date.now())=>chapterSevenCountdownStarted(state)&&!['question-1','question-2'].includes(state.chapterSeven.phase)&&!!chapterSevenHint(state)&&now-state.chapterSeven.lastProgressAt>=CHAPTER_SEVEN_IDLE_HINT;
+function focusChapterSevenTyping(state,{automatic=false,now=Date.now()}={}){
+ if(!automatic||state.chapterSeven.phase!=='question-2'||state.chapterSeven.promptCharacters<chapterSevenSpecialText(state.lang).prompt.length||state.chapterSeven.typingFocused)return state;
+ return {...state,chapterSeven:{...state.chapterSeven,typingFocused:true,typingUpdatedAt:now}};
+}
+function advanceChapterSevenTyping(state,{automatic=false,now=Date.now()}={}){
+ if(!automatic||state.chapterSeven.phase!=='question-2')return state;
+ const scene=state.chapterSeven,text=chapterSevenSpecialText(state.lang);
+ if(scene.promptCharacters<text.prompt.length)return {...state,chapterSeven:{...scene,promptCharacters:scene.promptCharacters+1,typingUpdatedAt:now}};
+ if(!scene.typingFocused||scene.typedCharacters>=text.answer.length)return state;
+ const typedCharacters=scene.typedCharacters+1;
+ return {...state,chapterSeven:{...scene,typedCharacters,typingComplete:typedCharacters===text.answer.length,typingUpdatedAt:now,lastProgressAt:now}};
+}
+function finishChapterSevenTyping(state,{automatic=false}={}){
+ if(!automatic||state.chapterSeven.phase!=='question-2'||!state.chapterSeven.typingComplete)return state;
+ return {...state,chapterSeven:{...state.chapterSeven,phase:'complete'}};
+}
+const chapterSevenEyeBlink=(state,now=Date.now())=>chapterSevenCountdownStarted(state)&&!['question-1','question-2'].includes(state.chapterSeven.phase)&&(!chapterSevenAppsRevealed(state)||!!chapterSevenHint(state)&&now-state.chapterSeven.lastProgressAt>=CHAPTER_SEVEN_IDLE_HINT);
+const chapterSevenHintChain=[['CH7-NEWS-METEORITE','雪梨镇陨石','Snowley meteorite'],['CH7-NEWS-FARM','黑松农场','Black Pine Farm'],['CH7-NEWS-NORTH-RIDGE','北岭土地管理公司','North Ridge Land Management Company'],['CH7-DYLAN-BIOGRAPHY','斯蒂芬·迪伦','Stephen Dylan'],['CH7-NEWS-ASCENSION','升位','Ascension'],['CH7-ASCENSION-BOOKLET','升位','Ascension'],['CH7-NEWS-MATTHEW-ARREST','诺拉·贝尔','Nora Bell'],['CH7-NEWS-FARM-SECRETS','黑松农场地下设施的秘密','The Secrets of the Underground Facility at Black Pine Farm']];
+const CHAPTER_SEVEN_HINT_IDS=[...chapterSevenHintChain.map(([id])=>id),'chapter-seven-vitie'];
+function chapterSevenHintCopy(id,lang='zh'){
+ if(id==='chapter-seven-vitie'){const source=CHAPTER_SEVEN_DOCUMENTS.find(d=>d.id==='CH7-NEWS-FARM-SECRETS');return {id,keyword:lang==='en'?'Vitie':'位铁',quote:source.paragraphs[lang].find(p=>compact(p).includes(lang==='en'?'vitie':'位铁'))};}
+ const index=chapterSevenHintChain.findIndex(([source])=>source===id);if(index<0)return null;
+ const previous=CHAPTER_SEVEN_DOCUMENTS.find(d=>d.id===(index?chapterSevenHintChain[index-1][0]:'CH7-URGENT'));
+ const keyword=chapterSevenHintChain[index][lang==='en'?2:1],paragraphs=previous.paragraphs[lang];
+ return {id,keyword,quote:index?paragraphs.find(p=>compact(p).includes(compact(keyword)))||paragraphs[0]:previous.text[lang]};
+}
 function chapterSevenHint(state,lang='zh'){
  if(!chapterSevenCountdownStarted(state))return null;
- const chain=[['CH7-NEWS-METEORITE','雪梨镇陨石','Snowley meteorite'],['CH7-NEWS-FARM','黑松农场','Black Pine Farm'],['CH7-NEWS-NORTH-RIDGE','北岭土地管理公司','North Ridge Land Management Company'],['CH7-DYLAN-BIOGRAPHY','斯蒂芬·迪伦','Stephen Dylan'],['CH7-NEWS-ASCENSION','升位','Ascension'],['CH7-ASCENSION-BOOKLET','升位','Ascension'],['CH7-NEWS-MATTHEW-ARREST','诺拉·贝尔','Nora Bell'],['CH7-NEWS-FARM-SECRETS','黑松农场地下设施的秘密','The Secrets of the Underground Facility at Black Pine Farm']];
- const index=chain.findIndex(([id])=>!state.read.includes(id));if(index<0){if(state.chapterSeven.voiceTriggered)return null;const source=CHAPTER_SEVEN_DOCUMENTS.find(d=>d.id==='CH7-NEWS-FARM-SECRETS');return {id:'chapter-seven-vitie',keyword:lang==='en'?'Vitie':'位铁',quote:source.paragraphs[lang].find(p=>compact(p).includes(lang==='en'?'vitie':'位铁'))};}
- const previous=index?CHAPTER_SEVEN_DOCUMENTS.find(d=>d.id===chain[index-1][0]):CHAPTER_SEVEN_DOCUMENTS.find(d=>d.id==='CH7-URGENT');
- const keyword=chain[index][lang==='en'?2:1],paragraphs=previous.paragraphs[lang];
- // Reuse only approved source text, rather than inventing a new speaker.
- return {id:chain[index][0],keyword,quote:index?paragraphs.find(p=>compact(p).includes(compact(keyword)))||paragraphs[0]:previous.text[lang]};
+ const next=chapterSevenHintChain.find(([id])=>!state.read.includes(id));
+ return next?chapterSevenHintCopy(next[0],lang):state.chapterSeven.voiceTriggered?null:chapterSevenHintCopy('chapter-seven-vitie',lang);
 }
 
 // Seven reserved ordinary slots; only these three questions have author-approved copy.
@@ -10684,7 +10740,7 @@ function claimChapterSevenVoice(state,query){
  return {...state,chapterSeven:{...state.chapterSeven,voiceTriggered:true}};
 }
 
-return {CHAPTER_SEVEN_DURATION,CHAPTER_SEVEN_IDLE_HINT,SECOND_CURSOR_FILE,chapterSevenEligible,freshChapterSeven,chapterSevenEntered,chapterSevenAppAllowed,chapterSevenSourceAllowed,chapterSevenCountdownStarted,chapterSevenDisconnected,restoreChapterSeven,enterChapterSeven,startChapterSevenCountdown,chapterSevenRemaining,chapterSevenClock,chapterSevenSourceAvailable,isChapterSevenDylanQuery,chapterSevenQueryScore,touchChapterSevenSource,beginChapterSevenEncounter,automaticChapterSevenChoice,chapterSevenEyeBlink,chapterSevenHint,CHAPTER_SEVEN_TOTAL_QUESTIONS,CHAPTER_SEVEN_RESERVED_QUESTIONS,CHAPTER_SEVEN_QUESTIONS,CHAPTER_SEVEN_OPTIONS,chapterSevenQuestionVerified,submitChapterSeven,CHAPTER_SEVEN_VOICE_FILE,isChapterSevenVitieQuery,claimChapterSevenVoice};
+return {CHAPTER_SEVEN_DURATION,CHAPTER_SEVEN_IDLE_HINT,SECOND_CURSOR_FILE,chapterSevenEligible,freshChapterSeven,chapterSevenEntered,chapterSevenAppsRevealed,chapterSevenAppAllowed,chapterSevenSourceAllowed,chapterSevenCountdownStarted,chapterSevenDisconnected,restoreChapterSeven,enterChapterSeven,startChapterSevenCountdown,chapterSevenRemaining,chapterSevenClock,chapterSevenSourceAvailable,isChapterSevenDylanQuery,chapterSevenQueryScore,touchChapterSevenSource,beginChapterSevenEncounter,chapterSevenSpecialText,revealChapterSevenApps,openChapterSevenDropdown,automaticChapterSevenChoice,focusChapterSevenTyping,advanceChapterSevenTyping,finishChapterSevenTyping,chapterSevenEyeBlink,CHAPTER_SEVEN_HINT_IDS,chapterSevenHintCopy,chapterSevenHint,CHAPTER_SEVEN_TOTAL_QUESTIONS,CHAPTER_SEVEN_RESERVED_QUESTIONS,CHAPTER_SEVEN_QUESTIONS,CHAPTER_SEVEN_OPTIONS,chapterSevenQuestionVerified,submitChapterSeven,CHAPTER_SEVEN_VOICE_FILE,isChapterSevenVitieQuery,claimChapterSevenVoice};
 })();
 const xueliModule1=(()=>{
 const {CHAPTER_SEVEN_VOICE_FILE}=xueliModule2;
@@ -11072,7 +11128,7 @@ return {veraDocumentForUrl};
 })();
 const xueliModule29=(()=>{
 const {chapterLabel}=xueliModule9;
-const {freshChapterSeven,restoreChapterSeven,chapterSevenEligible,chapterSevenSourceAvailable,touchChapterSevenSource,chapterSevenAppAllowed,chapterSevenSourceAllowed}=xueliModule2;
+const {freshChapterSeven,restoreChapterSeven,chapterSevenEligible,chapterSevenSourceAvailable,touchChapterSevenSource,chapterSevenAppAllowed,chapterSevenSourceAllowed,chapterSevenAppsRevealed}=xueliModule2;
 const {availableChapter:priorChapter,vietyStarted,freshViety,restoreViety}=xueliModule19;
 const {matthewStarted,matthewComplete,policeWorkNoticeAvailable,caseFolderAvailable,freshMatthew,restoreMatthew,policeInstalled}=xueliModule5;
 const {ACCESS_REVISION,INTRO_ID,chapter1Verified,chapter2Started,discoveredWebSource,discoveryStage}=xueliModule21;
@@ -11091,7 +11147,7 @@ const {ANSWER_ALIASES,BY_ID,RETIRED_SOURCES,sourceById,PUBLIC_WEB_DOCUMENTS,PRIV
 
 const availableChapter=state=>chapterSevenEligible(state)?7:matthewComplete(state)?6:priorChapter(state);
 const unlockedChapter=availableChapter;
-const SAVE_KEY = 'snowley-local-transition-6to7:game:v1';
+const SAVE_KEY = 'snowley-local-transition-6to7:game:v2';
 const APPS = ['chat', 'files', 'mail', 'browser', 'casebook', 'notebook', 'viety', 'police'];
 const READING_APPS = ['files', 'mail', 'browser', 'viety', 'police'];
 const freshReadingViews = () => Object.fromEntries(READING_APPS.map(app => [app, {doc:null, scroll:{}}]));
@@ -11106,7 +11162,7 @@ function fresh() {
 }
 
 function unlockedApps(state) {
-  if(chapterSevenEligible(state)&&state.chapterSeven?.enteredAt)return ['files','browser','casebook','notebook'];
+  if(chapterSevenEligible(state)&&state.chapterSeven?.enteredAt)return chapterSevenAppsRevealed(state)?['files','browser','casebook','notebook']:[];
   const list = ['chat', 'files'];
   if (state.read.includes('note')) list.push('mail', 'browser');
   if (state.read.some(id => ['profile', 'directory', 'reply'].includes(id))) list.push('casebook');
@@ -11145,7 +11201,8 @@ function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
 function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
 const isBrowserDocument=doc=>isInternetDocument(doc)||doc?.sourceType==='private_web';
 function publicSearchDocuments(state) {
-  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc));
+  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc)
+    && (unlockedChapter(state)!==7 || doc.id!=='CH6-NEWS-DYLAN'));
 }
 function fileDocuments(state) {
   const files=[...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc) && (!(doc.entryPoint==='mail'||doc.sourceType==='private_web') || state.read.includes(doc.id))),
@@ -11414,9 +11471,9 @@ function hydrate(value) {
     }
   }
   if(READING_APPS.includes(state.app)) state.appViews[state.app].doc=state.doc;
-  if(!chapterSevenAppAllowed(state,state.app)){state.app='browser';state.doc=state.appViews.browser.doc&&BY_ID[state.appViews.browser.doc]?.sourceType==='public_web'?state.appViews.browser.doc:null;}
+  if(!chapterSevenAppAllowed(state,state.app)){state.app=chapterSevenAppsRevealed(state)?'browser':'desktop';state.doc=state.app==='browser'&&state.appViews.browser.doc&&BY_ID[state.appViews.browser.doc]?.sourceType==='public_web'?state.appViews.browser.doc:null;}
   if(state.doc&&!chapterSevenSourceAllowed(state,BY_ID[state.doc]))state.doc=null;
-  if(state.chapterSeven.urgentOpened)state.workspace='computer';
+  if(state.chapterSeven.desktopPresented||state.chapterSeven.urgentOpened)state.workspace='computer';
   return restoreDeferred(state);
 }
 
@@ -11446,11 +11503,12 @@ const {veraSiteAuthenticated,veraSiteAvailable}=xueliModule4;
 const {chapterLabel}=xueliModule9;
 const GUIDE_STEPS=STEPS;
 const GUIDE_STEP_COUNTS=COUNTS;
-const GUIDE_KEY='snowley-local-transition-6to7:guide:v1';
-const freshGuide=()=>({schema:1,open:false,selection:'current',line:'vera',recentDoc:null,tracks:{},found:{}});
+const GUIDE_KEY='snowley-local-transition-6to7:guide:v2';
+const freshGuide=()=>({schema:1,open:false,selection:'current',line:'vera',recentDoc:null,tracks:{},found:{},chapterSevenDialogue:[]});
 function restoreGuide(raw){
  const out=freshGuide();if(raw?.schema!==1)return out;
  out.recentDoc=BY_ID[raw.recentDoc]?raw.recentDoc:null;
+ out.chapterSevenDialogue=(Array.isArray(raw.chapterSevenDialogue)?raw.chapterSevenDialogue:[]).filter(v=>typeof v?.id==='string').slice(-12).map(v=>({id:v.id.slice(0,80),shown:Math.max(0,Math.min(20,Math.trunc(Number(v.shown)||0))),lastAt:Number.isFinite(v.lastAt)?v.lastAt:0}));
  out.open=raw.open===true;out.selection=raw.selection==='current'||[1,2,3,4,5,6,7].includes(Number(raw.selection))?String(raw.selection):'current';out.line=raw.line==='hotel'?'hotel':'vera';
  for(const [track,value]of Object.entries(raw.tracks||{}))if(/^([1-5]:main|6:(vera|hotel))$/.test(track)&&GUIDE_STEPS.some(s=>s.id===value?.step))out.tracks[track]={step:value.step,level:Math.max(1,Math.min(3,Number(value.level)||1))};
  for(const id of Object.keys(raw.found||{}))if(BY_ID[id]&&raw.found[id]===true)out.found[id]=true;
@@ -11551,9 +11609,9 @@ const xueliModule26=(()=>{
 const {GUIDE_KEY,freshGuide,restoreGuide,guideTrack,syncGuideProgress,recordGuideSearch,guideCopy}=xueliModule27;
 const {availableChapter}=xueliModule29;
 const {chapterLabel}=xueliModule9;
-const {chapterSevenEyeBlink,chapterSevenHint,chapterSevenEntered}=xueliModule2;
+const {chapterSevenEyeBlink,chapterSevenHint,chapterSevenEntered,chapterSevenAppsRevealed,chapterSevenHintCopy,CHAPTER_SEVEN_HINT_IDS}=xueliModule2;
 const HINT_EYE_FILE='desktop-icons/silk/eye.png';
-function createInvestigationGuide({getState}){
+function createInvestigationGuide({getState,onChapterSevenEyeClick=()=>{}}){
  let memo=freshGuide(),stamp='';try{memo=restoreGuide(JSON.parse(localStorage.getItem(GUIDE_KEY)));}catch{}
  const launcher=document.createElement('button');launcher.className='guide-launcher';launcher.dataset.guideOpen='';launcher.type='button';launcher.setAttribute('aria-haspopup','dialog');
  const panel=document.createElement('section');panel.className='investigation-guide';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-labelledby','investigation-guide-title');panel.hidden=true;
@@ -11572,7 +11630,7 @@ function createInvestigationGuide({getState}){
   }
  }
  function sync(){
-  const state=getState(),visible=state.introSeen&&state.workspace==='computer'&&document.body.dataset.site!=='intro';launcher.hidden=!visible;panel.hidden=!visible||!memo.open;
+  const state=getState(),visible=state.introSeen&&state.workspace==='computer'&&document.body.dataset.site!=='intro';launcher.hidden=!visible;panel.hidden=!visible||!memo.open||(chapterSevenEntered(state)&&!chapterSevenAppsRevealed(state));
   const label=t('下一步是什么！',"What's next!");launcher.setAttribute('aria-label',label);launcher.title=label;
   const icon=globalThis.XueliAssets?.[HINT_EYE_FILE]||HINT_EYE_FILE;
   if(launcher.dataset.language!==getState().lang){launcher.dataset.language=getState().lang;launcher.innerHTML=`<img src="${esc(icon)}" width="64" height="64" alt=""><span>${label}</span>`;}
@@ -11580,15 +11638,24 @@ function createInvestigationGuide({getState}){
   launcher.classList.toggle('needs-chapter-seven-hint',visible&&chapterSevenEyeBlink(state));
   if(syncGuideProgress(state,memo))save();if(panel.hidden)return;
   if(chapterSevenEntered(state)){
-   const hint=chapterSevenHint(state,state.lang),next='chapter7:'+state.lang+':'+(hint?.id||'opening');if(stamp===next)return;stamp=next;
-   panel.innerHTML=`<header class="guide-titlebar"><strong id="investigation-guide-title">${label}</strong><button type="button" data-guide-close aria-label="${t('关闭提示','Close guide')}">×</button></header><div class="guide-content"><label for="guide-chapter">${t('调查进度','Investigation')}</label><select id="guide-chapter" disabled><option value="7" selected>${esc(chapterLabel(7,state.lang))}</option></select><h2>${esc(chapterLabel(7,state.lang))}</h2>${hint?`<pre class="chapter-seven-hint-quote">${esc(hint.quote)}</pre><strong class="chapter-seven-hint-keyword">${esc(hint.keyword)}</strong>`:`<p>${t('紧急.txt','Emergency.txt')}</p>`}</div>`;return;
+   const hint=chapterSevenHint(state,state.lang),rank=hint?CHAPTER_SEVEN_HINT_IDS.indexOf(hint.id):CHAPTER_SEVEN_HINT_IDS.length,now=Date.now();
+   memo.chapterSevenDialogue=memo.chapterSevenDialogue.filter(v=>CHAPTER_SEVEN_HINT_IDS.indexOf(v.id)>=0&&CHAPTER_SEVEN_HINT_IDS.indexOf(v.id)<=rank);
+   if(hint&&!memo.chapterSevenDialogue.some(v=>v.id===hint.id)){memo.chapterSevenDialogue.push({id:hint.id,shown:1,lastAt:now});save();}
+   const linesFor=v=>{const copy=chapterSevenHintCopy(v.id,state.lang);return [...copy.quote.split(/\n+/).filter(Boolean),copy.keyword];};
+   const latest=memo.chapterSevenDialogue.at(-1),pending=latest&&latest.shown<linesFor(latest).length;
+   if(pending&&now-latest.lastAt>=900){latest.shown++;latest.lastAt=now;save();}
+   const next='chapter7-dialogue:'+state.lang+':'+memo.chapterSevenDialogue.map(v=>v.id+':'+v.shown).join(',');if(stamp===next)return;stamp=next;
+   const old=panel.querySelector('.chapter-seven-guide-log'),follow=!old||old.scrollHeight-old.scrollTop-old.clientHeight<60;
+   panel.innerHTML=`<header class="guide-titlebar"><strong id="investigation-guide-title">${label}</strong><button type="button" data-guide-close aria-label="${t('关闭提示','Close guide')}">×</button></header><div class="guide-content chapter-seven-guide-log" role="log" aria-live="polite">${memo.chapterSevenDialogue.map(v=>{const lines=linesFor(v);return lines.slice(0,v.shown).map((line,index)=>`<p class="chapter-seven-guide-bubble ${index===lines.length-1?'chapter-seven-hint-keyword':''}">${esc(line)}</p>`).join('');}).join('')}${latest&&latest.shown<linesFor(latest).length?'<span class="chapter-seven-guide-typing" aria-hidden="true"><i></i><i></i><i></i></span>':''}</div>`;
+   if(follow){const log=panel.querySelector('.chapter-seven-guide-log');log.scrollTop=log.scrollHeight;}
+   return;
   }
   const track=guideTrack(state,memo),lang=state.lang==='en'?'en':'zh',maximum=availableChapter(state),nextStamp=[lang,maximum,memo.selection,memo.line,track.step?.id,track.level,track.step?.operation.target&&memo.found[track.step.operation.target]].join(':');
   if(stamp===nextStamp)return;stamp=nextStamp;
   const copy=track.step?guideCopy(state,memo,track.step,lang):[],grades=[t('一级 模糊提示','Level 1: A nudge'),t('二级 方向提示','Level 2: Direction'),t('三级 明确提示','Level 3: Specific steps')];
   panel.innerHTML=`<header class="guide-titlebar"><strong id="investigation-guide-title">${label}</strong><button type="button" data-guide-close aria-label="${t('关闭提示','Close guide')}">×</button></header><div class="guide-content"><label for="guide-chapter">${t('调查进度','Investigation')}</label><select id="guide-chapter"><option value="current" ${memo.selection==='current'?'selected':''}>${t('当前调查','Current investigation')}</option>${Array.from({length:maximum},(_,i)=>i+1).map(id=>`<option value="${id}" ${Number(memo.selection)===id?'selected':''}>${esc(chapterLabel(id,lang))}</option>`).join('')}</select><h2>${esc(chapterLabel(track.chapter,lang))}</h2>${track.chapter===6?`<nav class="guide-lines" aria-label="${t('选择调查线','Choose an investigation line')}"><button type="button" data-guide-line="vera" aria-pressed="${memo.line==='vera'}">${t('继续调查维拉','Continue investigating Vera')}</button><button type="button" data-guide-line="hotel" aria-pressed="${memo.line==='hotel'}">${t('继续调查静水旅馆','Continue investigating Stillwater Hotel')}</button></nav>`:''}${track.step?`<div data-guide-step="${esc(track.step.id)}">${copy.slice(0,track.level).map((text,index)=>`<section class="guide-level" data-guide-level="${index+1}"><h3>${grades[index]}</h3><p>${esc(text)}</p></section>`).join('')}</div><button type="button" class="primary" data-guide-more ${track.level===3?'disabled':''}>${track.level===3?t('已显示明确提示','Specific steps shown'):t('再明确一点','Show a clearer hint')}</button>`:`<p class="guide-complete">${t('当前已开放的这部分调查已完成。你可以选择另一条线，或回看之前尚未核对的调查。','This part of the available investigation is complete. You can choose another line or revisit an earlier unfinished investigation.')}</p>`}</div>`;
  }
- launcher.addEventListener('click',()=>{memo.open=true;save();stamp='';sync();panel.querySelector('[data-guide-close]')?.focus({preventScroll:true});});
+ launcher.addEventListener('click',()=>{memo.open=true;save();if(chapterSevenEntered(getState()))onChapterSevenEyeClick();stamp='';sync();panel.querySelector('[data-guide-close]')?.focus({preventScroll:true});});
  panel.addEventListener('click',event=>{
   if(event.target.closest('[data-guide-close]')){memo.open=false;save();sync();launcher.focus({preventScroll:true});return;}
   const line=event.target.closest('[data-guide-line]')?.dataset.guideLine;if(line){memo.line=line;save();stamp='';sync();return;}
@@ -11611,8 +11678,8 @@ return {HINT_EYE_FILE,createInvestigationGuide};
 })();
 const xueliModule34=(()=>{
 const {CHAPTER_SEVEN_OPENING,CHAPTER_SEVEN_DOCUMENTS}=xueliModule10;
-const {chapterLabel}=xueliModule9;
-const {enterChapterSeven,startChapterSevenCountdown,chapterSevenEntered,chapterSevenCountdownStarted,chapterSevenRemaining,chapterSevenClock,automaticChapterSevenChoice,SECOND_CURSOR_FILE,CHAPTER_SEVEN_QUESTIONS,CHAPTER_SEVEN_OPTIONS,chapterSevenQuestionVerified}=xueliModule2;
+const {chapterLabel,chapterTitle}=xueliModule9;
+const {enterChapterSeven,startChapterSevenCountdown,chapterSevenEntered,chapterSevenCountdownStarted,chapterSevenRemaining,chapterSevenClock,automaticChapterSevenChoice,SECOND_CURSOR_FILE,CHAPTER_SEVEN_QUESTIONS,CHAPTER_SEVEN_OPTIONS,chapterSevenQuestionVerified,chapterSevenSpecialText,openChapterSevenDropdown,focusChapterSevenTyping,advanceChapterSevenTyping,finishChapterSevenTyping}=xueliModule2;
 
 function emergencyFileView(doc,{t,local,escape}){
  const keyword=t('雪梨镇陨石','Snowley meteorite');
@@ -11623,14 +11690,15 @@ function chapterSevenNotebookView({state,t,local,escape,feedback}){
  return `<section class="casebook"><h1 tabindex="-1">${t(chapterLabel(7),chapterLabel(7,'en'))}</h1><form id="chapter-seven-form" novalidate>${CHAPTER_SEVEN_QUESTIONS.map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend><label class="sr-only" for="chapter-seven-${q.field}">${escape(local(q.prompt))}</label><select id="chapter-seven-${q.field}" data-chapter-seven-field="${q.field}"><option value="">${t('请选择','Choose…')}</option>${CHAPTER_SEVEN_OPTIONS[q.field].map(([id,zh,en])=>`<option value="${id}" ${state.chapterSeven.draft[q.field]===id?'selected':''}>${escape(t(zh,en))}</option>`).join('')}</select>${chapterSevenQuestionVerified(state,q.id)?`<span class="reviewed-answer">${t('已核对','Reviewed')}</span>`:''}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${feedback?`<p id="chapter-seven-feedback" role="status">${feedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+feedback.errors.map(id=>String(id).padStart(2,'0')).join(t('、',', ')):t('当前题目已核对。','The current questions have been reviewed.')}</p>`:''}</form></section>`;
 }
 
-function createChapterSevenUI({getState,setState,persist,openSource,showComputer,opening,presentOpening,announceCountdown,onAutomaticClick=()=>{}}){
+function createChapterSevenUI({getState,setState,persist,openSource,showComputer,opening,presentOpening,announceCountdown,onAutomaticClick=()=>{},onAutomaticTyping=()=>{},casebookNavigation=()=>''}){
  const timer=document.createElement('aside');timer.className='chapter-seven-clock';timer.hidden=true;timer.setAttribute('role','timer');timer.setAttribute('aria-live','off');
- const scene=document.createElement('section');scene.className='chapter-seven-scene';scene.hidden=true;scene.setAttribute('role','dialog');scene.setAttribute('aria-modal','true');
- const pointer=document.createElement('img');pointer.className='chapter-seven-second-cursor';pointer.hidden=true;pointer.alt='';pointer.width=64;pointer.height=64;pointer.draggable=false;pointer.setAttribute('aria-hidden','true');
- document.body.append(timer,scene,pointer);
- let syncing=false,phaseKey='',shownAt=0,cursorFrom={x:0,y:0},automatic=false,controlled=false,priorRootInert=false,priorTabsInert=false;
+ const scene=document.createElement('aside');scene.className='notebook-panel chapter-seven-scene';scene.hidden=true;scene.setAttribute('role','dialog');scene.setAttribute('aria-modal','true');
+ const pointer=document.createElement('img');pointer.className='chapter-seven-second-cursor';pointer.hidden=true;pointer.alt='';pointer.width=20;pointer.height=28;pointer.draggable=false;pointer.setAttribute('aria-hidden','true');
+ document.body.append(timer,pointer);
+ let syncing=false,phaseKey='',moveKey='',movingAt=0,cursorFrom={x:0,y:0},automatic=false,controlled=false,priorRootInert=false,priorTabsInert=false;
  const patch=changes=>{setState({...getState(),chapterSeven:{...getState().chapterSeven,...changes}});persist();};
  const t=(zh,en)=>getState().lang==='en'?en:zh;
+ const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function controlPlayer(active){
   const root=document.querySelector('#root'),tabs=document.querySelector('#workspace-tabs');
   if(active===controlled)return;
@@ -11638,24 +11706,35 @@ function createChapterSevenUI({getState,setState,persist,openSource,showComputer
   else{root.inert=priorRootInert;tabs.inert=priorTabsInert;}
   controlled=active;
  }
+ function moveTo(target,key,now){
+  if(moveKey!==key){moveKey=key;movingAt=now;cursorFrom={x:parseFloat(pointer.style.left)||window.innerWidth-70,y:parseFloat(pointer.style.top)||180};target.scrollIntoView({block:'nearest'});}
+  const r=target.getBoundingClientRect(),progress=Math.min(1,(now-movingAt)/450);
+  pointer.style.left=Math.round(cursorFrom.x+(r.left+18-cursorFrom.x)*progress)+'px';pointer.style.top=Math.round(cursorFrom.y+(r.top+r.height/2-4-cursorFrom.y)*progress)+'px';
+  return progress===1&&now-movingAt>=650;
+ }
+ function clickAsCursor(target){if(document.hidden)return;automatic=true;target.click();automatic=false;}
+ function commit(next,sound){if(next===getState())return;setState(next);persist();if(sound)sound();}
  function renderScene(now){
-  const s=getState(),second=s.chapterSeven.phase==='question-2',choices=second?s.chapterSeven.automaticChoices.length-1:2;
-  const key=s.chapterSeven.phase+':'+s.chapterSeven.automaticChoices.length+':'+s.lang;
+  const s=getState(),second=s.chapterSeven.phase==='question-2',detail=s.chapterSeven,text=chapterSevenSpecialText(s.lang);
+  const key=detail.phase+':'+Boolean(detail.dropdownOpened)+':'+s.lang;
   if(key!==phaseKey){
-   cursorFrom={x:parseFloat(pointer.style.left)||window.innerWidth-100,y:parseFloat(pointer.style.top)||180};
-   phaseKey=key;shownAt=now;
-   const prompt=second?t('谁是斯蒂芬迪伦！','Who is Stephen Dylan!'):t('谁是斯蒂芬迪伦？','Who is Stephen Dylan?');
-   const answer=second?t('我就是斯蒂芬迪伦！','I am Stephen Dylan!'):t('我','Me');
-   scene.innerHTML=`<div class="chapter-seven-note"><header class="window-title"><p>${t('调查笔记','Investigation notes')}</p><button type="button" disabled aria-label="${t('关闭','Close')}">×</button></header><div class="chapter-seven-questions"><h1 id="chapter-seven-special-prompt">${prompt}</h1><div class="chapter-seven-choices">${Array.from({length:second?3:5},(_,index)=>`<button type="button" tabindex="-1" aria-disabled="true" data-ch7-option="${index}"><span aria-hidden="true">○</span> ${answer}</button>`).join('')}</div></div></div>`;
+   phaseKey=key;moveKey='';
+   const first=t('谁是斯蒂芬迪伦？','Who is Stephen Dylan?'),answer=t('我','Me');
+   scene.innerHTML=`<header><strong>${chapterTitle(7,t)}</strong><button type="button" disabled aria-label="${t('关闭调查笔记','Close investigation notes')}">×</button></header>${casebookNavigation()}<section class="casebook annie-casebook"><h1>${chapterTitle(7,t)}</h1><fieldset class="annie-question"><legend>01 <span ${second?'':'id="chapter-seven-special-prompt"'}>${first}</span></legend><div class="chapter-seven-controlled-field"><select data-ch7-dropdown tabindex="-1" aria-label="${first}" aria-expanded="${!second&&detail.dropdownOpened}" ${second?'aria-disabled="true"':''}><option value="">${t('请选择','Choose…')}</option>${Array.from({length:5},(_,i)=>`<option value="${i}" ${second&&i===2?'selected':''}>${answer}</option>`).join('')}</select>${!second&&detail.dropdownOpened?`<div class="chapter-seven-option-list" role="listbox">${Array.from({length:5},(_,i)=>`<button type="button" role="option" tabindex="-1" aria-selected="false" data-ch7-option="${i}">${answer}</button>`).join('')}</div>`:''}</div></fieldset>${second?`<fieldset class="annie-question"><legend>02 <span id="chapter-seven-special-prompt"></span></legend><div class="chapter-seven-typed-field"><input data-ch7-typed-answer readonly tabindex="-1" aria-label="${text.prompt}" autocomplete="off"></div></fieldset>`:''}</section>`;
    scene.setAttribute('aria-labelledby','chapter-seven-special-prompt');
+   if(!second&&detail.dropdownOpened)scene.querySelector('.chapter-seven-option-list')?.scrollIntoView({block:'nearest'});
   }
-  const target=scene.querySelector(`[data-ch7-option="${choices}"]`);if(!target)return;
-  const r=target.getBoundingClientRect();
-  const movement=Math.min(1,Math.floor((now-shownAt)/(second?250:650)*12)/12);
-  pointer.style.left=Math.round(cursorFrom.x+(r.left+18-cursorFrom.x)*movement)+'px';pointer.style.top=Math.round(cursorFrom.y+(r.top+r.height/2-5-cursorFrom.y)*movement)+'px';
-  const age=now-s.chapterSeven.phaseStartedAt,due=second?[600,1000,1400][choices]:1600;
-  // Both the target and the extra cursor are visible before an automatic click.
-  if(age>=due&&now-shownAt>=300&&movement===1&&!document.hidden){automatic=true;target.click();automatic=false;}
+  if(!second){
+   const target=scene.querySelector(detail.dropdownOpened?'[data-ch7-option="2"]':'[data-ch7-dropdown]');if(target&&moveTo(target,detail.dropdownOpened?'choose':'open',now))clickAsCursor(target);return;
+  }
+  const prompt=scene.querySelector('#chapter-seven-special-prompt'),field=scene.querySelector('[data-ch7-typed-answer]');
+  prompt.textContent=text.prompt.slice(0,detail.promptCharacters);field.value=text.answer.slice(0,detail.typedCharacters);
+  field.parentElement.classList.toggle('typing-active',detail.typingFocused);
+  const measure=document.createElement('canvas').getContext('2d');measure.font=getComputedStyle(field).font;field.parentElement.style.setProperty('--typed-width',measure.measureText(field.value).width+'px');
+  if(detail.promptCharacters<text.prompt.length){if(now-(detail.typingUpdatedAt||detail.phaseStartedAt)>=100&&!document.hidden)commit(advanceChapterSevenTyping(s,{automatic:true,now}),onAutomaticTyping);return;}
+  if(!detail.typingFocused){if(moveTo(field,'focus-answer',now))clickAsCursor(field);return;}
+  if(!detail.typingComplete){if(now-detail.typingUpdatedAt>=100&&!document.hidden)commit(advanceChapterSevenTyping(s,{automatic:true,now}),onAutomaticTyping);return;}
+  if(now-detail.typingUpdatedAt>=1100)commit(finishChapterSevenTyping(s,{automatic:true}));
  }
  function sync(){
   if(syncing)return;syncing=true;
@@ -11663,40 +11742,30 @@ function createChapterSevenUI({getState,setState,persist,openSource,showComputer
    const now=Date.now(),entered=enterChapterSeven(getState(),now);if(entered!==getState()){setState(entered);persist();}
    const active=chapterSevenEntered(getState())&&getState().introSeen&&document.body.dataset.site!=='intro';
    if(!active){timer.hidden=true;scene.hidden=true;pointer.hidden=true;controlPlayer(false);phaseKey='';return;}
-   if(!getState().chapterSeven.openingNotified){patch({openingNotified:true});}
+   if(!getState().chapterSeven.openingNotified)patch({openingNotified:true});
    const openingState=chapterSevenCountdownStarted(getState())?{delivered:true}:opening?.();
    if(!getState().chapterSeven.openingPresented){patch({openingPresented:true});presentOpening?.();}
    if(!chapterSevenCountdownStarted(getState())&&openingState?.delivered){setState(startChapterSevenCountdown(getState(),now));persist();}
    timer.hidden=!chapterSevenCountdownStarted(getState());
-   if(!timer.hidden){timer.textContent=chapterSevenClock(getState(),now);timer.setAttribute('aria-label',t('倒计时 ','Countdown ')+timer.textContent);}
+   if(!timer.hidden){timer.textContent=chapterSevenClock(getState(),now);timer.setAttribute('aria-label',t('倒计时 ','Countdown ')+timer.textContent);const remaining=chapterSevenRemaining(getState(),now);timer.classList.toggle('is-critical',remaining>0&&remaining<=5*60*1000);}
    if(chapterSevenCountdownStarted(getState())&&!getState().chapterSeven.ggAnnounced&&now-getState().chapterSeven.startedAt>=2000){patch({ggAnnounced:true,ggPresentedAt:now});announceCountdown?.();}
-   if(chapterSevenCountdownStarted(getState())&&getState().chapterSeven.ggAnnounced&&!getState().chapterSeven.urgentOpened&&now-(getState().chapterSeven.ggPresentedAt||getState().chapterSeven.startedAt)>=3500){patch({urgentOpened:true});showComputer();openSource('CH7-URGENT','files');}
-   if(chapterSevenRemaining(getState(),now)===0&&!getState().chapterSeven.expiryHookFired){
-    patch({expiryHookFired:true});
-    // Deliberately no ending, deletion, disconnection or win/loss behaviour.
-    window.dispatchEvent(new CustomEvent('snowley:chapter-seven-timeout',{detail:{chapter:7}}));
-   }
-   const s=getState(),running=['question-1','question-2'].includes(s.chapterSeven.phase),visible=running&&s.workspace==='computer';
+   if(chapterSevenCountdownStarted(getState())&&getState().chapterSeven.ggAnnounced&&!getState().chapterSeven.desktopPresented&&now-(getState().chapterSeven.ggPresentedAt||getState().chapterSeven.startedAt)>=3500){patch({desktopPresented:true});showComputer('desktop');}
+   if(chapterSevenRemaining(getState(),now)===0&&!getState().chapterSeven.expiryHookFired){patch({expiryHookFired:true});window.dispatchEvent(new CustomEvent('snowley:chapter-seven-timeout',{detail:{chapter:7}}));}
+   const s=getState(),visible=['question-1','question-2'].includes(s.chapterSeven.phase)&&s.workspace==='computer';
+   if(visible){const layout=document.querySelector('#root .desktop-layout');if(layout&&scene.parentElement!==layout)layout.append(scene);}
    scene.hidden=!visible;pointer.hidden=!visible;controlPlayer(visible);
-   if(visible){
-    const cursorURL=globalThis.XueliAssets?.[SECOND_CURSOR_FILE]||SECOND_CURSOR_FILE;if(pointer.getAttribute('src')!==cursorURL)pointer.src=cursorURL;
-    renderScene(now);
-   }else phaseKey='';
-   if(s.chapterSeven.phase==='complete'&&!s.chapterSeven.biographyOpened){
-    patch({biographyOpened:true});showComputer();openSource('CH7-DYLAN-BIOGRAPHY');
-   }
+   if(visible){const file=globalThis.XueliAssets?.[SECOND_CURSOR_FILE]||SECOND_CURSOR_FILE;if(pointer.getAttribute('src')!==file)pointer.src=file;renderScene(now);}else{scene.remove();phaseKey='';moveKey='';}
+   if(getState().chapterSeven.phase==='complete'&&!getState().chapterSeven.biographyOpened){patch({biographyOpened:true});scene.hidden=true;pointer.hidden=true;controlPlayer(false);showComputer();openSource('CH7-DYLAN-BIOGRAPHY');}
   }finally{syncing=false;}
  }
  scene.addEventListener('click',event=>{
-  event.preventDefault();event.stopPropagation();const option=event.target.closest('[data-ch7-option]');
-  if(!automatic||!option)return;
-  const next=automaticChapterSevenChoice(getState(),Number(option.dataset.ch7Option),{automatic:true});
-  if(next===getState())return;
-  option.classList.add('automatic-selected');option.querySelector('span').textContent='●';
-  setState(next);persist();onAutomaticClick();
+  event.preventDefault();event.stopPropagation();if(!automatic)return;
+  if(event.target.closest('[data-ch7-dropdown]')){commit(openChapterSevenDropdown(getState(),{automatic:true}),onAutomaticClick);return;}
+  const option=event.target.closest('[data-ch7-option]');if(option){commit(automaticChapterSevenChoice(getState(),Number(option.dataset.ch7Option),{automatic:true}),onAutomaticClick);return;}
+  if(event.target.closest('[data-ch7-typed-answer]'))commit(focusChapterSevenTyping(getState(),{automatic:true}),onAutomaticClick);
  });
  scene.addEventListener('keydown',event=>{event.preventDefault();event.stopPropagation();});
- const interval=setInterval(sync,200);window.addEventListener('pagehide',()=>clearInterval(interval),{once:true});
+ const interval=setInterval(sync,50);window.addEventListener('pagehide',()=>clearInterval(interval),{once:true});
  return {sync,reset(){timer.hidden=true;scene.hidden=true;pointer.hidden=true;phaseKey='';controlPlayer(false);}};
 }
 
@@ -11798,7 +11867,7 @@ const AVAILABLE_MUSIC = ["tired","loaded","hope","twilight-blur","dark-melanchol
 return {AVAILABLE_MUSIC};
 })();
 const xueliModule40=(()=>{
-const MUSIC_SAVE_KEY='snowley-local-transition-6to7:music:v1';
+const MUSIC_SAVE_KEY='snowley-local-transition-6to7:music:v2';
 const MUSIC_DEFAULT_VOLUME=.25;
 const MUSIC_MIN_GAP_MS=100000;
 const MUSIC_MAX_GAP_MS=190000;
@@ -11815,6 +11884,7 @@ function createMusicManager({tracks,available,audio,storage=null,random=Math.ran
   const listeners=new Set();
   let enabled=true,volume=MUSIC_DEFAULT_VOLUME,firstCompleted=false,lastId=null;
   let currentChapter=Math.max(1,Math.trunc(finite(Number(chapter),1))),gamePaused=false;
+  const chapterSilent=()=>currentChapter===7;
   const chapterAllows=track=>track&&currentChapter>=(track.minChapter||1);
   const eligibleTracks=()=>tracks.filter(track=>files.has(track.id)&&!failedFiles.has(track.id)&&chapterAllows(track));
   let base={phase:'track',id:first.id,position:0,remaining:0},specific=null,mode='random',randomPaused=false;
@@ -11823,7 +11893,7 @@ function createMusicManager({tracks,available,audio,storage=null,random=Math.ran
   const later=(fn,ms)=>clock.setTimeout(fn,ms);
   const clear=id=>{if(id!==null)clock.clearTimeout(id);};
   const active=()=>mode==='specific'?specific:base;
-  const allowed=()=>started && enabled && !gamePaused && !disposed && (mode==='specific' || !randomPaused);
+  const allowed=()=>started && enabled && !gamePaused && !chapterSilent() && !disposed && (mode==='specific' || !randomPaused);
   const draw=()=>clamp(finite(random()),0,1);
   try {
     const raw=JSON.parse(storage?.getItem(MUSIC_SAVE_KEY) || 'null');
@@ -11849,8 +11919,8 @@ function createMusicManager({tracks,available,audio,storage=null,random=Math.ran
   }
   function getState() {
     const a=active();
-    const status=!started?'idle':!enabled||gamePaused?'paused':mode==='random'&&randomPaused?'story-paused':failed?'unavailable':a.phase==='gap'?'waiting':a.phase==='ended'?'ended':!files.has(a.id)?'unavailable':blocked?'blocked':playing?'playing':pending?'loading':'ready';
-    return {enabled,volume,started,status,mode,randomPaused,gamePaused,chapter:currentChapter,eligibleIds:eligibleTracks().map(track=>track.id),unavailableIds:[...failedFiles],firstCompleted,lastId,currentId:a.id,track:library.get(a.id)||null,
+    const status=!started?'idle':!enabled||gamePaused?'paused':chapterSilent()||mode==='random'&&randomPaused?'story-paused':failed?'unavailable':a.phase==='gap'?'waiting':a.phase==='ended'?'ended':!files.has(a.id)?'unavailable':blocked?'blocked':playing?'playing':pending?'loading':'ready';
+    return {enabled,volume,started,status,mode,randomPaused,gamePaused,chapterSilent:chapterSilent(),chapter:currentChapter,eligibleIds:eligibleTracks().map(track=>track.id),unavailableIds:[...failedFiles],firstCompleted,lastId,currentId:a.id,track:library.get(a.id)||null,
       position:position(),gapRemainingMs:remaining(),randomGapRemainingMs:remaining(base),disposed};
   }
   function emit() {for(const listener of listeners)listener(getState());}
@@ -11961,7 +12031,10 @@ function createMusicManager({tracks,available,audio,storage=null,random=Math.ran
     setVolume(value){if(!Number.isFinite(value)||disposed)return;volume=clamp(value,0,1);applyVolume();changed();},
     setChapter(value){
       const next=Math.max(1,Math.trunc(finite(Number(value),1)));if(disposed||currentChapter===next)return;
+      const wasSilent=chapterSilent();
+      if(next===7)freeze();
       currentChapter=next;
+      if(chapterSilent()){changed();return;}
       // Advancing chapters updates the NEXT draw without interrupting a song or its quiet interval.
       // Returning to an earlier unlocked range must never keep an ineligible random song queued.
       if(base.phase==='track'&&!chapterAllows(library.get(base.id))){
@@ -11969,6 +12042,7 @@ function createMusicManager({tracks,available,audio,storage=null,random=Math.ran
         base={phase:'gap',id:null,position:0,remaining:MUSIC_MIN_GAP_MS+Math.floor(draw()*(MUSIC_MAX_GAP_MS-MUSIC_MIN_GAP_MS))};
         if(mode==='random'){failed=false;blocked=false;kick();}
       }
+      if(wasSilent)kick();
       changed();
     },
     setPaused(value){
@@ -11977,7 +12051,7 @@ function createMusicManager({tracks,available,audio,storage=null,random=Math.ran
     },
     pauseRandom(){if(disposed || randomPaused)return;if(mode==='random')freeze();randomPaused=true;changed();},
     playTrack(id){
-      if(disposed || !library.has(id) || !files.has(id) || failedFiles.has(id) || !chapterAllows(library.get(id)))return false;
+      if(disposed || chapterSilent() || !library.has(id) || !files.has(id) || failedFiles.has(id) || !chapterAllows(library.get(id)))return false;
       freeze();randomPaused=true;mode='specific';specific={phase:'track',id,position:0,remaining:0};blocked=false;failed=false;kick();changed();return true;
     },
     resumeRandom(){
@@ -12394,7 +12468,7 @@ const {CHAPTER_MAIL,announceChapter,chapterVerified}=xueliModule30;
 const {annieQuestionVerified}=xueliModule22;
 const {noraBlogAvailable,noraComplete}=xueliModule20;
 const {advanceVietyGuideClock,vietyGuideReady,vietyHomicideGuideReady}=xueliModule19;
-const CHAT_KEY = 'snowley-local-transition-6to7:chat:v1';
+const CHAT_KEY = 'snowley-local-transition-6to7:chat:v2';
 
 function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {} }) {
   const host = document.querySelector('#wechat-host');
@@ -12892,7 +12966,7 @@ const xueliModule0=(()=>{
 const {createChapterSevenVoice}=xueliModule1;
 const {createInvestigationGuide}=xueliModule26;
 const {createChapterSevenUI,emergencyFileView,chapterSevenNotebookView}=xueliModule34;
-const {beginChapterSevenEncounter,chapterSevenEntered,chapterSevenAppAllowed,chapterSevenSourceAllowed,submitChapterSeven,claimChapterSevenVoice}=xueliModule2;
+const {beginChapterSevenEncounter,chapterSevenEntered,chapterSevenAppAllowed,chapterSevenSourceAllowed,submitChapterSeven,claimChapterSevenVoice,isChapterSevenDylanQuery,chapterSevenAppsRevealed,revealChapterSevenApps}=xueliModule2;
 const {chapterTitle}=xueliModule9;
 const {vietyStarted,submitViety}=xueliModule19;
 const {vietyAppView,vietyCasebookView}=xueliModule35;
@@ -13088,7 +13162,7 @@ function searchableText(value) {
     markedTermsKey = key;
     const docs = PUBLIC_WEB_DOCUMENTS.filter(doc => canRead(state, doc.id));
     const candidates = [...new Set(docs.flatMap(doc => publicSearchMarks(doc.id)))]
-      .filter(term => term.length >= 2 && search(state, term).length > 0).sort((a, b) => b.length - a.length);
+      .filter(term => term.length >= 2 && (search(state, term).length > 0 || chapterSevenEntered(state)&&state.read.includes('CH7-NEWS-NORTH-RIDGE')&&isChapterSevenDylanQuery(term))).sort((a, b) => b.length - a.length);
     markedTermsPattern = candidates.length ? new RegExp(candidates.map(searchMarkPattern).join('|'), 'giu') : null;
   }
   const text = String(value ?? '');
@@ -13152,9 +13226,12 @@ function appointmentView() {
   const retained = unmappedDraft(state.draft);
   return `<section class="casebook"><h1 tabindex="-1">${chapterTitle(1,t)}</h1><h2>${local(UI_COPY.prompt)}</h2><p class="tutorial">${t('根据本地备忘、公开报道与约见邮件，分别选择姓氏、名字、地点和所找资料。选择会自动保存，点击提交后才核对。', 'Use the local notes, public reports and appointment email to choose the surname, given name, place and source. Selections save automatically; only Submit checks them.')}</p>${retained.length ? `<details class="legacy-draft"><summary>${t('此前填写的文字（已保留）', 'Earlier writing (retained)')}</summary>${retained.map(([field, value]) => `<p><strong>${local(UI_COPY[field])}</strong> ${escape(value)}</p>`).join('')}</details>` : ''}<form id="case-form" novalidate><div class="answer-fields"><fieldset class="choice-name wide"><legend>${local(UI_COPY.person)}</legend><div class="name-choice-fields">${select('surname', t('姓氏', 'Surname'), 'person')}${select('given', t('名字', 'Given name'), 'person')}</div></fieldset><div class="wide">${select('place', local(UI_COPY.place))}</div><div class="wide">${select('purpose', local(UI_COPY.purpose))}</div></div><div class="submit-row"><button class="primary" type="submit">${t('提交核对', 'Submit for review')}</button><p>${t('四项需要一起核对。未通过时保留当前选择，可以继续检索再提交。', 'All four fields are reviewed together. A mismatch keeps your selections so you can investigate and submit again.')}</p></div>${errors.length ? `<div id="feedback" class="feedback" role="alert"><ul>${[...new Set(errors.map(e => e.code))].map(code => `<li>${escape(FEEDBACK[code][state.lang === 'en' ? 1 : 0])}</li>`).join('')}</ul></div>` : ''}</form>${state.completed ? `<div class="complete-note">${local(UI_COPY.success)} ${chapter2Started(state)?`<button class="text-button" data-case-chapter="2">${t('查看调查笔记', 'View investigation notes')}</button>`:''} <button class="text-button" data-app="chat">${t('查看消息', 'Read messages')}</button></div>` : ''}<div class="help-area"><button class="text-button" data-action="hint">${state.hint ? state.hint < 3 ? t('再给一点提示', 'Another hint') : t('已展开全部提示', 'All hints shown') : t('卡住了？查看提示', 'Stuck? Show a hint')}${state.hint ? `   ${state.hint}/3` : ''}</button>${local(HINTS).slice(0, state.hint).map((hint, i) => `<p>${i + 1}. ${escape(hint)}</p>`).join('')}</div><div class="bottom-links"><button class="text-button" data-app="browser">${t('← 回资料里继续看', '← Back to the sources')}</button><span>${t('选择自动保存', 'Selections save automatically')}</span></div></section>`;
 }
+function casebookNavView(current){
+  return `<nav class="chapter-tabs" aria-label="${t('调查章节','Investigation chapters')}"><button data-case-chapter="1" aria-pressed="${current===1}">${chapterTitle(1,t)}</button>${chapter2Started(state)?`<button data-case-chapter="2" aria-pressed="${current===2}">${chapterTitle(2,t)}</button>`:''}${unlockedChapter(state)>=3?`<button data-case-chapter="3" aria-pressed="${current===3}">${chapterTitle(3,t)}</button>`:''}${vietyStarted(state)?`<button data-case-chapter="4" aria-pressed="${current===4}">${chapterTitle(4,t)}</button>`:''}${matthewStarted(state)?`<button data-case-chapter="5" aria-pressed="${current===5}">${chapterTitle(5,t)}</button>`:''}${veraStarted(state)?`<button data-case-chapter="6" aria-pressed="${current===6}">${chapterTitle(6,t)}</button>`:''}${chapterSevenEntered(state)?`<button data-case-chapter="7" aria-pressed="${current===7}">${chapterTitle(7,t)}</button>`:''}</nav>`;
+}
 function casebookView() {
   const current = state.casebookChapter <= unlockedChapter(state) ? state.casebookChapter : 1;
-  const nav = `<nav class="chapter-tabs" aria-label="${t('调查章节','Investigation chapters')}"><button data-case-chapter="1" aria-pressed="${current===1}">${chapterTitle(1,t)}</button>${chapter2Started(state)?`<button data-case-chapter="2" aria-pressed="${current===2}">${chapterTitle(2,t)}</button>`:''}${unlockedChapter(state)>=3?`<button data-case-chapter="3" aria-pressed="${current===3}">${chapterTitle(3,t)}</button>`:''}${vietyStarted(state)?`<button data-case-chapter="4" aria-pressed="${current===4}">${chapterTitle(4,t)}</button>`:''}${matthewStarted(state)?`<button data-case-chapter="5" aria-pressed="${current===5}">${chapterTitle(5,t)}</button>`:''}${veraStarted(state)?`<button data-case-chapter="6" aria-pressed="${current===6}">${chapterTitle(6,t)}</button>`:''}${chapterSevenEntered(state)?`<button data-case-chapter="7" aria-pressed="${current===7}">${chapterTitle(7,t)}</button>`:''}</nav>`;
+  const nav = casebookNavView(current);
   if(current===1 || unlockedChapter(state)<2) return nav + appointmentView();
   if(current===3 && unlockedChapter(state)>=3) return nav + noraCasebookView({state,t,local,escape,feedback:noraFeedback});
   if(current===4&&vietyStarted(state))return nav+vietyCasebookView({state,t,local,escape,feedback:vietyFeedback});
@@ -13184,7 +13261,7 @@ function render({ focus = false, restore = true } = {}) {
   if(startVietyInstall(state))persist();
   if(startPoliceInstall(state))persist();
   if(state.workspace==='computer'&&vietyStarted(state)&&!state.viety.launchSeen){state=switchReadingApp(state,'viety');state.viety.launchSeen=true;state.vietyInstall.open=false;persist();}
-  const unlocked = chapterSevenEntered(state)?['files','browser','casebook','notebook']:['files',...(vietyStarted(state)?['viety']:[]),...(policeInstalled(state)?['police']:[]),'mail','browser','casebook','notebook'];
+  const unlocked = chapterSevenEntered(state)?(chapterSevenAppsRevealed(state)?['files','browser','casebook','notebook']:[]):['files',...(vietyStarted(state)?['viety']:[]),...(policeInstalled(state)?['police']:[]),'mail','browser','casebook','notebook'];
   const names = { chat: chatView, files: filesView, mail: mailView, browser: browserView, notebook: clippingsView, casebook: casebookView, viety:()=>vietyAppView({state,t,local,escape,readerView}),police:()=>policeTerminalView({state,t,local,escape}) };
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
   document.body.className = state.lang === 'en' ? 'en' : '';
@@ -13277,6 +13354,7 @@ window.addEventListener('hashchange',()=>{
   if(workspace&&state.remoteConnected)goWebsite(url,{connect:true});
 });
 function doSearch(query) {
+  if(!chapterSevenAppAllowed(state,'browser'))return;
   rememberScroll();
   state.query = String(query).trim().slice(0, 120);
   state.searches = [...state.searches.filter(s => s !== state.query), state.query].filter(Boolean).slice(-20);
@@ -13435,8 +13513,8 @@ photoViewer = createPhotoViewer({ root, t, escape, getPhoto(id) {
   if (state.doc !== id || !canRead(state, id) || !image) return null;
   return { title: local(doc.title), markup: art(doc.figure), width: image.width, height: image.height };
 } });
-investigationGuide=createInvestigationGuide({getState:()=>state});
-chapterSevenUI=createChapterSevenUI({getState:()=>state,setState:next=>{state=next;},persist,openSource:goDocument,showComputer(){state=switchReadingApp(state,'browser');state.workspace='computer';state.remoteConnected=true;},opening:()=>workspace?.chapterSevenOpening(),presentOpening:()=>workspace?.openMessages('wcr_new',{scripted:true}),announceCountdown:()=>workspace?.chapterSevenCountdown(),onAutomaticClick:()=>desktopClick.play()});
+investigationGuide=createInvestigationGuide({getState:()=>state,onChapterSevenEyeClick(){desktopClick.play();const next=revealChapterSevenApps(state);if(next!==state){state=next;persist();render();}}});
+chapterSevenUI=createChapterSevenUI({getState:()=>state,setState:next=>{state=next;},persist,openSource:goDocument,showComputer(app='browser'){state=switchReadingApp(state,app);state.workspace='computer';state.remoteConnected=true;persist();render();},opening:()=>workspace?.chapterSevenOpening(),presentOpening:()=>workspace?.openMessages('wcr_new',{scripted:true}),announceCountdown:()=>workspace?.chapterSevenCountdown(),onAutomaticClick:()=>desktopClick.play(),onAutomaticTyping:()=>desktopClick.type(),casebookNavigation:()=>casebookNavView(7)});
 function startWorkspace() {
   music.setChapter(unlockedChapter(state));
   music.start();
