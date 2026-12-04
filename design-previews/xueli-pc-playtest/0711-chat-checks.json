@@ -1,0 +1,100 @@
+{
+  "version": "chapters-01-06-v35-complete",
+  "baselineCommit": "8e40b7e0c15b5fc7bb220494beaa54f8a6737e2e",
+  "tests": {
+    "previewLogic": 250,
+    "rootLogic": 156,
+    "rootChatBrowser": 12,
+    "newBilingualSourceAndBundleFlows": 4,
+    "chapterFourBilingualFlows": 4,
+    "chapterFiveBilingualFlows": 4
+  },
+  "build": {
+    "entryBytes": 10940955,
+    "embeddedResources": 85,
+    "originalLocalMP3s": 7,
+    "entrySHA256": {
+      "index.html": "cbab57665abf6c7db46e83ebffd3daac673614879f2f04f04e67eebedb6c1add",
+      "notebook-v1.html": "cbab57665abf6c7db46e83ebffd3daac673614879f2f04f04e67eebedb6c1add",
+      "chapter-03.html": "cbab57665abf6c7db46e83ebffd3daac673614879f2f04f04e67eebedb6c1add"
+    }
+  },
+  "browserFlows": [
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "zh",
+      "both0711DocumentsBeforeEmailRead": true,
+      "noticeNameQuery": true,
+      "exactUnchangedBilingualBodies": true,
+      "MatthewFullNameVariantsFindBothExistingCases": true,
+      "officer018RemainsChapterSix": true,
+      "formalFourReviewsOnlyHintOnce": true,
+      "fifthStillRequiresHomicideReading": true,
+      "allMysteryParagraphsSeparate": true,
+      "newsProgramNoticeAndAllEmailsAnchoredToSendEvent": true,
+      "noOldCardsMovedToConversationBottom": true,
+      "newAndLegacyChatSavesCompatible": true,
+      "refreshLanguageAndWorkspacePreserved": true,
+      "noForcedWechatSwitch": true,
+      "noDuplicateHistoryOrAttachment": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-21-chapter-01/",
+      "lang": "en",
+      "both0711DocumentsBeforeEmailRead": true,
+      "noticeNameQuery": true,
+      "exactUnchangedBilingualBodies": true,
+      "MatthewFullNameVariantsFindBothExistingCases": true,
+      "officer018RemainsChapterSix": true,
+      "formalFourReviewsOnlyHintOnce": true,
+      "fifthStillRequiresHomicideReading": true,
+      "allMysteryParagraphsSeparate": true,
+      "newsProgramNoticeAndAllEmailsAnchoredToSendEvent": true,
+      "noOldCardsMovedToConversationBottom": true,
+      "newAndLegacyChatSavesCompatible": true,
+      "refreshLanguageAndWorkspacePreserved": true,
+      "noForcedWechatSwitch": true,
+      "noDuplicateHistoryOrAttachment": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "zh",
+      "both0711DocumentsBeforeEmailRead": true,
+      "noticeNameQuery": true,
+      "exactUnchangedBilingualBodies": true,
+      "MatthewFullNameVariantsFindBothExistingCases": true,
+      "officer018RemainsChapterSix": true,
+      "formalFourReviewsOnlyHintOnce": true,
+      "fifthStillRequiresHomicideReading": true,
+      "allMysteryParagraphsSeparate": true,
+      "newsProgramNoticeAndAllEmailsAnchoredToSendEvent": true,
+      "noOldCardsMovedToConversationBottom": true,
+      "newAndLegacyChatSavesCompatible": true,
+      "refreshLanguageAndWorkspacePreserved": true,
+      "noForcedWechatSwitch": true,
+      "noDuplicateHistoryOrAttachment": true,
+      "pageErrors": []
+    },
+    {
+      "path": "/design-previews/xueli-pc-playtest/notebook-v1.html",
+      "lang": "en",
+      "both0711DocumentsBeforeEmailRead": true,
+      "noticeNameQuery": true,
+      "exactUnchangedBilingualBodies": true,
+      "MatthewFullNameVariantsFindBothExistingCases": true,
+      "officer018RemainsChapterSix": true,
+      "formalFourReviewsOnlyHintOnce": true,
+      "fifthStillRequiresHomicideReading": true,
+      "allMysteryParagraphsSeparate": true,
+      "newsProgramNoticeAndAllEmailsAnchoredToSendEvent": true,
+      "noOldCardsMovedToConversationBottom": true,
+      "newAndLegacyChatSavesCompatible": true,
+      "refreshLanguageAndWorkspacePreserved": true,
+      "noForcedWechatSwitch": true,
+      "noDuplicateHistoryOrAttachment": true,
+      "pageErrors": []
+    }
+  ]
+}

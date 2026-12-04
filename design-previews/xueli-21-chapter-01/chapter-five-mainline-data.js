@@ -351,7 +351,10 @@ export const POLICE_MAINLINE_DOCUMENTS=[
     "searchTerms": [
       "保罗米勒",
       "Paul Miller",
-      "07-0526"
+      "07-0526",
+      "马修里德",
+      "Matthew Reed",
+      "Reed Matthew"
     ],
     "policeSection": "cases",
     "searchable": false
@@ -585,7 +588,10 @@ export const POLICE_MAINLINE_DOCUMENTS=[
     "searchTerms": [
       "白色巴士",
       "white bus",
-      "0711"
+      "0711",
+      "马修里德",
+      "Matthew Reed",
+      "Reed Matthew"
     ],
     "policeSection": "cases",
     "searchable": false
@@ -597,7 +603,7 @@ export const POLICE_MAINLINE_DOCUMENTS=[
     "sourceType": "police_record",
     "entryPoint": "police",
     "folderId": "police-mail",
-    "unlockRule": "police-notice-available",
+    "unlockRule": "police-terminal-installed",
     "kind": "police-document",
     "date": "2007-07-10",
     "title": {
@@ -645,7 +651,8 @@ export const POLICE_MAINLINE_DOCUMENTS=[
     "file": "ch5-notice-0711.record",
     "searchTerms": [
       "内部工作通知",
-      "internal work notice"
+      "internal work notice",
+      "0711"
     ],
     "policeSection": "mail",
     "searchable": false

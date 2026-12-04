@@ -23,6 +23,8 @@ export const caseFolderAvailable=state=>matthewStarted(state)&&state.read.includ
 // The author now requests automatic download after chapter four. Filing remains independent.
 export const policeAttachmentAvailable=state=>matthewStarted(state);
 export const policeInstalled=state=>matthewStarted(state)&&state.matthew?.terminalInstalled===true&&(policeDownloadComplete(state)||legacyPoliceInstalled(state));
+// This controls the mystery contact's help/attachment delivery only. The notice
+// itself is searchable and readable as soon as the terminal is installed.
 export const policeWorkNoticeAvailable=state=>policeInstalled(state)&&state.read.includes('CH5-MAIL-0711')&&state.matthew.mail0711Read===true;
 const freshLookup=()=>({query:'',searchShown:false});
 export const freshMatthew=()=>({draft:Object.fromEntries(fieldNames.map(f=>[f,''])),reviews:{},filedSources:[],terminalInstalled:false,section:'cases',query:'',searchShown:false,sectionQueries:{cases:freshLookup(),evidence:freshLookup(),mail:freshLookup()},mail0711Read:false});

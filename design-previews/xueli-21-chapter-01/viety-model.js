@@ -14,7 +14,7 @@ export const VIETY_QUESTIONS=[
 ];
 const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
 export const VIETY_GUIDE_DELAY=5*60*1000;
-export const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false,enteredAt:null,guideReady:false});
+export const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false,enteredAt:null,guideReady:false,homicideGuideReady:false});
 const sanitize=raw=>Object.fromEntries(fields.map(field=>[field,typeof raw?.[field]==='string'?raw[field].slice(0,500):'']));
 function matches(state,id,draft){
   if(!vietyStarted(state)||!draft||typeof draft!=='object')return false;
@@ -30,6 +30,7 @@ export const vietyQuestionVerified=(state,id)=>matches(state,id,state.viety?.rev
 export const visibleVietyQuestions=state=>vietyStarted(state)?VIETY_QUESTIONS.filter(q=>q.id<5||state.read.includes('CH4-13')||vietyQuestionVerified(state,5)):[];
 export const vietyComplete=state=>VIETY_QUESTIONS.every(q=>vietyQuestionVerified(state,q.id));
 export const vietyGuideReady=state=>vietyStarted(state)&&state.viety?.guideReady===true;
+export const vietyHomicideGuideReady=state=>vietyStarted(state)&&state.viety?.homicideGuideReady===true&&[1,2,3,4].every(id=>vietyQuestionVerified(state,id));
 export function advanceVietyGuideClock(state,now=Date.now()){
   if(!vietyStarted(state)||!state.viety?.launchSeen||!Number.isFinite(now)||now<0)return false;
   let changed=false;
@@ -44,6 +45,8 @@ export function restoreViety(raw,state){
   out.launchSeen=raw?.launchSeen===true;
   out.enteredAt=Number.isFinite(raw?.enteredAt)&&raw.enteredAt>=0?raw.enteredAt:null;
   out.guideReady=out.launchSeen&&out.enteredAt!==null&&raw?.guideReady===true;
+  const reviewed={...state,viety:out};
+  out.homicideGuideReady=[1,2,3,4].every(id=>vietyQuestionVerified(reviewed,id))&&(raw?.homicideGuideReady===true||!vietyQuestionVerified(reviewed,5));
   out.endPromptShown=raw?.endPromptShown===true&&VIETY_QUESTIONS.every(q=>matches(state,q.id,out.reviews[q.id]));
   return out;
 }
@@ -56,6 +59,7 @@ export function submitViety(state){
       viety.reviews[q.id]=Object.fromEntries(q.fields.map(field=>[field,viety.draft[field]]));
     }else errors.push(q.id);
   }
+  if([1,2,3,4].every(id=>vietyQuestionVerified(next,id))&&!vietyQuestionVerified(next,5))viety.homicideGuideReady=true;
   return {state:next,ok:vietyComplete(next),errors,milestones};
 }
 const option=(id,zh,en,aliases=[])=>({id,label:text(zh,en),aliases:[zh,en,...aliases]});

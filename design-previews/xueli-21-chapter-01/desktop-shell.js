@@ -6,7 +6,7 @@ import { chapter1Verified } from './chapter-access.js';
 import { CHAPTER_MAIL, announceChapter, chapterVerified } from './chapter-mail.js';
 import { annieQuestionVerified } from './annie-model.js';
 import { noraBlogAvailable, noraComplete } from './nora-model.js';
-import { advanceVietyGuideClock, vietyGuideReady } from './viety-model.js';
+import { advanceVietyGuideClock, vietyGuideReady,vietyHomicideGuideReady } from './viety-model.js';
 export const CHAT_KEY = 'stillwater-xueli-chat:v1';
 
 export function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {} }) {
@@ -23,7 +23,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   try { const raw = localStorage.getItem(CHAT_KEY); if (raw && JSON.parse(raw)?.schema !== 1) chatWritable = false; } catch { chatWritable = false; }
   function restrictStory(record) {
     const state=getState();
-    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[]),...(!veraStarted(state)?['xueli.chapter-06-opening']:[]),...(!veraSiteAvailable(state)?['xueli.chapter-06-vera-site']:[]),...(!veraWarningAvailable(state)?['xueli.chapter-06-vera-draft']:[])];
+    const blocked=['xueli.old-lake',...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!vietyHomicideGuideReady(state)?['xueli.chapter-04-homicide']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[]),...(!veraStarted(state)?['xueli.chapter-06-opening']:[]),...(!veraSiteAvailable(state)?['xueli.chapter-06-vera-site']:[]),...(!veraWarningAvailable(state)?['xueli.chapter-06-vera-draft']:[])];
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -72,19 +72,21 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     const log=host.querySelector('.chat-messages');if(!log)return;
     const state=getState(),snapshot=chat.storyState();
     const specs=[
-      {kind:'annie-vera',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于雪梨镇失踪人员的线索','Leads About Missing People in Snowley'),label:t('安妮写给维拉的邮件','Annie’s email to Vera'),action:t('打开','Open'),attr:'data-ch6-opening-vera'},
-      {kind:'annie-price',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于我妹妹露西的失踪案','About My Sister Lucy’s Disappearance'),label:t('安妮写给普莱斯的邮件','Annie’s email to Price'),action:t('打开','Open'),attr:'data-ch6-opening-price'},
-      {kind:'vera-draft',batch:'xueli.chapter-06-vera-draft',available:veraWarningAvailable(state),title:t('请先不要联系普莱斯副局长！',"Please Don't Contact Deputy Chief Price Yet!"),label:t('邮件草稿','Email draft'),action:t('打开','Open'),attr:'data-ch6-vera-draft'},
-      {kind:'work-notice',batch:'xueli.chapter-05-work-notice',available:policeWorkNoticeAvailable(state),title:t('雪梨镇警察局｜内部工作通知','Snowley Police Department | Internal work notice'),label:t('文件附件','Document attachment'),action:t('打开','Open'),attr:'data-ch5-notice'},
-      {kind:'news',batch:'xueli.chapter-05',available:matthewStarted(state),title:CHAPTER_FIVE_NEWS[0].title[state.lang],label:t('新闻附件','News attachment'),action:t('打开','Open'),attr:'data-ch5-news'},
-      {kind:'terminal',batch:'xueli.chapter-05-terminal',available:policeAttachmentAvailable(state),title:t('警局内部终端','Police terminal'),label:t('程序附件','Program attachment'),action:policeInstalled(state)?t('打开','Open'):t('安装','Install'),attr:'data-ch5-install'},
+      {kind:'annie-vera',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于雪梨镇失踪人员的线索','Leads About Missing People in Snowley'),label:t('安妮写给维拉的邮件','Annie’s email to Vera'),action:t('打开','Open'),anchor:'xueli.chapter-06-opening.0',attr:'data-ch6-opening-vera'},
+      {kind:'annie-price',batch:'xueli.chapter-06-opening',available:veraStarted(state),title:t('关于我妹妹露西的失踪案','About My Sister Lucy’s Disappearance'),label:t('安妮写给普莱斯的邮件','Annie’s email to Price'),action:t('打开','Open'),anchor:'xueli.chapter-06-opening.0',attr:'data-ch6-opening-price'},
+      {kind:'vera-draft',batch:'xueli.chapter-06-vera-draft',available:veraWarningAvailable(state),title:t('请先不要联系普莱斯副局长！',"Please Don't Contact Deputy Chief Price Yet!"),label:t('邮件草稿','Email draft'),action:t('打开','Open'),anchor:'xueli.chapter-06-vera-draft.0',attr:'data-ch6-vera-draft'},
+      {kind:'work-notice',batch:'xueli.chapter-05-work-notice',available:policeWorkNoticeAvailable(state),title:t('雪梨镇警察局｜内部工作通知','Snowley Police Department | Internal work notice'),label:t('文件附件','Document attachment'),action:t('打开','Open'),anchor:'xueli.chapter-05-work-notice.5',attr:'data-ch5-notice'},
+      {kind:'news',batch:'xueli.chapter-05',available:matthewStarted(state),title:CHAPTER_FIVE_NEWS[0].title[state.lang],label:t('新闻附件','News attachment'),action:t('打开','Open'),anchor:'xueli.chapter-05.2',attr:'data-ch5-news'},
+      {kind:'terminal',batch:'xueli.chapter-05-terminal',available:policeAttachmentAvailable(state),title:t('警局内部终端','Police terminal'),label:t('程序附件','Program attachment'),action:policeInstalled(state)?t('打开','Open'):t('安装','Install'),anchor:'xueli.chapter-05-terminal.0',attr:'data-ch5-install'},
     ];
     for(const spec of specs){
       let card=log.querySelector(`[data-ch5-attachment="${spec.kind}"]`);
-      if(snapshot.conversation!=='wcr_new'||!spec.available||!snapshot.delivered.includes(spec.batch)){card?.remove();continue;}
+      const anchor=log.querySelector(`[data-story-key="${spec.anchor}"] .chat-message-content`);
+      if(snapshot.conversation!=='wcr_new'||!spec.available||!anchor){card?.remove();continue;}
       const key=state.lang+':'+spec.action;if(card?.dataset.key===key)continue;
       const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;
-      if(!card){card=document.createElement('article');card.className='chapter-five-attachment';card.dataset.ch5Attachment=spec.kind;log.append(card);}
+      if(!card){card=document.createElement('article');card.className='chapter-five-attachment';card.dataset.ch5Attachment=spec.kind;card.dataset.storyAnchor=spec.anchor;}
+      if(card.parentElement!==anchor)anchor.append(card);
       card.dataset.key=key;card.innerHTML=`<p>${spec.label}</p><h2>${esc(spec.title)}</h2><button ${spec.attr}>${spec.action}</button>`;
       if(atBottom)log.scrollTop=log.scrollHeight;
     }

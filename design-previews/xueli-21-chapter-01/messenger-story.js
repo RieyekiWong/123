@@ -2,9 +2,16 @@
    neither the production chat save nor the investigation answers are imported. */
 (() => {
   const D = globalThis.StillwaterChatData;
-  const messages = {}, batches = {};
+  const messages = {}, batches = {},paragraphBatches=[],attachmentBatches=[];
   const lines = (id, room, copy) => {
-    const keys = copy.map(([zh, en], i) => {
+    const separate=room==='wcr_new'&&copy.some(pair=>pair.some(text=>/[\r\n]/.test(text)));
+    const paragraphs=separate?copy.flatMap(([zh,en])=>{
+      const z=zh.split(/\r?\n+/).filter(Boolean),e=en.split(/\r?\n+/).filter(Boolean);
+      if(z.length!==e.length)throw new Error(`Mismatched dialogue paragraphs: ${id}`);
+      return z.map((text,index)=>[text,e[index]]);
+    }):copy;
+    if(separate)paragraphBatches.push(id);
+    const keys = paragraphs.map(([zh, en], i) => {
       const key = `${id}.${i}`;
       messages[key] = { person: room, room, text: [zh, en] };
       return key;
@@ -12,6 +19,33 @@
     batches[id] = { room, keys };
     return keys;
   };
+  const attachmentBatch=(id,copy)=>{
+    const keys=lines(id,'wcr_new',[copy]);messages[keys[0]].kind='attachment';attachmentBatches.push(id);
+  };
+  function restoreMessagePresentation(s,raw){
+    if(raw.story?.opening?.presentation===2)return;
+    const known=new Set(s.messages.map(m=>m.key));
+    // Preserve the old first message ID, history order, drafts, unread counts and
+    // delivery flags; expanding existing history must not produce new arrivals.
+    for(const id of paragraphBatches){
+      if(!s.story.delivered.includes(id))continue;
+      const index=s.messages.findIndex(m=>m.kind==='story'&&m.key===`${id}.0`);if(index<0)continue;
+      const original=s.messages[index],extra=[];
+      for(const key of batches[id].keys.slice(1))if(!known.has(key)){extra.push({...original,id:'m'+(++s.counter),key});known.add(key);}
+      s.messages.splice(index+1,0,...extra);
+    }
+    // Earlier versions stored empty attachment batches without a timeline item.
+    // Anchor these between their neighbouring delivered batches rather than
+    // collecting all earned attachments at the bottom of the conversation.
+    for(const id of attachmentBatches){
+      const key=batches[id].keys[0],position=s.story.delivered.indexOf(id);if(position<0||known.has(key))continue;
+      let index=-1;
+      for(let i=position-1;i>=0&&index<0;i--)index=s.messages.findLastIndex(m=>m.kind==='story'&&batches[s.story.delivered[i]]?.keys.includes(m.key));
+      if(index<0)index=s.messages.length-1;
+      const at=s.messages[index]?.at??s.messages[0].at;
+      s.messages.splice(index+1,0,{id:'m'+(++s.counter),kind:'story',key,conversation:'wcr_new',at});known.add(key);
+    }
+  }
   const opening = lines('xueli.opening', 'gg', [
     ['在吗？', 'Hey, you around?'],
     ['我在闲鱼买的那台旧电脑到了。', 'That old PC I bought on Xianyu finally arrived.'],
@@ -66,6 +100,10 @@
     ['谢谢你，但。。', 'Thank you, but..'],
     ['谢谢你', 'Thank you'],
   ]);
+  lines('xueli.chapter-04-homicide','wcr_new',[
+    ['前四项调查已完成。还有一项需要确认。','The first four items have been reviewed. There is one more thing to confirm.'],
+    ['请继续调查保罗·米勒的命案。','Please continue investigating Paul Miller’s homicide.'],
+  ]);
   lines('xueli.chapter-04-company','wcr_new',[
     ['你还记得之前查过的那家公司吗\n\n好像是......湖区设施管理公司\n\n我觉得你可能会找到点新东西','Do you remember that company you looked into before\n\nI think it was...... the Lake District Facilities Management Company\n\nI think you might find something new'],
   ]);
@@ -73,10 +111,10 @@
     ['找到你了，我需要你的帮.....\n\n我这里有一篇新闻\n\n你先看看\n\n看完以后，把它放进「我的文档」里的「未结案件」文件夹\n\n别删掉\n\n我们之后还会用到它','Found you, I need your hel.....\n\nI have a news article here\n\nHave a look first\n\nAfter you read it, put it in the “Unresolved cases” folder in “My Documents”\n\nDon’t delete it\n\nWe’ll need it again'],
   ]);
   lines('xueli.chapter-05-work-notice','wcr_new',[["你有没有觉得很奇怪\n\n救我......\n\n怎么每次查到最后都有这个...湖区设施管理公司\n\n之前的公共工程是他们\n\n现在连那辆巴士也是他们的\n\n我翻到了一份旧文件\n\n救救我......\n\n你看看警察局到底在帮谁做事","Do you find it strange\n\nSave me......\n\nHow does it always end with this... Lake District Facilities Management Company\n\nThe public works before were theirs\n\nNow even that bus belongs to them\n\nI found an old document\n\nPlease save me......\n\nHave a look at who the police are really working for"]]);
-  batches['xueli.chapter-05-terminal']={room:'wcr_new',keys:[]};
+  attachmentBatch('xueli.chapter-05-terminal',['警局内部终端','Police terminal']);
   lines('xueli.chapter-06-vera-site','wcr_new',[["你找到彼得·哈里斯了", "You found Peter Harris"], ["这个名字怎么这么熟悉", "Why does that name sound so familiar"], ["我记得有人以前也调查过他", "I remember somebody else investigated him before"], ["好像是一个记者", "I think it was a reporter"], ["维拉·陈", "Vera Chen"], ["她有一个私人网站，里面可能还留着当年的调查笔记", "She has a personal website. Her investigation notes from back then might still be there"], ["http://vera-chen.home.test/", "http://vera-chen.home.test/"], ["我只记得网址，密码却怎么也想不起来了", "I only remember the address. I just can't remember the password"], ["我的密码究竟是什么呢......", "What on earth is my password......"]]);
-  batches['xueli.chapter-06-opening']={room:'wcr_new',keys:[]};
-  batches['xueli.chapter-06-vera-draft']={room:'wcr_new',keys:[]};
+  attachmentBatch('xueli.chapter-06-opening',['邮件附件','Email attachments']);
+  attachmentBatch('xueli.chapter-06-vera-draft',['邮件草稿','Email draft']);
   // Sent only after the first Annie answer is formally verified.
   // Terse and task-focused, unlike the warmer message before it.
   lines('xueli.annie-01', 'wcr_new', [
@@ -90,7 +128,7 @@
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
   globalThis.StillwaterChatPeople.order.unshift('wcr_new');
   globalThis.StillwaterChatPhotos.push({ id: 'wcr_new', file: 'assets/emblem.svg', source: 'assets/emblem.svg', author: '404 Studio', license: 'Existing project artwork', license_url: 'assets/emblem.svg' });
-  globalThis.StillwaterStoryData = { messages, batches };
+  globalThis.StillwaterStoryData = { messages, batches,paragraphBatches,attachmentBatches };
   globalThis.StillwaterChatStory = { entry: key => messages[key] || null, reply: () => null };
   globalThis.StillwaterChatOpeningView = { visible: () => true, invitation: () => {}, profile: () => '' };
   globalThis.StillwaterChatOpening = {
@@ -98,7 +136,7 @@
     initialize(s) {
       s.messages = [{ id: 'm1', kind: 'story', key: opening[0], conversation: 'gg', at: s.messages[0].at }];
       s.ui.conversation = 'gg';
-      s.story.opening = { edition: 'snowley-remote-v1', elapsed: 0, queue: [], remaining: 650 };
+      s.story.opening = { edition: 'snowley-remote-v1', presentation:2,elapsed: 0, queue: [], remaining: 650 };
       return s;
     },
     hydrate(s, raw) {
@@ -107,8 +145,9 @@
       const queue = [...new Set((Array.isArray(rawQueue) ? rawQueue : []).filter(id => batches[id]?.room === 'wcr_new' && !s.story.delivered.includes(id)))];
       if (s.story.request === 'accepted' && !s.story.delivered.includes('xueli.accepted') && !queue.includes('xueli.accepted')) queue.unshift('xueli.accepted');
       const remaining = raw.story?.opening?.remaining;
-      s.story.opening = { edition: 'snowley-remote-v1', elapsed: Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, raw.story?.opening?.edition === 'snowley-remote-v1' ? 86400000 : Math.max(0,s.messages.filter(m=>opening.includes(m.key)).length-1)*1500)) : 0,
+      s.story.opening = { edition: 'snowley-remote-v1', presentation:2,elapsed: Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, raw.story?.opening?.edition === 'snowley-remote-v1' ? 86400000 : Math.max(0,s.messages.filter(m=>opening.includes(m.key)).length-1)*1500)) : 0,
         queue, remaining: Number.isFinite(remaining) ? Math.max(0, Math.min(remaining, 3500)) : 650 };
+      restoreMessagePresentation(s,raw);
     },
     queueBatch(s, id, batch) {
       if (batch.room !== 'wcr_new') return false;
