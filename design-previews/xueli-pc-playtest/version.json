@@ -1,5 +1,5 @@
 {
-  "version": "chapters-01-07-v41-chapter-seven-review",
+  "version": "chapters-01-07-v42-automatic-static",
   "entry": "notebook-v1.html",
   "features": [
     "public-only-search-registry",
@@ -483,7 +483,7 @@
       6,
       7
     ],
-    "voice": "user-approved-radio-effect-MP3-once-on-Vitie-search",
+    "voice": "author-approved-heavy-synthetic-and-static-first-clip",
     "privateResearchArchives": 1,
     "vitieVisibleReadingSeconds": 15,
     "vitieVoices": 3,
@@ -492,7 +492,23 @@
     "finalInvitation": "one-join-button-shared-deadline",
     "badEnding": "state-and-event-interface-only",
     "fullPreview": "chapters-one-through-seven",
-    "blackPineSearch": "chapter-seven-farm-only-after-existing-unlock"
+    "blackPineSearch": "chapter-seven-farm-only-after-existing-unlock",
+    "ambientStatic": {
+      "automatic": true,
+      "firstDelaySeconds": [
+        3,
+        7
+      ],
+      "gapSeconds": [
+        18,
+        42
+      ],
+      "durationSeconds": 0.9,
+      "voiceOverlapAllowed": true,
+      "usesExistingSoundPreference": true,
+      "stopsOutsideChapterSeven": true,
+      "embeddedLocalWav": true
+    }
   },
   "sourceBranch": "feature/snowley-chapter-seven",
   "publicationBranch": "preview/xueli-pc-playtest",
@@ -520,7 +536,9 @@
     "independentSaveKeys": true,
     "refreshResumesSavedDeadline": true,
     "allChapterSevenSourcesInitiallyUnread": true,
-    "allThreeVoicesEmbedded": true
+    "allThreeVoicesEmbedded": true,
+    "soundReviewEntry": "chapter7-static.html",
+    "soundReviewIndependentSaveKeys": true
   },
   "chapterEightEntry": {
     "reconnectLines": 9,

@@ -2,7 +2,7 @@
   "scope": "full-chapters-one-through-seven-preview",
   "publicationBranch": "preview/xueli-pc-playtest",
   "unitTests": {
-    "passed": 417,
+    "passed": 425,
     "failed": 0
   },
   "build": {
@@ -291,6 +291,60 @@
   ],
   "blackPineFarmScopeTested": true,
   "directChapterSevenReview": {
+    "directEntry": true,
+    "freshChapterSevenFromOpening": true,
+    "allSourcesInitiallyUnread": true,
+    "fullTrail": true,
+    "twentyMinuteDeadline": true,
+    "blackPineFarmOnly": true,
+    "allThreeEmbeddedVoicesDecodedAndHashesMatch": true,
+    "invitationAndBothRoutes": true,
+    "nineMessagesAndComputerGate": true,
+    "goldenSearch": true,
+    "saveIsolation": true,
+    "refreshPreservesDeadlineAndNoReplay": true,
+    "pageErrors": []
+  },
+  "automaticChapterSevenStatic": [
+    {
+      "mode": "overlap-source",
+      "passed": true,
+      "automaticWithoutPlayerButton": true,
+      "voiceOverlap": true,
+      "oneAmbientPlayer": true,
+      "chapterScopeAndPreferences": true,
+      "pageErrors": []
+    },
+    {
+      "mode": "opening-bundle",
+      "passed": true,
+      "automaticWithoutPlayerButton": true,
+      "voiceOverlap": false,
+      "oneAmbientPlayer": true,
+      "chapterScopeAndPreferences": true,
+      "pageErrors": []
+    },
+    {
+      "mode": "blocked-bundle",
+      "passed": true,
+      "automaticWithoutPlayerButton": true,
+      "voiceOverlap": false,
+      "oneAmbientPlayer": true,
+      "chapterScopeAndPreferences": true,
+      "pageErrors": []
+    },
+    {
+      "mode": "earlier-chapter",
+      "passed": true,
+      "automaticWithoutPlayerButton": true,
+      "voiceOverlap": false,
+      "oneAmbientPlayer": true,
+      "chapterScopeAndPreferences": true,
+      "pageErrors": []
+    }
+  ],
+  "approvedFirstVoiceSHA256": "1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411",
+  "directStaticReleaseReview": {
     "directEntry": true,
     "freshChapterSevenFromOpening": true,
     "allSourcesInitiallyUnread": true,
