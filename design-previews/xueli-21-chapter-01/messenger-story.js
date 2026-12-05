@@ -129,6 +129,10 @@
   lines('xueli.chapter-07-countdown','gg',[["奇怪，怎么电脑开始出现倒计时了？", "That’s strange. Why has a countdown appeared on the computer?"]]);
   const reconnectCopy=globalThis.SnowleyChapterEightCopy?.reconnect;
   lines('xueli.chapter-08-reconnect','wcr_new',(reconnectCopy?.zh||[]).map((text,index)=>[text,reconnectCopy.en?.[index]||text]));
+  for(const [name,property]of [['tutorial','tutorial'],['praise','praise'],['true','trueEnding'],['bad2','badEnding']]){
+    const copy=globalThis.SnowleyChapterEightCopy?.[property];
+    lines(`xueli.chapter-08-${name}`,'wcr_new',(copy?.zh||[]).map((text,index)=>[text,copy.en?.[index]||text]));
+  }
   D.people.wcr_new = { name: ['？？？', '？？？'] };
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
   globalThis.StillwaterChatPeople.order.unshift('wcr_new');
@@ -165,9 +169,9 @@
     queueBatch(s, id, batch) {
       if (batch.room !== 'wcr_new') return false;
       const o = s.story.opening;
-      if ((s.story.request === 'accepted'||['xueli.chapter-07-opening','xueli.chapter-08-reconnect'].includes(id)) && !o.queue.includes(id)) {
+      if ((s.story.request === 'accepted'||id==='xueli.chapter-07-opening'||id.startsWith('xueli.chapter-08-')) && !o.queue.includes(id)) {
         if (!o.queue.length) o.remaining = 650;
-        if(['xueli.chapter-07-opening','xueli.chapter-08-reconnect'].includes(id))o.queue.unshift(id);else o.queue.push(id);
+        if(id==='xueli.chapter-07-opening'||id.startsWith('xueli.chapter-08-'))o.queue.unshift(id);else o.queue.push(id);
       }
       return true;
     },
@@ -177,7 +181,7 @@
       // Deliver at most one line per tick, including while the old computer is
       // visible. Progress comes from retained message keys, never wall-clock
       // catch-up, so refreshing cannot replay a line or flood the conversation.
-      if ((s.story.request === 'accepted'||['xueli.chapter-07-opening','xueli.chapter-08-reconnect'].includes(o.queue[0])) && o.queue.length && !globalThis.SnowleyChapterSevenChatOffline?.()) {
+      if ((s.story.request === 'accepted'||o.queue[0]==='xueli.chapter-07-opening'||o.queue[0]?.startsWith('xueli.chapter-08-')) && o.queue.length && !globalThis.SnowleyChapterSevenChatOffline?.() && (globalThis.SnowleyChapterEightChatBatchAllowed?.(o.queue[0])??true)) {
         const id = o.queue[0], batch = batches[id];
         const key = batch.keys.find(key => !s.messages.some(m => m.key === key));
         o.remaining = Math.max(0, o.remaining - dt);

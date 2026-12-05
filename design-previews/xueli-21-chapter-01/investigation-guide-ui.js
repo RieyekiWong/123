@@ -1,4 +1,5 @@
 import {GUIDE_KEY,freshGuide,restoreGuide,guideTrack,syncGuideProgress,recordGuideSearch,guideCopy} from './investigation-guide-model.js';
+import {chapterEightStarted} from './chapter-eight-model.js';
 import {availableChapter} from './chapter-model.js';
 import {chapterLabel} from './chapter-names.js';
 import {CHAPTER_SEVEN_EYE_OPENING} from './chapter-seven-data.js';
@@ -23,6 +24,7 @@ export function createInvestigationGuide({getState,onChapterSevenEyeClick=()=>{}
   }
  }
  function sync(){
+  if(chapterEightStarted(getState())){launcher.hidden=true;panel.hidden=true;return;}
   const state=getState(),visible=state.introSeen&&state.workspace==='computer'&&document.body.dataset.site!=='intro';launcher.hidden=!visible;panel.hidden=!visible||!memo.open||(chapterSevenEntered(state)&&!chapterSevenAppsRevealed(state));
   const label=chapterSevenEntered(state)?CHAPTER_SEVEN_EYE_OPENING.title[state.lang]:t('下一步是什么！',"What's next!");launcher.setAttribute('aria-label',label);launcher.title=label;
   const icon=globalThis.XueliAssets?.[HINT_EYE_FILE]||HINT_EYE_FILE;

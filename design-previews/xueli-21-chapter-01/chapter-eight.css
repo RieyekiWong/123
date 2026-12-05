@@ -1,0 +1,13 @@
+.identity-choices{display:grid;gap:18px;margin:24px 0}
+.identity-choices label{display:flex;align-items:center;gap:16px;cursor:pointer}
+.identity-circle{appearance:none;flex:0 0 22px;width:22px;height:22px;border:2px solid currentColor;border-radius:50%;background:#fffdf2;display:grid;place-content:center;margin:0}
+.identity-circle::before{content:"";width:12px;height:12px;border-radius:50%;background:#2b797b;transform:scale(0)}
+.identity-circle:checked::before{transform:scale(1)}
+.identity-circle:focus-visible{outline:3px solid #2b797b;outline-offset:4px}
+.chapter-ending-screen{position:fixed;inset:0;z-index:60000;background:#000;color:#fff;display:grid;place-items:center;text-align:center}
+.chapter-ending-screen[hidden]{display:none}
+.chapter-ending-copy{padding:32px}
+.chapter-ending-copy h1{font:inherit;font-size:clamp(30px,4vw,52px);letter-spacing:.06em;margin:0 0 24px}
+.chapter-ending-copy h2{font:inherit;font-size:clamp(24px,3vw,36px);margin:0 0 54px}
+.chapter-ending-copy button{font:inherit;font-size:20px;border:3px solid #ddd;background:#000;color:#fff;padding:12px 24px;box-shadow:3px 3px 0 #666}
+body[data-ending=bad1] .guide-launcher,body[data-ending=bad2] .guide-launcher{visibility:hidden}

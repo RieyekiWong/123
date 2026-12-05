@@ -53,7 +53,7 @@ assetPaths.add('desktop-icons/serenity/arrow.png');
 const assetMap={};
 for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/')||file.startsWith('desktop-icons/')||file.startsWith('audio/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
 if(embedAudio)for(const [file,source] of audioSources)assetMap[file]=data(source);
-let css=['chapter.css','../../chat-style.css','desktop-shell.css','chapter-seven.css'].map(name=>{
+let css=['chapter.css','../../chat-style.css','desktop-shell.css','chapter-seven.css','chapter-eight.css'].map(name=>{
   const file=path.join(base,name);
   return read(file).replace(/url\(['"]?([^'")]+)['"]?\)/g,(_m,url)=>`url("${data(path.resolve(path.dirname(file),url))}")`);
 }).join('\n');

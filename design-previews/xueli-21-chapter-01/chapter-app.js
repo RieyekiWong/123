@@ -1,4 +1,7 @@
 import {createChapterSevenStatic} from './chapter-seven-static.js';
+import {chapterEightStarted,enterChapterEight,recordChapterEightSearch,toggleChapterEightIdentity,confirmChapterEightIdentity} from './chapter-eight-model.js';
+import {chapterEightNotebookView,chapterEightResultsView} from './chapter-eight-view.js';
+import {createChapterEightUI} from './chapter-eight-ui.js';
 import {createChapterSevenInvitationUI} from './chapter-seven-invitation-ui.js';
 import {createChapterSevenVitieUI} from './chapter-seven-vitie-ui.js';
 import {createChapterSevenVoice} from './chapter-seven-voice.js';
@@ -50,6 +53,7 @@ let vietyFeedback = null;
 let matthewFeedback = null;
 let veraFeedback=null,veraSiteFeedback=null;
 let investigationGuide=null;
+let chapterEightUI=null;
 let chapterSevenUI=null,chapterSevenVitieUI=null,chapterSevenInvitationUI=null,chapterSevenFeedback=null;
 const chapterSevenVoice=createChapterSevenVoice();
 let searchRequest=0;
@@ -67,7 +71,7 @@ try {
   storageWarning = 'restore';
 }
 
-if(state.chapterSeven.voiceTriggered&&state.chapterSeven.voicePending){state=finishChapterSevenFirstVoice(state);state.query=state.chapterSeven.voicePending;state.searchShown=true;state.app='browser';state.doc=null;delete state.chapterSeven.voicePending;}
+if(state.chapterSeven.voiceTriggered&&state.chapterSeven.voicePending){const query=state.chapterSeven.voicePending;state=finishChapterSevenFirstVoice(state);if(!chapterEightStarted(state)){state.query=query;state.searchShown=true;state.app='browser';state.doc=null;}delete state.chapterSeven.voicePending;}
 // Explicit preview replay changes presentation only; chapter access still comes from saved reviews and reads.
 const introReplay = new URLSearchParams(location.search).get('intro') === '1';
 if(introReplay){state.introSeen=false;state.workspace='chat';}
@@ -129,7 +133,7 @@ const mailParty=value=>typeof value==='string'?value:local(value);
 function chatView() {
   return `<button data-app="chat">${t('返回微信','Return to WeChat')}</button>`;
 }
-const FOLDERS = { personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁老王','The Wang Next Door'],viety:['位体教公开资料','Viety public publications'],'ohio-life':['俄亥俄生活报','Ohio Life'],'snowley-evening':['雪梨镇晚报','Snowley Evening News'],'police-public':['警局公开资料','Public police notices'],'unresolved-cases':['未结案件','Unresolved cases'],'vera-private':['维拉私人网站','Vera private website'],'commercial-weekly':['雪梨镇商业周刊','Snowley Business Weekly'],entertainment:['雪梨镇娱乐报','Snowley Entertainment News'],'snowley-folklore':['雪梨镇怪谈','Snowley Strange Tales'],'snowley-profiles':['雪梨镇人物','Snowley Profiles'],'snowley-daily':['雪梨镇每日新闻','Snowley Daily News'] };
+const FOLDERS = { important: ['重要文件','Important files'], personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁老王','The Wang Next Door'],viety:['位体教公开资料','Viety public publications'],'ohio-life':['俄亥俄生活报','Ohio Life'],'snowley-evening':['雪梨镇晚报','Snowley Evening News'],'police-public':['警局公开资料','Public police notices'],'unresolved-cases':['未结案件','Unresolved cases'],'vera-private':['维拉私人网站','Vera private website'],'commercial-weekly':['雪梨镇商业周刊','Snowley Business Weekly'],entertainment:['雪梨镇娱乐报','Snowley Entertainment News'],'snowley-folklore':['雪梨镇怪谈','Snowley Strange Tales'],'snowley-profiles':['雪梨镇人物','Snowley Profiles'],'snowley-daily':['雪梨镇每日新闻','Snowley Daily News'] };
 // Filing is already recorded by openDocument; this is a transient receipt only.
 const filingNotice=document.createElement('aside');
 filingNotice.id='file-added-notice';filingNotice.hidden=true;
@@ -168,7 +172,7 @@ function filesView() {
   if (state.doc) return readerView(BY_ID[state.doc]);
   const available=fileDocuments(state),children=['unsorted','unresolved-cases'];
   const inFolder=(doc,id)=>doc.folderId===id||id==='personal'&&children.includes(doc.folderId);
-  const emergency=available.find(doc=>doc.id==='CH7-URGENT');
+  const emergency=!chapterEightStarted(state)&&available.find(doc=>doc.id==='CH7-URGENT');
   const emergencyEntry=emergency?`<div class="file-row emergency-file-row"><h2>${escape(local(emergency.title))}</h2><button data-file="CH7-URGENT">${t('打开','Open')}</button></div>`:'';
   if(!state.folder)return `${emergencyEntry}<div class="folder-grid">${Object.keys(FOLDERS).filter(id=>!children.includes(id)&&(available.some(doc=>inFolder(doc,id))||id==='personal'&&matthewStarted(state))).map(id=>folderCard(id,available.filter(doc=>inFolder(doc,id)).length)).join('')}</div>`;
   const documents=available.filter(doc=>doc.folderId===state.folder);
@@ -189,7 +193,7 @@ function chooseCaseFolder(id){
   dialog.onclose=()=>dialog.remove();document.body.append(dialog);dialog.showModal();
 }
 function searchToolbar() {
-  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入完整名称', 'Enter a full name')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${t('互联网资料检索', 'Public web search')}</p></div>`;
+  return `<button class="notebook-shortcut" data-action="toggle-notebook">${t('调查笔记', 'Investigation notes')}</button><button class="text-button browser-home" data-action="browser-home">${t('首页', 'Home')}</button><div class="browser-toolbar"><form id="search-form" class="search-form" role="search"><label class="sr-only" for="query">${t('检索词', 'Search terms')}</label><input id="query" name="query" type="search" value="${escape(state.query)}" placeholder="${t('输入完整名称', 'Enter a full name')}" maxlength="120" autocomplete="off"><button type="submit">${t('检索', 'Search')}</button></form><p class="search-note">${chapterEightStarted(state)?t('内部资料检索','Internal records search'):t('互联网资料检索', 'Public web search')}</p></div>`;
 }
 function mailView() {
   if(state.doc) return readerView(BY_ID[state.doc]);
@@ -197,9 +201,11 @@ function mailView() {
   return `<section class="local-mail"><p class="article-kicker">${t('本地邮件', 'Local mail')}</p><h1>${t('邮件留存', 'Saved mail')}</h1>${mails.map(doc=>`<article class="file-row"><div><h2>${escape(local(doc.title))}</h2><p>${escape(mailParty(doc.mail.from))} → ${escape(mailParty(doc.mail.to))} ${escape(doc.mail.sent)}</p>${doc.mail.state==='draft'?`<strong class="mail-draft-state">${escape(local(doc.status))}</strong>`:''}</div><button data-open="${doc.id}">${t('打开','Open')}</button></article>`).join('')}</section>`;
 }
 function searchHome() {
+  if(chapterEightStarted(state))return `<section class="search-home"><h1>${escape(appName('browser'))}</h1></section>`;
   return `<section class="search-home"><h1>${t('从文章里的完整名称开始。', 'Start with a full name from an article.')}</h1><p>${t('检索公开新闻、商户资料和已发表文章。私人文件请到文件夹中查看。', 'Search public news, business listings and published articles. Private files are in Files.')}</p></section>`;
 }
 function resultsView() {
+  if(chapterEightStarted(state))return chapterEightResultsView({state,results:search(state,state.query),t,local,escape});
   const results = search(state, state.query);
   return `<section class="search-results"><h1>${t('检索：', 'Search: ')}${escape(state.query)}</h1><p class="muted">${results.length} ${t('份资料', 'sources')}</p>${state.searches.length > 1 ? `<div class="search-history">${state.searches.filter(q => q !== state.query && search(state, q).length > 0).slice(-4).map(q => `<button class="text-button" data-search="${escape(q)}">${escape(q)}</button>`).join('')}</div>` : ''}${results.length ? results.map(doc => `<article class="search-result"><p class="result-meta">${escape(sourceName(doc).replace(/\s+[\/—–]\s+/g,' '))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}${state.read.includes(doc.id) ? '   ' + t('已读', 'Read') : ''}</p><h2><button class="text-button" data-open="${doc.id}">${escape(local(doc.title))}</button></h2><p>${escape((local(doc.deck) || local(doc.paragraphs)[0] || t('正文待补充','Full text pending')).slice(0, state.lang === 'en' ? 180 : 80))}…</p><p class="result-meta">${escape(doc.file)}</p></article>`).join('') : `<p class="empty-result">${local(UI_COPY.noResults)}</p>`}</section>`;
 }
@@ -276,11 +282,12 @@ function appointmentView() {
   return `<section class="casebook"><h1 tabindex="-1">${chapterTitle(1,t)}</h1><h2>${local(UI_COPY.prompt)}</h2><p class="tutorial">${t('根据本地备忘、公开报道与约见邮件，分别选择姓氏、名字、地点和所找资料。选择会自动保存，点击提交后才核对。', 'Use the local notes, public reports and appointment email to choose the surname, given name, place and source. Selections save automatically; only Submit checks them.')}</p>${retained.length ? `<details class="legacy-draft"><summary>${t('此前填写的文字（已保留）', 'Earlier writing (retained)')}</summary>${retained.map(([field, value]) => `<p><strong>${local(UI_COPY[field])}</strong> ${escape(value)}</p>`).join('')}</details>` : ''}<form id="case-form" novalidate><div class="answer-fields"><fieldset class="choice-name wide"><legend>${local(UI_COPY.person)}</legend><div class="name-choice-fields">${select('surname', t('姓氏', 'Surname'), 'person')}${select('given', t('名字', 'Given name'), 'person')}</div></fieldset><div class="wide">${select('place', local(UI_COPY.place))}</div><div class="wide">${select('purpose', local(UI_COPY.purpose))}</div></div><div class="submit-row"><button class="primary" type="submit">${t('提交核对', 'Submit for review')}</button><p>${t('四项需要一起核对。未通过时保留当前选择，可以继续检索再提交。', 'All four fields are reviewed together. A mismatch keeps your selections so you can investigate and submit again.')}</p></div>${errors.length ? `<div id="feedback" class="feedback" role="alert"><ul>${[...new Set(errors.map(e => e.code))].map(code => `<li>${escape(FEEDBACK[code][state.lang === 'en' ? 1 : 0])}</li>`).join('')}</ul></div>` : ''}</form>${state.completed ? `<div class="complete-note">${local(UI_COPY.success)} ${chapter2Started(state)?`<button class="text-button" data-case-chapter="2">${t('查看调查笔记', 'View investigation notes')}</button>`:''} <button class="text-button" data-app="chat">${t('查看消息', 'Read messages')}</button></div>` : ''}<div class="help-area"><button class="text-button" data-action="hint">${state.hint ? state.hint < 3 ? t('再给一点提示', 'Another hint') : t('已展开全部提示', 'All hints shown') : t('卡住了？查看提示', 'Stuck? Show a hint')}${state.hint ? `   ${state.hint}/3` : ''}</button>${local(HINTS).slice(0, state.hint).map((hint, i) => `<p>${i + 1}. ${escape(hint)}</p>`).join('')}</div><div class="bottom-links"><button class="text-button" data-app="browser">${t('← 回资料里继续看', '← Back to the sources')}</button><span>${t('选择自动保存', 'Selections save automatically')}</span></div></section>`;
 }
 function casebookNavView(current){
-  return `<nav class="chapter-tabs" aria-label="${t('调查章节','Investigation chapters')}"><button data-case-chapter="1" aria-pressed="${current===1}">${chapterTitle(1,t)}</button>${chapter2Started(state)?`<button data-case-chapter="2" aria-pressed="${current===2}">${chapterTitle(2,t)}</button>`:''}${unlockedChapter(state)>=3?`<button data-case-chapter="3" aria-pressed="${current===3}">${chapterTitle(3,t)}</button>`:''}${vietyStarted(state)?`<button data-case-chapter="4" aria-pressed="${current===4}">${chapterTitle(4,t)}</button>`:''}${matthewStarted(state)?`<button data-case-chapter="5" aria-pressed="${current===5}">${chapterTitle(5,t)}</button>`:''}${veraStarted(state)?`<button data-case-chapter="6" aria-pressed="${current===6}">${chapterTitle(6,t)}</button>`:''}${chapterSevenEntered(state)?`<button data-case-chapter="7" aria-pressed="${current===7}">${chapterTitle(7,t)}</button>`:''}</nav>`;
+  return `<nav class="chapter-tabs" aria-label="${t('调查章节','Investigation chapters')}"><button data-case-chapter="1" aria-pressed="${current===1}">${chapterTitle(1,t)}</button>${chapter2Started(state)?`<button data-case-chapter="2" aria-pressed="${current===2}">${chapterTitle(2,t)}</button>`:''}${unlockedChapter(state)>=3?`<button data-case-chapter="3" aria-pressed="${current===3}">${chapterTitle(3,t)}</button>`:''}${vietyStarted(state)?`<button data-case-chapter="4" aria-pressed="${current===4}">${chapterTitle(4,t)}</button>`:''}${matthewStarted(state)?`<button data-case-chapter="5" aria-pressed="${current===5}">${chapterTitle(5,t)}</button>`:''}${veraStarted(state)?`<button data-case-chapter="6" aria-pressed="${current===6}">${chapterTitle(6,t)}</button>`:''}${chapterSevenEntered(state)?`<button data-case-chapter="7" aria-pressed="${current===7}">${chapterTitle(7,t)}</button>`:''}${chapterEightStarted(state)?`<button data-case-chapter="8" aria-pressed="${current===8}">${chapterTitle(8,t)}</button>`:''}</nav>`;
 }
 function casebookView() {
   const current = state.casebookChapter <= unlockedChapter(state) ? state.casebookChapter : 1;
   const nav = casebookNavView(current);
+  if(current===8&&chapterEightStarted(state))return nav+chapterEightNotebookView({state,t,local,escape});
   if(current===1 || unlockedChapter(state)<2) return nav + appointmentView();
   if(current===3 && unlockedChapter(state)>=3) return nav + noraCasebookView({state,t,local,escape,feedback:noraFeedback});
   if(current===4&&vietyStarted(state))return nav+vietyCasebookView({state,t,local,escape,feedback:vietyFeedback});
@@ -298,6 +305,7 @@ function casebookView() {
 }
 function render({ focus = false, restore = true } = {}) {
   photoViewer?.close();
+  const chapterEightEntry=enterChapterEight(state);if(chapterEightEntry!==state){state=chapterEightEntry;persist();}
   music.setChapter(unlockedChapter(state));
   if(!chapterSevenEntered(state)&&state.workspace==='computer'&&((state.app==='casebook'||state.notebookOpen)&&state.casebookChapter===6||BY_ID[state.doc]?.chapter===6)){
     const entered=enterChapterSix(state);if(entered!==state){state=entered;persist();}
@@ -315,8 +323,8 @@ function render({ focus = false, restore = true } = {}) {
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
   document.body.className = state.lang === 'en' ? 'en' : '';
   const activeBlog = state.app !== 'desktop' && BY_ID[state.doc]?.kind === 'blog' ? BY_ID[state.doc] : null;
-  const activeObjective=chapterSevenEntered(state)?['紧急.txt','Emergency.txt']:matthewStarted(state)?['查看本地文件与警局内部终端，继续调查。','Examine local files and the police terminal to continue investigating.']:vietyStarted(state)?['查阅位体教公开资料与独立新闻，核对调查笔记。','Read the Viety Church publications and independent reports to review your investigation notes.']:objective(state);
-  document.title = (chapterSevenEntered(state)?chapterTitle(7,t):activeBlog ? local(activeBlog.title) + (activeBlog.blogPage === 'home' ? '' : ' ' + local(BY_ID['blog-home'].title)) : state.app==='police'?t('警局内部终端','Police terminal'):state.casebookChapter===6&&veraStarted(state)?chapterTitle(6,t):state.casebookChapter===5&&matthewStarted(state)?chapterTitle(5,t):state.app==='viety'?'VIETY':state.casebookChapter===4&&vietyStarted(state)?chapterTitle(4,t):state.casebookChapter===3&&unlockedChapter(state)>=3?chapterTitle(3,t):chapter2Started(state) && state.casebookChapter === 2 ? chapterTitle(2,t) : chapterTitle(1,t)) + ' ' + t('雪梨镇','Snowley');
+  const activeObjective=chapterEightStarted(state)?['无敌搜索','Invincible Search']:chapterSevenEntered(state)?['紧急.txt','Emergency.txt']:matthewStarted(state)?['查看本地文件与警局内部终端，继续调查。','Examine local files and the police terminal to continue investigating.']:vietyStarted(state)?['查阅位体教公开资料与独立新闻，核对调查笔记。','Read the Viety Church publications and independent reports to review your investigation notes.']:objective(state);
+  document.title = (chapterEightStarted(state)?chapterTitle(8,t):chapterSevenEntered(state)?chapterTitle(7,t):activeBlog ? local(activeBlog.title) + (activeBlog.blogPage === 'home' ? '' : ' ' + local(BY_ID['blog-home'].title)) : state.app==='police'?t('警局内部终端','Police terminal'):state.casebookChapter===6&&veraStarted(state)?chapterTitle(6,t):state.casebookChapter===5&&matthewStarted(state)?chapterTitle(5,t):state.app==='viety'?'VIETY':state.casebookChapter===4&&vietyStarted(state)?chapterTitle(4,t):state.casebookChapter===3&&unlockedChapter(state)>=3?chapterTitle(3,t):chapter2Started(state) && state.casebookChapter === 2 ? chapterTitle(2,t) : chapterTitle(1,t)) + ' ' + t('雪梨镇','Snowley');
   root.innerHTML = `<header class="sample-strip"><p>${t('STILLWATER 2.1   独立章节样本', 'STILLWATER 2.1   CHAPTER SAMPLE')}</p><div><button data-action="language">${t('English', '中文')}</button></div></header>${storageWarning ? `<div class="storage-warning" role="status">${storageWarning === 'restore' ? t('样本存档暂时无法读取，原始内容已保留。现在可以临时试玩；如需重新保存，请用底部的“重开样本”确认。正式游戏存档未动。', 'The sample save could not be read and has been kept intact. You can play without saving, or confirm “Restart sample” to start a new sample save. Production saves are untouched.') : t('浏览器未能保存这个样本。可以继续试玩，但刷新后可能回到之前的进度。', 'The browser could not save this sample. You can continue, but a refresh may return to earlier progress.')}</div>` : ''}<div class="desktop ${chapterSevenControlLocked(state)?'linear-chapter-seven':''}"><header class="desk-header"><div><p class="desk-brand pixel">${t('远程控制','Remote control')}</p></div><p class="objective"><small>${t('正在想的事', 'THE QUESTION')}</small>${escape(activeObjective[state.lang === 'en' ? 1 : 0])}</p></header><div class="desktop-layout"><nav class="desktop-icons" aria-label="${t('已发现的程序', 'Available apps')}">${unlocked.map(app => `<button class="desktop-icon" data-app="${app}" aria-label="${escape(t('打开', 'Open ') + appName(app))}">${art(`app-${app}`)}<span class="icon-label">${escape(appName(app))}</span></button>`).join('')}</nav>${state.app === 'desktop' ? `<main class="desktop-rest" aria-label="${t('桌面', 'Desktop')}"></main>` : `<main class="window"><header class="window-title" data-app="${state.app}"><p>${appName(state.app)}</p><div class="title-controls"><button data-action="minimize" aria-label="${t('最小化窗口', 'Minimize window')}">—</button><button data-action="close-window" aria-label="${t('关闭窗口', 'Close window')}">×</button></div></header><div class="window-content" tabindex="-1">${names[state.app]?.() || chatView()}</div></main>`}</div></div><nav class="taskbar" aria-label="${t('程序切换', 'Switch apps')}"><span class="task-label pixel">X</span>${unlocked.map(app => `<button data-app="${app}" aria-pressed="${state.app === app}">${escape(appName(app))}</button>`).join('')}<span class="clock">${t('2026年11月','November 2026')}</span><button class="text-button" title="${t('点击、打字与消息提示音', 'Click, typing and message sounds')}" data-action="click-sound" aria-pressed="${state.clickSound}">${state.clickSound ? t('交互音效：开', 'Interaction sounds: on') : t('交互音效：关', 'Interaction sounds: off')}</button><button class="text-button" data-action="reset">${t('重开样本', 'Restart sample')}</button></nav><dialog class="reset-dialog"><h2>${t('从这段调查的开头重来？', 'Restart this sample?')}</h2><p>${t('只重开本试玩的调查与聊天，不会清除正式游戏或原版微信记录。', 'This restarts this sample investigation and chat. Production game and messenger records are retained.')}</p><button data-action="cancel-reset">${t('继续当前调查', 'Keep investigating')}</button><button class="primary" data-action="confirm-reset">${t('重开这个样本', 'Restart this sample')}</button></dialog>`;
   const reader = root.querySelector('.reader');
   if (reader) reader.style.setProperty('--reading-size', `${state.readerSize}px`);
@@ -333,7 +341,7 @@ function render({ focus = false, restore = true } = {}) {
   }
   if(chapterSevenControlLocked(state))for(const button of root.querySelectorAll('[data-open]'))if(!chapterSevenSourceAllowed(state,BY_ID[button.dataset.open])){button.disabled=true;button.title=t('第七章暂不可用','Locked during Chapter Seven');}
   if(chapterSevenControlLocked(state))for(const button of root.querySelectorAll('[data-action=reset],[data-action=confirm-reset]'))button.disabled=true;
-  workspace?.sync();investigationGuide?.sync();musicControls.sync();vietyInstaller?.sync();policeInstaller?.sync();chapterSevenUI?.sync();chapterSevenVitieUI?.sync();chapterSevenInvitationUI?.sync();chapterSevenStatic.sync();
+  workspace?.sync();investigationGuide?.sync();musicControls.sync();vietyInstaller?.sync();policeInstaller?.sync();chapterSevenUI?.sync();chapterSevenVitieUI?.sync();chapterSevenInvitationUI?.sync();chapterEightUI?.sync();chapterSevenStatic.sync();
   requestAnimationFrame(checkPoliceMailEnd);
   if(showMailUnlock)showMailQueryNotice();
   if(!mailQueryNotice.hidden)mailQueryNotice.textContent=t('警局内部邮件权限已经全部打开！','All police internal mail permissions are now enabled!');
@@ -377,7 +385,7 @@ function goDocument(id, app) {
   if(!chapterSevenSourceAllowed(state,BY_ID[id]))return;
   rememberScroll();
   if(BY_ID[id]?.policeSection&&canRead(state,id))state=switchPoliceSection(state,BY_ID[id].policeSection);
-  const newlyFiled=isBrowserDocument(BY_ID[id]) && BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY' && !BY_ID[id].manualFiling && !state.read.includes(id);
+  const newlyFiled=!chapterEightStarted(state)&&isBrowserDocument(BY_ID[id]) && BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY' && !BY_ID[id].manualFiling && !state.read.includes(id);
   const next = openDocument(state, id, app==='files'?'files':state.app==='viety'&&BY_ID[id]?.publicationType==='official'?'viety':undefined);
   if (next === state) return;
   state = next;
@@ -403,7 +411,7 @@ window.addEventListener('hashchange',()=>{
   if(workspace&&state.remoteConnected)goWebsite(url,{connect:true});
 });
 function doSearch(query) {
-  if(state.chapterSeven.vitie.inputStarted&&!state.chapterSeven.vitie.inputComplete)return;
+  if(chapterSevenEventActive(state)&&state.chapterSeven.vitie.inputStarted&&!state.chapterSeven.vitie.inputComplete)return;
   if(!chapterSevenAppAllowed(state,'browser'))return;
   rememberScroll();
   state.query = String(query).trim().slice(0, 120);
@@ -417,7 +425,9 @@ function doSearch(query) {
     state.searchShown=true;state.doc=null;
     state=rememberReadingView(state,0);
     state=beginChapterSevenEncounter(state,state.query);
+    state=recordChapterEightSearch(state,state.query);
     persist();render({focus:true,restore:false});
+    if(chapterEightStarted(state))workspace.completeChapter('chapter-08-'+state.chapterEight.guidance);
     announce(`${search(state,state.query).length} ${t('份检索结果','search results')}`);
   };
   if(playVoice){state.chapterSeven.voicePending=state.query;persist();chapterSevenVoice.play().finally(()=>{state=finishChapterSevenFirstVoice(state);delete state.chapterSeven.voicePending;if(chapterSevenEventActive(state))finishSearch();else persist();});return;}
@@ -442,7 +452,7 @@ root.addEventListener('click', event => {
   if(button.hasAttribute('data-viety-home')){rememberScroll();state.doc=null;state=rememberReadingView(state,0);persist();render({restore:false});return;}
   if(button.hasAttribute('data-viety-casebook')&&vietyStarted(state)){rememberScroll();state.casebookChapter=4;state=switchReadingApp(state,'casebook');persist();render({focus:true,restore:false});return;}
   if(button.dataset.caseLine&&chapterSixAvailableLines(state).some(line=>line.id===button.dataset.caseLine)){rememberScroll();state.casebookLine=button.dataset.caseLine;persist();render();root.querySelector('#chapter-six-question-'+(button.dataset.caseLine==='hotel'?4:1))?.scrollIntoView({block:'start'});return;}
-  if (button.dataset.caseChapter) { const chapter = Number(button.dataset.caseChapter); if (chapter >= 1 && chapter <= Math.min(7,unlockedChapter(state))) { rememberScroll(); state.casebookChapter = chapter; persist(); render({focus:true,restore:false}); } return; }
+  if (button.dataset.caseChapter) { const chapter = Number(button.dataset.caseChapter); if (chapter >= 1 && chapter <= Math.min(8,unlockedChapter(state))) { rememberScroll(); state.casebookChapter = chapter; persist(); render({focus:true,restore:false}); } return; }
   if (button.dataset.folder) { rememberScroll(); state.folder = button.dataset.folder; state.doc = null; state=rememberReadingView(state); persist(); render(); return; }
   if (button.dataset.file) return goDocument(button.dataset.file, 'files');
   if (button.dataset.removeClipping !== undefined) { state.clippings.splice(Number(button.dataset.removeClipping), 1); persist(); render(); return; }
@@ -495,6 +505,7 @@ root.addEventListener('input', event => {
 });
 root.addEventListener('change', event => {
   const field = event.target;
+  if(field.dataset.ch8Identity){state=toggleChapterEightIdentity(state,field.dataset.ch8Identity);persist();const submit=root.querySelector('#chapter-eight-identity-form button[type=submit]');if(submit)submit.disabled=!state.chapterEight.selection.length||!!state.chapterEight.decision;return;}
   if(field.dataset.chapterSevenField&&Object.hasOwn(state.chapterSeven.draft,field.dataset.chapterSevenField)){state.chapterSeven.draft[field.dataset.chapterSevenField]=field.value.slice(0,500);chapterSevenFeedback=null;root.querySelector('#chapter-seven-feedback')?.remove();persist();return;}
   if(field.dataset.chapterSixField&&Object.hasOwn(state.chapterSix.draft,field.dataset.chapterSixField)){state.chapterSix.draft[field.dataset.chapterSixField]=field.value.slice(0,500);veraFeedback=null;root.querySelector('#vera-feedback')?.remove();persist();return;}
   if(field.dataset.veraField&&Object.hasOwn(state.vera.draft,field.dataset.veraField)){state.vera.draft[field.dataset.veraField]=field.value.slice(0,500);veraFeedback=null;root.querySelector('#vera-feedback')?.remove();persist();return;}
@@ -516,6 +527,7 @@ root.addEventListener('change', event => {
 });
 root.addEventListener('submit', event => {
   event.preventDefault();
+  if(event.target.id==='chapter-eight-identity-form'){rememberScroll();const next=confirmChapterEightIdentity(state);if(next===state)return;state=next;persist();workspace.completeChapter('chapter-08-'+state.chapterEight.decision);render();workspace.openMessages('wcr_new',{scripted:true});return;}
   if(event.target.id==='chapter-seven-form'){rememberScroll();const result=submitChapterSeven(state);state=result.state;chapterSevenFeedback=result;persist();render();root.querySelector('#chapter-seven-feedback')?.scrollIntoView({block:'nearest'});return;}
   if(event.target.id==='vera-case-form'){rememberScroll();const result=submitChapterSix(state);state=result.state;veraFeedback=result;persist();render();root.querySelector('#vera-feedback')?.scrollIntoView({block:'nearest'});return;}
   if(event.target.id==='vera-site-login'){rememberScroll();const result=unlockVeraSite(state,new FormData(event.target).get('veraPassword'));state=result.state;veraSiteFeedback={ok:result.ok};persist();render({focus:true,restore:false});return;}
@@ -567,6 +579,7 @@ investigationGuide=createInvestigationGuide({getState:()=>state,onChapterSevenEy
 chapterSevenUI=createChapterSevenUI({getState:()=>state,setState:next=>{state=next;},persist,openSource:goDocument,showComputer(app='browser'){state=switchReadingApp(state,app);state.workspace='computer';state.remoteConnected=true;persist();render();},opening:()=>workspace?.chapterSevenOpening(),presentOpening:()=>workspace?.openMessages('wcr_new',{scripted:true}),announceCountdown:()=>workspace?.chapterSevenCountdown(),onAutomaticClick:()=>desktopClick.play(),onAutomaticTyping:()=>desktopClick.type(),casebookNavigation:()=>casebookNavView(7)});
 chapterSevenVitieUI=createChapterSevenVitieUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,onAutomaticTyping:()=>desktopClick.type(),renderSearch(){render({restore:false});},openArchive(){state=openDocument(state,CHAPTER_SEVEN_VITIE_ARCHIVE);persist();render({restore:false});}});
 chapterSevenInvitationUI=createChapterSevenInvitationUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,render:()=>render({restore:false}),onRecovery:()=>workspace?.openMessages('wcr_new',{scripted:true})});
+chapterEightUI=createChapterEightUI({getState:()=>state,setState:next=>{state=next;},persist,render:()=>render(),rememberScroll,music,workspace:()=>workspace});
 function startWorkspace() {
   music.setChapter(unlockedChapter(state));
   music.start();

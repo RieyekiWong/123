@@ -1,0 +1,41 @@
+{
+  "chapterTests": {
+    "passed": 440,
+    "failed": 0
+  },
+  "rootTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "chatBrowserTests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "chapterEightBrowser": {
+    "passed": true,
+    "checks": [
+      "reconnect once, gold icon, important folder first, blank initial notebook",
+      "14 real searches and document opens, exact Chinese and English rendering, no premature question",
+      "Tired through singleton, mute/volume/pause retained, letter end opens standard notebook, circular independent toggles, refresh",
+      "Bad End 2 exact 18 lines, persisted black screen, explicit checkpoint return, five-name true ending",
+      "broad search gets tutorial only once; old chapters, codes alone and names alone excluded",
+      "Bad End 1 black screen, invitation retry restores saved time; no join then recovers at deadline"
+    ],
+    "browserErrors": []
+  },
+  "chapterEightCheckpointBrowser": {
+    "passed": true,
+    "checks": [
+      "shipped chapter8.html checkpoint opens, searches, refreshes and preserves all four production save keys",
+      "timeout during Chapter Seven garbled typing does not leave Chapter Eight search locked"
+    ],
+    "browserErrors": []
+  },
+  "exactChineseRecords": 14,
+  "pairedChineseEnglishParagraphs": 367,
+  "voiceSHA256": {
+    "stephen_vitie_invitation.mp3": "c4645e79778676fae6c99265feb60fbf60c4a836c4568af0562655e5c23b758b",
+    "stephen_vitie_second.mp3": "4a93d7f938c25e30ee337921bc1aed34f88524b42e58fddca2fc453efcbb8a30",
+    "stephen_vitie_voice.mp3": "1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411"
+  }
+}

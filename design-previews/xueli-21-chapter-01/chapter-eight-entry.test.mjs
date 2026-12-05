@@ -38,5 +38,5 @@ test('chapter seven Black Pine queries search only its unlocked farm source, whi
  assert.deepEqual(ids(s,'黑松'),[]);s=openDocument(s,'CH7-NEWS-METEORITE');
  for(const query of ['黑松','黑松农场','Black Pine','BLACK PINE FARM'])assert.deepEqual(ids(s,query),['CH7-NEWS-FARM']);
  const restored=hydrate(JSON.parse(JSON.stringify(chapterSevenTrailFixture())));for(const query of ['黑松','Black Pine'])assert.deepEqual(ids(restored,query),['CH7-NEWS-FARM']);
- const eighth=S.recoverChapterSevenControl(restored,at+S.CHAPTER_SEVEN_DURATION);for(const query of ['黑松','Black Pine']){assert.ok(ids(eighth,query).includes('CH6-NEWS-02'));assert.ok(ids(eighth,query).includes('CH6-SIDE-BLACK-PINE'));}
+ const eighth=S.recoverChapterSevenControl(restored,at+S.CHAPTER_SEVEN_DURATION);for(const query of ['黑松','Black Pine'])assert.deepEqual(ids(eighth,query),[]);
 });

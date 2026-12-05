@@ -1,4 +1,5 @@
 import {veraStarted,veraSiteAvailable,veraWarningAvailable} from './vera-model.js';
+import {rewindChapterEightChat,chapterEightChatBatchAllowed} from './chapter-eight-chat.js';
 import {chapterSevenEntered,chapterSevenControlLocked,chapterSevenControlRestored,chapterEightReconnectPending,chapterSevenCountdownStarted,chapterSevenDisconnected} from './chapter-seven-model.js';
 import {CHAPTER_SEVEN_OPENING} from './chapter-seven-data.js';
 import {VERA_SITE_URL} from './chapter-six-data.js';
@@ -26,6 +27,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   function restrictStory(record) {
     const state=getState();
     const blocked=['xueli.old-lake',...(!chapterSevenControlRestored(state)?['xueli.chapter-08-reconnect']:[]),...(!chapterSevenEntered(state)?['xueli.chapter-07-opening','xueli.chapter-07-countdown']:[]),...(!chapter1Verified(state)?['xueli.local-file']:[]),...(!annieQuestionVerified(state,1)?['xueli.annie-01']:[]),...(!chapterVerified(state,'chapter-02')?['xueli.chapter-02']:[]),...(!noraBlogAvailable(state)?['xueli.nora-blog']:[]),...(!noraComplete(state)?['xueli.chapter-03']:[]),...(!vietyGuideReady(state)?['xueli.chapter-04-company']:[]),...(!vietyHomicideGuideReady(state)?['xueli.chapter-04-homicide']:[]),...(!matthewStarted(state)?['xueli.chapter-05']:[]),...(!policeAttachmentAvailable(state)?['xueli.chapter-05-terminal']:[]),...(!policeWorkNoticeAvailable(state)?['xueli.chapter-05-work-notice']:[]),...(!veraStarted(state)?['xueli.chapter-06-opening']:[]),...(!veraSiteAvailable(state)?['xueli.chapter-06-vera-site']:[]),...(!veraWarningAvailable(state)?['xueli.chapter-06-vera-draft']:[])];
+    for(const id of ['chapter-08-tutorial','chapter-08-praise','chapter-08-true','chapter-08-bad2'])if(!chapterVerified(state,id))blocked.push(CHAPTER_MAIL[id].batch);
     const future=key=>typeof key==='string' && blocked.some(id=>key===id||key.startsWith(id+'.'));
     const list=v=>Array.isArray(v)?v:[];
     const removed=list(record.messages).filter(m=>future(m.key));
@@ -51,12 +53,13 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
   } catch { /* The in-memory gate still applies, and the original is preserved. */ }
   globalThis.SnowleyChapterSevenChatOffline=()=>chapterSevenDisconnected(getState());
+  globalThis.SnowleyChapterEightChatBatchAllowed=id=>chapterEightChatBatchAllowed(getState(),id);
   const chat = globalThis.StillwaterChat.create({ t, esc, storageKey: CHAT_KEY,
     assetBase: '../../', canPersist: () => chatWritable,followUnreadOnOpen:true,
     getRoute: () => mounted ? 'chat' : 'computer', isConversationVisible: () => !getState().directory,
     audio: { effect() {} }, onIncoming: messages => { if(messages.length){latestIncoming=messages.at(-1);messageDismissed=false;} updateBadge(); },
   });
-  const entryPending=()=>chapterEightReconnectPending(getState(),chat.storyState().delivered);
+  const entryPending=()=>chapterEightReconnectPending(getState(),chat.storyState().delivered)||!!getState().chapterEight?.decision&&['messages','cut'].includes(getState().chapterEight.endingPhase);
   const computerLinks='[data-connect-remote],[data-ch6-opening-vera],[data-ch6-opening-price],[data-vera-site-link],[data-ch6-vera-draft],[data-ch5-notice],[data-ch5-news],[data-ch5-install]';
   const canConnect = () => getState().remoteConnected || chat.storyState().delivered.includes('xueli.remote-ready');
   function connectionCard() {
@@ -114,7 +117,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     // A player may solve the sample before accepting the request. Keep the
     // notice, then enqueue the guide's report only after explicit acceptance.
     if (id === 'chapter-01') chat.deliverStory('xueli.appointment-confirmed');
-    if (chat.storyState().request === 'accepted'||id==='chapter-08-entry') chat.deliverStory(spec.batch);
+    if (chat.storyState().request === 'accepted'||id.startsWith('chapter-08-')) chat.deliverStory(spec.batch);
     if (first) { persist(); if (audible) notify(); }
     updateBadge();
     return first;
@@ -155,6 +158,9 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
     }
     if(chapterSevenControlLocked(state))notice.hidden=true;
+    // The final identity form uses the same right-hand notebook space as the
+    // normal message toast. Retain its unread badge without covering choices.
+    if(state.chapterEight?.letterRead&&!state.chapterEight.decision&&state.workspace==='computer'&&state.casebookChapter===8&&(state.notebookOpen||state.app==='casebook'))notice.hidden=true;
     connectionCard();chapterFiveAttachments();chapterSevenPresence();
     const waiting=entryPending();
     tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterSevenControlLocked(state)||waiting;
@@ -309,6 +315,14 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   window.addEventListener('pagehide', () => { rememberChat(); persist(); clearInterval(timer); });
   return {
     sync,
+    storyDelivered:id=>chat.storyState().delivered.includes(id),
+    chapterEightDisconnected(){
+      const last=host.querySelector('[data-story-key="xueli.chapter-08-bad2.17"] .chat-message-content');
+      if(last&&!last.querySelector('[data-ch8-disconnected]')){const status=document.createElement('p');status.dataset.ch8Disconnected='';status.textContent=t('连接中断','Connection lost');last.append(status);}
+    },
+    rewindChapterEightEnding(){
+      chat.reset({keepAI:true,initialState:rewindChapterEightChat(chat.snapshot())});mounted=false;lastLang='';lastDirectory=null;latestIncoming=null;messageDismissed=false;dismissed.delete('chapter-08-bad2');
+    },
     chapterSevenOpening(){
       if(!chapterSevenEntered(getState()))return {delivered:false};
       const before=chat.storyState().delivered.includes('xueli.chapter-07-opening');

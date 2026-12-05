@@ -42,9 +42,10 @@ export function createChapterSevenInvitationUI({getState,setState,persist,render
      Promise.resolve().then(()=>voice.play({file:CHAPTER_SEVEN_INVITATION_VOICE_FILE,timeoutMs:45000})).catch(()=>{}).finally(()=>{playing=false;commit(finishChapterSevenInvitationVoice(getState()));sync();});
     }
    }
+   if(getState().chapterSeven.resolution==='bad')control(false);
    presentResolution();
    const s=getState(),bad=s.chapterSeven.resolution==='bad';
-   const show=s.introSeen&&document.body.dataset.site!=='intro'&&(bad||chapterSevenEventActive(s)&&s.chapterSeven.invitation.voiceFinished&&!playing);
+   const show=s.introSeen&&document.body.dataset.site!=='intro'&&chapterSevenEventActive(s)&&s.chapterSeven.invitation.voiceFinished&&!playing;
    panel.hidden=!show;control(show);if(!show)return;
    const key=s.lang+':'+bad;
    if(stamp!==key){

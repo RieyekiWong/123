@@ -42,7 +42,7 @@ test('no choice at zero restores control, unlocks only the chapter-eight message
  assert.equal(S.recoverChapterSevenControl(s,deadline-1),s);s=S.recoverChapterSevenControl(s,deadline);
  assert.equal(s.chapterSeven.resolution,'recovered');assert.equal(S.chapterSevenControlLocked(s),false);assert.equal(S.chapterSevenClock(s,deadline),'00:00');
  assert.ok(unlockedApps(s).includes('police'));assert.ok(unlockedApps(s).includes('mail'));assert.deepEqual(s.read,reads);assert.equal(s.noteDraft,note);
- assert.equal(chapterVerified(s,'chapter-08-entry'),true);assert.equal(availableChapter(s),7);assert.equal(S.acceptChapterSevenInvitation(s,deadline),s);
+ assert.equal(chapterVerified(s,'chapter-08-entry'),true);assert.equal(availableChapter(s),8);assert.equal(S.acceptChapterSevenInvitation(s,deadline),s);
  s={...s,workspace:'chat'};s=restored(s);assert.equal(s.workspace,'chat');assert.equal(s.chapterSeven.resolution,'recovered');assert.equal(s.chapterSeven.deadlineAt,deadline);
  assert.equal(S.recoverChapterSevenControl(s,deadline+1000),s);
 });

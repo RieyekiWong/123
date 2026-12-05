@@ -223,7 +223,7 @@ export const CHAPTER_SEVEN_RECONNECT_LINES={
  get zh(){return globalThis.SnowleyChapterEightCopy?.reconnect.zh||[];},
  get en(){return globalThis.SnowleyChapterEightCopy?.reconnect.en||[];},
 };
-export function freshChapterSevenInvitation(){return {voiceTriggered:false,voiceFinished:false,acceptedAt:null,recoveredAt:null,badEndingNotified:false,recoveryNotified:false};}
+export function freshChapterSevenInvitation(){return {voiceTriggered:false,voiceFinished:false,acceptedAt:null,recoveredAt:null,badEndingNotified:false,recoveryNotified:false,returnRemaining:null};}
 function restoreChapterSevenInvitation(raw,vitie){
  const out=freshChapterSevenInvitation();
  out.voiceTriggered=vitie.archiveFinished&&raw?.voiceTriggered===true;
@@ -233,6 +233,7 @@ function restoreChapterSevenInvitation(raw,vitie){
  out.recoveredAt=stamp(raw?.recoveredAt);
  out.badEndingNotified=!!out.acceptedAt&&raw?.badEndingNotified===true;
  out.recoveryNotified=!!out.recoveredAt&&raw?.recoveryNotified===true;
+ out.returnRemaining=Number.isFinite(raw?.returnRemaining)?Math.max(0,Math.min(CHAPTER_SEVEN_DURATION,raw.returnRemaining)):null;
  return out;
 }
 export function finishChapterSevenArchive(state,{visible=false,atEnd=false}={}){
@@ -255,5 +256,13 @@ export function acceptChapterSevenInvitation(state,now=Date.now()){
  // Resolve expiration first, so the two mutually exclusive routes cannot race.
  const expired=recoverChapterSevenControl(state,now);if(expired!==state)return expired;
  if(!chapterSevenEventActive(state)||!state.chapterSeven.invitation.voiceFinished||chapterSevenRemaining(state,now)===null)return state;
- return {...state,chapterSeven:{...state.chapterSeven,resolution:'bad',invitation:{...state.chapterSeven.invitation,acceptedAt:now}}};
+ return {...state,chapterSeven:{...state.chapterSeven,resolution:'bad',invitation:{...state.chapterSeven.invitation,acceptedAt:now,returnRemaining:chapterSevenRemaining(state,now)}}};
+}
+export function returnChapterSevenInvitation(state,now=Date.now()){
+ if(!chapterSevenEntered(state)||state.chapterSeven.resolution!=='bad'||!state.chapterSeven.invitation.voiceFinished)return state;
+ const previous=state.chapterSeven,remaining=previous.invitation.returnRemaining??Math.max(0,previous.deadlineAt-previous.invitation.acceptedAt);
+ // Explicitly restore the pre-choice checkpoint. Keep its remaining time,
+ // rather than granting a new twenty minutes or counting time in the ending.
+ const startedAt=now-(CHAPTER_SEVEN_DURATION-remaining);
+ return {...state,workspace:'computer',app:'browser',notebookOpen:false,clippingsOpen:false,chapterSeven:{...previous,enteredAt:Math.min(previous.enteredAt,startedAt),startedAt,deadlineAt:now+remaining,resolution:'controlled',invitation:{...previous.invitation,acceptedAt:null,badEndingNotified:false,returnRemaining:null}}};
 }

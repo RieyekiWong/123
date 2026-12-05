@@ -1,4 +1,5 @@
 import {chapterSevenControlRestored} from './chapter-seven-model.js';
+import {chapterEightStarted} from './chapter-eight-model.js';
 import {chapterLabel} from './chapter-names.js';
 import { annieComplete } from './annie-model.js';
 import { noraBlogAvailable, noraComplete } from './nora-model.js';
@@ -7,6 +8,10 @@ import {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable} from
 import {veraStarted,veraSiteAvailable,veraWarningAvailable} from './vera-model.js';
 /* Register actual completed chapters here; never infer progress from a message. */
 export const CHAPTER_MAIL = {
+  'chapter-08-tutorial':{batch:'xueli.chapter-08-tutorial',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
+  'chapter-08-praise':{batch:'xueli.chapter-08-praise',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
+  'chapter-08-true':{batch:'xueli.chapter-08-true',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
+  'chapter-08-bad2':{batch:'xueli.chapter-08-bad2',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
   'chapter-08-entry':{batch:'xueli.chapter-08-reconnect',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
   'chapter-01': { batch: 'xueli.local-file', title: { zh:chapterLabel(1)+' 调查已完成', en:chapterLabel(1,'en')+' reviewed' } },
   'chapter-02': { batch: 'xueli.chapter-02', title: { zh:chapterLabel(2)+' 前四题已核对', en:chapterLabel(2,'en')+' first four questions reviewed' } },
@@ -22,6 +27,10 @@ export const CHAPTER_MAIL = {
   'chapter-06-vera-draft':{batch:'xueli.chapter-06-vera-draft',title:{zh:'？？？发来一份邮件草稿',en:'？？？ sent an email draft'}},
 };
 export function chapterVerified(state, id) {
+  if(id==='chapter-08-tutorial')return chapterEightStarted(state)&&state.chapterEight?.guidance==='tutorial';
+  if(id==='chapter-08-praise')return chapterEightStarted(state)&&state.chapterEight?.guidance==='praise';
+  if(id==='chapter-08-true')return chapterEightStarted(state)&&state.chapterEight?.decision==='true';
+  if(id==='chapter-08-bad2')return chapterEightStarted(state)&&state.chapterEight?.decision==='bad2';
   if(id==='chapter-08-entry')return chapterSevenControlRestored(state);
   if(id==='chapter-04-homicide')return vietyHomicideGuideReady(state);
   if(id==='chapter-06-opening')return veraStarted(state);

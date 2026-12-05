@@ -10,7 +10,7 @@ export const CHAPTER_NAMES = {
 };
 export function chapterLabel(id,lang='zh') {
   const name=CHAPTER_NAMES[id];
-  if(!name)return '';
+  if(!name)return id===8?(lang==='en'?'Chapter 8':'第八章'):'';
   return lang==='en'?`Chapter ${id}: ${name.en}`:`第${'一二三四五六七'[id-1]}章：${name.zh}`;
 }
 export const chapterTitle=(id,t)=>t(chapterLabel(id,'zh'),chapterLabel(id,'en'));
