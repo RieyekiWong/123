@@ -942,11 +942,11 @@ svg,img {
   margin-right:12px;
 }
 .en .article-body {
-  font-family:Georgia,'Times New Roman',serif;
+  font-family:Fusion,monospace;
   letter-spacing:.005em;
 }
 .en .article-heading h1 {
-  font-family:Georgia,'Times New Roman',serif;
+  font-family:Fusion,monospace;
   font-weight:normal;
   line-height:1.25;
 }

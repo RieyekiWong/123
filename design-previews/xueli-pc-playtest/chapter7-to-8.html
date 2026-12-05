@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D8RfkpPwXqTIAOOjunkbkKSUsYGjuQDYRc1PM3fOOCU='; style-src 'sha256-u/F13F/G1b9s6/e3djz4GdyWPZ61koR3fTC+nEnJDPs=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D8RfkpPwXqTIAOOjunkbkKSUsYGjuQDYRc1PM3fOOCU='; style-src 'sha256-g9SJ9ENlvPN+onvG2242LKqf2REHPeGLe+iWro0LyBw=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>雪梨镇 第七章至第八章试玩</title>
 <link rel="icon" href="data:,">
@@ -952,11 +952,11 @@ svg,img {
   margin-right:12px;
 }
 .en .article-body {
-  font-family:Georgia,'Times New Roman',serif;
+  font-family:Fusion,monospace;
   letter-spacing:.005em;
 }
 .en .article-heading h1 {
-  font-family:Georgia,'Times New Roman',serif;
+  font-family:Fusion,monospace;
   font-weight:normal;
   line-height:1.25;
 }
@@ -1374,6 +1374,8 @@ body[data-site=chat] .friends-directory aside button { display:block; width:100%
 .unknown-avatar { display:grid; place-items:center; width:64px; height:64px; background:#d9ddda; font-size:32px; color:#777; }
 body[data-site=chat] .friend-request button { margin-left:auto; background:#07a54e; color:white; padding:8px 28px; }
 #root .desktop { padding-top:20px; }
+body[data-site=xueli] #root .desk-header>div { position:relative; top:-20px; }
+body[data-site=xueli] #root .objective { top:16px; }
 #root .desktop-layout { position:relative; }
 #root .desktop-icons { width:110px; }
 #root .desktop-icon { min-height:102px; width:110px; }
@@ -1466,6 +1468,8 @@ body[data-site=xueli] #root .taskbar {
 }
 body[data-site=xueli] #root .desktop-icons {
   gap:14px;
+  position:relative;
+  top:-56px;
 }
 body[data-site=xueli] #root:has(.desktop-icon[data-app=viety]) .desktop-layout {grid-template-columns:234px minmax(0,1fr);}
 body[data-site=xueli] #root .desktop-icons:has([data-app=viety]) {width:234px;grid-template-columns:repeat(2,110px);}
@@ -1486,6 +1490,11 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=viety])>.desktop-icon[d
 /* Persistent BGM controls live outside every replaceable game window. */
 #workspace-tabs .global-music-controls {display:flex;align-items:center;gap:10px;margin-left:12px;font:13px/1.2 "Microsoft YaHei",Arial,sans-serif;}
 #workspace-tabs .global-music-controls button {min-width:94px;padding:8px 10px;font:inherit;}
+body.en[data-site=xueli] #workspace-tabs,
+body.en[data-site=xueli] #workspace-tabs .global-music-controls,
+body.en[data-site=xueli] #workspace-tabs [data-wechat-unread],
+body.en[data-site=xueli] #chapter-mail-notice,
+body.en[data-site=xueli] .remote-connecting {font-family:Fusion,monospace;}
 .global-music-controls label {display:flex;align-items:center;gap:6px;white-space:nowrap;}
 .global-music-controls input[type=range] {width:82px;min-width:0;max-width:82px;padding:0;border:0;accent-color:#8cafb2;}
 .global-music-controls output {min-width:32px;text-align:right;}
