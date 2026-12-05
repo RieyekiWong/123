@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "exactly three bilingual opening controls; settings, keyboard close, language and audio preferences survive refresh and carry into Intro/WeChat",
+    "Start is a real audio gesture: Tired plays with the original Intro and continues into WeChat through one player without restarting",
+    "an existing save remains unchanged in the menu; Start and refresh restore the current article, query, notes, read history and scroll",
+    "Chapter Seven resumes its original absolute deadline and remains musically silent; no chapter UI or effects run behind the menu"
+  ],
+  "browserErrors": []
+}

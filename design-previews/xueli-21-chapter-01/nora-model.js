@@ -18,8 +18,8 @@ export const noraStarted=state=>chapter2Started(state)&&annieComplete(state);
 export const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{},blogAnswers:null});
 export const sanitizeNoraDraft=raw=>Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 export const visibleNoraQuestions=state=>noraStarted(state)?NORA_QUESTIONS.filter(q=>q.id<=4):[];
-function matches(state,id,draft) {
-  if(!noraStarted(state)||!draft||typeof draft!=='object')return false;
+function answerMatches(id,draft) {
+  if(!draft||typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
   if(id===1)return ['bell','贝尔'].includes(d.employeeSurname)&&['nora','诺拉'].includes(d.employeeGiven);
   if(id===2)return ['nightreceptionist','nightfrontdesk','夜班前台'].includes(d.position);
@@ -27,10 +27,11 @@ function matches(state,id,draft) {
   if(id===4)return ['parker','帕克'].includes(d.authorSurname)&&['noel','诺尔'].includes(d.authorGiven);
   return false;
 }
+function matches(state,id,draft) {return noraStarted(state)&&answerMatches(id,draft);}
 export const noraQuestionVerified=(state,id)=>matches(state,id,state.nora?.reviews?.[id]);
-export const noraOpeningVerified=state=>[1,2,3].every(id=>noraQuestionVerified(state,id));
-export const noraComplete=state=>[1,2,3,4].every(id=>noraQuestionVerified(state,id));
-const openingMatches=(state,draft)=>[1,2,3].every(id=>matches(state,id,draft));
+export const noraOpeningVerified=state=>noraStarted(state)&&[1,2,3].every(id=>answerMatches(id,state.nora?.reviews?.[id]));
+export const noraComplete=state=>noraStarted(state)&&[1,2,3,4].every(id=>answerMatches(id,state.nora?.reviews?.[id]));
+const openingMatches=(state,draft)=>noraStarted(state)&&[1,2,3].every(id=>answerMatches(id,draft));
 // The blog is a once-earned discovery, separate from formal notebook reviews.
 export const noraBlogAvailable=state=>noraStarted(state)&&(noraOpeningVerified(state)||openingMatches(state,state.nora?.blogAnswers)||openingMatches(state,state.nora?.draft));
 export function restoreNora(raw,state) {

@@ -16,8 +16,8 @@ const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
 export const VIETY_GUIDE_DELAY=5*60*1000;
 export const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false,enteredAt:null,guideReady:false,homicideGuideReady:false});
 const sanitize=raw=>Object.fromEntries(fields.map(field=>[field,typeof raw?.[field]==='string'?raw[field].slice(0,500):'']));
-function matches(state,id,draft){
-  if(!vietyStarted(state)||!draft||typeof draft!=='object')return false;
+function answerMatches(id,draft){
+  if(!draft||typeof draft!=='object')return false;
   const d=sanitize(draft);
   if(id===1)return ['初识礼','firstmeetingrite'].includes(norm(d.initiation));
   if(id===2)return ['见证录音','testimonyrecording','testimonyrecordings'].includes(norm(d.recording));
@@ -26,9 +26,10 @@ function matches(state,id,draft){
   if(id===5)return ['里德','reed'].includes(norm(d.officerSurname))&&['马修','matthew'].includes(norm(d.officerGiven));
   return false;
 }
+function matches(state,id,draft){return vietyStarted(state)&&answerMatches(id,draft);}
 export const vietyQuestionVerified=(state,id)=>matches(state,id,state.viety?.reviews?.[id]);
 export const visibleVietyQuestions=state=>vietyStarted(state)?VIETY_QUESTIONS.filter(q=>q.id<5||state.read.includes('CH4-13')||vietyQuestionVerified(state,5)):[];
-export const vietyComplete=state=>VIETY_QUESTIONS.every(q=>vietyQuestionVerified(state,q.id));
+export const vietyComplete=state=>vietyStarted(state)&&VIETY_QUESTIONS.every(q=>answerMatches(q.id,state.viety?.reviews?.[q.id]));
 export const vietyGuideReady=state=>vietyStarted(state)&&state.viety?.guideReady===true;
 export const vietyHomicideGuideReady=state=>vietyStarted(state)&&state.viety?.homicideGuideReady===true&&[1,2,3,4].every(id=>vietyQuestionVerified(state,id));
 export function advanceVietyGuideClock(state,now=Date.now()){
