@@ -58,6 +58,15 @@
     ['对了，里面的文件我没动，别给我全删了啊。', 'Oh, and I haven\'t touched any of the files. Don\'t go deleting everything, okay?'],
   ]);
   batches['xueli.remote-ready'] = {room:'gg',keys:[]};
+  lines('xueli.chapter-01-eye','wcr_new',[
+    ['对了','Oh, right'],
+    ['差点忘记告诉你一件事','I almost forgot to tell you something'],
+    ['如果你查着查着不知道该找什么了',"If you get stuck and don't know what to look for next"],
+    ['可以点一下屏幕右上角的小眼睛','You can click the little eye in the top right corner'],
+    ['它会给你一点提示哦',"It'll give you a little hint"],
+    ['小眼睛小眼睛','Little eye, little eye'],
+    ['一闪闪亮晶晶','Twinkle, twinkle, shining bright'],
+  ]);
   lines('xueli.accepted', 'wcr_new', [
     ['你好', 'Hello'],
     ['我想你已经连上那台旧电脑了吧？', 'I suppose you\'ve connected to that old computer by now?'],
