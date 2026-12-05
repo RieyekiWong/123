@@ -1,0 +1,33 @@
+{
+  "chapterTests": {
+    "passed": 449,
+    "failed": 0
+  },
+  "rootTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "rootBuild": "passed",
+  "browserGroups": 10,
+  "record": "CH8-MR-0912",
+  "chineseSearchCue": "后续检索：马修·里德以及其余三人 VT-4-OBS",
+  "englishSearchCue": "Further search: Matthew Reed and the other three VT-4-OBS",
+  "otherArticleFieldsUnchanged": true,
+  "trueEnding": {
+    "title": "真结局",
+    "message": "痛苦中诞生了一丝希望。",
+    "background": "#ffffff",
+    "font": "Fusion",
+    "afterFinalMessageMs": 2000,
+    "additionalButtons": 0,
+    "saveSchemaUnchanged": true,
+    "reloadDoesNotReplayDialogue": true
+  },
+  "inlineScriptsValid": [
+    "index.html",
+    "notebook-v1.html",
+    "chapter-03.html",
+    "chapter7-to-8.html",
+    "chapter8.html"
+  ]
+}

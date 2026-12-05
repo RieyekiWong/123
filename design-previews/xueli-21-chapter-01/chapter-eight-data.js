@@ -570,7 +570,7 @@ export const CHAPTER_EIGHT_DOCUMENTS = [
         "研究部清楚马修并没有杀害维拉",
         "2007年9月14日仍决定公开将他塑造为维拉失踪案的主要嫌疑人",
         "马修被转移至地下设施，转入长期审讯",
-        "后续检索：马修·里德 VT-4-OBS"
+        "后续检索：马修·里德以及其余三人 VT-4-OBS"
       ],
       "en": [
         "File number: MR-0912",
@@ -604,7 +604,7 @@ export const CHAPTER_EIGHT_DOCUMENTS = [
         "The Research Department knew that Matthew had not killed Vera",
         "It nevertheless decided on 14 September 2007 to publicly portray him as the main suspect in Vera's disappearance",
         "Matthew was transferred to the underground facility for long-term interrogation",
-        "Further search: Matthew Reed VT-4-OBS"
+        "Further search: Matthew Reed and the other three VT-4-OBS"
       ]
     },
     "sectionHeadings": [

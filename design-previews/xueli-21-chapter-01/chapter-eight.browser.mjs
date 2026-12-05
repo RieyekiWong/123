@@ -52,11 +52,11 @@ async function openRecord(page,id,lang='zh'){
  await page.locator(`.search-result [data-open="${id}"]`).click();await expect(page.locator(`.reader[data-document="${id}"]`)).toBeVisible();
  assert.deepEqual(await page.locator('.reader .article-body').locator(':scope > p, :scope > h2').allTextContents(),docs.find(doc=>doc.id===id).paragraphs[lang]);
 }
-async function ending(page,choice){
+async function ending(page,choice,{waitMs=7000}={}){
  await page.evaluate(()=>{if(window.__acceleratedChapterEightChat)return;window.__acceleratedChapterEightChat=true;const original=StillwaterChatOpening.advance;StillwaterChatOpening.advance=(state,dt,...args)=>original(state,dt*100,...args);});
  for(const id of choice)await page.locator(`[data-ch8-identity="${id}"]`).check();
  await page.locator('#chapter-eight-identity-form button[type=submit]').click();
- await expect(page.locator('#wechat-host')).toBeVisible();await page.clock.runFor(7000);
+ await expect(page.locator('#wechat-host')).toBeVisible();await page.clock.runFor(waitMs);
 }
 try{
  let page;
@@ -117,8 +117,13 @@ try{
  assert.equal(await page.locator('[data-story-key^="xueli.chapter-08-bad2."]').count(),18);assert.equal(await page.evaluate(()=>window.__endingEvents.filter(e=>e.name==='snowley:bad-ending'&&e.detail.chapter===8).length),1);await page.screenshot({path:path.join(evidence,'bad-end-2.png')});
  await page.reload();await enterGame(page);await page.clock.runFor(1000);await expect(page.locator('.chapter-ending-screen')).toBeVisible();assert.equal(await page.evaluate(()=>window.__endingEvents.length),0);assert.equal(await page.locator('[data-story-key^="xueli.chapter-08-bad2."]').count(),18);
  await page.locator('[data-return-ending]').click();await expect(page.locator('.chapter-ending-screen')).toBeHidden();await expect(page.locator('[data-ch8-identity=annie]')).toBeChecked();
- await ending(page,['nora','vera','matthew','churen']);await expect(page.locator('.chapter-ending-screen')).toBeHidden();assert.equal((await saved(page)).chapterEight.decision,'true');assert.equal((await saved(page)).chapterEight.endingPhase,'done');assert.equal(await page.locator('[data-story-key^="xueli.chapter-08-bad2."]').count(),0);assert.equal(await page.locator('[data-story-key^="xueli.chapter-08-true."]').count(),4);await page.screenshot({path:path.join(evidence,'true-ending-dialogue.png')});
- checks.push('Bad End 2 exact 18 lines, persisted black screen, explicit checkpoint return, five-name true ending');await page.context().close();
+ await page.clock.pauseAt(await page.evaluate(()=>new Date(Date.now()+1000).toISOString()));
+ await ending(page,['nora','vera','matthew','churen'],{waitMs:1000});
+ await expect(page.locator('.chapter-ending-screen')).toBeHidden();assert.equal((await saved(page)).chapterEight.endingPhase,'messages');await expect(page.locator('[data-story-key="xueli.chapter-08-true.3"]')).toContainText('接下来，就是打败他了');await expect(page.locator('[data-story-key="xueli.chapter-08-true.3"]')).toBeVisible();await page.screenshot({path:path.join(evidence,'true-ending-dialogue.png')});
+ await page.clock.runFor(2500);await expect(page.locator('.true-ending-screen')).toBeVisible();await expect(page.locator('.true-ending-screen h1')).toHaveText('真结局');await expect(page.locator('.true-ending-screen h2')).toHaveText('痛苦中诞生了一丝希望。');assert.equal(await page.locator('.true-ending-screen').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');assert.match(await page.locator('.true-ending-screen').evaluate(el=>getComputedStyle(el).fontFamily),/Fusion/);await expect(page.locator('.true-ending-screen button')).toHaveCount(0);
+ assert.equal((await saved(page)).chapterEight.decision,'true');assert.equal((await saved(page)).chapterEight.endingPhase,'done');assert.equal(await page.locator('[data-story-key^="xueli.chapter-08-bad2."]').count(),0);assert.equal(await page.locator('[data-story-key^="xueli.chapter-08-true."]').count(),4);await page.screenshot({path:path.join(evidence,'true-ending-white-zh.png')});
+ await page.reload();await page.locator('[data-start-language]').click();await enterGame(page);await expect(page.locator('.true-ending-screen h1')).toHaveText('True Ending');await expect(page.locator('.true-ending-screen h2')).toHaveText('A glimmer of hope is born from suffering.');assert.equal(await page.locator('[data-story-key^="xueli.chapter-08-true."]').count(),4);assert.equal(await page.evaluate(()=>window.__endingEvents.length),0);await page.screenshot({path:path.join(evidence,'true-ending-white-en.png')});
+ checks.push('Bad End 2 exact 18 lines and retry; final four true-ending messages remain visible before the white Chinese/English ending, which persists without replay');await page.context().close();
 
  page=await pageFor(chapterEightFixture());await app(page,'browser');await query(page,'位铁');await page.clock.runFor(5000);chat=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),CHAT_KEY);assert.equal(chat.messages.filter(m=>m.key?.startsWith('xueli.chapter-08-tutorial.')).length,9);await query(page,'王楚人 VT-107','CH8-VT-107');assert.equal((await saved(page)).chapterEight.guidance,'tutorial');
  for(const text of ['黑松','2007','王楚人','VT-107','http://laowang.blog.test/'])await query(page,text);
