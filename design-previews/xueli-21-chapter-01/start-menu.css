@@ -1,0 +1,25 @@
+body.start-pending {background:#2b7778;}
+.start-menu {position:fixed;inset:0;z-index:10002;display:grid;place-items:center;overflow:auto;background:#2b7778;color:#fff9e9;font-family:Fusion,monospace;}
+.start-menu-content {width:min(420px,calc(100% - 64px));padding:56px 0 64px;text-align:center;}
+.start-menu h1 {margin:0 0 48px;font-size:clamp(64px,7vw,92px);font-weight:400;line-height:1.2;letter-spacing:8px;text-shadow:4px 4px 0 #1a4b53;}
+.start-menu:lang(en) h1 {font-family:Silkscreen,Fusion,monospace;font-size:clamp(42px,5.5vw,72px);letter-spacing:0;}
+.start-menu-actions {display:grid;gap:18px;width:min(288px,100%);margin:auto;}
+.start-menu-actions button {min-height:58px;padding:12px 24px;font-size:26px;line-height:1.2;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 #1a4b53;}
+.start-menu-actions [data-start-game] {background:var(--yellow);}
+.start-menu-actions button:hover {background:#fff0bd;}
+.start-menu-actions button:active {transform:translate(2px,2px);box-shadow:2px 2px 0 #1a4b53;}
+.start-menu-actions button:focus-visible {outline:3px solid var(--yellow);outline-offset:6px;}
+.start-settings {width:min(420px,calc(100vw - 48px));padding:4px;background:#ded9cc;color:var(--ink);border:3px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 #1a4b53;font:20px/1.5 Fusion,monospace;}
+.start-settings::backdrop {background:rgba(15,36,42,.6);}
+.start-settings header {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 10px 8px 16px;background:var(--teal);color:var(--paper);}
+.start-settings h2 {margin:0;font:inherit;}
+.start-settings [data-close-settings] {width:30px;height:30px;padding:0;color:var(--ink);line-height:24px;box-shadow:2px 2px 0 var(--ink);}
+.start-settings-body {display:grid;gap:24px;padding:26px 24px 30px;}
+.start-settings-body>button {width:100%;padding:12px 10px;background:var(--paper);font-size:20px;}
+.start-settings-body>label {display:grid;gap:10px;}
+.start-volume-row {display:flex;align-items:center;gap:18px;}
+.start-volume-row input {appearance:none;width:100%;min-width:0;height:10px;margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:0;cursor:pointer;}
+.start-volume-row input::-webkit-slider-thumb {appearance:none;width:16px;height:22px;background:var(--yellow);border:2px solid var(--ink);border-radius:0;box-shadow:2px 2px 0 var(--ink);}
+.start-volume-row input::-moz-range-thumb {width:12px;height:18px;background:var(--yellow);border:2px solid var(--ink);border-radius:0;box-shadow:2px 2px 0 var(--ink);}
+.start-volume-row input::-moz-range-track {background:transparent;border:0;}
+.start-volume-row output {min-width:50px;text-align:right;}

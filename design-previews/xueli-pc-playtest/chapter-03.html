@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uZuKJb4Rlp3/lkepdsBZNrPZmVvUu/SlsBfXVwziPvA='; style-src 'sha256-PkSoJP0blVILiSRQCaS3+qR0CJFjKu2riDqlbRErmRs=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9MSLFKPRI0u+U7WjDIR4Jxo/Sqro4rjwmA3nv9uiVck='; style-src 'sha256-7pR9eSzPh1GvhUXZ7hpTxvN9UKwBoAMdoOcXf7BRZbY=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>第一章：午后之约 Snowley</title>
 <link rel="icon" href="data:,">
@@ -1625,9 +1625,35 @@ body[data-site=xueli]:has(#root .linear-chapter-seven) #root .taskbar{background
 .chapter-ending-copy h2{font:inherit;font-size:clamp(24px,3vw,36px);margin:0 0 54px}
 .chapter-ending-copy button{font:inherit;font-size:20px;border:3px solid #ddd;background:#000;color:#fff;padding:12px 24px;box-shadow:3px 3px 0 #666}
 body[data-ending=bad1] .guide-launcher,body[data-ending=bad2] .guide-launcher{visibility:hidden}
+
+body.start-pending {background:#2b7778;}
+.start-menu {position:fixed;inset:0;z-index:10002;display:grid;place-items:center;overflow:auto;background:#2b7778;color:#fff9e9;font-family:Fusion,monospace;}
+.start-menu-content {width:min(420px,calc(100% - 64px));padding:56px 0 64px;text-align:center;}
+.start-menu h1 {margin:0 0 48px;font-size:clamp(64px,7vw,92px);font-weight:400;line-height:1.2;letter-spacing:8px;text-shadow:4px 4px 0 #1a4b53;}
+.start-menu:lang(en) h1 {font-family:Silkscreen,Fusion,monospace;font-size:clamp(42px,5.5vw,72px);letter-spacing:0;}
+.start-menu-actions {display:grid;gap:18px;width:min(288px,100%);margin:auto;}
+.start-menu-actions button {min-height:58px;padding:12px 24px;font-size:26px;line-height:1.2;background:var(--paper);color:var(--ink);border:3px solid var(--ink);box-shadow:4px 4px 0 #1a4b53;}
+.start-menu-actions [data-start-game] {background:var(--yellow);}
+.start-menu-actions button:hover {background:#fff0bd;}
+.start-menu-actions button:active {transform:translate(2px,2px);box-shadow:2px 2px 0 #1a4b53;}
+.start-menu-actions button:focus-visible {outline:3px solid var(--yellow);outline-offset:6px;}
+.start-settings {width:min(420px,calc(100vw - 48px));padding:4px;background:#ded9cc;color:var(--ink);border:3px solid var(--ink);border-radius:0;box-shadow:6px 6px 0 #1a4b53;font:20px/1.5 Fusion,monospace;}
+.start-settings::backdrop {background:rgba(15,36,42,.6);}
+.start-settings header {display:flex;align-items:center;justify-content:space-between;gap:20px;padding:8px 10px 8px 16px;background:var(--teal);color:var(--paper);}
+.start-settings h2 {margin:0;font:inherit;}
+.start-settings [data-close-settings] {width:30px;height:30px;padding:0;color:var(--ink);line-height:24px;box-shadow:2px 2px 0 var(--ink);}
+.start-settings-body {display:grid;gap:24px;padding:26px 24px 30px;}
+.start-settings-body>button {width:100%;padding:12px 10px;background:var(--paper);font-size:20px;}
+.start-settings-body>label {display:grid;gap:10px;}
+.start-volume-row {display:flex;align-items:center;gap:18px;}
+.start-volume-row input {appearance:none;width:100%;min-width:0;height:10px;margin:0;background:var(--paper);border:2px solid var(--ink);border-radius:0;cursor:pointer;}
+.start-volume-row input::-webkit-slider-thumb {appearance:none;width:16px;height:22px;background:var(--yellow);border:2px solid var(--ink);border-radius:0;box-shadow:2px 2px 0 var(--ink);}
+.start-volume-row input::-moz-range-thumb {width:12px;height:18px;background:var(--yellow);border:2px solid var(--ink);border-radius:0;box-shadow:2px 2px 0 var(--ink);}
+.start-volume-row input::-moz-range-track {background:transparent;border:0;}
+.start-volume-row output {min-width:50px;text-align:right;}
 </style>
 </head>
-<body class="intro-pending">
+<body class="start-pending">
   <nav id="workspace-tabs" hidden aria-label="工作区"><button data-workspace="chat">微信 <span data-wechat-unread></span></button><button data-workspace="computer">旧电脑</button><span>雪梨镇 试玩版</span></nav>
   <div id="wechat-host"></div>
   <div id="root"></div>
@@ -14638,6 +14664,46 @@ function playIntro({lang='zh',onFinish,onFirstText=()=>{},onLanguageChange=()=>{
 return {INTRO_COPY,INTRO_HOLD_MS,playIntro};
 })();
 const xueliModule50=(()=>{
+// Opening controls share the game's existing preferences and music player.
+function createStartMenu({music,getState,onLanguageChange,onSoundChange,onStart}) {
+  const menu=document.createElement('section');
+  menu.className='start-menu';menu.setAttribute('aria-labelledby','start-menu-title');
+  menu.innerHTML=`<div class="start-menu-content"><h1 id="start-menu-title"></h1><nav class="start-menu-actions"><button type="button" data-start-game></button><button type="button" data-start-settings></button><button type="button" data-start-language></button></nav></div><dialog class="start-settings" aria-labelledby="start-settings-title"><header><h2 id="start-settings-title"></h2><button type="button" data-close-settings>×</button></header><div class="start-settings-body"><button type="button" data-start-music data-music-toggle></button><label for="start-music-volume"><span data-start-volume-label></span><div class="start-volume-row"><input id="start-music-volume" type="range" min="0" max="100" step="1"><output for="start-music-volume"></output></div></label><button type="button" data-start-sound></button></div></dialog>`;
+  document.body.append(menu);
+  const find=selector=>menu.querySelector(selector),dialog=find('dialog'),start=find('[data-start-game]'),settings=find('[data-start-settings]'),language=find('[data-start-language]'),musicToggle=find('[data-start-music]'),sound=find('[data-start-sound]'),slider=find('input'),output=find('output');
+  const t=(zh,en)=>getState().lang==='en'?en:zh;
+  let started=false;
+  function sync() {
+    const state=getState(),audio=music.getState(),english=state.lang==='en';
+    document.documentElement.lang=english?'en':'zh-CN';menu.lang=english?'en':'zh-CN';
+    find('h1').textContent=t('雪梨镇','SNOWLEY');
+    find('nav').setAttribute('aria-label',t('主菜单','Main menu'));
+    start.textContent=t('开启游戏','Start Game');settings.textContent=t('设置','Settings');
+    language.textContent=english?'中文':'English';language.lang=english?'zh-CN':'en';
+    language.setAttribute('aria-label',t('切换为英文','Switch to Chinese'));
+    find('h2').textContent=t('设置','Settings');find('[data-close-settings]').setAttribute('aria-label',t('关闭设置','Close settings'));
+    musicToggle.textContent=audio.enabled?t('背景音乐：开','Music: on'):t('背景音乐：关','Music: off');musicToggle.setAttribute('aria-pressed',String(audio.enabled));
+    find('[data-start-volume-label]').textContent=t('音乐音量','Music volume');slider.value=String(Math.round(audio.volume*100));output.textContent=slider.value+'%';
+    sound.textContent=state.clickSound?t('交互音效：开','Interaction sounds: on'):t('交互音效：关','Interaction sounds: off');sound.setAttribute('aria-pressed',String(state.clickSound));
+  }
+  const unsubscribe=music.subscribe(sync);
+  settings.addEventListener('click',()=>dialog.showModal());
+  find('[data-close-settings]').addEventListener('click',()=>dialog.close());
+  language.addEventListener('click',()=>{onLanguageChange(getState().lang==='en'?'zh':'en');sync();});
+  musicToggle.addEventListener('click',()=>music.setEnabled(!music.getState().enabled));
+  slider.addEventListener('input',()=>music.setVolume(Number(slider.value)/100));
+  sound.addEventListener('click',()=>{onSoundChange(!getState().clickSound);sync();});
+  start.addEventListener('click',()=>{
+    if(started)return;started=true;start.disabled=true;
+    if(dialog.open)dialog.close();unsubscribe();menu.remove();onStart();
+  });
+  start.focus({preventScroll:true});
+  return {sync};
+}
+
+return {createStartMenu};
+})();
+const xueliModule51=(()=>{
 const {chapterTitle}=xueliModule10;
 const {visibleNoraQuestions,noraAnswerOptions,noraChoiceId,noraQuestionVerified,noraComplete}=xueliModule22;
 
@@ -14653,7 +14719,7 @@ function noraCasebookView({state,t,local,escape,feedback}) {
 
 return {noraCasebookView};
 })();
-const xueliModule51=(()=>{
+const xueliModule52=(()=>{
 const {BLOG_DOCUMENTS,BLOG_URL}=xueliModule20;
 
 // Every page is routed inside the old computer. The post body and comments are
@@ -14679,7 +14745,7 @@ function blogView(doc,{state,t,local,escape,searchableText}) {
 
 return {blogView};
 })();
-const xueliModule52=(()=>{
+const xueliModule53=(()=>{
 const {blogDocumentForUrl}=xueliModule39;
 const {BLOG_DOCUMENTS}=xueliModule20;
 const {openDocument,canRead}=xueliModule36;
@@ -14699,7 +14765,7 @@ function openBrowserUrl(state,url) {
 
 return {blogSourceForUrl,openBrowserUrl};
 })();
-const xueliModule53=(()=>{
+const xueliModule54=(()=>{
 // Uploaded originals. Their aspect ratios are independent of the old placeholder tiles.
 const storyImages = Object.freeze({
   'photo-chrysanthemum-sequel':{file:'art/chrysanthemum-hero-sequel.png',width:1000,height:1431},
@@ -14820,7 +14886,7 @@ function createPhotoViewer({ root, getPhoto, t, escape }) {
 
 return {storyImages,createPhotoViewer};
 })();
-const xueliModule54=(()=>{
+const xueliModule55=(()=>{
 /* Stable old-computer sounds. Scripted typing reuses the same keycap sound
    with a clearer gain, while ordinary typing keeps its existing volume. */
 function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
@@ -14901,7 +14967,7 @@ function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
 
 return {createDesktopClick};
 })();
-const xueliModule56=(()=>{
+const xueliModule57=(()=>{
 // Only the explicit Bad End 2 retry rewinds this one dialogue batch. Every
 // other received message, unread marker, draft and scroll position is kept.
 function rewindChapterEightChat(record){
@@ -14919,9 +14985,9 @@ function chapterEightChatBatchAllowed(state,id){
 
 return {rewindChapterEightChat,chapterEightChatBatchAllowed};
 })();
-const xueliModule55=(()=>{
+const xueliModule56=(()=>{
 const {veraStarted,veraSiteAvailable,veraWarningAvailable}=xueliModule5;
-const {rewindChapterEightChat,chapterEightChatBatchAllowed}=xueliModule56;
+const {rewindChapterEightChat,chapterEightChatBatchAllowed}=xueliModule57;
 const {chapterSevenEntered,chapterSevenControlLocked,chapterSevenControlRestored,chapterEightReconnectPending,chapterSevenCountdownStarted,chapterSevenDisconnected}=xueliModule3;
 const {CHAPTER_SEVEN_OPENING}=xueliModule12;
 const {VERA_SITE_URL}=xueliModule17;
@@ -15270,7 +15336,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
 
 return {CHAT_KEY,createWorkspace};
 })();
-const xueliModule57=(()=>{
+const xueliModule58=(()=>{
 // Only generic icons are loaded by the chapter. No future story-art inventory.
 const reuseById = {
   "app-mail": {"status":"ready","file":"pixelarticons/message.svg","palette":"gold"},
@@ -15418,7 +15484,7 @@ const reuseById = {
 
 return {reuseById};
 })();
-const xueliModule58=(()=>{
+const xueliModule59=(()=>{
 // Original Kenney Interface Sounds confirmation_002.wav, CC0. See audio/effects/SOURCE.json.
 const DOWNLOAD_COMPLETE_FILE='audio/effects/install-complete.wav';
 function createDownloadSound({enabled=()=>true,host=globalThis.document,makeContext=()=>new (globalThis.AudioContext||globalThis.webkitAudioContext)(),loadBytes=async()=>{
@@ -15477,23 +15543,24 @@ const {getGlobalMusic}=xueliModule47;
 const {createMusicControls}=xueliModule48;
 const {INTRO_ID,chapter2Started}=xueliModule23;
 const {playIntro}=xueliModule49;
+const {createStartMenu}=xueliModule50;
 const {publicSearchMarks,searchMarkPattern}=xueliModule38;
 const {visibleAnnieQuestions,annieAnswerOptions,annieChoiceId,unmappedAnnieDraft,submitAnnie,annieComplete,annieQuestionVerified}=xueliModule24;
 const {submitNora,restoreNora,noraBlogAvailable}=xueliModule22;
-const {noraCasebookView}=xueliModule50;
-const {blogView}=xueliModule51;
-const {openBrowserUrl}=xueliModule52;
-const {storyImages,createPhotoViewer}=xueliModule53;
+const {noraCasebookView}=xueliModule51;
+const {blogView}=xueliModule52;
+const {openBrowserUrl}=xueliModule53;
+const {storyImages,createPhotoViewer}=xueliModule54;
 const {CHOICE_OPTIONS,unmappedDraft}=xueliModule8;
 const {ASSETS,BY_ID,HINTS,UI_COPY,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,sourceById}=xueliModule9;
 const {availableChapter:unlockedChapter,SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,canRead,fileDocuments,isInternetDocument,isBrowserDocument,rememberReadingView,readingPosition,switchReadingApp,submitChoices,objective,FEEDBACK}=xueliModule36;
-const {createDesktopClick}=xueliModule54;
-const {createWorkspace}=xueliModule55;
-const {reuseById}=xueliModule57;
+const {createDesktopClick}=xueliModule55;
+const {createWorkspace}=xueliModule56;
+const {reuseById}=xueliModule58;
 const {DESKTOP_PROGRAM_ICONS,FOLDER_ICON_IDS}=xueliModule27;
 const {createVietyInstaller,startVietyInstall}=xueliModule26;
 const {createPoliceInstaller,startPoliceInstall}=xueliModule25;
-const {createDownloadSound}=xueliModule58;
+const {createDownloadSound}=xueliModule59;
 
 const root = document.querySelector('#root');
 const announcement = document.querySelector('#announcement');
@@ -15543,12 +15610,13 @@ if(webRoute) {
 const music=getGlobalMusic({tracks:MUSIC_LIBRARY.map(track=>({...track,src:globalThis.XueliAssets?.[track.src]||track.src})),available:AVAILABLE_MUSIC,chapter:unlockedChapter(state)});
 const musicControls=createMusicControls({manager:music,getLanguage:()=>state.lang,host:document.querySelector('#workspace-tabs')});
 let workspace;
+let gameStarted=false;
 let photoViewer;
 let vietyInstaller;
 let policeInstaller;
-const desktopClick = createDesktopClick({ enabled: () => state.workspace === 'computer' && state.clickSound, notificationsEnabled: () => state.clickSound });
+const desktopClick = createDesktopClick({ enabled: () => gameStarted && state.workspace === 'computer' && state.clickSound, notificationsEnabled: () => gameStarted && state.clickSound });
 const downloadSound=createDownloadSound({enabled:()=>state.workspace==='computer'&&state.clickSound});
-const chapterSevenStatic=createChapterSevenStatic({active:()=>chapterSevenEventActive(state)&&state.introSeen,enabled:()=>state.clickSound,paused:()=>document.hidden||music.getState().gamePaused});
+const chapterSevenStatic=createChapterSevenStatic({active:()=>gameStarted&&chapterSevenEventActive(state)&&state.introSeen,enabled:()=>state.clickSound,paused:()=>document.hidden||music.getState().gamePaused});
 music.subscribe(()=>chapterSevenStatic.sync());
 window.addEventListener('snowley:bad-ending',()=>chapterSevenStatic.sync());
 window.addEventListener('snowley:chapter-seven-timeout',()=>chapterSevenStatic.sync());
@@ -16023,6 +16091,7 @@ root.addEventListener('scroll', event => {
   if (event.target.matches('.notebook-panel')) { state.notebookScroll = event.target.scrollTop; persist(); }
 }, true);
 window.addEventListener('pagehide', () => { rememberScroll(); persist(); });
+function initializeGameUI() {
 vietyInstaller=createVietyInstaller({root,getState:()=>state,persist,t,escape,onCompleted:()=>downloadSound.play(),onInstalled:openViety});
 policeInstaller=createPoliceInstaller({root,getState:()=>state,persist,t,escape,onCompleted:()=>downloadSound.play(),onInstalled(){state=installPoliceTerminal(state);openPolice();}});
 photoViewer = createPhotoViewer({ root, t, escape, getPhoto(id) {
@@ -16035,6 +16104,7 @@ chapterSevenUI=createChapterSevenUI({getState:()=>state,setState:next=>{state=ne
 chapterSevenVitieUI=createChapterSevenVitieUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,onAutomaticTyping:()=>desktopClick.type(),renderSearch(){render({restore:false});},openArchive(){state=openDocument(state,CHAPTER_SEVEN_VITIE_ARCHIVE);persist();render({restore:false});}});
 chapterSevenInvitationUI=createChapterSevenInvitationUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,render:()=>render({restore:false}),onRecovery:()=>workspace?.openMessages('wcr_new',{scripted:true})});
 chapterEightUI=createChapterEightUI({getState:()=>state,setState:next=>{state=next;},persist,render:()=>render(),rememberScroll,music,workspace:()=>workspace});
+}
 function startWorkspace() {
   music.setChapter(unlockedChapter(state));
   music.start();
@@ -16056,8 +16126,11 @@ function startIntro() {
   announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';investigationGuide?.sync();chapterSevenUI?.sync();musicControls.sync();
   playIntro({lang:state.lang,onFirstText:()=>music.restart(),onLanguageChange(lang){state.lang=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';persist();musicControls.sync();},onFinish(){desktopClick.notify();startWorkspace();}});
 }
-if(state.introSeen) startWorkspace();
-else startIntro();
+createStartMenu({music,getState:()=>state,
+  onLanguageChange(lang){state.lang=lang;persist();musicControls.sync();},
+  onSoundChange(enabled){state.clickSound=enabled;persist();},
+  onStart(){gameStarted=true;initializeGameUI();if(state.introSeen)startWorkspace();else startIntro();},
+});
 
 return {};
 })();

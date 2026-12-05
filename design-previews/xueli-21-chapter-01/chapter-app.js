@@ -22,6 +22,7 @@ import { getGlobalMusic } from './global-music.js';
 import { createMusicControls } from './music-controls.js';
 import { INTRO_ID, chapter2Started } from './chapter-access.js';
 import { playIntro } from './opening-intro.js';
+import {createStartMenu} from './start-menu.js';
 import { publicSearchMarks, searchMarkPattern } from './search-rules.js';
 import { visibleAnnieQuestions, annieAnswerOptions, annieChoiceId, unmappedAnnieDraft, submitAnnie, annieComplete, annieQuestionVerified } from './annie-model.js';
 import { submitNora, restoreNora, noraBlogAvailable } from './nora-model.js';
@@ -88,12 +89,13 @@ if(webRoute) {
 const music=getGlobalMusic({tracks:MUSIC_LIBRARY.map(track=>({...track,src:globalThis.XueliAssets?.[track.src]||track.src})),available:AVAILABLE_MUSIC,chapter:unlockedChapter(state)});
 const musicControls=createMusicControls({manager:music,getLanguage:()=>state.lang,host:document.querySelector('#workspace-tabs')});
 let workspace;
+let gameStarted=false;
 let photoViewer;
 let vietyInstaller;
 let policeInstaller;
-const desktopClick = createDesktopClick({ enabled: () => state.workspace === 'computer' && state.clickSound, notificationsEnabled: () => state.clickSound });
+const desktopClick = createDesktopClick({ enabled: () => gameStarted && state.workspace === 'computer' && state.clickSound, notificationsEnabled: () => gameStarted && state.clickSound });
 const downloadSound=createDownloadSound({enabled:()=>state.workspace==='computer'&&state.clickSound});
-const chapterSevenStatic=createChapterSevenStatic({active:()=>chapterSevenEventActive(state)&&state.introSeen,enabled:()=>state.clickSound,paused:()=>document.hidden||music.getState().gamePaused});
+const chapterSevenStatic=createChapterSevenStatic({active:()=>gameStarted&&chapterSevenEventActive(state)&&state.introSeen,enabled:()=>state.clickSound,paused:()=>document.hidden||music.getState().gamePaused});
 music.subscribe(()=>chapterSevenStatic.sync());
 window.addEventListener('snowley:bad-ending',()=>chapterSevenStatic.sync());
 window.addEventListener('snowley:chapter-seven-timeout',()=>chapterSevenStatic.sync());
@@ -568,6 +570,7 @@ root.addEventListener('scroll', event => {
   if (event.target.matches('.notebook-panel')) { state.notebookScroll = event.target.scrollTop; persist(); }
 }, true);
 window.addEventListener('pagehide', () => { rememberScroll(); persist(); });
+function initializeGameUI() {
 vietyInstaller=createVietyInstaller({root,getState:()=>state,persist,t,escape,onCompleted:()=>downloadSound.play(),onInstalled:openViety});
 policeInstaller=createPoliceInstaller({root,getState:()=>state,persist,t,escape,onCompleted:()=>downloadSound.play(),onInstalled(){state=installPoliceTerminal(state);openPolice();}});
 photoViewer = createPhotoViewer({ root, t, escape, getPhoto(id) {
@@ -580,6 +583,7 @@ chapterSevenUI=createChapterSevenUI({getState:()=>state,setState:next=>{state=ne
 chapterSevenVitieUI=createChapterSevenVitieUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,onAutomaticTyping:()=>desktopClick.type(),renderSearch(){render({restore:false});},openArchive(){state=openDocument(state,CHAPTER_SEVEN_VITIE_ARCHIVE);persist();render({restore:false});}});
 chapterSevenInvitationUI=createChapterSevenInvitationUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,render:()=>render({restore:false}),onRecovery:()=>workspace?.openMessages('wcr_new',{scripted:true})});
 chapterEightUI=createChapterEightUI({getState:()=>state,setState:next=>{state=next;},persist,render:()=>render(),rememberScroll,music,workspace:()=>workspace});
+}
 function startWorkspace() {
   music.setChapter(unlockedChapter(state));
   music.start();
@@ -601,5 +605,8 @@ function startIntro() {
   announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';investigationGuide?.sync();chapterSevenUI?.sync();musicControls.sync();
   playIntro({lang:state.lang,onFirstText:()=>music.restart(),onLanguageChange(lang){state.lang=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';persist();musicControls.sync();},onFinish(){desktopClick.notify();startWorkspace();}});
 }
-if(state.introSeen) startWorkspace();
-else startIntro();
+createStartMenu({music,getState:()=>state,
+  onLanguageChange(lang){state.lang=lang;persist();musicControls.sync();},
+  onSoundChange(enabled){state.clickSound=enabled;persist();},
+  onStart(){gameStarted=true;initializeGameUI();if(state.introSeen)startWorkspace();else startIntro();},
+});
