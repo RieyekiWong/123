@@ -1,0 +1,105 @@
+{
+  "baselineCommit": "ecda255266d89cad58371422102da526ff149794",
+  "oldSaveCheckpoints": 12,
+  "oldSearchQueries": 1522,
+  "chapterTests": {
+    "passed": 449,
+    "failed": 0
+  },
+  "rootTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "rootBuild": "passed",
+  "browserChecks": {
+    "menu": 4,
+    "chapterEight": 10,
+    "chaptersThreeToSix": 3
+  },
+  "performance": [
+    {
+      "chapter": 1,
+      "beforeOpenMs": [
+        86,
+        61
+      ],
+      "afterOpenMs": [
+        71,
+        55
+      ],
+      "beforeSearchMs": [
+        49,
+        19
+      ],
+      "afterSearchMs": [
+        37,
+        19
+      ],
+      "beforeIdleMainThreadMs": 60,
+      "afterIdleMainThreadMs": 67
+    },
+    {
+      "chapter": 4,
+      "beforeOpenMs": [
+        1811,
+        1804
+      ],
+      "afterOpenMs": [
+        82,
+        89
+      ],
+      "beforeSearchMs": [
+        175,
+        187
+      ],
+      "afterSearchMs": [
+        47,
+        40
+      ],
+      "beforeIdleMainThreadMs": 178,
+      "afterIdleMainThreadMs": 111
+    },
+    {
+      "chapter": 5,
+      "beforeOpenMs": [
+        11645,
+        11475
+      ],
+      "afterOpenMs": [
+        130,
+        127
+      ],
+      "beforeSearchMs": [
+        797,
+        880
+      ],
+      "afterSearchMs": [
+        46,
+        43
+      ],
+      "beforeIdleMainThreadMs": 559,
+      "afterIdleMainThreadMs": 165
+    },
+    {
+      "chapter": 6,
+      "beforeOpenMs": [
+        12522,
+        12710
+      ],
+      "afterOpenMs": [
+        152,
+        140
+      ],
+      "beforeSearchMs": [
+        618,
+        637
+      ],
+      "afterSearchMs": [
+        54,
+        47
+      ],
+      "beforeIdleMainThreadMs": 449,
+      "afterIdleMainThreadMs": 120
+    }
+  ]
+}

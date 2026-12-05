@@ -43,9 +43,9 @@ export function unlockedApps(state) {
   if(policeInstalled(state))list.push('police');
   return list;
 }
-export function sourceUnlocked(state, doc) {
+function sourceUnlockedAtChapter(state, doc, chapter) {
   if (!doc || !['public_web', 'local_file', 'private_message','police_record','private_web','internal_archive'].includes(doc.sourceType)) return false;
-  if (!Number.isInteger(doc.chapter) || doc.chapter < 1 || doc.chapter > unlockedChapter(state)) return false;
+  if (!Number.isInteger(doc.chapter) || doc.chapter < 1 || doc.chapter > chapter) return false;
   if(doc.chapter===8)return chapterEightSourceAvailable(state,doc);
   if(doc.chapter===7)return chapterEightStarted(state)||chapterSevenSourceAvailable(state,doc);
   if (doc.chapter === 2 && !discoveredWebSource(state,doc.id)) return false;
@@ -71,17 +71,20 @@ export function sourceUnlocked(state, doc) {
   if (doc.unlockRule === 'blog-contest-read') return noraBlogAvailable(state) && state.read.includes('BLOG-04');
   return false; // Missing and future unlock policies are closed by default.
 }
+export function sourceUnlocked(state, doc) { return !!doc&&sourceUnlockedAtChapter(state,doc,unlockedChapter(state)); }
 export function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
 export function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
 export const isBrowserDocument=doc=>isInternetDocument(doc)||doc?.sourceType==='private_web'||doc?.chapter===8&&doc.entryPoint==='browser';
 export function publicSearchDocuments(state) {
   if(chapterEightStarted(state))return [];
-  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc)
-    && (unlockedChapter(state)!==7 || doc.id!=='CH6-NEWS-DYLAN'));
+  const chapter=unlockedChapter(state);
+  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlockedAtChapter(state, doc, chapter)
+    && (chapter!==7 || doc.id!=='CH6-NEWS-DYLAN'));
 }
 export function fileDocuments(state) {
-  const files=[...PRIVATE_DOCUMENTS.filter(doc => doc.chapter!==8&&sourceUnlocked(state, doc) && (!(doc.entryPoint==='mail'||doc.sourceType==='private_web') || state.read.includes(doc.id))),
-    ...PUBLIC_WEB_DOCUMENTS.filter(doc => doc.approvalStatus!=='NEEDS_APPROVED_COPY' && state.read.includes(doc.id) && sourceUnlocked(state, doc) && (!doc.manualFiling||state.matthew.filedSources.includes(doc.id)))];
+  const chapter=unlockedChapter(state);
+  const files=[...PRIVATE_DOCUMENTS.filter(doc => doc.chapter!==8&&sourceUnlockedAtChapter(state, doc, chapter) && (!(doc.entryPoint==='mail'||doc.sourceType==='private_web') || state.read.includes(doc.id))),
+    ...PUBLIC_WEB_DOCUMENTS.filter(doc => doc.approvalStatus!=='NEEDS_APPROVED_COPY' && state.read.includes(doc.id) && sourceUnlockedAtChapter(state, doc, chapter) && (!doc.manualFiling||state.matthew.filedSources.includes(doc.id)))];
   if(chapterEightStarted(state)){
     const important=CHAPTER_SEVEN_DOCUMENTS.filter(doc=>doc.id!=='CH7-URGENT').map(doc=>({...doc,folderId:'important'}));
     const archived=DOCUMENTS.filter(doc=>doc.chapter===8&&state.read.includes(doc.id)&&sourceUnlocked(state,doc)&&(doc.sourceType==='internal_archive'||doc.kind==='chapter-eight-letter'&&state.chapterEight.letterRead));
@@ -158,10 +161,16 @@ function restoreDeferred(state) {
   return state;
 }
 
-export function search(state, rawQuery) {
+// One synchronous batch shares its current public scope. Nothing is cached
+// across game actions, so changed reviews, reads and source gates apply at once.
+function searchContext(state) {
+  let documents;
+  return {browser:unlockedApps(state).includes('browser'),eighth:chapterEightStarted(state),nora:noraStarted(state),seven:chapterSevenControlLocked(state),documents:()=>documents??=(publicSearchDocuments(state))};
+}
+function searchInContext(state, rawQuery, context) {
   const query=limited(rawQuery,120).trim();
-  if(!normalize(query)||!unlockedApps(state).includes('browser'))return [];
-  if(chapterEightStarted(state))return searchChapterEight(state,query);
+  if(!normalize(query)||!context.browser)return [];
+  if(context.eighth)return searchChapterEight(state,query);
   const scripted=chapterSevenVitieScriptResult(state,query);if(scripted&&canRead(state,scripted))return [BY_ID[scripted]];
   if(/^https?:\/\//i.test(query)) {
     const page=veraDocumentForUrl(query)||blogDocumentForUrl(query);
@@ -169,15 +178,17 @@ export function search(state, rawQuery) {
   }
   // In chapter three, repeating the plain hotel search reveals one newly indexed programme.
   // Other existing hotel reports remain reachable by their specific established subjects.
-  if (noraStarted(state) && ['静水旅馆','stillwaterhotel'].includes(normalize(query))) {
+  if (context.nora && ['静水旅馆','stillwaterhotel'].includes(normalize(query))) {
     const programme=BY_ID['hotel-open-day'];
     return canRead(state,programme.id)?[programme]:[];
   }
   // Apply source and discovery gates before matching any curated search rule.
-  const farmOnly=chapterSevenControlLocked(state)&&/黑松|blackpine/.test(normalize(query));
-  return publicSearchDocuments(state).filter(doc=>!farmOnly||doc.chapter===7).map(doc=>({doc,score:publicQueryScore(doc,query)}))
+  const farmOnly=context.seven&&/黑松|blackpine/.test(normalize(query));
+  return context.documents().filter(doc=>!farmOnly||doc.chapter===7).map(doc=>({doc,score:publicQueryScore(doc,query)}))
     .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);
 }
+export function search(state,rawQuery) { return searchInContext(state,rawQuery,searchContext(state)); }
+export function searchBatch(state,queries) { const context=searchContext(state);return queries.map(query=>searchInContext(state,query,context)); }
 
 export const FEEDBACK = {
   person: [UI_COPY.personError.zh, UI_COPY.personError.en],

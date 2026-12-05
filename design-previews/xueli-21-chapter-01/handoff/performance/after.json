@@ -1,0 +1,501 @@
+{
+  "reports": [
+    {
+      "chapter": 1,
+      "idle": {
+        "windowMs": 1804,
+        "mainThreadMs": 67
+      },
+      "actions": [
+        {
+          "id": "profile",
+          "searchMs": 37,
+          "openMs": 71
+        },
+        {
+          "id": "directory",
+          "searchMs": 19,
+          "openMs": 55
+        }
+      ],
+      "clickToPaint": [
+        {
+          "action": "chat",
+          "ms": 87.69999998807907
+        },
+        {
+          "action": "computer",
+          "ms": 11
+        },
+        {
+          "action": "browser",
+          "ms": 12.899999976158142
+        },
+        {
+          "action": "profile",
+          "ms": 32.59999996423721
+        },
+        {
+          "action": "directory",
+          "ms": 19.5
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 280.19999998807907,
+          "duration": 96
+        },
+        {
+          "start": 376.39999997615814,
+          "duration": 142
+        },
+        {
+          "start": 653.3999999761581,
+          "duration": 91
+        },
+        {
+          "start": 883.8000000119209,
+          "duration": 82
+        }
+      ],
+      "hottest": [
+        {
+          "function": "(idle)",
+          "line": 0,
+          "selfMs": 2147
+        },
+        {
+          "function": "(program)",
+          "line": 0,
+          "selfMs": 699
+        },
+        {
+          "function": "makeContext",
+          "line": 15504,
+          "selfMs": 46
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 28
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 20
+        },
+        {
+          "function": "placeLauncher",
+          "line": 14106,
+          "selfMs": 18
+        },
+        {
+          "function": "createStartMenu",
+          "line": 14682,
+          "selfMs": 15
+        },
+        {
+          "function": "renderMessages",
+          "line": 3100,
+          "selfMs": 15
+        },
+        {
+          "function": "(garbage collector)",
+          "line": 0,
+          "selfMs": 13
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 12
+        },
+        {
+          "function": "(anonymous)",
+          "line": 11910,
+          "selfMs": 11
+        },
+        {
+          "function": "placeLauncher",
+          "line": 14106,
+          "selfMs": 11
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "idle": {
+        "windowMs": 1803,
+        "mainThreadMs": 111
+      },
+      "actions": [
+        {
+          "id": "CH4-07",
+          "searchMs": 47,
+          "openMs": 82
+        },
+        {
+          "id": "CH4-08",
+          "searchMs": 40,
+          "openMs": 89
+        }
+      ],
+      "clickToPaint": [
+        {
+          "action": "chat",
+          "ms": 62.90000003576279
+        },
+        {
+          "action": "computer",
+          "ms": 11.699999988079071
+        },
+        {
+          "action": "browser",
+          "ms": 155.39999997615814
+        },
+        {
+          "action": "CH4-07",
+          "ms": 48.30000001192093
+        },
+        {
+          "action": "CH4-08",
+          "ms": 43.60000002384186
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 162.69999998807907,
+          "duration": 146
+        },
+        {
+          "start": 408.80000001192093,
+          "duration": 54
+        },
+        {
+          "start": 2508.399999976158,
+          "duration": 156
+        }
+      ],
+      "hottest": [
+        {
+          "function": "(idle)",
+          "line": 0,
+          "selfMs": 2086
+        },
+        {
+          "function": "(program)",
+          "line": 0,
+          "selfMs": 455
+        },
+        {
+          "function": "aliasMatches",
+          "line": 13412,
+          "selfMs": 51
+        },
+        {
+          "function": "aliasMatches",
+          "line": 13412,
+          "selfMs": 29
+        },
+        {
+          "function": "(garbage collector)",
+          "line": 0,
+          "selfMs": 26
+        },
+        {
+          "function": "searchableText",
+          "line": 15750,
+          "selfMs": 19
+        },
+        {
+          "function": "placeLauncher",
+          "line": 14106,
+          "selfMs": 16
+        },
+        {
+          "function": "createStartMenu",
+          "line": 14682,
+          "selfMs": 11
+        },
+        {
+          "function": "publicQueryScore",
+          "line": 13528,
+          "selfMs": 11
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 10
+        },
+        {
+          "function": "(anonymous)",
+          "line": 13533,
+          "selfMs": 10
+        },
+        {
+          "function": "placeLauncher",
+          "line": 14106,
+          "selfMs": 10
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "idle": {
+        "windowMs": 1802,
+        "mainThreadMs": 165
+      },
+      "actions": [
+        {
+          "id": "CH5-02",
+          "searchMs": 46,
+          "openMs": 130
+        },
+        {
+          "id": "CH5-03",
+          "searchMs": 43,
+          "openMs": 127
+        }
+      ],
+      "clickToPaint": [
+        {
+          "action": "chat",
+          "ms": 65.89999997615814
+        },
+        {
+          "action": "computer",
+          "ms": 10.600000023841858
+        },
+        {
+          "action": "browser",
+          "ms": 201.29999995231628
+        },
+        {
+          "action": "CH5-02",
+          "ms": 87.89999997615814
+        },
+        {
+          "action": "CH5-03",
+          "ms": 82.69999998807907
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 162.89999997615814,
+          "duration": 149
+        },
+        {
+          "start": 425.0999999642372,
+          "duration": 50
+        },
+        {
+          "start": 525.0999999642372,
+          "duration": 55
+        },
+        {
+          "start": 2473.199999988079,
+          "duration": 202
+        },
+        {
+          "start": 2773.199999988079,
+          "duration": 88
+        },
+        {
+          "start": 2956.599999964237,
+          "duration": 83
+        }
+      ],
+      "hottest": [
+        {
+          "function": "(idle)",
+          "line": 0,
+          "selfMs": 2014
+        },
+        {
+          "function": "(program)",
+          "line": 0,
+          "selfMs": 442
+        },
+        {
+          "function": "aliasMatches",
+          "line": 13412,
+          "selfMs": 63
+        },
+        {
+          "function": "aliasMatches",
+          "line": 13412,
+          "selfMs": 43
+        },
+        {
+          "function": "(anonymous)",
+          "line": 13533,
+          "selfMs": 22
+        },
+        {
+          "function": "(garbage collector)",
+          "line": 0,
+          "selfMs": 21
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 21
+        },
+        {
+          "function": "searchableText",
+          "line": 15750,
+          "selfMs": 21
+        },
+        {
+          "function": "searchableText",
+          "line": 15750,
+          "selfMs": 19
+        },
+        {
+          "function": "publicQueryScore",
+          "line": 13528,
+          "selfMs": 18
+        },
+        {
+          "function": "compact",
+          "line": 13407,
+          "selfMs": 15
+        },
+        {
+          "function": "placeLauncher",
+          "line": 14106,
+          "selfMs": 14
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "idle": {
+        "windowMs": 1803,
+        "mainThreadMs": 120
+      },
+      "actions": [
+        {
+          "id": "CH6-NEWS-03",
+          "searchMs": 54,
+          "openMs": 152
+        },
+        {
+          "id": "CH6-NEWS-02",
+          "searchMs": 47,
+          "openMs": 140
+        }
+      ],
+      "clickToPaint": [
+        {
+          "action": "chat",
+          "ms": 66.5
+        },
+        {
+          "action": "computer",
+          "ms": 11.299999952316284
+        },
+        {
+          "action": "browser",
+          "ms": 287.5
+        },
+        {
+          "action": "CH6-NEWS-03",
+          "ms": 94.70000004768372
+        },
+        {
+          "action": "CH6-NEWS-02",
+          "ms": 95.59999996423721
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 151.19999998807907,
+          "duration": 156
+        },
+        {
+          "start": 411.80000001192093,
+          "duration": 51
+        },
+        {
+          "start": 526.5,
+          "duration": 57
+        },
+        {
+          "start": 2493.100000023842,
+          "duration": 288
+        },
+        {
+          "start": 2896,
+          "duration": 95
+        },
+        {
+          "start": 3094.600000023842,
+          "duration": 96
+        }
+      ],
+      "hottest": [
+        {
+          "function": "(idle)",
+          "line": 0,
+          "selfMs": 2091
+        },
+        {
+          "function": "(program)",
+          "line": 0,
+          "selfMs": 437
+        },
+        {
+          "function": "aliasMatches",
+          "line": 13412,
+          "selfMs": 88
+        },
+        {
+          "function": "aliasMatches",
+          "line": 13412,
+          "selfMs": 49
+        },
+        {
+          "function": "searchableText",
+          "line": 15750,
+          "selfMs": 41
+        },
+        {
+          "function": "(garbage collector)",
+          "line": 0,
+          "selfMs": 34
+        },
+        {
+          "function": "(anonymous)",
+          "line": 13533,
+          "selfMs": 24
+        },
+        {
+          "function": "publicQueryScore",
+          "line": 13528,
+          "selfMs": 19
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 18
+        },
+        {
+          "function": "compact",
+          "line": 13407,
+          "selfMs": 16
+        },
+        {
+          "function": "placeLauncher",
+          "line": 14106,
+          "selfMs": 15
+        },
+        {
+          "function": "publicQueryScore",
+          "line": 13528,
+          "selfMs": 13
+        }
+      ]
+    }
+  ],
+  "browserErrors": []
+}

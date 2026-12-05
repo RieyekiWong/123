@@ -1,0 +1,593 @@
+{
+  "reports": [
+    {
+      "chapter": 1,
+      "idle": {
+        "windowMs": 1803,
+        "mainThreadMs": 60
+      },
+      "actions": [
+        {
+          "id": "profile",
+          "searchMs": 49,
+          "openMs": 86
+        },
+        {
+          "id": "directory",
+          "searchMs": 19,
+          "openMs": 61
+        }
+      ],
+      "clickToPaint": [
+        {
+          "action": "chat",
+          "ms": 81.89999997615814
+        },
+        {
+          "action": "computer",
+          "ms": 9.100000023841858
+        },
+        {
+          "action": "browser",
+          "ms": 8.600000023841858
+        },
+        {
+          "action": "profile",
+          "ms": 38.60000002384186
+        },
+        {
+          "action": "directory",
+          "ms": 15
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 275.4000000357628,
+          "duration": 158
+        },
+        {
+          "start": 433.5,
+          "duration": 127
+        },
+        {
+          "start": 697.9000000357628,
+          "duration": 118
+        },
+        {
+          "start": 922.3000000119209,
+          "duration": 74
+        }
+      ],
+      "hottest": [
+        {
+          "function": "(idle)",
+          "line": 0,
+          "selfMs": 2165
+        },
+        {
+          "function": "(program)",
+          "line": 0,
+          "selfMs": 734
+        },
+        {
+          "function": "makeContext",
+          "line": 15490,
+          "selfMs": 81
+        },
+        {
+          "function": "placeLauncher",
+          "line": 14092,
+          "selfMs": 17
+        },
+        {
+          "function": "(garbage collector)",
+          "line": 0,
+          "selfMs": 16
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 16
+        },
+        {
+          "function": "createStartMenu",
+          "line": 14668,
+          "selfMs": 13
+        },
+        {
+          "function": "renderMessages",
+          "line": 3100,
+          "selfMs": 12
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 11
+        },
+        {
+          "function": "renderContacts",
+          "line": 3119,
+          "selfMs": 10
+        },
+        {
+          "function": "placeLauncher",
+          "line": 14092,
+          "selfMs": 10
+        },
+        {
+          "function": "(anonymous)",
+          "line": 11910,
+          "selfMs": 8
+        }
+      ]
+    },
+    {
+      "chapter": 4,
+      "idle": {
+        "windowMs": 1803,
+        "mainThreadMs": 178
+      },
+      "actions": [
+        {
+          "id": "CH4-07",
+          "searchMs": 175,
+          "openMs": 1811
+        },
+        {
+          "id": "CH4-08",
+          "searchMs": 187,
+          "openMs": 1804
+        }
+      ],
+      "clickToPaint": [
+        {
+          "action": "chat",
+          "ms": 70.19999998807907
+        },
+        {
+          "action": "computer",
+          "ms": 8.199999988079071
+        },
+        {
+          "action": "browser",
+          "ms": 1926.1000000238419
+        },
+        {
+          "action": "CH4-07",
+          "ms": 1771.699999988079
+        },
+        {
+          "action": "CH4-08",
+          "ms": 1750.1000000238419
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 141.29999995231628,
+          "duration": 120
+        },
+        {
+          "start": 261.39999997615814,
+          "duration": 141
+        },
+        {
+          "start": 499.5,
+          "duration": 62
+        },
+        {
+          "start": 602.1999999880791,
+          "duration": 62
+        },
+        {
+          "start": 2548,
+          "duration": 1926
+        },
+        {
+          "start": 4508.799999952316,
+          "duration": 126
+        },
+        {
+          "start": 4699.799999952316,
+          "duration": 1771
+        },
+        {
+          "start": 6501.899999976158,
+          "duration": 143
+        },
+        {
+          "start": 6714.199999988079,
+          "duration": 1750
+        }
+      ],
+      "hottest": [
+        {
+          "function": "(idle)",
+          "line": 0,
+          "selfMs": 1932
+        },
+        {
+          "function": "(program)",
+          "line": 0,
+          "selfMs": 534
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 181
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 179
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 172
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 168
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 159
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 133
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 133
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 118
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 115
+        },
+        {
+          "function": "(garbage collector)",
+          "line": 0,
+          "selfMs": 113
+        }
+      ]
+    },
+    {
+      "chapter": 5,
+      "idle": {
+        "windowMs": 1804,
+        "mainThreadMs": 559
+      },
+      "actions": [
+        {
+          "id": "CH5-02",
+          "searchMs": 797,
+          "openMs": 11645
+        },
+        {
+          "id": "CH5-03",
+          "searchMs": 880,
+          "openMs": 11475
+        }
+      ],
+      "clickToPaint": [
+        {
+          "action": "chat",
+          "ms": 165.80000001192093
+        },
+        {
+          "action": "computer",
+          "ms": 12.199999988079071
+        },
+        {
+          "action": "browser",
+          "ms": 11526.400000035763
+        },
+        {
+          "action": "CH5-02",
+          "ms": 11507.899999976158
+        },
+        {
+          "action": "CH5-03",
+          "ms": 11338.900000035763
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 172.0999999642372,
+          "duration": 195
+        },
+        {
+          "start": 471.7999999523163,
+          "duration": 148
+        },
+        {
+          "start": 672.5999999642372,
+          "duration": 155
+        },
+        {
+          "start": 980.7999999523163,
+          "duration": 67
+        },
+        {
+          "start": 1380.5999999642372,
+          "duration": 118
+        },
+        {
+          "start": 1512.699999988079,
+          "duration": 63
+        },
+        {
+          "start": 1980.8999999761581,
+          "duration": 61
+        },
+        {
+          "start": 2481.2999999523163,
+          "duration": 69
+        },
+        {
+          "start": 2770.7999999523163,
+          "duration": 11527
+        },
+        {
+          "start": 14312,
+          "duration": 67
+        },
+        {
+          "start": 14408.899999976158,
+          "duration": 597
+        },
+        {
+          "start": 15013.799999952316,
+          "duration": 169
+        },
+        {
+          "start": 15219.899999976158,
+          "duration": 11508
+        },
+        {
+          "start": 26744,
+          "duration": 79
+        },
+        {
+          "start": 26853.799999952316,
+          "duration": 690
+        },
+        {
+          "start": 27556.299999952316,
+          "duration": 166
+        },
+        {
+          "start": 27770.19999998808,
+          "duration": 11340
+        },
+        {
+          "start": 39123.89999997616,
+          "duration": 63
+        }
+      ],
+      "hottest": [
+        {
+          "function": "(idle)",
+          "line": 0,
+          "selfMs": 1594
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1276
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1249
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1226
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1188
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 836
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 825
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 807
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 802
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 689
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 688
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 674
+        }
+      ]
+    },
+    {
+      "chapter": 6,
+      "idle": {
+        "windowMs": 1802,
+        "mainThreadMs": 449
+      },
+      "actions": [
+        {
+          "id": "CH6-NEWS-03",
+          "searchMs": 618,
+          "openMs": 12522
+        },
+        {
+          "id": "CH6-NEWS-02",
+          "searchMs": 637,
+          "openMs": 12710
+        }
+      ],
+      "clickToPaint": [
+        {
+          "action": "chat",
+          "ms": 134.19999998807907
+        },
+        {
+          "action": "computer",
+          "ms": 11.099999964237213
+        },
+        {
+          "action": "browser",
+          "ms": 12782.299999952316
+        },
+        {
+          "action": "CH6-NEWS-03",
+          "ms": 12442.899999976158
+        },
+        {
+          "action": "CH6-NEWS-02",
+          "ms": 12621.199999988079
+        }
+      ],
+      "longTasks": [
+        {
+          "start": 151,
+          "duration": 200
+        },
+        {
+          "start": 466.30000001192093,
+          "duration": 118
+        },
+        {
+          "start": 625.1000000238419,
+          "duration": 125
+        },
+        {
+          "start": 1279,
+          "duration": 103
+        },
+        {
+          "start": 2676.199999988079,
+          "duration": 12783
+        },
+        {
+          "start": 15530.300000011921,
+          "duration": 465
+        },
+        {
+          "start": 16005.800000011921,
+          "duration": 123
+        },
+        {
+          "start": 16157.800000011921,
+          "duration": 12444
+        },
+        {
+          "start": 28672.600000023842,
+          "duration": 511
+        },
+        {
+          "start": 29194.30000001192,
+          "duration": 107
+        },
+        {
+          "start": 29340.30000001192,
+          "duration": 12622
+        }
+      ],
+      "hottest": [
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1660
+        },
+        {
+          "function": "(idle)",
+          "line": 0,
+          "selfMs": 1656
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1585
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1570
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1161
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1160
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 1080
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 1057
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 1045
+        },
+        {
+          "function": "matches",
+          "line": 11967,
+          "selfMs": 1030
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 832
+        },
+        {
+          "function": "norm",
+          "line": 11944,
+          "selfMs": 809
+        }
+      ]
+    }
+  ],
+  "browserErrors": []
+}

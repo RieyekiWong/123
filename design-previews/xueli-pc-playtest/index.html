@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9MSLFKPRI0u+U7WjDIR4Jxo/Sqro4rjwmA3nv9uiVck='; style-src 'sha256-7pR9eSzPh1GvhUXZ7hpTxvN9UKwBoAMdoOcXf7BRZbY=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GST1o8GLiNr5LVqDNzoh1m22yADGKeNPg+dzUvh/qkk='; style-src 'sha256-7pR9eSzPh1GvhUXZ7hpTxvN9UKwBoAMdoOcXf7BRZbY=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>第一章：午后之约 Snowley</title>
 <link rel="icon" href="data:,">
@@ -11964,8 +11964,8 @@ function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 }
 function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=(annieComplete(state)?9:ANNIE_REQUIRED_IDS.length)) : []; }
-function matches(state,id,draft) {
-  if(!chapter2Started(state) || !draft || typeof draft!=='object')return false;
+function answerMatches(id,draft) {
+  if(!draft || typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
   if(id===1)return ['walker','沃克'].includes(d.surname) && ['lucy','露西'].includes(d.given);
   if(id===2)return ['湖区设施管理公司','lakedistrictfacilitiesmanagementcompany'].includes(d.company);
@@ -11978,8 +11978,9 @@ function matches(state,id,draft) {
   if(id===9)return ['静水旅馆','stillwaterhotel','hotel'].includes(d.visitPlace);
   return false;
 }
+function matches(state,id,draft) { return chapter2Started(state)&&answerMatches(id,draft); }
 function annieQuestionVerified(state,id) { return matches(state,id,state.annie?.reviews?.[id]); }
-function annieComplete(state) { return ANNIE_REQUIRED_IDS.every(id=>annieQuestionVerified(state,id)); }
+function annieComplete(state) { return chapter2Started(state)&&ANNIE_REQUIRED_IDS.every(id=>answerMatches(id,state.annie?.reviews?.[id])); }
 function unlockedChapter(state) { return !chapter2Started(state) ? 1 : annieComplete(state) ? 3 : 2; }
 function restoreAnnie(raw,state) {
   const out={draft:sanitizeAnnieDraft(raw?.draft),reviews:{}};
@@ -12105,8 +12106,8 @@ const noraStarted=state=>chapter2Started(state)&&annieComplete(state);
 const freshNora=()=>({draft:Object.fromEntries(fields.map(f=>[f,''])),reviews:{},blogAnswers:null});
 const sanitizeNoraDraft=raw=>Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 const visibleNoraQuestions=state=>noraStarted(state)?NORA_QUESTIONS.filter(q=>q.id<=4):[];
-function matches(state,id,draft) {
-  if(!noraStarted(state)||!draft||typeof draft!=='object')return false;
+function answerMatches(id,draft) {
+  if(!draft||typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
   if(id===1)return ['bell','贝尔'].includes(d.employeeSurname)&&['nora','诺拉'].includes(d.employeeGiven);
   if(id===2)return ['nightreceptionist','nightfrontdesk','夜班前台'].includes(d.position);
@@ -12114,10 +12115,11 @@ function matches(state,id,draft) {
   if(id===4)return ['parker','帕克'].includes(d.authorSurname)&&['noel','诺尔'].includes(d.authorGiven);
   return false;
 }
+function matches(state,id,draft) {return noraStarted(state)&&answerMatches(id,draft);}
 const noraQuestionVerified=(state,id)=>matches(state,id,state.nora?.reviews?.[id]);
-const noraOpeningVerified=state=>[1,2,3].every(id=>noraQuestionVerified(state,id));
-const noraComplete=state=>[1,2,3,4].every(id=>noraQuestionVerified(state,id));
-const openingMatches=(state,draft)=>[1,2,3].every(id=>matches(state,id,draft));
+const noraOpeningVerified=state=>noraStarted(state)&&[1,2,3].every(id=>answerMatches(id,state.nora?.reviews?.[id]));
+const noraComplete=state=>noraStarted(state)&&[1,2,3,4].every(id=>answerMatches(id,state.nora?.reviews?.[id]));
+const openingMatches=(state,draft)=>noraStarted(state)&&[1,2,3].every(id=>answerMatches(id,draft));
 // The blog is a once-earned discovery, separate from formal notebook reviews.
 const noraBlogAvailable=state=>noraStarted(state)&&(noraOpeningVerified(state)||openingMatches(state,state.nora?.blogAnswers)||openingMatches(state,state.nora?.draft));
 function restoreNora(raw,state) {
@@ -12207,8 +12209,8 @@ const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
 const VIETY_GUIDE_DELAY=5*60*1000;
 const freshViety=()=>({draft:Object.fromEntries(fields.map(field=>[field,''])),reviews:{},launchSeen:false,endPromptShown:false,enteredAt:null,guideReady:false,homicideGuideReady:false});
 const sanitize=raw=>Object.fromEntries(fields.map(field=>[field,typeof raw?.[field]==='string'?raw[field].slice(0,500):'']));
-function matches(state,id,draft){
-  if(!vietyStarted(state)||!draft||typeof draft!=='object')return false;
+function answerMatches(id,draft){
+  if(!draft||typeof draft!=='object')return false;
   const d=sanitize(draft);
   if(id===1)return ['初识礼','firstmeetingrite'].includes(norm(d.initiation));
   if(id===2)return ['见证录音','testimonyrecording','testimonyrecordings'].includes(norm(d.recording));
@@ -12217,9 +12219,10 @@ function matches(state,id,draft){
   if(id===5)return ['里德','reed'].includes(norm(d.officerSurname))&&['马修','matthew'].includes(norm(d.officerGiven));
   return false;
 }
+function matches(state,id,draft){return vietyStarted(state)&&answerMatches(id,draft);}
 const vietyQuestionVerified=(state,id)=>matches(state,id,state.viety?.reviews?.[id]);
 const visibleVietyQuestions=state=>vietyStarted(state)?VIETY_QUESTIONS.filter(q=>q.id<5||state.read.includes('CH4-13')||vietyQuestionVerified(state,5)):[];
-const vietyComplete=state=>VIETY_QUESTIONS.every(q=>vietyQuestionVerified(state,q.id));
+const vietyComplete=state=>vietyStarted(state)&&VIETY_QUESTIONS.every(q=>answerMatches(q.id,state.viety?.reviews?.[q.id]));
 const vietyGuideReady=state=>vietyStarted(state)&&state.viety?.guideReady===true;
 const vietyHomicideGuideReady=state=>vietyStarted(state)&&state.viety?.homicideGuideReady===true&&[1,2,3,4].every(id=>vietyQuestionVerified(state,id));
 function advanceVietyGuideClock(state,now=Date.now()){
@@ -13626,9 +13629,9 @@ function unlockedApps(state) {
   if(policeInstalled(state))list.push('police');
   return list;
 }
-function sourceUnlocked(state, doc) {
+function sourceUnlockedAtChapter(state, doc, chapter) {
   if (!doc || !['public_web', 'local_file', 'private_message','police_record','private_web','internal_archive'].includes(doc.sourceType)) return false;
-  if (!Number.isInteger(doc.chapter) || doc.chapter < 1 || doc.chapter > unlockedChapter(state)) return false;
+  if (!Number.isInteger(doc.chapter) || doc.chapter < 1 || doc.chapter > chapter) return false;
   if(doc.chapter===8)return chapterEightSourceAvailable(state,doc);
   if(doc.chapter===7)return chapterEightStarted(state)||chapterSevenSourceAvailable(state,doc);
   if (doc.chapter === 2 && !discoveredWebSource(state,doc.id)) return false;
@@ -13654,17 +13657,20 @@ function sourceUnlocked(state, doc) {
   if (doc.unlockRule === 'blog-contest-read') return noraBlogAvailable(state) && state.read.includes('BLOG-04');
   return false; // Missing and future unlock policies are closed by default.
 }
+function sourceUnlocked(state, doc) { return !!doc&&sourceUnlockedAtChapter(state,doc,unlockedChapter(state)); }
 function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
 function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
 const isBrowserDocument=doc=>isInternetDocument(doc)||doc?.sourceType==='private_web'||doc?.chapter===8&&doc.entryPoint==='browser';
 function publicSearchDocuments(state) {
   if(chapterEightStarted(state))return [];
-  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc)
-    && (unlockedChapter(state)!==7 || doc.id!=='CH6-NEWS-DYLAN'));
+  const chapter=unlockedChapter(state);
+  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlockedAtChapter(state, doc, chapter)
+    && (chapter!==7 || doc.id!=='CH6-NEWS-DYLAN'));
 }
 function fileDocuments(state) {
-  const files=[...PRIVATE_DOCUMENTS.filter(doc => doc.chapter!==8&&sourceUnlocked(state, doc) && (!(doc.entryPoint==='mail'||doc.sourceType==='private_web') || state.read.includes(doc.id))),
-    ...PUBLIC_WEB_DOCUMENTS.filter(doc => doc.approvalStatus!=='NEEDS_APPROVED_COPY' && state.read.includes(doc.id) && sourceUnlocked(state, doc) && (!doc.manualFiling||state.matthew.filedSources.includes(doc.id)))];
+  const chapter=unlockedChapter(state);
+  const files=[...PRIVATE_DOCUMENTS.filter(doc => doc.chapter!==8&&sourceUnlockedAtChapter(state, doc, chapter) && (!(doc.entryPoint==='mail'||doc.sourceType==='private_web') || state.read.includes(doc.id))),
+    ...PUBLIC_WEB_DOCUMENTS.filter(doc => doc.approvalStatus!=='NEEDS_APPROVED_COPY' && state.read.includes(doc.id) && sourceUnlockedAtChapter(state, doc, chapter) && (!doc.manualFiling||state.matthew.filedSources.includes(doc.id)))];
   if(chapterEightStarted(state)){
     const important=CHAPTER_SEVEN_DOCUMENTS.filter(doc=>doc.id!=='CH7-URGENT').map(doc=>({...doc,folderId:'important'}));
     const archived=DOCUMENTS.filter(doc=>doc.chapter===8&&state.read.includes(doc.id)&&sourceUnlocked(state,doc)&&(doc.sourceType==='internal_archive'||doc.kind==='chapter-eight-letter'&&state.chapterEight.letterRead));
@@ -13741,10 +13747,16 @@ function restoreDeferred(state) {
   return state;
 }
 
-function search(state, rawQuery) {
+// One synchronous batch shares its current public scope. Nothing is cached
+// across game actions, so changed reviews, reads and source gates apply at once.
+function searchContext(state) {
+  let documents;
+  return {browser:unlockedApps(state).includes('browser'),eighth:chapterEightStarted(state),nora:noraStarted(state),seven:chapterSevenControlLocked(state),documents:()=>documents??=(publicSearchDocuments(state))};
+}
+function searchInContext(state, rawQuery, context) {
   const query=limited(rawQuery,120).trim();
-  if(!normalize(query)||!unlockedApps(state).includes('browser'))return [];
-  if(chapterEightStarted(state))return searchChapterEight(state,query);
+  if(!normalize(query)||!context.browser)return [];
+  if(context.eighth)return searchChapterEight(state,query);
   const scripted=chapterSevenVitieScriptResult(state,query);if(scripted&&canRead(state,scripted))return [BY_ID[scripted]];
   if(/^https?:\/\//i.test(query)) {
     const page=veraDocumentForUrl(query)||blogDocumentForUrl(query);
@@ -13752,15 +13764,17 @@ function search(state, rawQuery) {
   }
   // In chapter three, repeating the plain hotel search reveals one newly indexed programme.
   // Other existing hotel reports remain reachable by their specific established subjects.
-  if (noraStarted(state) && ['静水旅馆','stillwaterhotel'].includes(normalize(query))) {
+  if (context.nora && ['静水旅馆','stillwaterhotel'].includes(normalize(query))) {
     const programme=BY_ID['hotel-open-day'];
     return canRead(state,programme.id)?[programme]:[];
   }
   // Apply source and discovery gates before matching any curated search rule.
-  const farmOnly=chapterSevenControlLocked(state)&&/黑松|blackpine/.test(normalize(query));
-  return publicSearchDocuments(state).filter(doc=>!farmOnly||doc.chapter===7).map(doc=>({doc,score:publicQueryScore(doc,query)}))
+  const farmOnly=context.seven&&/黑松|blackpine/.test(normalize(query));
+  return context.documents().filter(doc=>!farmOnly||doc.chapter===7).map(doc=>({doc,score:publicQueryScore(doc,query)}))
     .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);
 }
+function search(state,rawQuery) { return searchInContext(state,rawQuery,searchContext(state)); }
+function searchBatch(state,queries) { const context=searchContext(state);return queries.map(query=>searchInContext(state,query,context)); }
 
 const FEEDBACK = {
   person: [UI_COPY.personError.zh, UI_COPY.personError.en],
@@ -13956,7 +13970,7 @@ function objective(state) {
   return [UI_COPY[key].zh, UI_COPY[key].en];
 }
 
-return {availableChapter,SAVE_KEY,APPS,READING_APPS,normalize,fresh,unlockedApps,sourceUnlocked,canRead,isInternetDocument,isBrowserDocument,publicSearchDocuments,fileDocuments,rememberReadingView,readingPosition,switchReadingApp,openDocument,search,FEEDBACK,validate,submit,submitChoices,hydrate,objective};
+return {availableChapter,SAVE_KEY,APPS,READING_APPS,normalize,fresh,unlockedApps,sourceUnlocked,canRead,isInternetDocument,isBrowserDocument,publicSearchDocuments,fileDocuments,rememberReadingView,readingPosition,switchReadingApp,openDocument,search,searchBatch,FEEDBACK,validate,submit,submitChoices,hydrate,objective};
 })();
 const xueliModule34=(()=>{
 const {GUIDE_STEPS:STEPS,GUIDE_STEP_COUNTS:COUNTS}=xueliModule35;
@@ -15553,7 +15567,7 @@ const {openBrowserUrl}=xueliModule53;
 const {storyImages,createPhotoViewer}=xueliModule54;
 const {CHOICE_OPTIONS,unmappedDraft}=xueliModule8;
 const {ASSETS,BY_ID,HINTS,UI_COPY,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,sourceById}=xueliModule9;
-const {availableChapter:unlockedChapter,SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,canRead,fileDocuments,isInternetDocument,isBrowserDocument,rememberReadingView,readingPosition,switchReadingApp,submitChoices,objective,FEEDBACK}=xueliModule36;
+const {availableChapter:unlockedChapter,SAVE_KEY,fresh,hydrate,unlockedApps,openDocument,search,searchBatch,canRead,fileDocuments,isInternetDocument,isBrowserDocument,rememberReadingView,readingPosition,switchReadingApp,submitChoices,objective,FEEDBACK}=xueliModule36;
 const {createDesktopClick}=xueliModule55;
 const {createWorkspace}=xueliModule56;
 const {reuseById}=xueliModule58;
@@ -15732,15 +15746,18 @@ function resultsView() {
   const results = search(state, state.query);
   return `<section class="search-results"><h1>${t('检索：', 'Search: ')}${escape(state.query)}</h1><p class="muted">${results.length} ${t('份资料', 'sources')}</p>${state.searches.length > 1 ? `<div class="search-history">${state.searches.filter(q => q !== state.query && search(state, q).length > 0).slice(-4).map(q => `<button class="text-button" data-search="${escape(q)}">${escape(q)}</button>`).join('')}</div>` : ''}${results.length ? results.map(doc => `<article class="search-result"><p class="result-meta">${escape(sourceName(doc).replace(/\s+[\/—–]\s+/g,' '))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}${state.read.includes(doc.id) ? '   ' + t('已读', 'Read') : ''}</p><h2><button class="text-button" data-open="${doc.id}">${escape(local(doc.title))}</button></h2><p>${escape((local(doc.deck) || local(doc.paragraphs)[0] || t('正文待补充','Full text pending')).slice(0, state.lang === 'en' ? 180 : 80))}…</p><p class="result-meta">${escape(doc.file)}</p></article>`).join('') : `<p class="empty-result">${local(UI_COPY.noResults)}</p>`}</section>`;
 }
-let markedTermsKey = '', markedTermsPattern = null;
+let markedTermsKey = '', markedTermsPattern = null, markedTermsForRender=false;
 function searchableText(value) {
+  if(!markedTermsForRender){
+  markedTermsForRender=true;
   const key = unlockedChapter(state) + ':' + state.lang + ':' + state.read.join(',') + ':' + state.completed + ':' + JSON.stringify([state.annie.reviews,state.nora.reviews]);
   if (markedTermsKey !== key) {
     markedTermsKey = key;
     const docs = PUBLIC_WEB_DOCUMENTS.filter(doc => canRead(state, doc.id));
-    const candidates = [...new Set(docs.flatMap(doc => publicSearchMarks(doc.id)))]
-      .filter(term => term.length >= 2 && (search(state, term).length > 0 || chapterSevenEntered(state)&&state.read.includes('CH7-NEWS-NORTH-RIDGE')&&isChapterSevenDylanQuery(term))).sort((a, b) => b.length - a.length);
+    const terms=[...new Set(docs.flatMap(doc => publicSearchMarks(doc.id)))].filter(term=>term.length>=2),results=searchBatch(state,terms);
+    const candidates=terms.filter((term,index)=>results[index].length>0||chapterSevenEntered(state)&&state.read.includes('CH7-NEWS-NORTH-RIDGE')&&isChapterSevenDylanQuery(term)).sort((a,b)=>b.length-a.length);
     markedTermsPattern = candidates.length ? new RegExp(candidates.map(searchMarkPattern).join('|'), 'giu') : null;
+  }
   }
   const text = String(value ?? '');
   if (!markedTermsPattern) return escape(text);
@@ -15827,6 +15844,7 @@ function casebookView() {
   return nav + `<section class="casebook annie-casebook"><h1 tabindex="-1">${chapterTitle(2,t)}</h1><p>${t('从完整选项中选择，提交时统一核对。尚无把握的题目可留空。第二章先显示前四题。第三章解锁后，第5—9题才会显示，可以跨章节补选。','Choose from the full option pool and submit for review. Leave uncertain answers blank. Chapter two initially shows four questions. Questions 5–9 appear after chapter three unlocks and can be completed across chapters.')}</p>${retained.length?`<details class="legacy-annie-draft"><summary>${t('此前填写的文字（已保留）','Earlier writing (retained)')}</summary>${retained.map(([field,value])=>{const q=visibleAnnieQuestions(state).find(q=>q.fields.includes(field)||(field==='officer'&&q.id===8));return `<p><strong>${escape(q?local(q.prompt):field)}</strong> ${escape(value)}</p>`;}).join('')}</details>`:''}<form id="annie-form" novalidate>${visibleAnnieQuestions(state).map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.fields.length>1?`<div class="name-choice-fields">${q.fields.map(field=>select(field,q)).join('')}</div>`:select(q.fields[0],q)}${q.id>=5&&annieQuestionVerified(state,q.id)?`<span class="reviewed-answer">${t('已核对','Reviewed')}</span>`:''}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${annieFeedback?`<div id="annie-feedback" role="status"><p>${annieFeedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+annieFeedback.errors.map(id=>String(id).padStart(2,'0')).join(t('、',', ')):t('前四题已核对。','The first four questions have been reviewed.')}</p><p>${t('其他记录已保存，可以之后补完。','Your other notes are saved and can be completed later.')}</p></div>`:''}</form>${annieComplete(state)?`<div class="complete-note">${t('可以继续下一章了。','You can continue to the next chapter.')} <button data-case-chapter="3">${t('进入','Enter ')+chapterTitle(3,t)}</button></div>`:''}</section>`;
 }
 function render({ focus = false, restore = true } = {}) {
+  markedTermsForRender=false;
   photoViewer?.close();
   const chapterEightEntry=enterChapterEight(state);if(chapterEightEntry!==state){state=chapterEightEntry;persist();}
   music.setChapter(unlockedChapter(state));

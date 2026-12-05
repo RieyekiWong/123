@@ -32,7 +32,7 @@ import { openBrowserUrl } from './blog-router.js';
 import { storyImages, createPhotoViewer } from './chapter-images.js';
 import { CHOICE_OPTIONS, unmappedDraft } from './notebook-choices.js';
 import { ASSETS, BY_ID, HINTS, UI_COPY, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, sourceById } from './chapter-data.js';
-import { availableChapter as unlockedChapter, SAVE_KEY, fresh, hydrate, unlockedApps, openDocument, search, canRead, fileDocuments, isInternetDocument, isBrowserDocument, rememberReadingView, readingPosition, switchReadingApp, submitChoices, objective, FEEDBACK } from './chapter-model.js';
+import { availableChapter as unlockedChapter, SAVE_KEY, fresh, hydrate, unlockedApps, openDocument, search, searchBatch, canRead, fileDocuments, isInternetDocument, isBrowserDocument, rememberReadingView, readingPosition, switchReadingApp, submitChoices, objective, FEEDBACK } from './chapter-model.js';
 import { createDesktopClick } from './desktop-audio.js';
 import { createWorkspace } from './desktop-shell.js';
 import { reuseById } from './reuse/ready-icons.js';
@@ -211,15 +211,18 @@ function resultsView() {
   const results = search(state, state.query);
   return `<section class="search-results"><h1>${t('检索：', 'Search: ')}${escape(state.query)}</h1><p class="muted">${results.length} ${t('份资料', 'sources')}</p>${state.searches.length > 1 ? `<div class="search-history">${state.searches.filter(q => q !== state.query && search(state, q).length > 0).slice(-4).map(q => `<button class="text-button" data-search="${escape(q)}">${escape(q)}</button>`).join('')}</div>` : ''}${results.length ? results.map(doc => `<article class="search-result"><p class="result-meta">${escape(sourceName(doc).replace(/\s+[\/—–]\s+/g,' '))}   ${escape(doc.dateLabel ? local(doc.dateLabel) : doc.date)}${state.read.includes(doc.id) ? '   ' + t('已读', 'Read') : ''}</p><h2><button class="text-button" data-open="${doc.id}">${escape(local(doc.title))}</button></h2><p>${escape((local(doc.deck) || local(doc.paragraphs)[0] || t('正文待补充','Full text pending')).slice(0, state.lang === 'en' ? 180 : 80))}…</p><p class="result-meta">${escape(doc.file)}</p></article>`).join('') : `<p class="empty-result">${local(UI_COPY.noResults)}</p>`}</section>`;
 }
-let markedTermsKey = '', markedTermsPattern = null;
+let markedTermsKey = '', markedTermsPattern = null, markedTermsForRender=false;
 function searchableText(value) {
+  if(!markedTermsForRender){
+  markedTermsForRender=true;
   const key = unlockedChapter(state) + ':' + state.lang + ':' + state.read.join(',') + ':' + state.completed + ':' + JSON.stringify([state.annie.reviews,state.nora.reviews]);
   if (markedTermsKey !== key) {
     markedTermsKey = key;
     const docs = PUBLIC_WEB_DOCUMENTS.filter(doc => canRead(state, doc.id));
-    const candidates = [...new Set(docs.flatMap(doc => publicSearchMarks(doc.id)))]
-      .filter(term => term.length >= 2 && (search(state, term).length > 0 || chapterSevenEntered(state)&&state.read.includes('CH7-NEWS-NORTH-RIDGE')&&isChapterSevenDylanQuery(term))).sort((a, b) => b.length - a.length);
+    const terms=[...new Set(docs.flatMap(doc => publicSearchMarks(doc.id)))].filter(term=>term.length>=2),results=searchBatch(state,terms);
+    const candidates=terms.filter((term,index)=>results[index].length>0||chapterSevenEntered(state)&&state.read.includes('CH7-NEWS-NORTH-RIDGE')&&isChapterSevenDylanQuery(term)).sort((a,b)=>b.length-a.length);
     markedTermsPattern = candidates.length ? new RegExp(candidates.map(searchMarkPattern).join('|'), 'giu') : null;
+  }
   }
   const text = String(value ?? '');
   if (!markedTermsPattern) return escape(text);
@@ -306,6 +309,7 @@ function casebookView() {
   return nav + `<section class="casebook annie-casebook"><h1 tabindex="-1">${chapterTitle(2,t)}</h1><p>${t('从完整选项中选择，提交时统一核对。尚无把握的题目可留空。第二章先显示前四题。第三章解锁后，第5—9题才会显示，可以跨章节补选。','Choose from the full option pool and submit for review. Leave uncertain answers blank. Chapter two initially shows four questions. Questions 5–9 appear after chapter three unlocks and can be completed across chapters.')}</p>${retained.length?`<details class="legacy-annie-draft"><summary>${t('此前填写的文字（已保留）','Earlier writing (retained)')}</summary>${retained.map(([field,value])=>{const q=visibleAnnieQuestions(state).find(q=>q.fields.includes(field)||(field==='officer'&&q.id===8));return `<p><strong>${escape(q?local(q.prompt):field)}</strong> ${escape(value)}</p>`;}).join('')}</details>`:''}<form id="annie-form" novalidate>${visibleAnnieQuestions(state).map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.fields.length>1?`<div class="name-choice-fields">${q.fields.map(field=>select(field,q)).join('')}</div>`:select(q.fields[0],q)}${q.id>=5&&annieQuestionVerified(state,q.id)?`<span class="reviewed-answer">${t('已核对','Reviewed')}</span>`:''}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${annieFeedback?`<div id="annie-feedback" role="status"><p>${annieFeedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+annieFeedback.errors.map(id=>String(id).padStart(2,'0')).join(t('、',', ')):t('前四题已核对。','The first four questions have been reviewed.')}</p><p>${t('其他记录已保存，可以之后补完。','Your other notes are saved and can be completed later.')}</p></div>`:''}</form>${annieComplete(state)?`<div class="complete-note">${t('可以继续下一章了。','You can continue to the next chapter.')} <button data-case-chapter="3">${t('进入','Enter ')+chapterTitle(3,t)}</button></div>`:''}</section>`;
 }
 function render({ focus = false, restore = true } = {}) {
+  markedTermsForRender=false;
   photoViewer?.close();
   const chapterEightEntry=enterChapterEight(state);if(chapterEightEntry!==state){state=chapterEightEntry;persist();}
   music.setChapter(unlockedChapter(state));

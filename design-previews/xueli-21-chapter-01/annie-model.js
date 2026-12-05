@@ -25,8 +25,8 @@ export function sanitizeAnnieDraft(raw) {
   return Object.fromEntries(fields.map(f=>[f,typeof raw?.[f]==='string'?raw[f].slice(0,500):'']));
 }
 export function visibleAnnieQuestions(state) { return chapter2Started(state) ? ANNIE_QUESTIONS.filter(q=>q.id<=(annieComplete(state)?9:ANNIE_REQUIRED_IDS.length)) : []; }
-function matches(state,id,draft) {
-  if(!chapter2Started(state) || !draft || typeof draft!=='object')return false;
+function answerMatches(id,draft) {
+  if(!draft || typeof draft!=='object')return false;
   const d=Object.fromEntries(fields.map(f=>[f,norm(draft[f])]));
   if(id===1)return ['walker','沃克'].includes(d.surname) && ['lucy','露西'].includes(d.given);
   if(id===2)return ['湖区设施管理公司','lakedistrictfacilitiesmanagementcompany'].includes(d.company);
@@ -39,8 +39,9 @@ function matches(state,id,draft) {
   if(id===9)return ['静水旅馆','stillwaterhotel','hotel'].includes(d.visitPlace);
   return false;
 }
+function matches(state,id,draft) { return chapter2Started(state)&&answerMatches(id,draft); }
 export function annieQuestionVerified(state,id) { return matches(state,id,state.annie?.reviews?.[id]); }
-export function annieComplete(state) { return ANNIE_REQUIRED_IDS.every(id=>annieQuestionVerified(state,id)); }
+export function annieComplete(state) { return chapter2Started(state)&&ANNIE_REQUIRED_IDS.every(id=>answerMatches(id,state.annie?.reviews?.[id])); }
 export function unlockedChapter(state) { return !chapter2Started(state) ? 1 : annieComplete(state) ? 3 : 2; }
 export function restoreAnnie(raw,state) {
   const out={draft:sanitizeAnnieDraft(raw?.draft),reviews:{}};
