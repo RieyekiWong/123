@@ -82,6 +82,7 @@
     ['不要把我们的对话告诉任何人', 'Don\'t tell anyone about our conversation'],
     ['尤其不要让别人知道我的存在', 'Especially don\'t let anyone know I exist'],
     ['去吧 查到什么以后再来找我', 'Go on, come back when you\'ve found something'],
+    ['去查看旧电脑吧', 'Go take a look at the old computer.'],
   ]);
   lines('xueli.appointment-confirmed', 'gg', [
     ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he\'d planned to meet someone at Bluebird Photo at 3 p.m. on October 16 to look at that group photo. Let\'s write that down. We still don\'t know if he actually showed up.'],

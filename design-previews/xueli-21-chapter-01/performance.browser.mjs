@@ -31,7 +31,7 @@ const metric=(result,name)=>result.metrics.find(m=>m.name===name)?.value||0;
 function hottest(profile){const nodes=new Map(profile.nodes.map(n=>[n.id,n])),times=new Map();for(let i=0;i<(profile.samples||[]).length;i++){const id=profile.samples[i];times.set(id,(times.get(id)||0)+(profile.timeDeltas?.[i]||1000));}return [...times].map(([id,us])=>({function:nodes.get(id)?.callFrame.functionName||'(anonymous)',line:(nodes.get(id)?.callFrame.lineNumber||0)+1,selfMs:Math.round(us/1000)})).sort((a,b)=>b.selfMs-a.selfMs).slice(0,12);}
 try {for(const scenario of scenarios){
  const context=await browser.newContext({viewport:{width:1440,height:900}}),page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
- const seed=scenario.seed();Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,app:'desktop',doc:null,clickSound:false});
+ const seed=scenario.seed();Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,remoteOpeningRead:true,app:'desktop',doc:null,clickSound:false});
  for(const id of Object.keys(CHAPTER_MAIL))if(chapterVerified(seed,id))seed.chapterMail[id]={announced:true,read:true};
  await page.addInitScript(({key,chatKey,state,chat})=>{
   localStorage.setItem(key,JSON.stringify(state));localStorage.setItem(chatKey,JSON.stringify(chat));localStorage.setItem('snowley-music:v1',JSON.stringify({schema:1,enabled:false,volume:.25}));

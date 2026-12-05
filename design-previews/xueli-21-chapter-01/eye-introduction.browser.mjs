@@ -12,7 +12,7 @@ async function watch(page){await page.evaluate(()=>{window.__eyeChanges=[false];
 async function query(page,text){await page.locator('#query').fill(text);await page.locator('#query').press('Enter');}
 try{
  for(const lang of ['zh','en']){
-  const seed=openDocument(fresh(),'note');Object.assign(seed,{lang,introSeen:true,workspace:'computer',remoteConnected:true,app:'browser',doc:null,clickSound:false});const page=await visit(seed);await watch(page);
+  const seed=openDocument(fresh(),'note');Object.assign(seed,{lang,introSeen:true,workspace:'computer',remoteConnected:true,remoteOpeningRead:true,app:'browser',doc:null,clickSound:false});const page=await visit(seed);await watch(page);
   await query(page,'nothing here');assert.equal((await saved(page)).chapterMail[EYE_INTRODUCTION_ID],undefined);
   await query(page,'Stillwater Hotel nineteenth anniversary');await expect(page.locator('[data-open=weekly]')).toBeVisible();assert.equal((await saved(page)).chapterMail[EYE_INTRODUCTION_ID],undefined);
   await page.locator('[data-open=weekly]').click();await expect(page.locator('[data-document=weekly]')).toBeVisible();assert.equal((await saved(page)).chapterMail[EYE_INTRODUCTION_ID].announced,true);assert.equal((await saved(page)).workspace,'computer');
@@ -29,10 +29,10 @@ try{
   checks.push(lang+': first open alone sends seven paced lines; six lines do not return or flash; all seven return to the same article, flash exactly three times, remain once-only through reopen/refresh, and allow formal review without touching the eye');await page.context().close();
  }
  {
-  const seed=openDocument(openDocument(fresh(),'note'),'weekly');Object.assign(seed,{lang:'en',introSeen:true,workspace:'computer',remoteConnected:true,clickSound:false});const page=await visit(seed);await watch(page);await page.clock.runFor(15000);assert.equal((await saved(page)).chapterMail[EYE_INTRODUCTION_ID],undefined);await page.locator('[data-workspace=chat]').click();assert.equal(await count(page),0);assert.deepEqual(await page.evaluate(()=>__eyeChanges),[false]);checks.push('an old already-read anniversary save is preserved without a retroactive tutorial');await page.context().close();
+  const seed=openDocument(openDocument(fresh(),'note'),'weekly');Object.assign(seed,{lang:'en',introSeen:true,workspace:'computer',remoteConnected:true,remoteOpeningRead:true,clickSound:false});const page=await visit(seed);await watch(page);await page.clock.runFor(15000);assert.equal((await saved(page)).chapterMail[EYE_INTRODUCTION_ID],undefined);await page.locator('[data-workspace=chat]').click();assert.equal(await count(page),0);assert.deepEqual(await page.evaluate(()=>__eyeChanges),[false]);checks.push('an old already-read anniversary save is preserved without a retroactive tutorial');await page.context().close();
  }
  for(const [width,height]of [[1280,720],[1440,900],[1920,1080]])for(const lang of ['zh','en']){
-  const seed=terminalFixture();Object.assign(seed,{lang,introSeen:true,workspace:'computer',remoteConnected:true,app:'browser',doc:null,clickSound:false});const page=await visit(seed,width,height);await page.clock.runFor(600);
+  const seed=terminalFixture();Object.assign(seed,{lang,introSeen:true,workspace:'computer',remoteConnected:true,remoteOpeningRead:true,app:'browser',doc:null,clickSound:false});const page=await visit(seed,width,height);await page.clock.runFor(600);
   const layout=()=>page.evaluate(()=>{const b=s=>{const r=document.querySelector(s).getBoundingClientRect();return{x:r.x,y:r.y,width:r.width,height:r.height};};return{eye:b('.guide-launcher'),objective:b('.objective'),bar:b('#workspace-tabs'),window:b('.window'),files:b('.desktop-icon[data-app=files]'),viety:b('.desktop-icon[data-app=viety]'),police:b('.desktop-icon[data-app=police]'),scrollY};});
   const before=await layout();assert.ok(before.objective.x+before.objective.width<before.eye.x);assert.ok(before.eye.y>=before.bar.height+8);assert.ok(before.eye.x+before.eye.width<=width);assert.ok(before.window.y>=before.objective.y+before.objective.height+8);assert.equal(before.files.y,before.viety.y);assert.equal(before.police.x,before.viety.x);
   await page.mouse.move(70,260);await page.mouse.wheel(0,1000);await page.clock.runFor(250);assert.deepEqual(await layout(),before);

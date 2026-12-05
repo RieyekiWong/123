@@ -11,6 +11,16 @@ import { annieQuestionVerified } from './annie-model.js';
 import { noraBlogAvailable, noraComplete } from './nora-model.js';
 import { advanceVietyGuideClock, vietyGuideReady,vietyHomicideGuideReady } from './viety-model.js';
 export const CHAT_KEY = 'stillwater-xueli-chat:v1';
+const REMOTE_OPENING_BATCH='xueli.accepted';
+// Existing formally completed investigations keep their access. A connection
+// flag or an opened file alone must never skip the opening conversation.
+export const remoteOpeningAllowed=state=>state.remoteOpeningRead===true||chapter1Verified(state);
+export function restoreRemoteOpening(record,keys){
+  if(record.story?.request!=='accepted'||!record.story.delivered.includes(REMOTE_OPENING_BATCH)||keys.every(key=>record.messages.some(message=>message.key===key)))return;
+  record.story.delivered=record.story.delivered.filter(id=>id!==REMOTE_OPENING_BATCH);
+  const opening=record.story.opening;
+  if(!opening.queue.includes(REMOTE_OPENING_BATCH)){opening.queue.unshift(REMOTE_OPENING_BATCH);opening.remaining=650;}
+}
 
 export function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {} }) {
   const host = document.querySelector('#wechat-host');
@@ -40,7 +50,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   }
   // Enforce the same gate in memory even when storage is read-only or full.
   const opening=globalThis.StillwaterChatOpening, hydrateOpening=opening.hydrate;
-  opening.hydrate=(record,raw)=>{hydrateOpening(record,raw);restrictStory(record);};
+  opening.hydrate=(record,raw)=>{hydrateOpening(record,raw);if(!remoteOpeningAllowed(getState()))restoreRemoteOpening(record,globalThis.StillwaterStoryData.batches[REMOTE_OPENING_BATCH].keys);restrictStory(record);};
   // Preserve an isolated backup before writing any migrated chat record.
   try {
     const original=localStorage.getItem(CHAT_KEY), raw=original && JSON.parse(original);
@@ -66,19 +76,20 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   });
   const entryPending=()=>chapterEightReconnectPending(getState(),chat.storyState().delivered)||!!getState().chapterEight?.decision&&['messages','cut'].includes(getState().chapterEight.endingPhase);
   const computerLinks='[data-connect-remote],[data-ch6-opening-vera],[data-ch6-opening-price],[data-vera-site-link],[data-ch6-vera-draft],[data-ch5-notice],[data-ch5-news],[data-ch5-install]';
-  const canConnect = () => getState().remoteConnected || chat.storyState().delivered.includes('xueli.remote-ready');
+  const remoteAvailable = () => getState().remoteConnected || chat.storyState().delivered.includes('xueli.remote-ready');
+  const canConnect = () => remoteOpeningAllowed(getState())&&remoteAvailable();
   function connectionCard() {
     if(!mounted)return;
     const log=host.querySelector('.chat-messages');if(!log)return;
     let card=log.querySelector('.remote-connection-card');
-    if(chat.storyState().conversation !== 'gg' || !canConnect()){card?.remove();return;}
+    if(chat.storyState().conversation !== 'gg' || !remoteAvailable()){card?.remove();return;}
     if(!card){
       const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;
       card=document.createElement('article');card.className='remote-connection-card';
       card.innerHTML=`<h2>${t('远程连接：旧电脑','Remote connection: old computer')}</h2><dl><div><dt>${t('设备名称','Device')}</dt><dd>SNOWLEY-PC</dd></div><div><dt>${t('连接状态','Status')}</dt><dd>${t('可连接','Available')}</dd></div></dl><p>${t('GGbond 家中的电脑','Computer at GGbond’s home')}</p><button data-connect-remote>${t('连接','Connect')}</button>`;
       log.append(card);if(atBottom)log.scrollTop=log.scrollHeight;
     }
-    card.querySelector('button').disabled=connecting||chapterSevenControlLocked(getState())||entryPending();
+    card.querySelector('button').disabled=connecting||!canConnect()||chapterSevenControlLocked(getState())||entryPending();
   }
   function chapterFiveAttachments(){
     if(!mounted)return;
@@ -112,7 +123,8 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     document.body.append(overlay);connectionCard();
     setTimeout(()=>{
       overlay.remove();if(attempt!==connectionAttempt)return;
-      connecting=false;getState().remoteConnected=true;switchTo('computer');
+      connecting=false;if(!canConnect()||chapterSevenControlLocked(getState())||entryPending())return;
+      getState().remoteConnected=true;switchTo('computer');
     },450);
   }
   function completeChapter(id, audible = true) {
@@ -139,6 +151,13 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   }
   function updateBadge() {
     const state = getState(), snapshot = chat.storyState();
+    if(!remoteOpeningAllowed(state)&&snapshot.request==='accepted'&&snapshot.delivered.includes(REMOTE_OPENING_BATCH)&&mounted&&state.workspace==='chat'&&!state.directory&&!document.hidden&&snapshot.conversation==='wcr_new'&&chat.unread('wcr_new')===0){
+      const key=globalThis.StillwaterStoryData.batches[REMOTE_OPENING_BATCH].keys.at(-1),last=host.querySelector(`[data-story-key="${key}"]`),log=host.querySelector('.chat-messages');
+      if(last?.getClientRects().length&&log?.getClientRects().length){
+        const line=last.getBoundingClientRect(),area=log.getBoundingClientRect();
+        if(line.top>=area.top&&line.bottom<=area.bottom){state.remoteOpeningRead=true;persist();}
+      }
+    }
     const pending = snapshot.request === 'pending';
     const guideVisible = mounted && state.workspace === 'chat' && !state.directory && snapshot.conversation === 'wcr_new';
     for (const [id, mail] of Object.entries(state.chapterMail || {})) {
@@ -168,8 +187,8 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     if(state.chapterEight?.letterRead&&!state.chapterEight.decision&&state.workspace==='computer'&&state.casebookChapter===8&&(state.notebookOpen||state.app==='casebook'))notice.hidden=true;
     connectionCard();chapterFiveAttachments();chapterSevenPresence();
     const waiting=entryPending();
-    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterSevenControlLocked(state)||waiting;
-    for(const button of host.querySelectorAll(computerLinks))button.disabled=waiting||chapterSevenControlLocked(state)||connecting;
+    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||!canConnect()||chapterSevenControlLocked(state)||waiting;
+    for(const button of host.querySelectorAll(computerLinks))button.disabled=!canConnect()||waiting||chapterSevenControlLocked(state)||connecting;
     if(veraSiteAvailable(state)&&snapshot.delivered.includes('xueli.chapter-06-vera-site')){
       for(const bubble of host.querySelectorAll('.chat-bubble'))if(bubble.textContent.trim()===VERA_SITE_URL&&!bubble.querySelector('[data-vera-site-link]')){
         const link=document.createElement('button');link.type='button';link.className='text-button';link.dataset.veraSiteLink='';link.textContent=VERA_SITE_URL;link.setAttribute('aria-label',t('打开维拉的私人网站','Open Vera’s personal website'));bubble.replaceChildren(link);
@@ -209,13 +228,14 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     if(chapterSevenControlLocked(getState())&&!scripted||workspace==='computer'&&entryPending())return;
     rememberScroll(); rememberChat();
     const state = getState();
-    if(workspace==='computer' && !state.remoteConnected)return;
+    if(workspace==='computer' && (!state.remoteConnected||!canConnect()))return;
     state.workspace = workspace;
     if (workspace === 'computer' && state.app === 'chat') state.app = 'desktop';
     persist(); render();
   }
   function sync() {
     const state = getState();
+    if(state.workspace==='computer'&&!remoteOpeningAllowed(state)){state.workspace='chat';persist();}
     if(entryPending()){
       const needsChat=state.workspace!=='chat'||chat.storyState().conversation!=='wcr_new';
       if(state.workspace!=='chat'){rememberScroll();state.workspace='chat';persist();}
@@ -237,7 +257,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     tabs.querySelector('[data-workspace="computer"]').textContent = t('远程电脑','Remote computer');
     const chapterLocked=chapterSevenControlLocked(state);
     tabs.querySelector('[data-workspace="chat"]').disabled=chapterLocked;
-    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterLocked||entryPending();
+    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||!canConnect()||chapterLocked||entryPending();
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
     tabs.querySelector('[data-case-language]').textContent=t('English','中文');
     tabs.querySelector('[data-case-language]').setAttribute('aria-label',t('切换成英文','Switch to Chinese'));
@@ -292,7 +312,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
     if(chapterSevenControlLocked(getState())&&!target.hasAttribute('data-case-language')){event.preventDefault();event.stopImmediatePropagation();return;}
-    if(entryPending()&&target.matches(computerLinks)){event.preventDefault();event.stopImmediatePropagation();return;}
+    if((!canConnect()||entryPending())&&target.matches(computerLinks)){event.preventDefault();event.stopImmediatePropagation();return;}
     queueMicrotask(updateBadge);
     const action = target.dataset.chatAction;
     if (action === 'people' || action === 'list') {
