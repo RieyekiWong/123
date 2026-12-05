@@ -1462,7 +1462,7 @@ export const CHAPTER_EIGHT_DOCUMENTS = [
     "sourceType": "private_message",
     "searchable": false,
     "entryPoint": "browser",
-    "folderId": "internal-archive",
+    "folderId": "private-letters",
     "unlockRule": "chapter-08-internal-chain",
     "kind": "chapter-eight-letter",
     "file": "SYS-1022.txt",

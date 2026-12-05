@@ -16,7 +16,7 @@ import { blogDocumentForUrl } from './blog-address.js';
 import {veraDocumentForUrl} from './vera-address.js';
 import {freshVera,restoreVera,chapterSixAvailableLines,veraStarted,veraSiteAvailable,veraSiteAuthenticated,veraWarningAvailable} from './vera-model.js';
 import { freshChoices, sanitizeChoices, choicesFromDraft, draftFromChoices, isSelectedName } from './notebook-choices.js';
-import { ANSWER_ALIASES, BY_ID, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
+import { ANSWER_ALIASES, BY_ID, DOCUMENTS, RETIRED_SOURCES, sourceById, PUBLIC_WEB_DOCUMENTS, PRIVATE_DOCUMENTS, UI_COPY, CONTENT_REVISION } from './chapter-data.js';
 
 export const availableChapter=state=>chapterEightStarted(state)?8:chapterSevenEligible(state)?7:matthewComplete(state)?6:priorChapter(state);
 const unlockedChapter=availableChapter;
@@ -84,7 +84,8 @@ export function fileDocuments(state) {
     ...PUBLIC_WEB_DOCUMENTS.filter(doc => doc.approvalStatus!=='NEEDS_APPROVED_COPY' && state.read.includes(doc.id) && sourceUnlocked(state, doc) && (!doc.manualFiling||state.matthew.filedSources.includes(doc.id)))];
   if(chapterEightStarted(state)){
     const important=CHAPTER_SEVEN_DOCUMENTS.filter(doc=>doc.id!=='CH7-URGENT').map(doc=>({...doc,folderId:'important'}));
-    const included=new Set(important.map(doc=>doc.id));return [...important,...files.filter(doc=>!included.has(doc.id))];
+    const archived=DOCUMENTS.filter(doc=>doc.chapter===8&&state.read.includes(doc.id)&&sourceUnlocked(state,doc)&&(doc.sourceType==='internal_archive'||doc.kind==='chapter-eight-letter'&&state.chapterEight.letterRead));
+    const included=new Set([...important,...archived].map(doc=>doc.id));return [...important,...archived,...files.filter(doc=>!included.has(doc.id))];
   }
   return files.sort((a,b)=>Number(b.id==='CH7-URGENT')-Number(a.id==='CH7-URGENT'));
 }
@@ -298,7 +299,7 @@ export function hydrate(value) {
   state.casebookChapter = [1,2,3,4,5,6,7,8].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;
   state.casebookLine=chapterSixAvailableLines(state).some(line=>line.id===value.casebookLine)?value.casebookLine:'vera';
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
-  state.folder = ['important','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles','snowley-daily'].includes(value.folder) ? value.folder : '';
+  state.folder = ['important','internal-archive','private-letters','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles','snowley-daily'].includes(value.folder) ? value.folder : '';
   if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder)&&!(state.folder==='unresolved-cases'&&caseFolderAvailable(state)))state.folder='';
   state.clippingsOpen=value.clippingsOpen===true;
   const validNote = n=>n && typeof n.text==='string' && sourceById(n.source);
@@ -334,7 +335,7 @@ export function hydrate(value) {
     if(saved?.scroll && typeof saved.scroll==='object' && !Array.isArray(saved.scroll)) {
       for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
         const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
-          app==='files' ? key.startsWith('folder:') && ['','important','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles','snowley-daily'].includes(key.slice(7)) :
+          app==='files' ? key.startsWith('folder:') && ['','important','internal-archive','private-letters','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles','snowley-daily'].includes(key.slice(7)) :
           app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : app==='viety'?key==='home':app==='police'?key.startsWith('section:')&&key.length<160:key==='index';
         if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
       }

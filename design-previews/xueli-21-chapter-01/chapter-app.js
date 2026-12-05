@@ -133,7 +133,7 @@ const mailParty=value=>typeof value==='string'?value:local(value);
 function chatView() {
   return `<button data-app="chat">${t('返回微信','Return to WeChat')}</button>`;
 }
-const FOLDERS = { important: ['重要文件','Important files'], personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁老王','The Wang Next Door'],viety:['位体教公开资料','Viety public publications'],'ohio-life':['俄亥俄生活报','Ohio Life'],'snowley-evening':['雪梨镇晚报','Snowley Evening News'],'police-public':['警局公开资料','Public police notices'],'unresolved-cases':['未结案件','Unresolved cases'],'vera-private':['维拉私人网站','Vera private website'],'commercial-weekly':['雪梨镇商业周刊','Snowley Business Weekly'],entertainment:['雪梨镇娱乐报','Snowley Entertainment News'],'snowley-folklore':['雪梨镇怪谈','Snowley Strange Tales'],'snowley-profiles':['雪梨镇人物','Snowley Profiles'],'snowley-daily':['雪梨镇每日新闻','Snowley Daily News'] };
+const FOLDERS = { important: ['重要文件','Important files'], 'internal-archive':['内部档案','Internal records'], 'private-letters':['私人信件','Private letters'], personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁老王','The Wang Next Door'],viety:['位体教公开资料','Viety public publications'],'ohio-life':['俄亥俄生活报','Ohio Life'],'snowley-evening':['雪梨镇晚报','Snowley Evening News'],'police-public':['警局公开资料','Public police notices'],'unresolved-cases':['未结案件','Unresolved cases'],'vera-private':['维拉私人网站','Vera private website'],'commercial-weekly':['雪梨镇商业周刊','Snowley Business Weekly'],entertainment:['雪梨镇娱乐报','Snowley Entertainment News'],'snowley-folklore':['雪梨镇怪谈','Snowley Strange Tales'],'snowley-profiles':['雪梨镇人物','Snowley Profiles'],'snowley-daily':['雪梨镇每日新闻','Snowley Daily News'] };
 // Filing is already recorded by openDocument; this is a transient receipt only.
 const filingNotice=document.createElement('aside');
 filingNotice.id='file-added-notice';filingNotice.hidden=true;
@@ -385,7 +385,7 @@ function goDocument(id, app) {
   if(!chapterSevenSourceAllowed(state,BY_ID[id]))return;
   rememberScroll();
   if(BY_ID[id]?.policeSection&&canRead(state,id))state=switchPoliceSection(state,BY_ID[id].policeSection);
-  const newlyFiled=!chapterEightStarted(state)&&isBrowserDocument(BY_ID[id]) && BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY' && !BY_ID[id].manualFiling && !state.read.includes(id);
+  const newlyFiled=(!chapterEightStarted(state)&&isBrowserDocument(BY_ID[id])||chapterEightStarted(state)&&BY_ID[id]?.chapter===8&&BY_ID[id].sourceType==='internal_archive') && BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY' && !BY_ID[id].manualFiling && !state.read.includes(id);
   const next = openDocument(state, id, app==='files'?'files':state.app==='viety'&&BY_ID[id]?.publicationType==='official'?'viety':undefined);
   if (next === state) return;
   state = next;

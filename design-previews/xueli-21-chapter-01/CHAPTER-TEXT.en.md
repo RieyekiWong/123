@@ -62,7 +62,7 @@ The owner, June Ward, has worked here since the late 1980s. She said that althou
 
 June used to supply photographs to the Weekly, usually credited simply as J.W. When asked why she did not use her full name, she said there had not been much space under the photographs, and the town was small, so the newspaper knew how to contact her.
 
-Her albums include group photographs from weddings, school teams and shop openings, as well as the staff photograph taken at Stillwater Hotel's nineteenth-anniversary gathering in 2006. After the hotel closed in 2007, a former restaurant employee brought the paper group photograph that had hung in the restaurant to the shop and asked her to look after it for a while. They still have not come back to collect it.
+Her albums hold wedding portraits, school-team photos, and grand-opening snapshots, along with the staff picture from Stillwater Hotel's nineteenth-anniversary party in 2006. The original print still hangs in the now-closed Stillwater Hotel. After the hotel closed in 2007, a former restaurant employee brought another print to Bluebird Photo and asked June to keep it for a while. No one's come back for it.
 
 Students have also been coming to the shop recently to look for old photographs. June said she was very willing and happy to let people look through the old photographs still kept in the shop, but hoped they would say in advance which year and which photograph they wanted, so no one spent an afternoon searching the wrong box. Next month she will take part in an event at the library to explain how these old photographs were made.
 

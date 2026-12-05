@@ -78,8 +78,22 @@ test('Important files supplies every approved chapter-seven archive without leak
  const state=chapterEightFixture(),files=fileDocuments(state),important=files.filter(doc=>doc.folderId==='important');
  assert.equal(files[0].folderId,'important');assert.deepEqual(important.map(doc=>doc.id),CHAPTER_SEVEN_DOCUMENTS.filter(doc=>doc.id!=='CH7-URGENT').map(doc=>doc.id));
  for(const doc of important){assert.equal(openDocument(state,doc.id,'files').doc,doc.id);assert.equal(openDocument(state,doc.id,'files').app,'files');}
- assert.ok(!fileDocuments(chapterEightLetterFixture()).some(doc=>doc.chapter===8));
+ assert.equal(fileDocuments(chapterEightLetterFixture()).filter(doc=>doc.chapter===8).length,13);assert.ok(!fileDocuments(chapterEightLetterFixture()).some(doc=>doc.id===Eight.CHAPTER_EIGHT_LETTER));
  assert.deepEqual(ids(state,'王楚人 VT-017'),['CH8-VT-107']);assert.deepEqual(ids(state,'VT-017'),[]);
+});
+test('chapter-eight folders contain only actually opened records, preserving source type and saved file-reader positions',()=>{
+ let state=chapterEightFixture();assert.ok(!fileDocuments(state).some(doc=>doc.chapter===8));
+ state=Eight.recordChapterEightSearch(state,'王楚人 VT-107');assert.ok(!fileDocuments(state).some(doc=>doc.chapter===8));
+ state=openDocument(state,'CH8-VT-107');let records=fileDocuments(state).filter(doc=>doc.chapter===8);assert.deepEqual(records.map(doc=>doc.id),['CH8-VT-107']);assert.equal(records[0].folderId,'internal-archive');assert.equal(records[0].sourceType,'internal_archive');
+ state={...state,folder:'internal-archive'};state=openDocument(state,'CH8-VT-107','files');assert.equal(state.app,'files');assert.equal(state.doc,'CH8-VT-107');
+ state.appViews.files.scroll['doc:CH8-VT-107']=287;state=restore(state);assert.equal(state.folder,'internal-archive');assert.equal(state.app,'files');assert.equal(state.doc,'CH8-VT-107');assert.equal(state.appViews.files.scroll['doc:CH8-VT-107'],287);assert.equal(state.chapterEight.searchCount,1);
+ assert.equal(fileDocuments(state)[0].folderId,'important');assert.ok(!PUBLIC_WEB_DOCUMENTS.some(doc=>doc.id==='CH8-VT-107'));assert.equal(view(state),'');
+});
+test('the final letter enters Private letters only after its final paragraph is read and can then be reread from Files',()=>{
+ let state=chapterEightLetterFixture();assert.ok(!fileDocuments(state).some(doc=>doc.id===Eight.CHAPTER_EIGHT_LETTER||doc.folderId==='private-letters'));
+ state=Eight.finishChapterEightLetter(state,{visible:true,atEnd:true});const letter=fileDocuments(state).find(doc=>doc.id===Eight.CHAPTER_EIGHT_LETTER);assert.ok(letter);assert.equal(letter.folderId,'private-letters');assert.equal(letter.sourceType,'private_message');assert.equal(letter.origin.zh,'？？？');
+ state=Eight.toggleChapterEightIdentity(state,'annie');state={...state,folder:'private-letters'};state=openDocument(state,Eight.CHAPTER_EIGHT_LETTER,'files');state=restore(state);
+ assert.equal(state.app,'files');assert.equal(state.folder,'private-letters');assert.equal(state.doc,Eight.CHAPTER_EIGHT_LETTER);assert.deepEqual(state.chapterEight.selection,['annie']);assert.equal(fileDocuments(state).filter(doc=>doc.chapter===8).length,14);
 });
 test('search results and an opened letter reveal no identity question until its visible last paragraph',()=>{
  let state=chapterEightLetterFixture();assert.equal(view(state),'');assert.equal(view(state,'en'),'');

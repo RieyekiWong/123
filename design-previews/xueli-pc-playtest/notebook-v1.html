@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hJD4TGGC9bEL+fDG5R+dD8TgH5gsx+8vupqHnLOb0Vs='; style-src 'sha256-PkSoJP0blVILiSRQCaS3+qR0CJFjKu2riDqlbRErmRs=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uZuKJb4Rlp3/lkepdsBZNrPZmVvUu/SlsBfXVwziPvA='; style-src 'sha256-PkSoJP0blVILiSRQCaS3+qR0CJFjKu2riDqlbRErmRs=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>第一章：午后之约 Snowley</title>
 <link rel="icon" href="data:,">
@@ -4794,7 +4794,7 @@ const CHAPTER_EIGHT_DOCUMENTS = [
     "sourceType": "private_message",
     "searchable": false,
     "entryPoint": "browser",
-    "folderId": "internal-archive",
+    "folderId": "private-letters",
     "unlockRule": "chapter-08-internal-chain",
     "kind": "chapter-eight-letter",
     "file": "SYS-1022.txt",
@@ -11528,7 +11528,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
         "桦树街的青鸟照相馆还在营业。这也是如今镇上唯一的一家冲洗胶卷和拍证件照的店。所以来问旧照片的人变得越来越多了。",
         "店主朱恩 沃德（June Ward）从八十年代末就在这里工作。她说，虽然现在买胶卷的人远不如以前多，但是常有人过来让我们还原照片。",
         "朱恩早年常给周刊供照片，照片下面的署名一般只写 J.W.。记者问她为什么没有写全名，她说当时照片下方留的位置不大，而且镇子不大，所以镇上报社知道怎么联系她。",
-        "她保存的相册里有婚礼、校队和商店开张时的合影，也有静水旅馆在 2006 年举办十九周年聚会时拍的那张员工照。旅馆 2007 年停业后，一位曾在餐厅工作的员工把原来挂在餐厅的纸质合影送到店里，请她暂时代为保管，但到目前都还没来取。",
+        "她保存的相册里有婚礼、校队和商店开张时的合影，也有静水旅馆在2006年举办十九周年聚会时拍的那张员工照。那张合影的原始印片至今仍挂在已经停业的静水旅馆里。2007年旅馆停业后，一位曾在餐厅工作的员工把另一张印片送到照相馆，请她暂时代为保管，但到目前都还没来取。",
         "最近来店里找老照片的还有学生。朱恩说，她十分愿意也乐意让人查看店里还保存着的老照片，但希望对方提前说明要找哪一年的哪张照片，以免花一个下午翻错盒子。下个月她将在图书馆参加一场活动，向大家介绍这些老照片是如何诞生的。",
         "青鸟照相馆的营业时间没有因为这次采访而改变。记者离开时，柜台上仍堆着几只待领取的纸袋；有位顾客打电话来，问照片能不能下周再拿。朱恩在登记本上记下姓名，让对方有空再来。"
       ],
@@ -11536,7 +11536,7 @@ const FIRST_CHAPTER_DOCUMENTS = [
         "Bluebird Photo on Birch Street is still in business. It's now the only place in town that develops film or takes passport photos, and more people are stopping by with old pictures they want to track down.",
         "Owner June Ward has worked there since the late 1980s. Film sales aren't what they used to be, she said, but there's still plenty of demand for photo restoration.",
         "June used to send pictures to the Snowley Weekly, where the credit usually read simply “J.W.” Asked why she never used her full name, she laughed it off: there wasn't much room under the photos, and in a town this small, the paper knew where to find her.",
-        "Her albums hold wedding portraits, school-team photos, and grand-opening snapshots, along with the staff picture from Stillwater Hotel's nineteenth-anniversary party in 2006. After the hotel closed in 2007, a former restaurant employee brought in the print that had hung in the dining room and asked June to keep it for a while. No one's come back for it.",
+        "Her albums hold wedding portraits, school-team photos, and grand-opening snapshots, along with the staff picture from Stillwater Hotel's nineteenth-anniversary party in 2006. The original print still hangs in the now-closed Stillwater Hotel. After the hotel closed in 2007, a former restaurant employee brought another print to Bluebird Photo and asked June to keep it for a while. No one's come back for it.",
         "Lately, students have been coming in to research old photos, too. June is happy to let them look through what she's kept, as long as they can tell her the year and the picture they're after. Otherwise, she says, everyone can spend an entire afternoon digging through the wrong box. Next month she'll be speaking at the library about how those older photographs were made.",
         "For the record, Bluebird Photo's hours haven't changed because of this interview. When our reporter left, several pickup envelopes were still on the counter. One customer called to ask if next week would be okay instead. June wrote down their name and told them to stop by whenever they had time."
       ]
@@ -12996,7 +12996,7 @@ function createChapterEightUI({getState,setState,persist,render,rememberScroll=(
   if(commit(finishChapterEightLetter(getState(),{visible,atEnd})))render();
  }
  function syncMusic(){
-  const state=getState(),reading=chapterEightStarted(state)&&state.workspace==='computer'&&state.app==='browser'&&state.doc===CHAPTER_EIGHT_LETTER&&!state.chapterEight.decision;
+  const state=getState(),reading=chapterEightStarted(state)&&state.workspace==='computer'&&['browser','files'].includes(state.app)&&state.doc===CHAPTER_EIGHT_LETTER&&!state.chapterEight.decision;
   if(reading&&!letterCue){letterCue=true;music.playTrack('tired');}
   else if(!reading&&letterCue){letterCue=false;music.resumeRandom();}
  }
@@ -13573,7 +13573,7 @@ const {blogDocumentForUrl}=xueliModule39;
 const {veraDocumentForUrl}=xueliModule40;
 const {freshVera,restoreVera,chapterSixAvailableLines,veraStarted,veraSiteAvailable,veraSiteAuthenticated,veraWarningAvailable}=xueliModule5;
 const {freshChoices,sanitizeChoices,choicesFromDraft,draftFromChoices,isSelectedName}=xueliModule8;
-const {ANSWER_ALIASES,BY_ID,RETIRED_SOURCES,sourceById,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,UI_COPY,CONTENT_REVISION}=xueliModule9;
+const {ANSWER_ALIASES,BY_ID,DOCUMENTS,RETIRED_SOURCES,sourceById,PUBLIC_WEB_DOCUMENTS,PRIVATE_DOCUMENTS,UI_COPY,CONTENT_REVISION}=xueliModule9;
 
 const availableChapter=state=>chapterEightStarted(state)?8:chapterSevenEligible(state)?7:matthewComplete(state)?6:priorChapter(state);
 const unlockedChapter=availableChapter;
@@ -13641,7 +13641,8 @@ function fileDocuments(state) {
     ...PUBLIC_WEB_DOCUMENTS.filter(doc => doc.approvalStatus!=='NEEDS_APPROVED_COPY' && state.read.includes(doc.id) && sourceUnlocked(state, doc) && (!doc.manualFiling||state.matthew.filedSources.includes(doc.id)))];
   if(chapterEightStarted(state)){
     const important=CHAPTER_SEVEN_DOCUMENTS.filter(doc=>doc.id!=='CH7-URGENT').map(doc=>({...doc,folderId:'important'}));
-    const included=new Set(important.map(doc=>doc.id));return [...important,...files.filter(doc=>!included.has(doc.id))];
+    const archived=DOCUMENTS.filter(doc=>doc.chapter===8&&state.read.includes(doc.id)&&sourceUnlocked(state,doc)&&(doc.sourceType==='internal_archive'||doc.kind==='chapter-eight-letter'&&state.chapterEight.letterRead));
+    const included=new Set([...important,...archived].map(doc=>doc.id));return [...important,...archived,...files.filter(doc=>!included.has(doc.id))];
   }
   return files.sort((a,b)=>Number(b.id==='CH7-URGENT')-Number(a.id==='CH7-URGENT'));
 }
@@ -13855,7 +13856,7 @@ function hydrate(value) {
   state.casebookChapter = [1,2,3,4,5,6,7,8].includes(value.casebookChapter) ? Math.min(value.casebookChapter,unlockedChapter(state)) : 1;
   state.casebookLine=chapterSixAvailableLines(state).some(line=>line.id===value.casebookLine)?value.casebookLine:'vera';
   state.chapterMail = restoreChapterMail(value.chapterMail, state);
-  state.folder = ['important','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles','snowley-daily'].includes(value.folder) ? value.folder : '';
+  state.folder = ['important','internal-archive','private-letters','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles','snowley-daily'].includes(value.folder) ? value.folder : '';
   if(state.folder && !fileDocuments(state).some(doc=>doc.folderId===state.folder)&&!(state.folder==='unresolved-cases'&&caseFolderAvailable(state)))state.folder='';
   state.clippingsOpen=value.clippingsOpen===true;
   const validNote = n=>n && typeof n.text==='string' && sourceById(n.source);
@@ -13891,7 +13892,7 @@ function hydrate(value) {
     if(saved?.scroll && typeof saved.scroll==='object' && !Array.isArray(saved.scroll)) {
       for(const [key,raw] of Object.entries(saved.scroll).slice(-80)) {
         const allowed=key.startsWith('doc:') ? readingSourceAllowed(state,app,key.slice(4)) :
-          app==='files' ? key.startsWith('folder:') && ['','important','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles','snowley-daily'].includes(key.slice(7)) :
+          app==='files' ? key.startsWith('folder:') && ['','important','internal-archive','private-letters','personal','unsorted','weekly','directory','interview','mail','north-shore','riverbend','youth','hotel','riverbend-weekly','outside-window','viety','ohio-life','snowley-evening','police-public','unresolved-cases','vera-private','commercial-weekly','entertainment','snowley-folklore','snowley-profiles','snowley-daily'].includes(key.slice(7)) :
           app==='browser' ? key==='home' || key.startsWith('search:') && key.length<=127 : app==='viety'?key==='home':app==='police'?key.startsWith('section:')&&key.length<160:key==='index';
         if(allowed && Number.isFinite(raw) && raw>=0) view.scroll[key]=Math.min(100000,raw);
       }
@@ -15587,7 +15588,7 @@ const mailParty=value=>typeof value==='string'?value:local(value);
 function chatView() {
   return `<button data-app="chat">${t('返回微信','Return to WeChat')}</button>`;
 }
-const FOLDERS = { important: ['重要文件','Important files'], personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁老王','The Wang Next Door'],viety:['位体教公开资料','Viety public publications'],'ohio-life':['俄亥俄生活报','Ohio Life'],'snowley-evening':['雪梨镇晚报','Snowley Evening News'],'police-public':['警局公开资料','Public police notices'],'unresolved-cases':['未结案件','Unresolved cases'],'vera-private':['维拉私人网站','Vera private website'],'commercial-weekly':['雪梨镇商业周刊','Snowley Business Weekly'],entertainment:['雪梨镇娱乐报','Snowley Entertainment News'],'snowley-folklore':['雪梨镇怪谈','Snowley Strange Tales'],'snowley-profiles':['雪梨镇人物','Snowley Profiles'],'snowley-daily':['雪梨镇每日新闻','Snowley Daily News'] };
+const FOLDERS = { important: ['重要文件','Important files'], 'internal-archive':['内部档案','Internal records'], 'private-letters':['私人信件','Private letters'], personal: ['我的文档', 'My Documents'], unsorted: ['未整理', 'Unsorted'], weekly: ['雪梨镇周刊', 'Snowley Weekly'], directory: ['商户资料', 'Business directory'], interview: ['采访文档', 'Interviews'], mail: ['邮件留存', 'Saved mail'], 'north-shore': ['北岸观察', 'North Shore Observer'], riverbend: ['河湾公告', 'Riverbend Bulletin'], youth: ['雪梨青年报', 'Snowley Youth'], hotel:['静水旅馆','Stillwater Hotel'], 'riverbend-weekly':['河湾周刊','Riverbend Weekly'], 'outside-window':['隔壁老王','The Wang Next Door'],viety:['位体教公开资料','Viety public publications'],'ohio-life':['俄亥俄生活报','Ohio Life'],'snowley-evening':['雪梨镇晚报','Snowley Evening News'],'police-public':['警局公开资料','Public police notices'],'unresolved-cases':['未结案件','Unresolved cases'],'vera-private':['维拉私人网站','Vera private website'],'commercial-weekly':['雪梨镇商业周刊','Snowley Business Weekly'],entertainment:['雪梨镇娱乐报','Snowley Entertainment News'],'snowley-folklore':['雪梨镇怪谈','Snowley Strange Tales'],'snowley-profiles':['雪梨镇人物','Snowley Profiles'],'snowley-daily':['雪梨镇每日新闻','Snowley Daily News'] };
 // Filing is already recorded by openDocument; this is a transient receipt only.
 const filingNotice=document.createElement('aside');
 filingNotice.id='file-added-notice';filingNotice.hidden=true;
@@ -15839,7 +15840,7 @@ function goDocument(id, app) {
   if(!chapterSevenSourceAllowed(state,BY_ID[id]))return;
   rememberScroll();
   if(BY_ID[id]?.policeSection&&canRead(state,id))state=switchPoliceSection(state,BY_ID[id].policeSection);
-  const newlyFiled=!chapterEightStarted(state)&&isBrowserDocument(BY_ID[id]) && BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY' && !BY_ID[id].manualFiling && !state.read.includes(id);
+  const newlyFiled=(!chapterEightStarted(state)&&isBrowserDocument(BY_ID[id])||chapterEightStarted(state)&&BY_ID[id]?.chapter===8&&BY_ID[id].sourceType==='internal_archive') && BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY' && !BY_ID[id].manualFiling && !state.read.includes(id);
   const next = openDocument(state, id, app==='files'?'files':state.app==='viety'&&BY_ID[id]?.publicationType==='official'?'viety':undefined);
   if (next === state) return;
   state = next;

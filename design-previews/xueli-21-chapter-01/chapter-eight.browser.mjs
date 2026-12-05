@@ -60,6 +60,15 @@ async function ending(page,choice){
 try{
  let page;
  if(!process.env.SNOWLEY_CHECKPOINT_ONLY){
+ const freshContext=await browser.newContext({viewport:{width:1440,height:1000}});page=await freshContext.newPage();current=page;page.on('pageerror',error=>failures.push(error.message));await page.clock.install();
+ await page.addInitScript(()=>localStorage.setItem('snowley-music:v1',JSON.stringify({schema:1,enabled:false,volume:.25})));
+ await page.goto(url);await expect(page.locator('.opening-intro')).toBeVisible();await page.locator('.intro-skip').click();
+ await page.evaluate(()=>{const original=StillwaterChatOpening.advance;StillwaterChatOpening.advance=(state,dt,...args)=>original(state,dt*100,...args);});await page.clock.runFor(6000);
+ await page.locator('.remote-connection-card [data-connect-remote]').click();await page.clock.runFor(500);await app(page,'files');await page.locator('button[data-folder=personal]').click();await page.locator('[data-file=note]').click();await app(page,'browser');await query(page,'青鸟照相馆','profile');await page.locator('.search-result [data-open=profile]').click();
+ const photoCopy=JSON.parse(readFileSync(new URL('handoff/chapter-01/photo-print-continuity.json',import.meta.url),'utf8'));
+ await expect(page.locator('.reader .article-body > p').nth(3)).toHaveText(photoCopy.after.zh);assert.equal((await saved(page)).casebookChapter,1);await expect(page.locator('[data-case-chapter="8"]')).toHaveCount(0);
+ await page.locator('[data-workspace=chat]').click();await page.locator('#wechat-host [data-case-language]').click();await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);await expect(page.locator('.reader .article-body > p').nth(3)).toHaveText(photoCopy.after.en);
+ checks.push('full game starts at Intro and Chapter One; exact revised Bluebird paragraph displays in Chinese and English via real WeChat language switching');await freshContext.close();
  page=await pageFor(chapterEightFixture(),{reconnected:false});
  await expect(page.locator('#wechat-host')).toBeVisible();await expect(page.locator('[data-workspace=computer]')).toBeDisabled();
  await page.clock.runFor(6000);await expect(page.locator('[data-story-key="xueli.chapter-08-reconnect.8"]')).toBeVisible();await expect(page.locator('[data-workspace=computer]')).toBeEnabled();
@@ -67,7 +76,7 @@ try{
  await page.reload();await page.clock.runFor(5000);assert.equal(await page.locator('[data-story-key^="xueli.chapter-08-reconnect."]').count(),9);
  await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);
  await expect(page.locator('.upgraded-search-art .search-upgrade-star')).toBeVisible();await expect(page.locator('.guide-launcher')).toBeHidden();
- await app(page,'files');assert.equal(await page.locator('.folder-card').first().getAttribute('data-folder'),'important');await page.locator('[data-folder=important]').click();assert.ok((await page.locator('.file-row').allTextContents()).some(text=>text.includes('位铁人体意识接入实验记录')));
+ await app(page,'files');assert.equal(await page.locator('.folder-card').first().getAttribute('data-folder'),'important');await page.locator('button[data-folder=important]').click();assert.ok((await page.locator('.file-row').allTextContents()).some(text=>text.includes('位铁人体意识接入实验记录')));
  await app(page,'casebook');await expect(page.locator('.notebook-panel [data-ch8-question],.window-content [data-ch8-question]')).toHaveCount(0);
  checks.push('reconnect once, gold icon, important folder first, blank initial notebook');await page.context().close();
 
@@ -81,6 +90,11 @@ try{
   assert.equal((await saved(page)).chapterEight.letterRead,false);
   await language(page);assert.deepEqual(await page.locator('.reader .article-body').locator(':scope > p, :scope > h2').allTextContents(),docs.find(doc=>doc.id===id).paragraphs.en);await language(page);
   await expect(page.locator('[data-ch8-question]')).toHaveCount(0);
+  if(id==='CH8-VT-107'){
+   await app(page,'files');assert.equal(await page.locator('.folder-card').first().getAttribute('data-folder'),'important');await page.locator('button[data-folder=internal-archive]').click();await expect(page.locator('.file-row')).toHaveCount(1);await page.locator('[data-file="CH8-VT-107"]').click();
+   await page.locator('.window-content').evaluate(el=>{el.scrollTop=200;el.dispatchEvent(new Event('scroll'));});await app(page,'browser');await page.reload();await app(page,'files');await expect(page.locator('[data-document="CH8-VT-107"]')).toBeVisible();assert.ok(await page.locator('.window-content').evaluate(el=>el.scrollTop)>=190);
+   await page.locator('[data-action=back-to-index]').click();await page.locator('[data-action=folder-home]').click();await expect(page.locator('button[data-folder=private-letters]')).toHaveCount(0);await app(page,'browser');
+  }
  }
  checks.push('14 real searches and document opens, exact Chinese and English rendering, no premature question');
  assert.equal((await saved(page)).chapterEight.discovered.length,14);
@@ -92,6 +106,9 @@ try{
  assert.equal((await saved(page)).chapterEight.letterRead,true);await page.screenshot({path:path.join(evidence,'letter-and-identity-zh.png')});
  await expect(page.locator('#chapter-mail-notice')).toBeHidden();
  await language(page);await expect(page.locator('[data-ch8-question]')).toContainText('Who is ??? really?');await page.screenshot({path:path.join(evidence,'letter-and-identity-en.png')});await language(page);
+ await app(page,'casebook');await app(page,'files');assert.equal(await page.locator('.folder-card').first().getAttribute('data-folder'),'important');await page.locator('button[data-folder=internal-archive]').click();await expect(page.locator('.file-row')).toHaveCount(13);await page.locator('[data-action=folder-home]').click();await page.locator('button[data-folder=private-letters]').click();await expect(page.locator('.file-row')).toHaveCount(1);await page.locator('[data-file="CH8-SYS-1022"]').click();
+ await expect(page.locator('[data-document="CH8-SYS-1022"]')).toBeVisible();assert.equal(await page.evaluate(()=>SnowleyMusic.getState().currentId),'tired');assert.equal(await page.evaluate(()=>SnowleyMusic.getState().mode),'specific');await page.screenshot({path:path.join(evidence,'private-letter-files.png')});await app(page,'casebook');await expect(page.locator('[data-ch8-question]')).toBeVisible();
+ checks.push('opened internal records are archived, file-reader scroll survives refresh, Important files stays first, and only the finished letter enters Private letters with Tired');
  const first=page.locator('[data-ch8-identity=annie]'),second=page.locator('[data-ch8-identity=nora]');await first.check();await second.check();await expect(first).toBeChecked();await expect(second).toBeChecked();await first.uncheck();await second.uncheck();await expect(page.locator('#chapter-eight-identity-form button[type=submit]')).toBeDisabled();
  await page.reload();await expect(page.locator('[data-ch8-question]')).toBeVisible();assert.equal((await saved(page)).chapterEight.selection.length,0);
  checks.push('Tired through singleton, mute/volume/pause retained, letter end opens standard notebook, circular independent toggles, refresh');

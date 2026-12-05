@@ -418,7 +418,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
         "桦树街的青鸟照相馆还在营业。这也是如今镇上唯一的一家冲洗胶卷和拍证件照的店。所以来问旧照片的人变得越来越多了。",
         "店主朱恩 沃德（June Ward）从八十年代末就在这里工作。她说，虽然现在买胶卷的人远不如以前多，但是常有人过来让我们还原照片。",
         "朱恩早年常给周刊供照片，照片下面的署名一般只写 J.W.。记者问她为什么没有写全名，她说当时照片下方留的位置不大，而且镇子不大，所以镇上报社知道怎么联系她。",
-        "她保存的相册里有婚礼、校队和商店开张时的合影，也有静水旅馆在 2006 年举办十九周年聚会时拍的那张员工照。旅馆 2007 年停业后，一位曾在餐厅工作的员工把原来挂在餐厅的纸质合影送到店里，请她暂时代为保管，但到目前都还没来取。",
+        "她保存的相册里有婚礼、校队和商店开张时的合影，也有静水旅馆在2006年举办十九周年聚会时拍的那张员工照。那张合影的原始印片至今仍挂在已经停业的静水旅馆里。2007年旅馆停业后，一位曾在餐厅工作的员工把另一张印片送到照相馆，请她暂时代为保管，但到目前都还没来取。",
         "最近来店里找老照片的还有学生。朱恩说，她十分愿意也乐意让人查看店里还保存着的老照片，但希望对方提前说明要找哪一年的哪张照片，以免花一个下午翻错盒子。下个月她将在图书馆参加一场活动，向大家介绍这些老照片是如何诞生的。",
         "青鸟照相馆的营业时间没有因为这次采访而改变。记者离开时，柜台上仍堆着几只待领取的纸袋；有位顾客打电话来，问照片能不能下周再拿。朱恩在登记本上记下姓名，让对方有空再来。"
       ],
@@ -426,7 +426,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
         "Bluebird Photo on Birch Street is still in business. It's now the only place in town that develops film or takes passport photos, and more people are stopping by with old pictures they want to track down.",
         "Owner June Ward has worked there since the late 1980s. Film sales aren't what they used to be, she said, but there's still plenty of demand for photo restoration.",
         "June used to send pictures to the Snowley Weekly, where the credit usually read simply “J.W.” Asked why she never used her full name, she laughed it off: there wasn't much room under the photos, and in a town this small, the paper knew where to find her.",
-        "Her albums hold wedding portraits, school-team photos, and grand-opening snapshots, along with the staff picture from Stillwater Hotel's nineteenth-anniversary party in 2006. After the hotel closed in 2007, a former restaurant employee brought in the print that had hung in the dining room and asked June to keep it for a while. No one's come back for it.",
+        "Her albums hold wedding portraits, school-team photos, and grand-opening snapshots, along with the staff picture from Stillwater Hotel's nineteenth-anniversary party in 2006. The original print still hangs in the now-closed Stillwater Hotel. After the hotel closed in 2007, a former restaurant employee brought another print to Bluebird Photo and asked June to keep it for a while. No one's come back for it.",
         "Lately, students have been coming in to research old photos, too. June is happy to let them look through what she's kept, as long as they can tell her the year and the picture they're after. Otherwise, she says, everyone can spend an entire afternoon digging through the wrong box. Next month she'll be speaking at the library about how those older photographs were made.",
         "For the record, Bluebird Photo's hours haven't changed because of this interview. When our reporter left, several pickup envelopes were still on the counter. One customer called to ask if next week would be okay instead. June wrote down their name and told them to stop by whenever they had time."
       ]

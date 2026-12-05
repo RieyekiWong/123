@@ -1,0 +1,36 @@
+// Build the independent Chapter Seven to Eight checkpoint from the full playtest.
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {chapterSixFixture,correctVeraAnswers,correctHotelAnswers} from './chapter-six-fixtures.mjs';
+import {submitChapterSix,chapterSixComplete} from './chapter-six-model.js';
+import {hydrate} from './chapter-model.js';
+import {freshChapterSeven,chapterSevenEligible,CHAPTER_SEVEN_DURATION} from './chapter-seven-model.js';
+import {freshChapterEight} from './chapter-eight-model.js';
+import {CHAPTER_MAIL,chapterVerified} from './chapter-mail.js';
+const base=fileURLToPath(new URL('.',import.meta.url));
+const input=path.resolve(process.argv[2]||path.join(base,'../xueli-pc-playtest/index.html'));
+const output=path.resolve(process.argv[3]||path.join(path.dirname(input),'chapter7-to-8.html'));
+let state=chapterSixFixture();Object.assign(state.vera.draft,correctVeraAnswers);Object.assign(state.chapterSix.draft,correctHotelAnswers);state=hydrate(submitChapterSix(state).state);
+Object.assign(state,{introSeen:true,workspace:'chat',remoteConnected:true,app:'desktop',doc:null,previousDoc:null,casebookChapter:7,notebookOpen:false,clippingsOpen:false,folder:'',query:'',searchShown:false,searches:[],chatSearch:'',directory:false,lang:'zh',clickSound:true,chapterSeven:freshChapterSeven(),chapterEight:freshChapterEight()});
+for(const view of Object.values(state.appViews))view.doc=null;
+for(const id of Object.keys(CHAPTER_MAIL))if(chapterVerified(state,id))state.chapterMail[id]={announced:true,read:true};
+if(!chapterSixComplete(state)||!chapterSevenEligible(state)||state.read.some(id=>/^CH[78]-/.test(id))||state.chapterEight.discovered.length)throw Error('Checkpoint must start after all six prior reviews and before all Chapter Seven and Eight discovery');
+const context=vm.createContext({});for(const file of ['../../site-media.js','../../chat-data.js','../../chat-personas.js','../../chat-protocol.js','../../chat-fallback.js','../../chat-model.js','../../chat-photos.js','chapter-eight-copy.js','messenger-story.js'])vm.runInContext(await readFile(base+'/'+file,'utf8'),context);
+const chat=context.StillwaterChatModel.fresh(),at=chat.messages[0].at;chat.story.request='accepted';chat.story.delivered=Object.keys(context.StillwaterStoryData.batches).filter(id=>!/^xueli\.chapter-0[78]-/.test(id));chat.story.opening.elapsed=86400000;chat.story.opening.queue=[];chat.elapsed=chat.wallElapsed=2000000;chat.ui.conversation='wcr_new';chat.messages=[];
+for(const id of chat.story.delivered)for(const key of context.StillwaterStoryData.batches[id].keys)chat.messages.push({id:'m'+(++chat.counter),kind:'story',key,conversation:context.StillwaterStoryData.messages[key].room,at:at+chat.counter*1000});
+const prefix='snowley-chapters-seven-eight-playtest:';
+const keys={'stillwater-xueli-sample:v1':prefix+'game:v1','stillwater-xueli-chat:v1':prefix+'chat:v1','stillwater-xueli-guide:v1':prefix+'guide:v1','snowley-music:v1':prefix+'music:v1'};
+const seeds={[keys['stillwater-xueli-sample:v1']]:JSON.stringify(state),[keys['stillwater-xueli-chat:v1']]:JSON.stringify(chat)};
+const bootstrap=`// Isolated Chapters Seven to Eight. Refresh preserves the absolute countdown.\n(()=>{const keys=${JSON.stringify(keys)},seeds=${JSON.stringify(seeds).replace(/</g,'\\u003c')},gameKey=keys['stillwater-xueli-sample:v1'],restartKey=${JSON.stringify(prefix+'restart:v1')};try{const raw=localStorage.getItem(restartKey);if(raw||!localStorage.getItem(gameKey)){for(const[name,value]of Object.entries(seeds))localStorage.setItem(name,value);if(raw){const prefs=JSON.parse(raw),next=JSON.parse(seeds[gameKey]);next.lang=prefs.lang==='en'?'en':'zh';next.clickSound=prefs.clickSound!==false;localStorage.setItem(gameKey,JSON.stringify(next));localStorage.removeItem(keys['stillwater-xueli-guide:v1']);}localStorage.removeItem(restartKey);}}catch{}document.addEventListener('click',event=>{const button=event.target.closest?.('[data-action="confirm-reset"]');if(!button||button.disabled)return;event.preventDefault();event.stopImmediatePropagation();try{const saved=JSON.parse(localStorage.getItem(gameKey)||'{}');localStorage.setItem(restartKey,JSON.stringify({lang:saved.lang,clickSound:saved.clickSound}));location.reload();}catch{}},true);})();\n`;
+let html=await readFile(input,'utf8'),match=html.match(/<script>([\s\S]*?)<\/script>/),runtime=match[1];
+const start=runtime.indexOf('globalThis.XueliAssets=')+'globalThis.XueliAssets='.length,end=runtime.indexOf(';\n',start),assets=JSON.parse(runtime.slice(start,end)),voices={};
+for(const name of ['stephen_vitie_voice','stephen_vitie_second','stephen_vitie_invitation']){const file='audio/voice/'+name+'.mp3',bytes=await readFile(base+'/'+file);assets[file]='data:audio/mpeg;base64,'+bytes.toString('base64');voices[name]=createHash('sha256').update(bytes).digest('hex');}
+runtime=runtime.slice(0,start)+JSON.stringify(assets)+runtime.slice(end);for(const[key,value]of Object.entries(keys))runtime=runtime.replaceAll(key,value);runtime=bootstrap+runtime;
+html=html.slice(0,match.index+8)+runtime+html.slice(match.index+8+match[1].length);
+html=html.replace(/script-src 'sha256-[^']+'/,`script-src 'sha256-${createHash('sha256').update(runtime).digest('base64')}'`).replace(/<title>[\s\S]*?<\/title>/,'<title>雪梨镇 第七章至第八章试玩</title>');
+await writeFile(output,html);
+const manifest={route:'design-previews/xueli-pc-playtest/chapter7-to-8.html',bytes:Buffer.byteLength(html),sha256:createHash('sha256').update(html).digest('hex'),countdownMinutes:CHAPTER_SEVEN_DURATION/60000,saveKeys:keys,voicesSHA256:voices,chapterSevenReads:state.read.filter(id=>id.startsWith('CH7-')),chapterEightReads:state.read.filter(id=>id.startsWith('CH8-')),allSixPreviousReviews:[...Object.keys(state.vera.reviews),...Object.keys(state.chapterSix.reviews)].sort(),restartAtChapterSeven:true};
+console.log(JSON.stringify({...manifest,file:output}));

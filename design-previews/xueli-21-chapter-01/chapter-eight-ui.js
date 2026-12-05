@@ -21,7 +21,7 @@ export function createChapterEightUI({getState,setState,persist,render,rememberS
   if(commit(finishChapterEightLetter(getState(),{visible,atEnd})))render();
  }
  function syncMusic(){
-  const state=getState(),reading=chapterEightStarted(state)&&state.workspace==='computer'&&state.app==='browser'&&state.doc===CHAPTER_EIGHT_LETTER&&!state.chapterEight.decision;
+  const state=getState(),reading=chapterEightStarted(state)&&state.workspace==='computer'&&['browser','files'].includes(state.app)&&state.doc===CHAPTER_EIGHT_LETTER&&!state.chapterEight.decision;
   if(reading&&!letterCue){letterCue=true;music.playTrack('tired');}
   else if(!reading&&letterCue){letterCue=false;music.resumeRandom();}
  }
