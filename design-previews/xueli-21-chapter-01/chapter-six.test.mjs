@@ -20,6 +20,7 @@ test('earlier data remains byte-identical apart from explicitly authorised conti
  assert.deepEqual(annie.find(q=>q.id===9),approved.questionNine.after);annie[annie.findIndex(q=>q.id===9)]=approved.questionNine.before;
  const access=JSON.parse(read('handoff/chapter-05/0711-access-and-chat.json'));Object.assign(documents.find(d=>d.id==='CH5-NOTICE-0711'),access.noticeBefore);for(const [id,terms]of Object.entries(access.caseSearches))documents.find(d=>d.id===id).searchTerms=terms.before;
  for(const lang of ['zh','en'])assert.equal(documents.find(d=>d.id==='CH5-CASE-0711').paragraphs[lang].pop(),access.dispatchFooter[lang]);
+ const prints=JSON.parse(read('handoff/chapter-01/photo-print-continuity.json'));for(const lang of ['zh','en']){const profile=documents.find(d=>d.id===prints.id);assert.equal(profile.paragraphs[lang][prints.paragraphIndex],prints.after[lang]);profile.paragraphs[lang][prints.paragraphIndex]=prints.before[lang];}
  const current=JSON.stringify({documents,annie,matthew:MATTHEW_QUESTIONS}),previous=JSON.parse(read('handoff/chapter-06/previous-game-data.json'));assert.equal(createHash('sha256').update(current).digest('hex'),previous.SHA256);assert.equal(documents.length,previous.documents);
 });
 test('six formal Matthew reviews gate every new source, selector, route, message and cached save',()=>{

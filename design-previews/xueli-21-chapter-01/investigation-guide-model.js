@@ -11,10 +11,11 @@ import {chapterLabel} from './chapter-names.js';
 export const GUIDE_STEPS=STEPS;
 export const GUIDE_STEP_COUNTS=COUNTS;
 export const GUIDE_KEY='stillwater-xueli-guide:v1';
-export const freshGuide=()=>({schema:1,open:false,selection:'current',line:'vera',recentDoc:null,tracks:{},found:{}});
+export const freshGuide=()=>({schema:1,open:false,selection:'current',line:'vera',recentDoc:null,tracks:{},found:{},chapterSevenDialogue:[]});
 export function restoreGuide(raw){
  const out=freshGuide();if(raw?.schema!==1)return out;
  out.recentDoc=BY_ID[raw.recentDoc]?raw.recentDoc:null;
+ out.chapterSevenDialogue=(Array.isArray(raw.chapterSevenDialogue)?raw.chapterSevenDialogue:[]).filter(v=>typeof v?.id==='string').slice(-12).map(v=>({id:v.id.slice(0,80),shown:Math.max(0,Math.min(20,Math.trunc(Number(v.shown)||0))),lastAt:Number.isFinite(v.lastAt)?v.lastAt:0}));
  out.open=raw.open===true;out.selection=raw.selection==='current'||[1,2,3,4,5,6,7].includes(Number(raw.selection))?String(raw.selection):'current';out.line=raw.line==='hotel'?'hotel':'vera';
  for(const [track,value]of Object.entries(raw.tracks||{}))if(/^([1-5]:main|6:(vera|hotel))$/.test(track)&&GUIDE_STEPS.some(s=>s.id===value?.step))out.tracks[track]={step:value.step,level:Math.max(1,Math.min(3,Number(value.level)||1))};
  for(const id of Object.keys(raw.found||{}))if(BY_ID[id]&&raw.found[id]===true)out.found[id]=true;

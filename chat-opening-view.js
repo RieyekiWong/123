@@ -4,7 +4,7 @@ globalThis.StillwaterChatOpeningView = (() => {
   const localized=(value,t)=>Array.isArray(value)?t(...value):value;
   function photo(key,{t,esc}) {
     const p=O.photos[key];if(!p)return '';
-    return `<button type="button" class="chat-memory-photo" data-chat-photo="${esc(key)}" aria-label="${esc(localized(p.title,t))}"><img src="${esc(p.file)}" alt="${esc(localized(p.title,t))}" loading="lazy" width="320" height="240"><span>${esc(p.date)} · ${t('查看照片','Open photo')}</span></button>`;
+    return `<button type="button" class="chat-memory-photo" data-chat-photo="${esc(key)}" aria-label="${esc(localized(p.title,t))}"><img src="${esc(p.file)}" alt="${esc(localized(p.title,t))}" loading="lazy" width="320" height="240"><span>${esc(p.date)} ${t('查看照片','Open photo')}</span></button>`;
   }
   function profile(state,{t,esc}) {
     if(!O.active(state)||state.ui.conversation!=='wcr_old')return '';
@@ -22,7 +22,7 @@ globalThis.StillwaterChatOpeningView = (() => {
     dialog.className='chat-photo-dialog';dialog.setAttribute('aria-labelledby','chat-photo-title');
     function show(id) {
       const p=O.photos[id];
-      dialog.innerHTML=`<header><div><p>${t('王楚人 · 旧相册','Wang Churen · Older photos')}</p><h2 id="chat-photo-title">${esc(localized(p.title,t))}</h2></div><button type="button" data-chat-photo-close>${t('关闭','Close')}</button></header><figure><img src="${esc(p.file)}" alt="${esc(localized(p.title,t))}"><figcaption><time>${esc(p.date)}</time><p>${esc(localized(p.caption,t))}</p></figcaption></figure><nav aria-label="${t('其他照片','Other photos')}">${Object.entries(O.photos).map(([name,item])=>`<button type="button" data-chat-photo-select="${esc(name)}" aria-pressed="${name===id}"><img src="${esc(item.file)}" alt=""><span>${esc(localized(item.title,t))}</span></button>`).join('')}</nav>`;
+      dialog.innerHTML=`<header><div><p>${t('王楚人 旧相册','Wang Churen Older photos')}</p><h2 id="chat-photo-title">${esc(localized(p.title,t))}</h2></div><button type="button" data-chat-photo-close>${t('关闭','Close')}</button></header><figure><img src="${esc(p.file)}" alt="${esc(localized(p.title,t))}"><figcaption><time>${esc(p.date)}</time><p>${esc(localized(p.caption,t))}</p></figcaption></figure><nav aria-label="${t('其他照片','Other photos')}">${Object.entries(O.photos).map(([name,item])=>`<button type="button" data-chat-photo-select="${esc(name)}" aria-pressed="${name===id}"><img src="${esc(item.file)}" alt=""><span>${esc(localized(item.title,t))}</span></button>`).join('')}</nav>`;
     }
     show(key);root.append(dialog);
     dialog.addEventListener('click',event=>{

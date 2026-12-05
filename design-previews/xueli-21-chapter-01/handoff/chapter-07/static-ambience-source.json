@@ -1,0 +1,19 @@
+{
+  "file": "audio/effects/chapter-seven-static.wav",
+  "source": "Locally synthesized from the author-approved electronic-static preview preset; no speech or third-party recording.",
+  "durationSeconds": 0.9,
+  "bytes": 43278,
+  "sha256": "b0a2e13ea2c021b18d05c4151959462d9465b1cb8aacea861bdb2d4b45294c5a",
+  "firstGapMilliseconds": [
+    3000,
+    7000
+  ],
+  "randomGapMilliseconds": [
+    18000,
+    42000
+  ],
+  "automatic": true,
+  "dialogueOverlapAllowed": true,
+  "usesExistingInteractionSoundPreference": true,
+  "filter": "highpass=f=950,lowpass=f=6200,acrusher=bits=7:mix=0.22,aeval=exprs='val(0)*(if(between(t,0.04,0.28),0.9*pow(sin(PI*(t-0.04)/0.24),2),0)+if(between(t,0.36,0.62),0.8*pow(sin(PI*(t-0.36)/0.26),2),0)+if(between(t,0.69,0.85),0.68*pow(sin(PI*(t-0.69)/0.16),2),0))*(0.70+0.30*sin(2*PI*91*t))',afade=t=in:d=0.01,afade=t=out:st=0.87:d=0.03"
+}

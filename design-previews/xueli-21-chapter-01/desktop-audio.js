@@ -1,5 +1,5 @@
-/* Stable old-computer sounds. Keep the original click; typing has a softer,
-   lower keycap sound. Both are created only during real user interactions. */
+/* Stable old-computer sounds. Scripted typing reuses the same keycap sound
+   with a clearer gain, while ordinary typing keeps its existing volume. */
 export function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
   let context;
   function audioContext(check = enabled) {
@@ -26,7 +26,7 @@ export function createDesktopClick({ enabled, notificationsEnabled = enabled }) 
       source.start();
     } catch { /* Audio support must never block an investigation action. */ }
   }
-  function type() {
+  function type({ emphasized = false } = {}) {
     try {
       const context = audioContext();
       if (!context) return;
@@ -40,7 +40,7 @@ export function createDesktopClick({ enabled, notificationsEnabled = enabled }) 
       }
       const source = context.createBufferSource(), gain = context.createGain(), filter = context.createBiquadFilter();
       source.buffer = buffer; filter.type = 'lowpass'; filter.frequency.value = 1800;
-      gain.gain.setValueAtTime(.045, context.currentTime);
+      gain.gain.setValueAtTime(emphasized ? .09 : .045, context.currentTime);
       source.connect(filter); filter.connect(gain); gain.connect(context.destination);
       source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
       source.start();

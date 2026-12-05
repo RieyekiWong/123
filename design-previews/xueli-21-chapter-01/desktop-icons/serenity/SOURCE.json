@@ -7,5 +7,5 @@
   "file": "arrow.png",
   "license": "BSD-2-Clause",
   "sha256": "ea7a08a720e43346159668f41dfe7a3b22efe471e03feebe9c6fb8577702e9c5",
-  "changes": "None. Original pixel PNG displayed in a 64x64 game-layer cursor. The normal player cursor remains visible."
+  "changes": "PNG bytes unchanged. User requested inverted black cursor, rendered at 20x28 using CSS invert(1); normal player cursor remains visible."
 }

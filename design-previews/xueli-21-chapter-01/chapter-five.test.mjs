@@ -17,9 +17,10 @@ test('all four author-approved Chinese articles remain exact and directly transl
  assert.match(CHAPTER_FIVE_NEWS[2].paragraphs.zh.join(''),/令人感动奇怪的是/);assert.match(CHAPTER_FIVE_NEWS[2].paragraphs.zh.join(''),/EV-什么什么/);assert.doesNotMatch(JSON.stringify(CHAPTER_FIVE_NEWS),/EV-0719/);
  const f=CHAPTER_FIVE_NEWS[3];assert.equal(f.date,'2004-08-19');assert.equal(f.paragraphs.zh.length,20);assert.match(f.paragraphs.zh[3],/介绍，哪怕：$/);assert.match(f.paragraphs.zh[0],/列入到永久黑名单/);
 });
-test('first four chapters retain every document field except the author-approved interview photo sentence',()=>{
+test('first four chapters retain every document field except the author-approved photo clarifications',()=>{
  const documents=structuredClone(DOCUMENTS.filter(d=>d.chapter<5)),change=JSON.parse(readFileSync(new URL('handoff/chapter-02/author-2007-continuity.json',import.meta.url))).photoParagraph;
  for(const lang of ['zh','en']){assert.equal(documents.find(d=>d.id==='NEWS-024').paragraphs[lang][7],change.after[lang]);documents.find(d=>d.id==='NEWS-024').paragraphs[lang][7]=change.before[lang];}
+ const prints=JSON.parse(readFileSync(new URL('handoff/chapter-01/photo-print-continuity.json',import.meta.url)));for(const lang of ['zh','en']){const profile=documents.find(d=>d.id===prints.id);assert.equal(profile.paragraphs[lang][prints.paragraphIndex],prints.after[lang]);profile.paragraphs[lang][prints.paragraphIndex]=prints.before[lang];}
  assert.equal(createHash('sha256').update(JSON.stringify(documents)).digest('hex'),evidence.previousDocumentsSHA256);
 });
 test('fifth chapter requires five formal fourth-chapter reviews, not cached future state',()=>{

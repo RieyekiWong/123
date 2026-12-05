@@ -1,0 +1,193 @@
+{
+  "passed": true,
+  "checks": [
+    "zh: each visible answer character starts the existing keycap sound at clear gain, with BGM still paused",
+    "en: each visible answer character starts the existing keycap sound at clear gain, with BGM still paused",
+    "scripted typing still completes while muted and creates no key sounds",
+    "full Chinese/English farm article queries contain Chapter Seven results only; company-only searches expose no old news",
+    "invitation title contains no middle dot; the original single Join button remains"
+  ],
+  "errors": [],
+  "traces": [
+    {
+      "language": "zh",
+      "answer": "我就是斯蒂芬迪伦！",
+      "strokes": [
+        {
+          "value": "我",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "我就",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "我就是",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "我就是斯",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "我就是斯蒂",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "我就是斯蒂芬",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "我就是斯蒂芬迪",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "我就是斯蒂芬迪伦",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "我就是斯蒂芬迪伦！",
+          "prompt": "谁是斯蒂芬迪伦！",
+          "gain": 1,
+          "state": "running"
+        }
+      ]
+    },
+    {
+      "language": "en",
+      "answer": "I am Stephen Dylan!",
+      "strokes": [
+        {
+          "value": "I",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I ",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I a",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am ",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am S",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am St",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Ste",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Step",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Steph",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephe",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephen",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephen ",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephen D",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephen Dy",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephen Dyl",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephen Dyla",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephen Dylan",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        },
+        {
+          "value": "I am Stephen Dylan!",
+          "prompt": "Who is Stephen Dylan!",
+          "gain": 1,
+          "state": "running"
+        }
+      ]
+    }
+  ]
+}

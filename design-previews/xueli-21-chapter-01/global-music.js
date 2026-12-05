@@ -15,6 +15,7 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
   const listeners=new Set();
   let enabled=true,volume=MUSIC_DEFAULT_VOLUME,firstCompleted=false,lastId=null;
   let currentChapter=Math.max(1,Math.trunc(finite(Number(chapter),1))),gamePaused=false;
+  const chapterSilent=()=>currentChapter===7;
   const chapterAllows=track=>track&&currentChapter>=(track.minChapter||1);
   const eligibleTracks=()=>tracks.filter(track=>files.has(track.id)&&!failedFiles.has(track.id)&&chapterAllows(track));
   let base={phase:'track',id:first.id,position:0,remaining:0},specific=null,mode='random',randomPaused=false;
@@ -23,7 +24,7 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
   const later=(fn,ms)=>clock.setTimeout(fn,ms);
   const clear=id=>{if(id!==null)clock.clearTimeout(id);};
   const active=()=>mode==='specific'?specific:base;
-  const allowed=()=>started && enabled && !gamePaused && !disposed && (mode==='specific' || !randomPaused);
+  const allowed=()=>started && enabled && !gamePaused && !chapterSilent() && !disposed && (mode==='specific' || !randomPaused);
   const draw=()=>clamp(finite(random()),0,1);
   try {
     const raw=JSON.parse(storage?.getItem(MUSIC_SAVE_KEY) || 'null');
@@ -49,8 +50,8 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
   }
   function getState() {
     const a=active();
-    const status=!started?'idle':!enabled||gamePaused?'paused':mode==='random'&&randomPaused?'story-paused':failed?'unavailable':a.phase==='gap'?'waiting':a.phase==='ended'?'ended':!files.has(a.id)?'unavailable':blocked?'blocked':playing?'playing':pending?'loading':'ready';
-    return {enabled,volume,started,status,mode,randomPaused,gamePaused,chapter:currentChapter,eligibleIds:eligibleTracks().map(track=>track.id),unavailableIds:[...failedFiles],firstCompleted,lastId,currentId:a.id,track:library.get(a.id)||null,
+    const status=!started?'idle':!enabled||gamePaused?'paused':chapterSilent()||mode==='random'&&randomPaused?'story-paused':failed?'unavailable':a.phase==='gap'?'waiting':a.phase==='ended'?'ended':!files.has(a.id)?'unavailable':blocked?'blocked':playing?'playing':pending?'loading':'ready';
+    return {enabled,volume,started,status,mode,randomPaused,gamePaused,chapterSilent:chapterSilent(),chapter:currentChapter,eligibleIds:eligibleTracks().map(track=>track.id),unavailableIds:[...failedFiles],firstCompleted,lastId,currentId:a.id,track:library.get(a.id)||null,
       position:position(),gapRemainingMs:remaining(),randomGapRemainingMs:remaining(base),disposed};
   }
   function emit() {for(const listener of listeners)listener(getState());}
@@ -161,7 +162,10 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
     setVolume(value){if(!Number.isFinite(value)||disposed)return;volume=clamp(value,0,1);applyVolume();changed();},
     setChapter(value){
       const next=Math.max(1,Math.trunc(finite(Number(value),1)));if(disposed||currentChapter===next)return;
+      const wasSilent=chapterSilent();
+      if(next===7)freeze();
       currentChapter=next;
+      if(chapterSilent()){changed();return;}
       // Advancing chapters updates the NEXT draw without interrupting a song or its quiet interval.
       // Returning to an earlier unlocked range must never keep an ineligible random song queued.
       if(base.phase==='track'&&!chapterAllows(library.get(base.id))){
@@ -169,6 +173,7 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
         base={phase:'gap',id:null,position:0,remaining:MUSIC_MIN_GAP_MS+Math.floor(draw()*(MUSIC_MAX_GAP_MS-MUSIC_MIN_GAP_MS))};
         if(mode==='random'){failed=false;blocked=false;kick();}
       }
+      if(wasSilent)kick();
       changed();
     },
     setPaused(value){
@@ -177,7 +182,7 @@ export function createMusicManager({tracks,available,audio,storage=null,random=M
     },
     pauseRandom(){if(disposed || randomPaused)return;if(mode==='random')freeze();randomPaused=true;changed();},
     playTrack(id){
-      if(disposed || !library.has(id) || !files.has(id) || failedFiles.has(id) || !chapterAllows(library.get(id)))return false;
+      if(disposed || chapterSilent() || !library.has(id) || !files.has(id) || failedFiles.has(id) || !chapterAllows(library.get(id)))return false;
       freeze();randomPaused=true;mode='specific';specific={phase:'track',id,position:0,remaining:0};blocked=false;failed=false;kick();changed();return true;
     },
     resumeRandom(){

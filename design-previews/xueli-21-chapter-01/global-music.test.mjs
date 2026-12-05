@@ -153,3 +153,13 @@ test('late music still has a quiet interval after each ending and never repeats;
  const {music,audio,clock}=setup({chapter:5,random:()=>1});music.start();await flush();let previous='tired';for(let i=0;i<12;i++){audio.end();const gap=music.getState().gapRemainingMs;assert.ok(gap>=100000&&gap<=190000);clock.advance(gap-1);assert.equal(music.getState().status,'waiting');clock.advance(1);await flush();assert.notEqual(music.getState().currentId,previous);previous=music.getState().currentId;}
  music.playTrack('tired');await flush();music.resumeRandom();await flush();music.setChapter(4);assert.ok(music.getState().eligibleIds.every(id=>!MUSIC_LIBRARY.slice(4).some(t=>t.id===id)));clock.advance(MUSIC_MAX_GAP_MS);await flush();assert.ok(MUSIC_LIBRARY.slice(0,4).some(t=>t.id===music.getState().currentId));
 });
+
+test('chapter seven stops both random music and an active Hope cue without changing preferences',async()=>{
+ for(const specific of [false,true]){const {music,audio,clock}=setup({chapter:6});music.start();await flush();if(specific){music.playTrack('hope');await flush();}music.setVolume(.37);audio.currentTime=41;music.setChapter(7);const played=audio.plays.length;assert.equal(audio.paused,true);assert.equal(music.getState().chapterSilent,true);assert.equal(music.getState().status,'story-paused');assert.equal(music.getState().enabled,true);assert.equal(music.getState().volume,.37);assert.equal(music.getState().position,41);clock.advance(1000000);music.unlock();music.setPaused(true);music.setPaused(false);music.setEnabled(false);music.setEnabled(true);music.resumeRandom();assert.equal(music.playTrack('hope'),false);await flush();assert.equal(audio.plays.length,played);assert.equal(audio.paused,true);}
+});
+test('chapter seven freezes a pending random interval and never starts a song when its timer expires',async()=>{
+ const {music,audio,clock}=setup({chapter:6});music.start();await flush();audio.end();clock.advance(20000);const remaining=music.getState().gapRemainingMs;music.setChapter(7);clock.advance(1000000);assert.equal(audio.plays.length,1);assert.equal(music.getState().gapRemainingMs,remaining);assert.equal(music.getState().status,'story-paused');
+});
+test('loading or restarting directly in chapter seven does not start Tired',async()=>{
+ const {music,audio,clock}=setup({chapter:7});music.start();music.unlock();music.restart();music.setEnabled(false);music.setEnabled(true);clock.advance(1000000);await flush();assert.equal(audio.plays.length,0);assert.equal(audio.srcWrites,0);assert.equal(music.getState().volume,.25);assert.equal(music.getState().enabled,true);
+});

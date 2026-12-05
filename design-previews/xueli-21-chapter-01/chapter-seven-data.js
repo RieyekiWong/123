@@ -1,4 +1,11 @@
 // Only confirmed Chapter Seven player-facing sources. The 2004 discussion draft is not imported.
+export const CHAPTER_SEVEN_EYE_OPENING = {
+  title: {zh:'未知信息',en:'Unknown Message'},
+  lines: {
+    zh:['好久不见，我很想你们...','你可以看到这些字吗...','太好了...','我不知道自己还能坚持多久...','你现在去文件夹...','快去...','快...'],
+    en:["Long time no see, I've missed you all...",'Can you see these words...','That’s great...',"I don’t know how much longer I can hold on...",'Go to the folder now...','Go, quickly...','Hurry...']
+  }
+};
 export const CHAPTER_SEVEN_DOCUMENTS = [
   {
     "id": "CH7-URGENT",
@@ -526,33 +533,241 @@ export const CHAPTER_SEVEN_DOCUMENTS = [
     "paragraphs": {
       "zh": [
         "1979年，一颗陨石坠落在雪梨镇北部的黑松农场。",
-        "事件发生后不久，农场便以远低于市场价格的金额出售给北岭土地管理公司。",
-        "这家公司随后申请建造地下研究设施，项目负责人正是斯蒂芬·迪伦。",
-        "近三十年过去了，这座设施究竟在研究什么，外界仍然知之甚少。",
-        "本报记者近日终于联系到一名曾参与早期建设的工作人员。",
-        "据他回忆，研究人员当年从陨石坠落地点运走了大量泥土与黑色碎片。",
-        "“他们说那是一种金属，但从来不肯告诉我们是什么。”",
-        "他还提到，当时工作人员经常使用一个奇怪的名称称呼这些样本。",
-        "“位铁。”",
-        "截至发稿时，我们仍未找到这种物质的正式研究报告。",
-        "本报将继续调查。"
+        "不久后，农场被北岭土地管理公司低价收购，并开始建设地下研究设施。",
+        "项目负责人是斯蒂芬·迪伦。",
+        "本报记者联系到一名曾参与建设的工作人员。",
+        "他表示，研究人员从陨石坠落地点运走了大量黑色金属碎片。",
+        "他们将这种物质称为位铁。",
+        "记者随后发现，一份早期研究记录中，竟然出现了多名失踪者的姓名。",
+        "而这些人都有一个共同点：",
+        "他们都曾经"
       ],
       "en": [
         "In 1979, a meteorite fell on Black Pine Farm in northern Snowley.",
-        "Shortly afterwards, the farm was sold to North Ridge Land Management Company for far less than its market value.",
-        "The company then applied to build an underground research facility. Its project lead was Stephen Dylan.",
-        "Nearly thirty years later, the outside world still knows very little about what the facility is researching.",
-        "Our reporter recently managed to contact a worker who had taken part in the early construction.",
-        "He recalled researchers removing large quantities of soil and black fragments from the impact site.",
-        "“They said it was a kind of metal, but they would never tell us what it was.”",
-        "He also mentioned that staff often used a strange name for these samples.",
-        "“Vitie.”",
-        "At the time of publication, we had still found no formal research report on this substance.",
-        "This newspaper will continue investigating."
+        "Shortly afterwards, the farm was acquired at a low price by North Ridge Land Management Company, and construction of an underground research facility began.",
+        "The project lead was Stephen Dylan.",
+        "Our reporter contacted a worker who had taken part in the construction.",
+        "He said that researchers had removed large quantities of black metal fragments from the meteorite impact site.",
+        "They called this substance Vitie.",
+        "The reporter subsequently discovered that the names of several missing people had appeared in an early research record.",
+        "These people all had one thing in common:",
+        "They had all once"
       ]
     },
-    "entryPoint": "browser"
-  }
+    "entryPoint": "browser",
+    "emphasisParagraphs": [
+      8
+    ]
+  },
+{
+  "id": "CH7-NEWS-METAL-EXHIBITION",
+  "title": {
+    "zh": "镇上举行首届金属工艺展",
+    "en": "Town Holds Its First Metal Craft Exhibition"
+  },
+  "sourceType": "public_web",
+  "chapter": 7,
+  "searchable": true,
+  "unlockRule": "chapter-07-vitie-first-voice-finished",
+  "folderId": "snowley-daily",
+  "file": "snowley-daily/1998-06-12-metal-crafts.html",
+  "kind": "news",
+  "origin": {
+    "zh": "《雪梨镇每日新闻》",
+    "en": "Snowley Daily News"
+  },
+  "date": "1998-06-12",
+  "dateLabel": {
+    "zh": "1998年6月12日",
+    "en": "12 June 1998"
+  },
+  "author": {
+    "zh": "",
+    "en": ""
+  },
+  "paragraphs": {
+    "zh": [
+      "近日，雪梨镇社区中心举办了首届金属工艺展，吸引了不少居民参观。",
+      "现场展出了铁艺摆件、手工饰品及小型金属雕塑。",
+      "其中，一件名为《位铁》的作品引起了不少关注。",
+      "作者表示，这个名字是自己随手取的，并没有特别含义。",
+      "由于作品外形酷似一块烤焦的面包，许多名参观者还误以为它是食品模型。",
+      "主办方表示，希望今后能够每年举办类似活动，鼓励更多居民参与手工创作。"
+    ],
+    "en": [
+      "Snowley Community Centre recently held its first metal craft exhibition, attracting many local residents.",
+      "The exhibits included wrought-iron ornaments, handmade jewellery and small metal sculptures.",
+      "One work, titled “Vitie”, attracted considerable attention.",
+      "Its creator said the name had been chosen on a whim and had no particular meaning.",
+      "Because it looked remarkably like a piece of burnt bread, many visitors even mistook it for a food model.",
+      "The organisers said they hoped to hold similar events every year to encourage more residents to take part in handicrafts."
+    ]
+  },
+  "entryPoint": "browser"
+},
+{
+  "id": "CH7-VT-017",
+  "title": {
+    "zh": "位铁人体意识接入实验记录",
+    "en": "Vitie Human Consciousness Interface Experiment Record"
+  },
+  "sourceType": "private_web",
+  "chapter": 7,
+  "searchable": false,
+  "unlockRule": "chapter-07-vitie-controlled-search",
+  "folderId": "viety",
+  "file": "chapter-seven/vt-017.html",
+  "kind": "research-record",
+  "origin": {
+    "zh": "位体教内部研究档案",
+    "en": "Viety Church Internal Research Archive"
+  },
+  "date": "",
+  "dateLabel": {
+    "zh": "",
+    "en": ""
+  },
+  "author": {
+    "zh": "",
+    "en": ""
+  },
+  "paragraphs": {
+    "zh": [
+      "实验编号：VT-017",
+      "实验对象：王楚人",
+      "实验材料：位铁",
+      "实验负责人：斯蒂芬·迪伦",
+      "09:14",
+      "开始意识接入实验。",
+      "实验对象出现剧烈抽搐，心率异常升高。",
+      "09:17",
+      "位铁成功接收第一组神经信号。",
+      "实验对象持续呼喊，要求终止一切。",
+      "09:21",
+      "实验对象失去身体控制能力，大小便失禁。",
+      "监测设备仍检测到清晰的意识活动。",
+      "09:26",
+      "首次从位铁接收到完整语句。",
+      "“听见你我“",
+      "“你们求，我要死”",
+      "09:34",
+      "实验对象肉体生命体征消失。",
+      "位铁内的意识活动仍在持续。",
+      "09:41",
+      "研究人员尝试与实验对象交流。",
+      "“求求”",
+      "“我想”",
+      "“离开”",
+      "10:08",
+      "实验对象反复请求终止实验。",
+      "“不要”",
+      "“让我死吧。”",
+      "实验结论：",
+      "意识保存成功。",
+      "实验对象仍能感知外界刺激，痛觉反应持续存在。",
+      "建议继续观察。",
+      "负责人批注：",
+      "“非常成功。”",
+      "“看来人类对死亡的理解，确实太过肤浅了。”",
+      "斯蒂芬·迪伦"
+    ],
+    "en": [
+      "Experiment number: VT-017",
+      "Subject: Wang Churen",
+      "Experimental material: Vitie",
+      "Experiment supervisor: Stephen Dylan",
+      "09:14",
+      "Consciousness interface experiment begins.",
+      "The subject develops severe convulsions and an abnormally elevated heart rate.",
+      "09:17",
+      "Vitie successfully receives the first set of neural signals.",
+      "The subject continues shouting, demanding that everything stop.",
+      "09:21",
+      "The subject loses control of his body, with urinary and faecal incontinence.",
+      "Monitoring equipment still detects clear conscious activity.",
+      "09:26",
+      "A complete utterance is received from Vitie for the first time.",
+      "“hear you I“",
+      "“you beg, I want die”",
+      "09:34",
+      "The subject’s physical vital signs cease.",
+      "Conscious activity within Vitie continues.",
+      "09:41",
+      "Researchers attempt to communicate with the subject.",
+      "“please”",
+      "“I want”",
+      "“leave”",
+      "10:08",
+      "The subject repeatedly requests that the experiment be terminated.",
+      "“don’t”",
+      "“let me die.”",
+      "Experimental conclusion:",
+      "Consciousness preservation successful.",
+      "The subject remains able to perceive external stimuli, and pain responses persist.",
+      "Continued observation is recommended.",
+      "Supervisor’s annotations:",
+      "“Very successful.”",
+      "“It appears that humanity’s understanding of death is indeed far too superficial.”",
+      "Stephen Dylan"
+    ]
+  },
+  "entryPoint": "browser",
+  "plainParagraphs": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36
+  ],
+  "emphasisParagraphs": [
+    1,
+    3,
+    4,
+    7,
+    10,
+    13,
+    17,
+    20,
+    25,
+    36
+  ],
+  "sectionHeadings": [
+    29,
+    33
+  ]
+}
 ];
 export const CHAPTER_SEVEN_OPENING = {
   "lines": [
@@ -604,6 +819,7 @@ export const CHAPTER_SEVEN_OPENING = {
 };
 
 export const CHAPTER_SEVEN_SEARCH_RULES = {
+  "CH7-NEWS-METAL-EXHIBITION": {"alternatives":[[["位铁","Vitie","金属工艺展","metal craft exhibition"]]],"marks":["位铁","Vitie"]},
   "CH7-NEWS-METEORITE": {
     "alternatives": [
       [

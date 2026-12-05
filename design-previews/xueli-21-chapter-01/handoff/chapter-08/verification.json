@@ -1,0 +1,250 @@
+{
+  "chapterTests": {
+    "passed": 445,
+    "failed": 0
+  },
+  "rootTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "chatBrowserTests": {
+    "passed": 12,
+    "failed": 0
+  },
+  "chapterEightBrowser": {
+    "passed": true,
+    "checks": [
+      "reconnect once, gold icon, important folder first, blank initial notebook",
+      "14 real searches and document opens, exact Chinese and English rendering, no premature question",
+      "Tired through singleton, mute/volume/pause retained, letter end opens standard notebook, circular independent toggles, refresh",
+      "Bad End 2 exact 18 lines, persisted black screen, explicit checkpoint return, five-name true ending",
+      "broad search gets tutorial only once; old chapters, codes alone and names alone excluded",
+      "Bad End 1 black screen, invitation retry restores saved time; no join then recovers at deadline"
+    ],
+    "browserErrors": []
+  },
+  "chapterEightCheckpointBrowser": {
+    "passed": true,
+    "checks": [
+      "shipped chapter8.html checkpoint opens, searches, refreshes and preserves all four production save keys",
+      "timeout during Chapter Seven garbled typing does not leave Chapter Eight search locked"
+    ],
+    "browserErrors": []
+  },
+  "exactChineseRecords": 14,
+  "pairedChineseEnglishParagraphs": 367,
+  "voiceSHA256": {
+    "stephen_vitie_invitation.mp3": "c4645e79778676fae6c99265feb60fbf60c4a836c4568af0562655e5c23b758b",
+    "stephen_vitie_second.mp3": "4a93d7f938c25e30ee337921bc1aed34f88524b42e58fddca2fc453efcbb8a30",
+    "stephen_vitie_voice.mp3": "1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411"
+  },
+  "chapterSevenFixes": {
+    "passed": true,
+    "checks": [
+      "zh: each visible answer character starts the existing keycap sound at clear gain, with BGM still paused",
+      "en: each visible answer character starts the existing keycap sound at clear gain, with BGM still paused",
+      "scripted typing still completes while muted and creates no key sounds",
+      "full Chinese/English farm article queries contain Chapter Seven results only; company-only searches expose no old news",
+      "invitation title contains no middle dot; the original single Join button remains"
+    ],
+    "errors": [],
+    "traces": [
+      {
+        "language": "zh",
+        "answer": "我就是斯蒂芬迪伦！",
+        "strokes": [
+          {
+            "value": "我",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "我就",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "我就是",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "我就是斯",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "我就是斯蒂",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "我就是斯蒂芬",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "我就是斯蒂芬迪",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "我就是斯蒂芬迪伦",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "我就是斯蒂芬迪伦！",
+            "prompt": "谁是斯蒂芬迪伦！",
+            "gain": 1,
+            "state": "running"
+          }
+        ]
+      },
+      {
+        "language": "en",
+        "answer": "I am Stephen Dylan!",
+        "strokes": [
+          {
+            "value": "I",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I ",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I a",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am ",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am S",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am St",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Ste",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Step",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Steph",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephe",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephen",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephen ",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephen D",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephen Dy",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephen Dyl",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephen Dyla",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephen Dylan",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          },
+          {
+            "value": "I am Stephen Dylan!",
+            "prompt": "Who is Stephen Dylan!",
+            "gain": 1,
+            "state": "running"
+          }
+        ]
+      }
+    ]
+  },
+  "completeGameAndFoldersBrowser": {
+    "passed": true,
+    "checks": [
+      "full game starts at Intro and Chapter One; exact revised Bluebird paragraph displays in Chinese and English via real WeChat language switching",
+      "reconnect once, gold icon, important folder first, blank initial notebook",
+      "14 real searches and document opens, exact Chinese and English rendering, no premature question",
+      "opened internal records are archived, file-reader scroll survives refresh, Important files stays first, and only the finished letter enters Private letters with Tired",
+      "Tired through singleton, mute/volume/pause retained, letter end opens standard notebook, circular independent toggles, refresh",
+      "Bad End 2 exact 18 lines, persisted black screen, explicit checkpoint return, five-name true ending",
+      "broad search gets tutorial only once; old chapters, codes alone and names alone excluded",
+      "Bad End 1 black screen, invitation retry restores saved time; no join then recovers at deadline",
+      "shipped chapter8.html checkpoint opens, searches, refreshes and preserves all four production save keys",
+      "timeout during Chapter Seven garbled typing does not leave Chapter Eight search locked"
+    ],
+    "browserErrors": []
+  }
+}

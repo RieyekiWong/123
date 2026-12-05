@@ -1,8 +1,26 @@
 {
   "file": "audio/voice/stephen_vitie_voice.mp3",
-  "source": "user supplied final MP3",
-  "bytes": 157220,
-  "durationSeconds": 9.821938,
-  "sha256": "57f273556ed34338aab8e42999543a553d3508ddfda0461cc65cb3ff01ab3923",
-  "modified": false
+  "source": "user-supplied first voice with the author-approved heavy synthetic and electronic-static effect",
+  "bytes": 79784,
+  "durationSeconds": 9.936,
+  "sha256": "1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411",
+  "modified": true,
+  "original": {
+    "file": "handoff/chapter-07/stephen_vitie_voice.original.mp3",
+    "bytes": 157220,
+    "durationSeconds": 9.821938,
+    "sha256": "57f273556ed34338aab8e42999543a553d3508ddfda0461cc65cb3ff01ab3923"
+  },
+  "approval": "The author approved the heavy synthetic/static preview and then requested automatically recurring static throughout Chapter Seven.",
+  "processing": {
+    "effect": "heavy phase-locked synthetic voice, lower shadow, ring modulation, digital reduction and buzzing static",
+    "playbackRate": 1,
+    "pitchChanged": true,
+    "dialogueChanged": false,
+    "dialogueRegenerated": false
+  },
+  "previousRadioVersion": {
+    "file": "handoff/chapter-07/stephen_vitie_voice.radio-approved.mp3",
+    "sha256": "6e7247ba5a99cdca2f5a7fcb6a7d183e21a4fe4f0ddf6106197d155b88c0f263"
+  }
 }
