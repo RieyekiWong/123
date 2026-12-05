@@ -6,6 +6,8 @@
 .identity-circle:focus-visible{outline:3px solid #2b797b;outline-offset:4px}
 .chapter-ending-screen{position:fixed;inset:0;z-index:60000;background:#000;color:#fff;display:grid;place-items:center;text-align:center}
 .chapter-ending-screen[hidden]{display:none}
+.chapter-ending-screen.true-ending-screen{background:#fff;color:#222;font-family:Fusion,monospace}
+.true-ending-screen .chapter-ending-copy h2{margin-bottom:0}
 .chapter-ending-copy{padding:32px}
 .chapter-ending-copy h1{font:inherit;font-size:clamp(30px,4vw,52px);letter-spacing:.06em;margin:0 0 24px}
 .chapter-ending-copy h2{font:inherit;font-size:clamp(24px,3vw,36px);margin:0 0 54px}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RCt4PPCO17+rVZ2zTSgja0AteAKLHWJSe8BvTBaiyWA='; style-src 'sha256-7pR9eSzPh1GvhUXZ7hpTxvN9UKwBoAMdoOcXf7BRZbY=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fdU6CjG94lXhS78ykkF1P5rZzzRm2O9//VcOFDeqzEc='; style-src 'sha256-rl2Xsq9qeY9/NM0d29fxQ4PDdI1LuU/zSOmI1FIIowk=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>雪梨镇 第七章至第八章试玩</title>
 <link rel="icon" href="data:,">
@@ -1620,6 +1620,8 @@ body[data-site=xueli]:has(#root .linear-chapter-seven) #root .taskbar{background
 .identity-circle:focus-visible{outline:3px solid #2b797b;outline-offset:4px}
 .chapter-ending-screen{position:fixed;inset:0;z-index:60000;background:#000;color:#fff;display:grid;place-items:center;text-align:center}
 .chapter-ending-screen[hidden]{display:none}
+.chapter-ending-screen.true-ending-screen{background:#fff;color:#222;font-family:Fusion,monospace}
+.true-ending-screen .chapter-ending-copy h2{margin-bottom:0}
 .chapter-ending-copy{padding:32px}
 .chapter-ending-copy h1{font:inherit;font-size:clamp(30px,4vw,52px);letter-spacing:.06em;margin:0 0 24px}
 .chapter-ending-copy h2{font:inherit;font-size:clamp(24px,3vw,36px);margin:0 0 54px}
@@ -2742,6 +2744,10 @@ globalThis.SnowleyChapterEightCopy = {
   trueEnding: {
     zh: ['谢谢你','谢谢你帮助我','我们终于找回了自己真正的身份','接下来，就是打败他了'],
     en: ['Thank you','Thank you for helping me',"We've finally rediscovered who we really are",'Next, we defeat him'],
+  },
+  trueEndingScreen: {
+    title: {zh:'真结局',en:'True Ending'},
+    message: {zh:'痛苦中诞生了一丝希望。',en:'A glimmer of hope is born from suffering.'},
   },
   badEnding: {
     zh: [
@@ -3930,7 +3936,7 @@ const CHAPTER_EIGHT_DOCUMENTS = [
         "研究部清楚马修并没有杀害维拉",
         "2007年9月14日仍决定公开将他塑造为维拉失踪案的主要嫌疑人",
         "马修被转移至地下设施，转入长期审讯",
-        "后续检索：马修·里德 VT-4-OBS"
+        "后续检索：马修·里德以及其余三人 VT-4-OBS"
       ],
       "en": [
         "File number: MR-0912",
@@ -3964,7 +3970,7 @@ const CHAPTER_EIGHT_DOCUMENTS = [
         "The Research Department knew that Matthew had not killed Vera",
         "It nevertheless decided on 14 September 2007 to publicly portray him as the main suspect in Vera's disappearance",
         "Matthew was transferred to the underground facility for long-term interrogation",
-        "Further search: Matthew Reed VT-4-OBS"
+        "Further search: Matthew Reed and the other three VT-4-OBS"
       ]
     },
     "sectionHeadings": [
@@ -13006,10 +13012,11 @@ return {chapterEightNotebookView,chapterEightResultsView};
 const xueliModule29=(()=>{
 const {chapterEightStarted,finishChapterEightLetter,finishChapterEightMessages,finishChapterEightCut,returnChapterEightIdentity,CHAPTER_EIGHT_LETTER}=xueliModule2;
 const {returnChapterSevenInvitation}=xueliModule3;
+const TRUE_ENDING_HOLD_MS=2000;
 
 function createChapterEightUI({getState,setState,persist,render,rememberScroll=()=>{},music,workspace,now=()=>Date.now()}){
  const screen=document.createElement('section');screen.className='chapter-ending-screen';screen.hidden=true;screen.setAttribute('role','dialog');screen.setAttribute('aria-modal','true');document.body.append(screen);
- let controlled=false,previous=[],stamp='',syncing=false,letterCue=false,endingPausedMusic=false;
+ let controlled=false,previous=[],stamp='',syncing=false,letterCue=false,endingPausedMusic=false,trueEndingReadyAt=null;
  const t=(zh,en)=>getState().lang==='en'?en:zh;
  function commit(next){if(next===getState())return false;setState(next);persist();return true;}
  function control(active){
@@ -13036,21 +13043,34 @@ function createChapterEightUI({getState,setState,persist,render,rememberScroll=(
   try{
    syncMusic();
    const state=getState(),scene=state.chapterEight;
+   if(scene?.decision!=='true')trueEndingReadyAt=null;
    if(scene?.decision&&scene.endingPhase==='messages'){
     const batch=scene.decision==='true'?'xueli.chapter-08-true':'xueli.chapter-08-bad2';
-    if(workspace()?.storyDelivered(batch))commit(finishChapterEightMessages(state,now()));
+    if(workspace()?.storyDelivered(batch)){
+     if(scene.decision!=='true')commit(finishChapterEightMessages(state,now()));
+     else if(document.hidden)trueEndingReadyAt=null;
+     else{
+      if(trueEndingReadyAt===null)trueEndingReadyAt=now();
+      if(now()-trueEndingReadyAt>=TRUE_ENDING_HOLD_MS)commit(finishChapterEightMessages(state,now()));
+     }
+    }
    }
    if(getState().chapterEight?.endingPhase==='cut'){
     workspace()?.chapterEightDisconnected();commit(finishChapterEightCut(getState(),now()));
    }
    const current=getState(),bad1=current.chapterSeven.resolution==='bad',bad2=current.chapterEight?.decision==='bad2'&&current.chapterEight.endingPhase==='done';
-   const ending=bad1?'bad1':bad2?'bad2':null;
-   screen.hidden=!ending;control(!!ending);document.body.dataset.ending=ending||(current.chapterEight?.decision==='true'&&current.chapterEight.endingPhase==='done'?'true':'');
-   if(ending&&!endingPausedMusic){endingPausedMusic=true;music.pauseRandom();}
-   else if(!ending&&endingPausedMusic){endingPausedMusic=false;music.resumeRandom();}
+   const trueEnding=current.chapterEight?.decision==='true'&&current.chapterEight.endingPhase==='done';
+   const ending=bad1?'bad1':bad2?'bad2':trueEnding?'true':null;
+   screen.hidden=!ending;screen.classList.toggle('true-ending-screen',trueEnding);control(!!ending);document.body.dataset.ending=ending||'';
+   if((bad1||bad2)&&!endingPausedMusic){endingPausedMusic=true;music.pauseRandom();}
+   else if(!bad1&&!bad2&&endingPausedMusic){endingPausedMusic=false;music.resumeRandom();}
    if(ending){
     const next=current.lang+':'+ending;
-    if(stamp!==next){stamp=next;screen.innerHTML=`<div class="chapter-ending-copy"><h1>BAD END ${bad1?'1':'2'}</h1><h2>${bad1?t('新生计划','New Life Program'):t('被遗忘的人','The Forgotten')}</h2><button type="button" data-return-ending>${t('返回上一步','Go back')}</button></div>`;}
+    if(stamp!==next){
+     stamp=next;
+     if(trueEnding){const copy=globalThis.SnowleyChapterEightCopy.trueEndingScreen;screen.innerHTML=`<div class="chapter-ending-copy"><h1>${t(copy.title.zh,copy.title.en)}</h1><h2>${t(copy.message.zh,copy.message.en)}</h2></div>`;}
+     else screen.innerHTML=`<div class="chapter-ending-copy"><h1>BAD END ${bad1?'1':'2'}</h1><h2>${bad1?t('新生计划','New Life Program'):t('被遗忘的人','The Forgotten')}</h2><button type="button" data-return-ending>${t('返回上一步','Go back')}</button></div>`;
+    }
    }
    const s=getState();if(s.chapterEight?.decision&&s.chapterEight.endingPhase==='done'&&!s.chapterEight.endingNotified){
     commit({...s,chapterEight:{...s.chapterEight,endingNotified:true}});
@@ -13073,7 +13093,7 @@ function createChapterEightUI({getState,setState,persist,render,rememberScroll=(
  return {sync(){sync();requestAnimationFrame(markLetter);}};
 }
 
-return {createChapterEightUI};
+return {TRUE_ENDING_HOLD_MS,createChapterEightUI};
 })();
 const xueliModule30=(()=>{
 const {chapterSevenEventActive,chapterSevenControlRestored,chapterSevenClock,chapterSevenRemaining,finishChapterSevenArchive,claimChapterSevenInvitationVoice,finishChapterSevenInvitationVoice,recoverChapterSevenControl,acceptChapterSevenInvitation,CHAPTER_SEVEN_INVITATION_VOICE_FILE,CHAPTER_SEVEN_VITIE_ARCHIVE}=xueliModule3;

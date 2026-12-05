@@ -76,6 +76,10 @@ globalThis.SnowleyChapterEightCopy = {
     zh: ['谢谢你','谢谢你帮助我','我们终于找回了自己真正的身份','接下来，就是打败他了'],
     en: ['Thank you','Thank you for helping me',"We've finally rediscovered who we really are",'Next, we defeat him'],
   },
+  trueEndingScreen: {
+    title: {zh:'真结局',en:'True Ending'},
+    message: {zh:'痛苦中诞生了一丝希望。',en:'A glimmer of hope is born from suffering.'},
+  },
   badEnding: {
     zh: [
       '原来是这样','我好像想起了一些事情','可是','为什么还有一些记忆是空白的','等等','我好像忘了谁',
