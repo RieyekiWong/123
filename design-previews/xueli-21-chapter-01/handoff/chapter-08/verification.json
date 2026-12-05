@@ -1,6 +1,6 @@
 {
   "chapterTests": {
-    "passed": 443,
+    "passed": 445,
     "failed": 0
   },
   "rootTests": {
@@ -230,5 +230,21 @@
         ]
       }
     ]
+  },
+  "completeGameAndFoldersBrowser": {
+    "passed": true,
+    "checks": [
+      "full game starts at Intro and Chapter One; exact revised Bluebird paragraph displays in Chinese and English via real WeChat language switching",
+      "reconnect once, gold icon, important folder first, blank initial notebook",
+      "14 real searches and document opens, exact Chinese and English rendering, no premature question",
+      "opened internal records are archived, file-reader scroll survives refresh, Important files stays first, and only the finished letter enters Private letters with Tired",
+      "Tired through singleton, mute/volume/pause retained, letter end opens standard notebook, circular independent toggles, refresh",
+      "Bad End 2 exact 18 lines, persisted black screen, explicit checkpoint return, five-name true ending",
+      "broad search gets tutorial only once; old chapters, codes alone and names alone excluded",
+      "Bad End 1 black screen, invitation retry restores saved time; no join then recovers at deadline",
+      "shipped chapter8.html checkpoint opens, searches, refreshes and preserves all four production save keys",
+      "timeout during Chapter Seven garbled typing does not leave Chapter Eight search locked"
+    ],
+    "browserErrors": []
   }
 }
