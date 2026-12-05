@@ -30,12 +30,13 @@ body[data-site=chat] .friends-directory aside button { display:block; width:100%
 body[data-site=chat] .friend-request button { margin-left:auto; background:#07a54e; color:white; padding:8px 28px; }
 #root .desktop { padding-top:20px; }
 body[data-site=xueli] #root .desk-header>div { position:relative; top:-20px; }
-body[data-site=xueli] #root .objective { top:16px; }
+body[data-site=xueli] #root .objective { top:-32px; }
+body[data-site=xueli] #root .objective:has(.guide-launcher:not([hidden])) { margin-right:225px; }
 #root .desktop-layout { position:relative; }
 #root .desktop-icons { width:110px; }
 #root .desktop-icon { min-height:102px; width:110px; }
 #root .desktop-icon[data-app=browser],#root .desktop-icon[data-app=casebook] { background:#fff0bc; border:2px solid var(--ink); box-shadow:4px 4px 0 #ab795e; margin-bottom:12px; }
-#root .desktop-layout { grid-template-columns:110px minmax(0,1fr); }
+#root .desktop-layout { grid-template-columns:102px minmax(0,1fr); top:-40px; }
 #root .search-form { display:flex; gap:12px; }
 #root .search-form input { font-size:20px; min-height:56px; flex:1; }
 #root .search-form button { min-width:110px; background:var(--teal); color:#fff9e9; font-size:20px; }
@@ -48,7 +49,7 @@ body[data-site=xueli] #root .objective { top:16px; }
 #root .notebook-panel .answer-fields>div { margin-bottom:14px; }
 #root .notebook-panel .submit-row { display:block; }
 #root .notebook-panel h1 { font-size:24px; }
-#root .window-content { height:calc(100dvh - 310px); min-height:430px; }
+#root .window-content { height:calc(100dvh - 270px); min-height:430px; }
 #root .sample-strip { padding-block:8px; }
 .workspace-help { max-width:600px; padding:32px; }
 /* Keep the PC layout even in a narrower browser window; no phone navigation. */
@@ -124,9 +125,10 @@ body[data-site=xueli] #root .taskbar {
 body[data-site=xueli] #root .desktop-icons {
   gap:14px;
   position:relative;
-  top:-56px;
+  top:-16px;
+  left:-8px;
 }
-body[data-site=xueli] #root:has(.desktop-icon[data-app=viety]) .desktop-layout {grid-template-columns:234px minmax(0,1fr);}
+body[data-site=xueli] #root:has(.desktop-icon[data-app=viety]) .desktop-layout {grid-template-columns:226px minmax(0,1fr);}
 body[data-site=xueli] #root .desktop-icons:has([data-app=viety]) {width:234px;grid-template-columns:repeat(2,110px);}
 body[data-site=xueli] #root .desktop-icons:has([data-app=viety])>.desktop-icon {grid-column:1;}
 body[data-site=xueli] #root .desktop-icons:has([data-app=viety])>.desktop-icon[data-app=viety] {grid-column:2;grid-row:1;}
@@ -197,8 +199,9 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[
 
 .guide-launcher[hidden],.investigation-guide[hidden] {display:none!important;}
 .objective {position:relative;}
-.guide-launcher {position:absolute;left:0;bottom:100%;z-index:64;display:flex;align-items:center;flex-direction:row;gap:10px;max-width:300px;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#40314d;cursor:pointer;}
+.guide-launcher {position:absolute;left:0;bottom:100%;z-index:64;display:flex;align-items:center;flex-direction:row;gap:10px;width:max-content;max-width:225px;white-space:nowrap;padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#40314d;cursor:pointer;}
 .guide-launcher img {width:64px;height:64px;flex:none;image-rendering:pixelated;}
+.guide-launcher.eye-introduction-white img {filter:brightness(0) invert(1);opacity:1;}
 .guide-launcher span {padding:4px 7px;background:#ffd54c;color:#55234f;font-size:17px;font-weight:bold;line-height:1.4;}
 .guide-launcher:focus-visible {outline:3px solid #287f82;outline-offset:5px;}
 .investigation-guide {position:fixed;right:22px;bottom:196px;width:min(440px,calc(100vw - 44px));max-height:calc(100vh - 280px);z-index:65;display:flex;flex-direction:column;border:3px solid #44334e;box-shadow:6px 6px 0 #44334e;background:#fff8e7;color:#40314d;}

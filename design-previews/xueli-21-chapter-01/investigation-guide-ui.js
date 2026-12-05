@@ -1,11 +1,11 @@
-import {GUIDE_KEY,freshGuide,restoreGuide,guideTrack,syncGuideProgress,recordGuideSearch,guideCopy} from './investigation-guide-model.js';
+import {GUIDE_KEY,freshGuide,restoreGuide,guideTrack,syncGuideProgress,recordGuideSearch,guideCopy,advanceEyeIntroduction,eyeIntroductionWhite} from './investigation-guide-model.js';
 import {chapterEightStarted} from './chapter-eight-model.js';
 import {availableChapter} from './chapter-model.js';
 import {chapterLabel} from './chapter-names.js';
 import {CHAPTER_SEVEN_EYE_OPENING} from './chapter-seven-data.js';
 import {chapterSevenEyeBlink,chapterSevenHint,chapterSevenEntered,chapterSevenAppsRevealed,chapterSevenHintCopy,CHAPTER_SEVEN_HINT_IDS} from './chapter-seven-model.js';
 export const HINT_EYE_FILE='desktop-icons/silk/eye.png';
-export function createInvestigationGuide({getState,onChapterSevenEyeClick=()=>{}}){
+export function createInvestigationGuide({getState,onChapterSevenEyeClick=()=>{},eyeIntroductionReady=()=>false,onEyeIntroductionReady=()=>{}}){
  let memo=freshGuide(),stamp='';try{memo=restoreGuide(JSON.parse(localStorage.getItem(GUIDE_KEY)));}catch{}
  const launcher=document.createElement('button');launcher.className='guide-launcher';launcher.dataset.guideOpen='';launcher.type='button';launcher.setAttribute('aria-haspopup','dialog');
  const panel=document.createElement('section');panel.className='investigation-guide';panel.setAttribute('role','dialog');panel.setAttribute('aria-modal','false');panel.setAttribute('aria-labelledby','investigation-guide-title');panel.hidden=true;
@@ -13,23 +13,38 @@ export function createInvestigationGuide({getState,onChapterSevenEyeClick=()=>{}
  const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const t=(zh,en)=>getState().lang==='en'?en:zh;
  const save=()=>{try{localStorage.setItem(GUIDE_KEY,JSON.stringify(memo));}catch{}};
+ let eyeTimer=null,lastEyeTick=null,eyeWasVisible=false;
+ const stopEyeTimer=()=>{if(eyeTimer!==null)clearInterval(eyeTimer);eyeTimer=null;lastEyeTick=null;eyeWasVisible=false;};
+ function syncEyeIntroduction(){
+  const state=getState(),visible=!launcher.hidden&&!document.hidden&&!chapterSevenEntered(state)&&!chapterEightStarted(state)&&state.workspace==='computer'&&!!launcher.getClientRects().length&&!document.querySelector('dialog[open]');
+  const now=Date.now(),ms=visible&&eyeWasVisible&&lastEyeTick!==null?Math.min(250,Math.max(0,now-lastEyeTick)):0;
+  const before={...memo.eyeIntroduction};lastEyeTick=now;eyeWasVisible=visible;
+  advanceEyeIntroduction(memo,{delivered:eyeIntroductionReady(),visible,ms});
+  const eye=memo.eyeIntroduction;
+  if(before.ready!==eye.ready||before.done!==eye.done||Math.floor(before.elapsed/600)!==Math.floor(eye.elapsed/600))save();
+  if(!before.ready&&eye.ready)queueMicrotask(onEyeIntroductionReady);
+  launcher.classList.toggle('eye-introduction-white',visible&&eyeIntroductionWhite(memo));
+  if(eye.ready&&!eye.done&&visible){if(eyeTimer===null)eyeTimer=setInterval(syncEyeIntroduction,100);}
+  else stopEyeTimer();
+ }
  function placeLauncher(){
   const objective=document.querySelector('.objective');
   if(objective?.getClientRects().length){
    if(launcher.parentElement!==objective)objective.prepend(launcher);
-   launcher.style.position='absolute';launcher.style.left=-(parseFloat(getComputedStyle(objective).borderLeftWidth)||0)+'px';launcher.style.top='auto';launcher.style.bottom='100%';
+   launcher.style.position='absolute';launcher.style.left='calc(100% + 16px)';launcher.style.top='50%';launcher.style.bottom='auto';launcher.style.transform='translateY(-50%)';
   }else{
    if(launcher.parentElement!==document.body)document.body.append(launcher);
-   launcher.style.position='fixed';launcher.style.left='20px';launcher.style.top='56px';launcher.style.bottom='auto';
+   launcher.style.position='fixed';launcher.style.left='20px';launcher.style.top='72px';launcher.style.bottom='auto';launcher.style.transform='none';
   }
  }
  function sync(){
-  if(chapterEightStarted(getState())){launcher.hidden=true;panel.hidden=true;return;}
+  if(chapterEightStarted(getState())){launcher.hidden=true;panel.hidden=true;stopEyeTimer();launcher.classList.remove('eye-introduction-white');return;}
   const state=getState(),visible=state.introSeen&&state.workspace==='computer'&&document.body.dataset.site!=='intro';launcher.hidden=!visible;panel.hidden=!visible||!memo.open||(chapterSevenEntered(state)&&!chapterSevenAppsRevealed(state));
   const label=chapterSevenEntered(state)?CHAPTER_SEVEN_EYE_OPENING.title[state.lang]:t('下一步是什么！',"What's next!");launcher.setAttribute('aria-label',label);launcher.title=label;
   const icon=globalThis.XueliAssets?.[HINT_EYE_FILE]||HINT_EYE_FILE;
   if(launcher.dataset.language!==getState().lang){launcher.dataset.language=getState().lang;launcher.innerHTML=`<img src="${esc(icon)}" width="64" height="64" alt=""><span>${label}</span>`;}
   if(visible)placeLauncher();
+  syncEyeIntroduction();
   launcher.classList.toggle('needs-chapter-seven-hint',visible&&chapterSevenEyeBlink(state));
   if(syncGuideProgress(state,memo))save();if(panel.hidden)return;
   if(chapterSevenEntered(state)){
@@ -65,6 +80,6 @@ export function createInvestigationGuide({getState,onChapterSevenEyeClick=()=>{}
   if(recordGuideSearch(state,memo,system,query,state.matthew?.section)){save();stamp='';}
   queueMicrotask(sync);
  },true);
- const timer=setInterval(sync,500);globalThis.addEventListener('pagehide',save);globalThis.addEventListener('pagehide',()=>clearInterval(timer),{once:true});
- return {sync,reset(){memo=freshGuide();stamp='';try{localStorage.removeItem(GUIDE_KEY);}catch{}sync();}};
+ const timer=setInterval(sync,500);globalThis.addEventListener('pagehide',save);globalThis.addEventListener('pagehide',()=>{clearInterval(timer);stopEyeTimer();},{once:true});
+ return {sync,reset(){stopEyeTimer();memo=freshGuide();stamp='';launcher.classList.remove('eye-introduction-white');try{localStorage.removeItem(GUIDE_KEY);}catch{}sync();}};
 }

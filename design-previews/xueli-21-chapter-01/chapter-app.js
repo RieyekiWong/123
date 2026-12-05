@@ -6,6 +6,7 @@ import {createChapterSevenInvitationUI} from './chapter-seven-invitation-ui.js';
 import {createChapterSevenVitieUI} from './chapter-seven-vitie-ui.js';
 import {createChapterSevenVoice} from './chapter-seven-voice.js';
 import {createInvestigationGuide} from './investigation-guide-ui.js';
+import {EYE_INTRODUCTION_ID,EYE_INTRODUCTION_BATCH,shouldIntroduceEye} from './chapter-mail.js';
 import {createChapterSevenUI,emergencyFileView,chapterSevenNotebookView} from './chapter-seven-ui.js';
 import {beginChapterSevenEncounter,chapterSevenEntered,chapterSevenControlLocked,chapterSevenControlRestored,chapterSevenEventActive,chapterSevenAppAllowed,chapterSevenSourceAllowed,submitChapterSeven,claimChapterSevenVoice,isChapterSevenDylanQuery,chapterSevenAppsRevealed,revealChapterSevenApps,finishChapterSevenFirstVoice,CHAPTER_SEVEN_VITIE_ARCHIVE} from './chapter-seven-model.js';
 import {chapterTitle} from './chapter-names.js';
@@ -389,12 +390,14 @@ function switchApp(app) {
 }
 function goDocument(id, app) {
   if(!chapterSevenSourceAllowed(state,BY_ID[id]))return;
+  const wasRead=state.read.includes(id);
   rememberScroll();
   if(BY_ID[id]?.policeSection&&canRead(state,id))state=switchPoliceSection(state,BY_ID[id].policeSection);
   const newlyFiled=(!chapterEightStarted(state)&&isBrowserDocument(BY_ID[id])||chapterEightStarted(state)&&BY_ID[id]?.chapter===8&&BY_ID[id].sourceType==='internal_archive') && BY_ID[id].approvalStatus!=='NEEDS_APPROVED_COPY' && !BY_ID[id].manualFiling && !state.read.includes(id);
   const next = openDocument(state, id, app==='files'?'files':state.app==='viety'&&BY_ID[id]?.publicationType==='official'?'viety':undefined);
   if (next === state) return;
   state = next;
+  if(shouldIntroduceEye(state,id,wasRead))workspace.completeChapter(EYE_INTRODUCTION_ID);
   persist(); render({ focus: true });
   if(id==='CH7-URGENT')return;
   announce(t('已打开：', 'Opened: ') + local(BY_ID[id]?.title));
@@ -582,7 +585,7 @@ photoViewer = createPhotoViewer({ root, t, escape, getPhoto(id) {
   if (state.doc !== id || !canRead(state, id) || !image) return null;
   return { title: local(doc.title), markup: art(doc.figure), width: image.width, height: image.height };
 } });
-investigationGuide=createInvestigationGuide({getState:()=>state,onChapterSevenEyeClick(){desktopClick.play();const next=revealChapterSevenApps(state);if(next!==state){state=next;persist();render();}}});
+investigationGuide=createInvestigationGuide({getState:()=>state,eyeIntroductionReady:()=>workspace?.storyDelivered(EYE_INTRODUCTION_BATCH)===true,onEyeIntroductionReady:()=>workspace?.returnAfterEyeIntroduction(),onChapterSevenEyeClick(){desktopClick.play();const next=revealChapterSevenApps(state);if(next!==state){state=next;persist();render();}}});
 chapterSevenUI=createChapterSevenUI({getState:()=>state,setState:next=>{state=next;},persist,openSource:goDocument,showComputer(app='browser'){state=switchReadingApp(state,app);state.workspace='computer';state.remoteConnected=true;persist();render();},opening:()=>workspace?.chapterSevenOpening(),presentOpening:()=>workspace?.openMessages('wcr_new',{scripted:true}),announceCountdown:()=>workspace?.chapterSevenCountdown(),onAutomaticClick:()=>desktopClick.play(),onAutomaticTyping:()=>desktopClick.type({emphasized:true}),casebookNavigation:()=>casebookNavView(7)});
 chapterSevenVitieUI=createChapterSevenVitieUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,onAutomaticTyping:()=>desktopClick.type(),renderSearch(){render({restore:false});},openArchive(){state=openDocument(state,CHAPTER_SEVEN_VITIE_ARCHIVE);persist();render({restore:false});}});
 chapterSevenInvitationUI=createChapterSevenInvitationUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,render:()=>render({restore:false}),onRecovery:()=>workspace?.openMessages('wcr_new',{scripted:true})});

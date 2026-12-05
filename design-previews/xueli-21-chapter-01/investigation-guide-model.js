@@ -11,9 +11,11 @@ import {chapterLabel} from './chapter-names.js';
 export const GUIDE_STEPS=STEPS;
 export const GUIDE_STEP_COUNTS=COUNTS;
 export const GUIDE_KEY='stillwater-xueli-guide:v1';
-export const freshGuide=()=>({schema:1,open:false,selection:'current',line:'vera',recentDoc:null,tracks:{},found:{},chapterSevenDialogue:[]});
+export const EYE_INTRODUCTION_DURATION=3600;
+export const freshGuide=()=>({schema:1,open:false,selection:'current',line:'vera',recentDoc:null,tracks:{},found:{},chapterSevenDialogue:[],eyeIntroduction:{ready:false,elapsed:0,done:false}});
 export function restoreGuide(raw){
  const out=freshGuide();if(raw?.schema!==1)return out;
+ if(raw.eyeIntroduction?.ready===true){const elapsed=Number(raw.eyeIntroduction.elapsed);out.eyeIntroduction={ready:true,elapsed:Number.isFinite(elapsed)?Math.max(0,Math.min(EYE_INTRODUCTION_DURATION,elapsed)):0,done:raw.eyeIntroduction.done===true||elapsed>=EYE_INTRODUCTION_DURATION};if(out.eyeIntroduction.done)out.eyeIntroduction.elapsed=EYE_INTRODUCTION_DURATION;}
  out.recentDoc=BY_ID[raw.recentDoc]?raw.recentDoc:null;
  out.chapterSevenDialogue=(Array.isArray(raw.chapterSevenDialogue)?raw.chapterSevenDialogue:[]).filter(v=>typeof v?.id==='string').slice(-12).map(v=>({id:v.id.slice(0,80),shown:Math.max(0,Math.min(20,Math.trunc(Number(v.shown)||0))),lastAt:Number.isFinite(v.lastAt)?v.lastAt:0}));
  out.open=raw.open===true;out.selection=raw.selection==='current'||[1,2,3,4,5,6,7].includes(Number(raw.selection))?String(raw.selection):'current';out.line=raw.line==='hotel'?'hotel':'vera';
@@ -21,6 +23,13 @@ export function restoreGuide(raw){
  for(const id of Object.keys(raw.found||{}))if(BY_ID[id]&&raw.found[id]===true)out.found[id]=true;
  return out;
 }
+export function advanceEyeIntroduction(memo,{delivered=false,visible=false,ms=0}={}){
+ const eye=memo.eyeIntroduction;
+ if(!eye.ready){if(!delivered)return false;eye.ready=true;return true;}
+ if(eye.done||!visible||!Number.isFinite(ms)||ms<=0)return false;
+ eye.elapsed=Math.min(EYE_INTRODUCTION_DURATION,eye.elapsed+ms);eye.done=eye.elapsed===EYE_INTRODUCTION_DURATION;return true;
+}
+export const eyeIntroductionWhite=memo=>memo.eyeIntroduction.ready&&!memo.eyeIntroduction.done&&Math.floor(memo.eyeIntroduction.elapsed/600)%2===1;
 export function guideQuestionVerified(state,family,id){
  if(family==='churen')return state.completed===true;
  if(family==='annie')return annieQuestionVerified(state,id);

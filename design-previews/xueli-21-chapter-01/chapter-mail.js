@@ -7,7 +7,10 @@ import { vietyGuideReady,vietyHomicideGuideReady } from './viety-model.js';
 import {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable} from './matthew-model.js';
 import {veraStarted,veraSiteAvailable,veraWarningAvailable} from './vera-model.js';
 /* Register actual completed chapters here; never infer progress from a message. */
+export const EYE_INTRODUCTION_ID='chapter-01-eye';
+export const EYE_INTRODUCTION_BATCH='xueli.chapter-01-eye';
 export const CHAPTER_MAIL = {
+  [EYE_INTRODUCTION_ID]:{batch:EYE_INTRODUCTION_BATCH,title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
   'chapter-08-tutorial':{batch:'xueli.chapter-08-tutorial',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
   'chapter-08-praise':{batch:'xueli.chapter-08-praise',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
   'chapter-08-true':{batch:'xueli.chapter-08-true',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
@@ -27,6 +30,7 @@ export const CHAPTER_MAIL = {
   'chapter-06-vera-draft':{batch:'xueli.chapter-06-vera-draft',title:{zh:'？？？发来一份邮件草稿',en:'？？？ sent an email draft'}},
 };
 export function chapterVerified(state, id) {
+  if(id===EYE_INTRODUCTION_ID)return state.read.includes('weekly');
   if(id==='chapter-08-tutorial')return chapterEightStarted(state)&&state.chapterEight?.guidance==='tutorial';
   if(id==='chapter-08-praise')return chapterEightStarted(state)&&state.chapterEight?.guidance==='praise';
   if(id==='chapter-08-true')return chapterEightStarted(state)&&state.chapterEight?.decision==='true';
@@ -37,6 +41,9 @@ export function chapterVerified(state, id) {
   if(id==='chapter-06-vera-site')return veraSiteAvailable(state);
   if(id==='chapter-06-vera-draft')return veraWarningAvailable(state);
   return id === 'chapter-01' ? state.completed === true : id === 'chapter-02' ? annieComplete(state) : id === 'chapter-03-blog' ? noraBlogAvailable(state) : id === 'chapter-04-company'?vietyGuideReady(state):id==='chapter-05'?matthewStarted(state):id==='chapter-05-work-notice'?policeWorkNoticeAvailable(state):id==='chapter-05-terminal'?policeAttachmentAvailable(state):id === 'chapter-03' && noraComplete(state);
+}
+export function shouldIntroduceEye(state,id,wasRead){
+  return id==='weekly'&&!wasRead&&!state.completed&&state.read.includes(id);
 }
 export function announceChapter(state, id) {
   if (!CHAPTER_MAIL[id] || !chapterVerified(state, id)) return false;
