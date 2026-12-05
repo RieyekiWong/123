@@ -166,7 +166,7 @@
 - The latest author instruction supersedes the earlier checkpoint-only scope: publish the tested full first-to-seventh-chapter preview to the existing preview branch; keep main and source development branches untouched.
 - The chapter-seven absolute duration is20 minutes, measured from its original saved start. On timeout restore control and deliver only the seven approved reconnection lines as the chapter-eight entry. Do not author chapter eight or a Good Ending.
 - Closing VT-017 after reaching its end claims voice three once. Use the supplied speech with the same approved radio treatment, retaining the raw backup. Show a single-button pixel invitation with the real remaining time. Joining only commits and emits the Bad Ending interface and excludes timeout recovery; never write the unapproved ending.
-- The invitation title is the author’s explicit latest exception to the separator rule: 位体教 · 新生计划. Preserve the approved 我愿 vows in the uploaded recording.
+- The author subsequently removed the invitation-title separator: use 位体教 新生计划. Preserve the approved 我愿 vows in the uploaded recording.
 
 # Latest chapter-eight entry preview
 
@@ -195,3 +195,4 @@
 - Accept a full name, given name or surname with a complete file code in either order. Names, codes or generic nouns alone return nothing; Chapter Eight results contain only its fourteen internal records. The place subject plus SH-0722 remains valid.
 - Put every Chapter Seven article and the experiment record in the first visible Important files folder in Chapter Eight, so the earlier experiment number can be reread without adding old news to search. Retain VT-017 as a query-only compatibility alias for the first VT-107 follow-up; never rewrite the approved Chapter Seven record.
 - Record Chapter Eight searches independently. The first direct full-name VT-107 success, with no prior broad search, sends the exact hidden praise once and excludes the ordinary tutorial. Delay that tutorial until an actual search needs it, not on chapter entry.
+- The author has authorised publishing the Chapter Seven to Eight checkpoint. Keep its independent save keys and real countdown. During controlled Chapter Seven, every query containing Black Pine or 黑松, including full article titles, searches Chapter Seven sources only; Chapter Six company results stay unchanged in Chapter Six. Play the existing keycap sound on each visible scripted character, at a clearer gain that still respects mute.

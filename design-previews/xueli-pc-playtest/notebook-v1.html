@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-UXLijx0ISvwKjI8dn4cMJlf7ziu6Qp0nBpQYEbKP718='; style-src 'sha256-PkSoJP0blVILiSRQCaS3+qR0CJFjKu2riDqlbRErmRs=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-hJD4TGGC9bEL+fDG5R+dD8TgH5gsx+8vupqHnLOb0Vs='; style-src 'sha256-PkSoJP0blVILiSRQCaS3+qR0CJFjKu2riDqlbRErmRs=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>第一章：午后之约 Snowley</title>
 <link rel="icon" href="data:,">
@@ -13097,7 +13097,7 @@ function createChapterSevenInvitationUI({getState,setState,persist,render,voice,
    const key=s.lang+':'+bad;
    if(stamp!==key){
     stamp=key;
-    panel.innerHTML=`<header>${t('位体教 · 新生计划','Viety Church New Life Programme')}</header><div class="chapter-seven-invitation-body"><h1 id="chapter-seven-invitation-heading">${t('你愿意加入我们吗？','Will you join us?')}</h1><p>${t('成为下一阶段伟大计划的见证者','Witness the next stage of our great plan')}</p><p class="invitation-time-label">${t('剩余时间','Time remaining')}</p><output class="invitation-countdown" role="timer" aria-live="off"></output><button type="button" class="primary" data-accept-invitation ${bad?'disabled aria-pressed="true"':''}>${t('我愿意加入','I will join')}</button></div>`;
+    panel.innerHTML=`<header>${t('位体教 新生计划','Viety Church New Life Programme')}</header><div class="chapter-seven-invitation-body"><h1 id="chapter-seven-invitation-heading">${t('你愿意加入我们吗？','Will you join us?')}</h1><p>${t('成为下一阶段伟大计划的见证者','Witness the next stage of our great plan')}</p><p class="invitation-time-label">${t('剩余时间','Time remaining')}</p><output class="invitation-countdown" role="timer" aria-live="off"></output><button type="button" class="primary" data-accept-invitation ${bad?'disabled aria-pressed="true"':''}>${t('我愿意加入','I will join')}</button></div>`;
    }
    panel.querySelector('.invitation-countdown').textContent=chapterSevenClock(s,now());
   }finally{syncing=false;}
@@ -13730,8 +13730,8 @@ function search(state, rawQuery) {
     return canRead(state,programme.id)?[programme]:[];
   }
   // Apply source and discovery gates before matching any curated search rule.
-  const farmOnly=chapterSevenControlLocked(state)&&['黑松','blackpine','黑松农场','blackpinefarm'].includes(normalize(query));
-  return publicSearchDocuments(state).filter(doc=>!farmOnly||doc.id==='CH7-NEWS-FARM').map(doc=>({doc,score:publicQueryScore(doc,query)}))
+  const farmOnly=chapterSevenControlLocked(state)&&/黑松|blackpine/.test(normalize(query));
+  return publicSearchDocuments(state).filter(doc=>!farmOnly||doc.chapter===7).map(doc=>({doc,score:publicQueryScore(doc,query)}))
     .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);
 }
 
@@ -14175,9 +14175,10 @@ function createChapterSevenUI({getState,setState,persist,openSource,showComputer
   prompt.textContent=text.prompt.slice(0,detail.promptCharacters);field.value=text.answer.slice(0,detail.typedCharacters);
   field.parentElement.classList.toggle('typing-active',detail.typingFocused);
   const measure=document.createElement('canvas').getContext('2d');measure.font=getComputedStyle(field).font;field.parentElement.style.setProperty('--typed-width',measure.measureText(field.value).width+'px');
-  if(detail.promptCharacters<text.prompt.length){if(now-(detail.typingUpdatedAt||detail.phaseStartedAt)>=100&&!document.hidden)commit(advanceChapterSevenTyping(s,{automatic:true,now}),onAutomaticTyping);return;}
+  const typeCharacter=()=>{const next=advanceChapterSevenTyping(s,{automatic:true,now});if(next===s)return;prompt.textContent=text.prompt.slice(0,next.chapterSeven.promptCharacters);field.value=text.answer.slice(0,next.chapterSeven.typedCharacters);field.parentElement.style.setProperty('--typed-width',measure.measureText(field.value).width+'px');commit(next,onAutomaticTyping);};
+  if(detail.promptCharacters<text.prompt.length){if(now-(detail.typingUpdatedAt||detail.phaseStartedAt)>=100&&!document.hidden)typeCharacter();return;}
   if(!detail.typingFocused){if(moveTo(field,'focus-answer',now))clickAsCursor(field);return;}
-  if(!detail.typingComplete){if(now-detail.typingUpdatedAt>=100&&!document.hidden)commit(advanceChapterSevenTyping(s,{automatic:true,now}),onAutomaticTyping);return;}
+  if(!detail.typingComplete){if(now-detail.typingUpdatedAt>=100&&!document.hidden)typeCharacter();return;}
   if(now-detail.typingUpdatedAt>=1100)commit(finishChapterSevenTyping(s,{automatic:true}));
  }
  function sync(){
@@ -14819,8 +14820,8 @@ function createPhotoViewer({ root, getPhoto, t, escape }) {
 return {storyImages,createPhotoViewer};
 })();
 const xueliModule54=(()=>{
-/* Stable old-computer sounds. Keep the original click; typing has a softer,
-   lower keycap sound. Both are created only during real user interactions. */
+/* Stable old-computer sounds. Scripted typing reuses the same keycap sound
+   with a clearer gain, while ordinary typing keeps its existing volume. */
 function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
   let context;
   function audioContext(check = enabled) {
@@ -14847,7 +14848,7 @@ function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
       source.start();
     } catch { /* Audio support must never block an investigation action. */ }
   }
-  function type() {
+  function type({ emphasized = false } = {}) {
     try {
       const context = audioContext();
       if (!context) return;
@@ -14861,7 +14862,7 @@ function createDesktopClick({ enabled, notificationsEnabled = enabled }) {
       }
       const source = context.createBufferSource(), gain = context.createGain(), filter = context.createBiquadFilter();
       source.buffer = buffer; filter.type = 'lowpass'; filter.frequency.value = 1800;
-      gain.gain.setValueAtTime(.045, context.currentTime);
+      gain.gain.setValueAtTime(emphasized ? .09 : .045, context.currentTime);
       source.connect(filter); filter.connect(gain); gain.connect(context.destination);
       source.onended = () => { source.disconnect(); filter.disconnect(); gain.disconnect(); };
       source.start();
@@ -16029,7 +16030,7 @@ photoViewer = createPhotoViewer({ root, t, escape, getPhoto(id) {
   return { title: local(doc.title), markup: art(doc.figure), width: image.width, height: image.height };
 } });
 investigationGuide=createInvestigationGuide({getState:()=>state,onChapterSevenEyeClick(){desktopClick.play();const next=revealChapterSevenApps(state);if(next!==state){state=next;persist();render();}}});
-chapterSevenUI=createChapterSevenUI({getState:()=>state,setState:next=>{state=next;},persist,openSource:goDocument,showComputer(app='browser'){state=switchReadingApp(state,app);state.workspace='computer';state.remoteConnected=true;persist();render();},opening:()=>workspace?.chapterSevenOpening(),presentOpening:()=>workspace?.openMessages('wcr_new',{scripted:true}),announceCountdown:()=>workspace?.chapterSevenCountdown(),onAutomaticClick:()=>desktopClick.play(),onAutomaticTyping:()=>desktopClick.type(),casebookNavigation:()=>casebookNavView(7)});
+chapterSevenUI=createChapterSevenUI({getState:()=>state,setState:next=>{state=next;},persist,openSource:goDocument,showComputer(app='browser'){state=switchReadingApp(state,app);state.workspace='computer';state.remoteConnected=true;persist();render();},opening:()=>workspace?.chapterSevenOpening(),presentOpening:()=>workspace?.openMessages('wcr_new',{scripted:true}),announceCountdown:()=>workspace?.chapterSevenCountdown(),onAutomaticClick:()=>desktopClick.play(),onAutomaticTyping:()=>desktopClick.type({emphasized:true}),casebookNavigation:()=>casebookNavView(7)});
 chapterSevenVitieUI=createChapterSevenVitieUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,onAutomaticTyping:()=>desktopClick.type(),renderSearch(){render({restore:false});},openArchive(){state=openDocument(state,CHAPTER_SEVEN_VITIE_ARCHIVE);persist();render({restore:false});}});
 chapterSevenInvitationUI=createChapterSevenInvitationUI({getState:()=>state,setState:next=>{state=next;},persist,voice:chapterSevenVoice,render:()=>render({restore:false}),onRecovery:()=>workspace?.openMessages('wcr_new',{scripted:true})});
 chapterEightUI=createChapterEightUI({getState:()=>state,setState:next=>{state=next;},persist,render:()=>render(),rememberScroll,music,workspace:()=>workspace});

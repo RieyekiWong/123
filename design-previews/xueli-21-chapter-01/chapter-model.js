@@ -173,8 +173,8 @@ export function search(state, rawQuery) {
     return canRead(state,programme.id)?[programme]:[];
   }
   // Apply source and discovery gates before matching any curated search rule.
-  const farmOnly=chapterSevenControlLocked(state)&&['黑松','blackpine','黑松农场','blackpinefarm'].includes(normalize(query));
-  return publicSearchDocuments(state).filter(doc=>!farmOnly||doc.id==='CH7-NEWS-FARM').map(doc=>({doc,score:publicQueryScore(doc,query)}))
+  const farmOnly=chapterSevenControlLocked(state)&&/黑松|blackpine/.test(normalize(query));
+  return publicSearchDocuments(state).filter(doc=>!farmOnly||doc.chapter===7).map(doc=>({doc,score:publicQueryScore(doc,query)}))
     .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);
 }
 

@@ -52,9 +52,10 @@ export function createChapterSevenUI({getState,setState,persist,openSource,showC
   prompt.textContent=text.prompt.slice(0,detail.promptCharacters);field.value=text.answer.slice(0,detail.typedCharacters);
   field.parentElement.classList.toggle('typing-active',detail.typingFocused);
   const measure=document.createElement('canvas').getContext('2d');measure.font=getComputedStyle(field).font;field.parentElement.style.setProperty('--typed-width',measure.measureText(field.value).width+'px');
-  if(detail.promptCharacters<text.prompt.length){if(now-(detail.typingUpdatedAt||detail.phaseStartedAt)>=100&&!document.hidden)commit(advanceChapterSevenTyping(s,{automatic:true,now}),onAutomaticTyping);return;}
+  const typeCharacter=()=>{const next=advanceChapterSevenTyping(s,{automatic:true,now});if(next===s)return;prompt.textContent=text.prompt.slice(0,next.chapterSeven.promptCharacters);field.value=text.answer.slice(0,next.chapterSeven.typedCharacters);field.parentElement.style.setProperty('--typed-width',measure.measureText(field.value).width+'px');commit(next,onAutomaticTyping);};
+  if(detail.promptCharacters<text.prompt.length){if(now-(detail.typingUpdatedAt||detail.phaseStartedAt)>=100&&!document.hidden)typeCharacter();return;}
   if(!detail.typingFocused){if(moveTo(field,'focus-answer',now))clickAsCursor(field);return;}
-  if(!detail.typingComplete){if(now-detail.typingUpdatedAt>=100&&!document.hidden)commit(advanceChapterSevenTyping(s,{automatic:true,now}),onAutomaticTyping);return;}
+  if(!detail.typingComplete){if(now-detail.typingUpdatedAt>=100&&!document.hidden)typeCharacter();return;}
   if(now-detail.typingUpdatedAt>=1100)commit(finishChapterSevenTyping(s,{automatic:true}));
  }
  function sync(){

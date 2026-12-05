@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import {fresh,search,openDocument,hydrate} from './chapter-model.js';
+import {BY_ID} from './chapter-data.js';
 import {chapterSixFixture,correctHotelAnswers} from './chapter-six-fixtures.mjs';
 import {submitChapterSix} from './chapter-six-model.js';
 import {chapterSevenTrailFixture,chapterSevenFixtureTime as at} from './chapter-seven-fixtures.mjs';
@@ -39,4 +40,15 @@ test('chapter seven Black Pine queries search only its unlocked farm source, whi
  for(const query of ['黑松','黑松农场','Black Pine','BLACK PINE FARM'])assert.deepEqual(ids(s,query),['CH7-NEWS-FARM']);
  const restored=hydrate(JSON.parse(JSON.stringify(chapterSevenTrailFixture())));for(const query of ['黑松','Black Pine'])assert.deepEqual(ids(restored,query),['CH7-NEWS-FARM']);
  const eighth=S.recoverChapterSevenControl(restored,at+S.CHAPTER_SEVEN_DURATION);for(const query of ['黑松','Black Pine'])assert.deepEqual(ids(eighth,query),[]);
+});
+test('full Black Pine farm titles and clue combinations never fall back to chapter-six company news in chapter seven',()=>{
+ const trail=chapterSevenTrailFixture(),restored=hydrate(JSON.parse(JSON.stringify(trail)));
+ for(const s of [trail,restored])for(const query of ['黑松农场地下设施的秘密','黑松农场 地下设施 秘密',BY_ID['CH7-NEWS-FARM-SECRETS'].title.en,'BLACK PINE FARM UNDERGROUND FACILITY']){
+  const results=search(s,query);assert.ok(results.length,query);assert.ok(results.every(doc=>doc.chapter===7),query);
+  if(query===BY_ID['CH7-NEWS-FARM-SECRETS'].title.zh||query===BY_ID['CH7-NEWS-FARM-SECRETS'].title.en)assert.equal(results[0].id,'CH7-NEWS-FARM-SECRETS');
+ }
+ for(const query of ['黑松信息服务公司','Black Pine Information Services','纸质档案太占地方？黑松公司帮你整理！'])assert.deepEqual(search(trail,query),[],query);
+ for(const query of ['黑松信息服务公司','Black Pine Information Services'])assert.ok(search(chapterSixFixture(),query).some(doc=>doc.id==='CH6-SIDE-BLACK-PINE'),query);
+ const locked={...trail,read:trail.read.filter(id=>!['CH7-NEWS-MATTHEW-ARREST','CH7-NEWS-FARM-SECRETS'].includes(id))};
+ assert.ok(!search(locked,'黑松农场地下设施的秘密').some(doc=>doc.id==='CH7-NEWS-FARM-SECRETS'));
 });
