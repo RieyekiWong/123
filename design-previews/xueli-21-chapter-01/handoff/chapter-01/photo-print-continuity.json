@@ -8,5 +8,11 @@
   "after": {
     "zh": "她保存的相册里有婚礼、校队和商店开张时的合影，也有静水旅馆在2006年举办十九周年聚会时拍的那张员工照。那张合影的原始印片至今仍挂在已经停业的静水旅馆里。2007年旅馆停业后，一位曾在餐厅工作的员工把另一张印片送到照相馆，请她暂时代为保管，但到目前都还没来取。",
     "en": "Her albums hold wedding portraits, school-team photos, and grand-opening snapshots, along with the staff picture from Stillwater Hotel's nineteenth-anniversary party in 2006. The original print still hangs in the now-closed Stillwater Hotel. After the hotel closed in 2007, a former restaurant employee brought another print to Bluebird Photo and asked June to keep it for a while. No one's come back for it."
+  },
+  "mail": {
+    "id": "reply",
+    "paragraphIndex": 1,
+    "before": "I found the picture you asked about. It's the staff group photo that matches the tiny image you sent. I still have the original print and negative, so you can see a proper copy instead of squinting at the one online.",
+    "after": "I found the picture you asked about. It's the staff group photo that matches the tiny image you sent. I still have a print and the original negative, so you can see a proper copy instead of squinting at the one online."
   }
 }

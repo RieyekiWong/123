@@ -651,7 +651,7 @@ export const FIRST_CHAPTER_DOCUMENTS = [
       ],
       "en": [
         "Hi Churen,",
-        "I found the picture you asked about. It's the staff group photo that matches the tiny image you sent. I still have the original print and negative, so you can see a proper copy instead of squinting at the one online.",
+        "I found the picture you asked about. It's the staff group photo that matches the tiny image you sent. I still have a print and the original negative, so you can see a proper copy instead of squinting at the one online.",
         "How about tomorrow (Monday) at 3 p.m.? I'll be at Bluebird Photo, 6 Birch Street. Look for the sky-blue door.",
         "I have to pick up some photos for another customer that afternoon, so I might keep you waiting a few minutes.",
         "If your plans change or you need anything else, just reply to this email.",

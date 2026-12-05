@@ -24,6 +24,7 @@ test('only authorised police metadata and the dispatch footer differ; investigat
  for(const lang of ['zh','en'])assert.equal(docs.find(d=>d.id==='CH5-CASE-0711').paragraphs[lang].pop(),approved.dispatchFooter[lang]);
  docs.find(d=>d.id===approved.peterCaseSearch.id).searchTerms=approved.peterCaseSearch.before;
  const prints=JSON.parse(read('handoff/chapter-01/photo-print-continuity.json'));for(const lang of ['zh','en']){const profile=docs.find(d=>d.id===prints.id);assert.equal(profile.paragraphs[lang][prints.paragraphIndex],prints.after[lang]);profile.paragraphs[lang][prints.paragraphIndex]=prints.before[lang];}
+ const mail=docs.find(d=>d.id===prints.mail.id);assert.equal(mail.paragraphs.en[prints.mail.paragraphIndex],prints.mail.after);mail.paragraphs.en[prints.mail.paragraphIndex]=prints.mail.before;
  const hash=v=>createHash('sha256').update(JSON.stringify(v)).digest('hex');assert.equal(hash(docs),approved.previousDocumentsSHA256);assert.equal(hash({annie:ANNIE_QUESTIONS,viety:VIETY_QUESTIONS,matthew:MATTHEW_QUESTIONS}),approved.previousQuestionsSHA256);
 });
 test('the four-question hint requires formal reviews, stays once-only and preserves the fifth-question reading gate',()=>{

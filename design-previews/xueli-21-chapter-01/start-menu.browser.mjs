@@ -7,6 +7,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {fresh,openDocument,rememberReadingView,SAVE_KEY} from './chapter-model.js';
 import {chapterSevenTrailFixture} from './chapter-seven-fixtures.mjs';
+import {BY_ID} from './chapter-data.js';
 const directory=fileURLToPath(new URL('../xueli-pc-playtest/',import.meta.url));
 const evidence=process.env.SNOWLEY_EVIDENCE_DIR||'/tmp/snowley-start-menu-browser';
 await mkdir(evidence,{recursive:true});
@@ -72,7 +73,11 @@ try {
   await page.locator('[data-start-game]').click();await expect(page.locator('.reader[data-document=profile]')).toBeVisible();await expect(page.locator('.opening-intro')).toHaveCount(0);
   let saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SAVE_KEY);assert.equal(saved.noteDraft,'已有调查记录');assert.equal(saved.query,'青鸟照相馆');assert.deepEqual(saved.read,seed.read);assert.ok(await page.locator('.window-content').evaluate(el=>el.scrollTop)>=230);
   await page.reload();await expect(page.locator('.start-menu')).toBeVisible();await page.locator('[data-start-game]').click();await expect(page.locator('.reader[data-document=profile]')).toBeVisible();assert.ok(await page.locator('.window-content').evaluate(el=>el.scrollTop)>=230);
-  checks.push('an existing save remains unchanged in the menu; Start and refresh restore the current article, query, notes, read history and scroll');
+  await page.locator('.desktop-icons [data-app=mail]').click();await page.locator('[data-open=reply]').click();
+  await expect(page.locator('.reader[data-document=reply] .article-body > p').nth(1)).toHaveText(BY_ID.reply.paragraphs.zh[1]);await expect(page.locator('.reader[data-document=reply]')).toContainText('纸质照片和原底片都还在');
+  await page.locator('[data-workspace=chat]').click();await page.locator('#wechat-host [data-case-language]').click();await page.locator('[data-workspace=computer]').click();
+  await expect(page.locator('.reader[data-document=reply] .article-body > p').nth(1)).toHaveText(BY_ID.reply.paragraphs.en[1]);await expect(page.locator('.reader[data-document=reply]')).toContainText('I still have a print and the original negative');await expect(page.locator('.reader[data-document=reply]')).not.toContainText('the original print and negative');await page.screenshot({path:path.join(evidence,'june-reply-en.png')});
+  checks.push('existing progress, article, query, notes and scroll restore; June’s corrected English reply displays while the Chinese mail stays unchanged');
   await page.context().close();
 
   seed=chapterSevenTrailFixture('zh',Date.now());const deadline=seed.chapterSeven.deadlineAt;
