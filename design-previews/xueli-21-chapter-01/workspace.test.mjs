@@ -95,3 +95,50 @@ test('remote access and the exact investigation workspace survive returning to c
   const legacy={...source,workspace:'computer'};delete legacy.remoteConnected;
   assert.equal(hydrate(legacy).remoteConnected,true);
 });
+
+function settledChat(context){
+  const M=context.StillwaterChatModel,s=M.fresh();
+  for(let i=0;i<12;i++)M.advance(s,1500);
+  s.story.request='accepted';s.story.delivered.push('xueli.accepted');
+  return s;
+}
+test('critical scenes pause queued ordinary replies and proactive timers across saves without deleting history',()=>{
+  const c=messenger(),M=c.StillwaterChatModel;let focused=true;
+  c.SnowleyStoryFocus=()=>focused;
+  let s=settledChat(c);s.ui.visited.mom=true;s.proactive.remaining=1;
+  assert.equal(M.send(s,'Hello','mom'),true);
+  const pending=JSON.stringify(s.pending),timer=JSON.stringify(s.proactive),history=JSON.stringify(s.messages);
+  for(let i=0;i<20;i++)M.advance(s,2000,{chatActive:true,proactive:true});
+  assert.equal(JSON.stringify(s.pending),pending);assert.equal(JSON.stringify(s.proactive),timer);assert.equal(JSON.stringify(s.messages),history);
+  assert.equal(M.checkIn(s,'mom'),null);
+  s=M.hydrate(JSON.parse(JSON.stringify(s)));const remaining=s.pending[0].remaining;
+  M.advance(s,2000,{proactive:true});assert.equal(s.pending[0].remaining,remaining);
+  focused=false;
+  for(let i=0;i<20;i++)M.advance(s,2000,{chatActive:true,proactive:false});
+  assert.ok(s.messages.some(m=>m.kind==='social'&&m.conversation==='mom'));
+  assert.equal(JSON.stringify(s.proactive),timer);
+});
+test('scripted mystery and GG messages continue while ordinary contacts wait',()=>{
+  const c=messenger(),M=c.StillwaterChatModel,s=settledChat(c);
+  c.SnowleyStoryFocus=()=>true;
+  M.send(s,'Hello','mom');const pending=JSON.stringify(s.pending);
+  M.deliver(s,'xueli.chapter-07-opening');M.deliver(s,'xueli.chapter-07-countdown');
+  for(let i=0;i<80;i++)M.advance(s,500,{chatActive:true,proactive:true});
+  const batch=c.StillwaterStoryData.batches['xueli.chapter-07-opening'];
+  assert.deepEqual(Array.from(s.messages.filter(m=>batch.keys.includes(m.key)),m=>m.key),Array.from(batch.keys));
+  assert.ok(s.messages.some(m=>m.key==='xueli.chapter-07-countdown.0'));
+  assert.equal(JSON.stringify(s.pending),pending);assert.ok(!s.messages.some(m=>m.kind==='social'));
+});
+test('an unfinished authored message batch pauses social replies until its final line, then ordinary chat resumes',()=>{
+  const c=messenger(),M=c.StillwaterChatModel,s=settledChat(c);
+  M.send(s,'Hello','mom');const remaining=s.pending[0].remaining;
+  M.deliver(s,'xueli.chapter-05');assert.equal(M.checkIn(s,'mom'),null);
+  for(let i=0;i<160&&s.story.opening.queue.length;i++){
+    M.advance(s,250,{chatActive:true,proactive:true});
+    assert.equal(s.pending[0].remaining,remaining);
+  }
+  assert.equal(s.story.opening.queue.length,0);
+  assert.equal(s.messages.filter(m=>m.key?.startsWith('xueli.chapter-05.')).length,6);
+  for(let i=0;i<20;i++)M.advance(s,2000,{chatActive:true,proactive:false});
+  assert.ok(s.messages.some(m=>m.kind==='social'&&m.conversation==='mom'));
+});

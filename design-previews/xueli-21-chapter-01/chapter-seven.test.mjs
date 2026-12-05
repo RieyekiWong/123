@@ -148,7 +148,7 @@ test('the sequential ascension search survives old-save reload without changing 
  state=openDocument(state,'CH7-ASCENSION-BOOKLET');state=roundtrip(state);assert.equal(canRead(state,'CH7-NEWS-MATTHEW-ARREST'),true);assert.equal(state.chapterSeven.deadlineAt,deadline);
 });
 test('the eye opening contains exactly the seven latest author lines and no appended search shortcut',()=>{
- assert.equal(CHAPTER_SEVEN_EYE_OPENING.title.zh,'未知信息');assert.deepEqual(CHAPTER_SEVEN_EYE_OPENING.lines.zh,['好久不见，我很想你们...','你可以看到这些字吗...','太好了...','我不知道自己还能坚持多久...','你现在去文件夹...','快去...','快...']);
+ assert.equal(CHAPTER_SEVEN_EYE_OPENING.title.zh,'未知信息');assert.deepEqual(CHAPTER_SEVEN_EYE_OPENING.lines.zh,['好久不见，我很想你们...','你可以看到这些字吗...','太好了...','我不知道自己还能坚持多久...','你现在去「文件」...','快去...','快...']);
  for(const lang of ['zh','en']){const hint=chapterSevenHint(timed(),lang);assert.equal(hint.id,'chapter-seven-eye-opening');assert.equal(hint.lines.length,7);assert.deepEqual(hint.lines,CHAPTER_SEVEN_EYE_OPENING.lines[lang]);assert.equal(hint.lines.includes(hint.keyword),false);}
  assert.equal(BY_ID['CH7-URGENT'].text.zh,fixture.urgent);
 });

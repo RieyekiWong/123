@@ -66,7 +66,7 @@
     ['我建议先看看本地留下的文件，再把里面提到的人名、地点拿去查一查', 'I\'d start with the files saved on it, then look up the names and places they mention'],
     ['不过，在告诉你更多事情之前，我得先确认一件事', 'But before I tell you more, I need to make sure of one thing'],
     ['你到底有没有能力查清这些东西', 'Can you actually get to the bottom of all this'],
-    ['先打开那台电脑，找到「调查笔记」', 'First, open that computer and find “Investigation Notes”'],
+    ['先打开那台电脑，找到「调查笔记」', 'First, open that computer and find “Casebook”'],
     ['完成里面的几个小问题', 'Answer a few of the little questions in there'],
     ['如果你能找到正确答案，我会再给你一些线索', 'If you find the right answers, I\'ll give you more clues'],
     ['还有一件事', 'One more thing'],
@@ -80,7 +80,7 @@
   // A warmer, more conversational voice than the guarded opening.
   lines('xueli.local-file', 'wcr_new', [
     ['哎，第一题过了哦！不错的， 挺好！', 'Hey, you passed the first question! Not bad, really nice!'],
-    ['旧电脑的「我的文档」里还有几份没整理的文件 ，你去看看哦！', 'There are still a few unsorted files in “My Documents” on the old computer, go take a look!'],
+    ['打开「文件」，进入「我的文档」里的「未整理」，看看里面有什么吧！', 'Open Files, then go to My Documents → Unsorted. See what you can find there!'],
   ]);
   // More reflective, speaking as though a half-remembered detail has resurfaced.
   lines('xueli.chapter-02', 'wcr_new', [
@@ -209,4 +209,23 @@
     batchId: (_s, id) => id,
     sideMessages: (_s, room) => D.sideChats[room]?.messages || [],
   };
+  // Ordinary contacts wait during authored scenes. Keep their queued replies
+  // and remaining delays intact; plot messages continue through the same model.
+  const M=globalThis.StillwaterChatModel;
+  if(!M)return;
+  const advanceChat=M.advance,checkIn=M.checkIn;
+  const socialPaused=record=>!!globalThis.SnowleyStoryFocus?.()||
+    !!record.story.opening?.queue.length||!record.story.delivered.includes('xueli.remote-ready');
+  M.advance=(record,ms,options)=>{
+    if(!socialPaused(record))return advanceChat(record,ms,options);
+    const pending=record.pending;
+    record.pending=pending.filter(reply=>reply.kind!=='social');
+    try{return advanceChat(record,ms,{...options,proactive:false});}
+    finally{
+      const remaining=record.pending;
+      record.pending=pending.filter(reply=>reply.kind==='social'||remaining.includes(reply))
+        .concat(remaining.filter(reply=>!pending.includes(reply)));
+    }
+  };
+  M.checkIn=(record,...args)=>socialPaused(record)?null:checkIn(record,...args);
 })();

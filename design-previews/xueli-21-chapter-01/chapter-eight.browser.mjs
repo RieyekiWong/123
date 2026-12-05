@@ -47,7 +47,7 @@ const enterGame=page=>page.locator('[data-start-game]').click();
 const saved=page=>page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SAVE_KEY);
 async function app(page,id){await page.locator(`.desktop-icons [data-app="${id}"]`).click();}
 async function query(page,text,id){await page.locator('#query').fill(text);await page.locator('#query').press('Enter');if(id)await expect(page.locator(`.search-result [data-open="${id}"]`)).toBeVisible();else await expect(page.locator('.chapter-eight-results .search-result')).toHaveCount(0);}
-async function language(page){await page.locator('#root [data-action=language]').evaluate(el=>el.click());}
+async function language(page){await page.locator('#workspace-tabs [data-case-language]').click();}
 async function openRecord(page,id,lang='zh'){
  await page.locator(`.search-result [data-open="${id}"]`).click();await expect(page.locator(`.reader[data-document="${id}"]`)).toBeVisible();
  assert.deepEqual(await page.locator('.reader .article-body').locator(':scope > p, :scope > h2').allTextContents(),docs.find(doc=>doc.id===id).paragraphs[lang]);
@@ -68,7 +68,7 @@ try{
  await page.locator('.remote-connection-card [data-connect-remote]').click();await page.clock.runFor(500);await app(page,'files');await page.locator('button[data-folder=personal]').click();await page.locator('[data-file=note]').click();await app(page,'browser');await query(page,'青鸟照相馆','profile');await page.locator('.search-result [data-open=profile]').click();
  const photoCopy=JSON.parse(readFileSync(new URL('handoff/chapter-01/photo-print-continuity.json',import.meta.url),'utf8'));
  await expect(page.locator('.reader .article-body > p').nth(3)).toHaveText(photoCopy.after.zh);assert.equal((await saved(page)).casebookChapter,1);await expect(page.locator('[data-case-chapter="8"]')).toHaveCount(0);
- await page.locator('[data-workspace=chat]').click();await page.locator('#wechat-host [data-case-language]').click();await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);await expect(page.locator('.reader .article-body > p').nth(3)).toHaveText(photoCopy.after.en);
+ await page.locator('[data-workspace=chat]').click();await page.locator('#workspace-tabs [data-case-language]').click();await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);await expect(page.locator('.reader .article-body > p').nth(3)).toHaveText(photoCopy.after.en);
  checks.push('full game starts at Intro and Chapter One; exact revised Bluebird paragraph displays in Chinese and English via real WeChat language switching');await freshContext.close();
  page=await pageFor(chapterEightFixture(),{reconnected:false});
  await expect(page.locator('#wechat-host')).toBeVisible();await expect(page.locator('[data-workspace=computer]')).toBeDisabled();

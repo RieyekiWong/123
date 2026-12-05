@@ -1,10 +1,15 @@
 /* PC workspace: original messenger on one tab, existing pixel desktop on the other. */
 body { min-width:1100px; }
+body[data-site=xueli] { overflow-y:hidden; overscroll-behavior-y:none; }
+body[data-site=xueli] .window-content,
+body[data-site=xueli] .notebook-panel,
+body[data-site=xueli] .guide-content { overscroll-behavior-y:contain; }
 [hidden] { display:none !important; }
 #workspace-tabs { height:56px; display:flex; align-items:center; gap:12px; padding:8px 24px; background:#292c30; color:#fff; font:15px "Microsoft YaHei",sans-serif; }
 #workspace-tabs button { min-width:130px; padding:8px 20px; border:1px solid #5e6469; background:#3e4449; color:#fff; border-radius:3px; box-shadow:none; }
 #workspace-tabs button[aria-pressed=true] { background:#f4f4ef; color:#222; }
-#workspace-tabs>span { margin-left:auto; color:#c8cbd0; }
+#workspace-tabs>[data-case-language] { margin-left:auto; min-width:84px; font:inherit; }
+#workspace-tabs>span { color:#c8cbd0; }
 [data-wechat-unread]:not(:empty), .friend-dot { display:inline-block; min-width:20px; padding:1px 5px; border-radius:10px; background:#c83c38; color:white; font:12px/18px sans-serif; text-align:center; }
 body[data-site=chat] #wechat-host { font:15px "Microsoft YaHei",Arial,sans-serif; }
 body[data-site=chat] #wechat-host .chat-app { height:calc(100dvh - 56px); min-height:650px; position:relative; }

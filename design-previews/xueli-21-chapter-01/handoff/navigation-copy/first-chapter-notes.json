@@ -1,0 +1,34 @@
+{
+  "copyChanges": [
+    {
+      "before": "根据本地备忘、公开报道与约见邮件，分别选择姓氏、名字、地点和所找资料。选择会自动保存，点击提交后才核对。",
+      "after": "根据找到的线索，填写王楚人原本的计划。"
+    },
+    {
+      "before": "Use the local notes, public reports and appointment email to choose the surname, given name, place and source. Selections save automatically; only Submit checks them.",
+      "after": "Use the clues you've found to fill in Wang Churen's original plan."
+    },
+    {
+      "before": "四项需要一起核对。未通过时保留当前选择，可以继续检索再提交。",
+      "after": "确认答案后点击提交，答错了可以重新选择。"
+    },
+    {
+      "before": "All four fields are reviewed together. A mismatch keeps your selections so you can investigate and submit again.",
+      "after": "Confirm your answers and click Submit. You can change any incorrect answers."
+    },
+    {
+      "before": "t('此前填写的文字（已保留）', 'Earlier writing (retained)')",
+      "after": "t('之前填写的答案', 'Your previous answers')"
+    },
+    {
+      "before": "选择自动保存",
+      "after": "答案会自动保存"
+    },
+    {
+      "before": "Selections save automatically",
+      "after": "Answers save automatically"
+    }
+  ],
+  "removed": "记下这条调查推断了，仍不能证明他实际到访。",
+  "messageButtonPreserved": true
+}

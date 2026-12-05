@@ -1,0 +1,24 @@
+[
+  {
+    "key": "xueli.local-file.1",
+    "before": [
+      "旧电脑的「我的文档」里还有几份没整理的文件 ，你去看看哦！",
+      "There are still a few unsorted files in “My Documents” on the old computer, go take a look!"
+    ],
+    "after": [
+      "打开「文件」，进入「我的文档」里的「未整理」，看看里面有什么吧！",
+      "Open Files, then go to My Documents → Unsorted. See what you can find there!"
+    ]
+  },
+  {
+    "key": "xueli.accepted.7",
+    "before": [
+      "先打开那台电脑，找到「调查笔记」",
+      "First, open that computer and find “Investigation Notes”"
+    ],
+    "after": [
+      "先打开那台电脑，找到「调查笔记」",
+      "First, open that computer and find “Casebook”"
+    ]
+  }
+]

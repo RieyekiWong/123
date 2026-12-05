@@ -2,8 +2,8 @@
 export const CHAPTER_SEVEN_EYE_OPENING = {
   title: {zh:'未知信息',en:'Unknown Message'},
   lines: {
-    zh:['好久不见，我很想你们...','你可以看到这些字吗...','太好了...','我不知道自己还能坚持多久...','你现在去文件夹...','快去...','快...'],
-    en:["Long time no see, I've missed you all...",'Can you see these words...','That’s great...',"I don’t know how much longer I can hold on...",'Go to the folder now...','Go, quickly...','Hurry...']
+    zh:['好久不见，我很想你们...','你可以看到这些字吗...','太好了...','我不知道自己还能坚持多久...','你现在去「文件」...','快去...','快...'],
+    en:["Long time no see, I've missed you all...",'Can you see these words...','That’s great...',"I don’t know how much longer I can hold on...",'Open Files now...','Go, quickly...','Hurry...']
   }
 };
 export const CHAPTER_SEVEN_DOCUMENTS = [

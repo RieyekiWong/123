@@ -21,6 +21,7 @@ test('first four chapters retain every document field except the author-approved
  const documents=structuredClone(DOCUMENTS.filter(d=>d.chapter<5)),change=JSON.parse(readFileSync(new URL('handoff/chapter-02/author-2007-continuity.json',import.meta.url))).photoParagraph;
  for(const lang of ['zh','en']){assert.equal(documents.find(d=>d.id==='NEWS-024').paragraphs[lang][7],change.after[lang]);documents.find(d=>d.id==='NEWS-024').paragraphs[lang][7]=change.before[lang];}
  const prints=JSON.parse(readFileSync(new URL('handoff/chapter-01/photo-print-continuity.json',import.meta.url)));for(const lang of ['zh','en']){const profile=documents.find(d=>d.id===prints.id);assert.equal(profile.paragraphs[lang][prints.paragraphIndex],prints.after[lang]);profile.paragraphs[lang][prints.paragraphIndex]=prints.before[lang];}
+ const mail=documents.find(d=>d.id===prints.mail.id);assert.equal(mail.paragraphs.en[prints.mail.paragraphIndex],prints.mail.after);mail.paragraphs.en[prints.mail.paragraphIndex]=prints.mail.before;
  assert.equal(createHash('sha256').update(JSON.stringify(documents)).digest('hex'),evidence.previousDocumentsSHA256);
 });
 test('fifth chapter requires five formal fourth-chapter reviews, not cached future state',()=>{
