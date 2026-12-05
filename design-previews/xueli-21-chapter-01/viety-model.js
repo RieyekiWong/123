@@ -9,7 +9,7 @@ export const VIETY_QUESTIONS=[
   {id:1,fields:['initiation'],prompt:text('位体教新成员正式入教的仪式叫什么？','What is the ceremony for formally joining the Viety Church called?')},
   {id:2,fields:['recording'],prompt:text('位体教将教徒在坦言礼中留下的录音称为什么？','What does the Viety Church call the recordings members leave during the Confession Rite?')},
   {id:3,fields:['archive'],prompt:text('2000年记忆星期日结束后，未能确认归属的录像带转交到了哪里？','Where were the videotapes of unconfirmed ownership transferred after Memory Sunday in 2000?')},
-  {id:4,fields:['programme'],prompt:text('丹尼尔·默瑟资助的长期就业援助项目叫什么？','What is the long-term employment assistance programme funded by Daniel Mercer called?')},
+  {id:4,fields:['programme'],prompt:text('丹尼尔·默瑟资助的长期就业援助项目叫什么？',"What is the long-term employment assistance program funded by Daniel Mercer called?")},
   {id:5,fields:['officerSurname','officerGiven'],prompt:text('谁负责调查保罗·米勒的命案？','Who is investigating Paul Miller’s homicide?')},
 ];
 const fields=VIETY_QUESTIONS.flatMap(q=>q.fields);
@@ -64,10 +64,10 @@ export function submitViety(state){
 }
 const option=(id,zh,en,aliases=[])=>({id,label:text(zh,en),aliases:[zh,en,...aliases]});
 const choices={
-  initiation:[option('初识礼','初识礼','First Meeting Rite'),option('坦言礼','坦言礼','Confession Rite'),option('记忆星期日','记忆星期日','Memory Sunday')],
+  initiation:[option('初识礼','初识礼',"The First Meeting Rite",['First Meeting Rite']),option('坦言礼','坦言礼',"The Confession Rite",['Confession Rite']),option('记忆星期日','记忆星期日','Memory Sunday')],
   recording:[option('见证录音','见证录音','Testimony Recording',['Testimony Recordings']),option('采访录音','采访录音','Interview recording'),option('课程录音','课程录音','Lesson recording'),option('旧录像','旧录像','Old videotape')],
-  archive:[option('湖区资料保存中心','湖区资料保存中心','Lake District Records Preservation Centre',['Lake District Records Preservation Center']),option('河湾社区中心','河湾社区中心','Riverbend Community Centre'),option('青鸟照相馆','青鸟照相馆','Bluebird Photo'),option('雪梨镇图书馆','雪梨镇图书馆','Snowley Town Library')],
-  programme:[option('新生计划','新生计划','New Life Programme',['New Life Program']),option('记忆星期日','记忆星期日','Memory Sunday'),option('记忆修复服务','记忆修复服务','Memory restoration service'),option('免费心理教育项目','免费心理教育项目','Free psychological education programme')],
+  archive:[option('湖区资料保存中心','湖区资料保存中心',"Lake District Records Preservation Center",['Lake District Records Preservation Center','Lake District Records Preservation Centre']),option('河湾社区中心','河湾社区中心',"Riverbend Community Center",['Riverbend Community Centre']),option('青鸟照相馆','青鸟照相馆','Bluebird Photo'),option('雪梨镇图书馆','雪梨镇图书馆','Snowley Town Library')],
+  programme:[option('新生计划','新生计划',"New Life Program",['New Life Program','New Life Programme']),option('记忆星期日','记忆星期日','Memory Sunday'),option('记忆修复服务','记忆修复服务','Memory restoration service'),option('免费心理教育项目','免费心理教育项目',"Free psychological education program",['Free psychological education programme'])],
 };
 export function vietyAnswerOptions(state,field){
   if(!visibleVietyQuestions(state).some(q=>q.fields.includes(field)))return [];

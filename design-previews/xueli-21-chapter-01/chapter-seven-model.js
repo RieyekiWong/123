@@ -115,9 +115,9 @@ export const CHAPTER_SEVEN_QUESTIONS=[
  {id:4,field:'ritual',answer:'ascension',prompt:label('斯蒂芬·迪伦宣布自己完成了什么仪式？','Which ritual did Stephen Dylan announce he had completed?')},
 ];
 export const CHAPTER_SEVEN_OPTIONS={
- impactPlace:[['black-pine-farm','黑松农场','Black Pine Farm'],['hotel','静水旅馆','Stillwater Hotel'],['old-lake','旧湖区','Old Lake District'],['riverbend','河湾社区中心','Riverbend Community Centre']],
+ impactPlace:[['black-pine-farm','黑松农场','Black Pine Farm'],['hotel','静水旅馆','Stillwater Hotel'],['old-lake','旧湖区','Old Lake District'],['riverbend','河湾社区中心',"Riverbend Community Center"]],
  buyer:[['north-ridge','北岭土地管理公司','North Ridge Land Management Company'],['black-pine-information','黑松信息服务公司','Black Pine Information Services'],['lake-district-facilities','湖区设施管理公司','Lake District Facilities Management Company'],['grey-crow','灰鸦调查事务所','Grey Crow Investigations']],
- ritual:[['ascension','升位','Ascension'],['first-acquaintance','初识礼','First Acquaintance'],['confession','坦言礼','Confession'],['technological-baptism','科技洗礼','Technological Baptism'],['memory-sunday','记忆星期日','Memory Sunday']],
+ ritual:[['ascension','升位','Ascension'],['first-acquaintance','初识礼',"The First Meeting Rite"],['confession','坦言礼',"The Confession Rite"],['technological-baptism','科技洗礼','Technological Baptism'],['memory-sunday','记忆星期日','Memory Sunday']],
 };
 const correctChapterSevenAnswer=(answer,q)=>CHAPTER_SEVEN_OPTIONS[q.field].some(([id,zh,en])=>id===q.answer&&[id,zh,en].some(value=>compact(value)===compact(answer?.[q.field])));
 export const chapterSevenQuestionVerified=(state,id)=>chapterSevenEntered(state)&&CHAPTER_SEVEN_QUESTIONS.some(q=>q.id===id&&correctChapterSevenAnswer(state.chapterSeven.reviews?.[id],q));

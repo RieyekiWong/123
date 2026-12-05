@@ -1,0 +1,136 @@
+{
+  "baseCommit": "4a634d65a82b1736e87ae943893dd075f4e51762",
+  "scope": "Chapters 1 to 7 English copy only",
+  "chapterAndReviewTests": {
+    "passed": 390,
+    "failed": 0,
+    "existing": 381,
+    "newReviewChecks": 9
+  },
+  "originalProjectTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "build": "passed",
+  "previewEntriesChecked": 6,
+  "runtimeDocumentsChecked": 99,
+  "runtimeParagraphsChecked": 1049,
+  "runtimeEnglishLiteralsAudited": 3243,
+  "sourceEnglishLiteralsAudited": 2943,
+  "chineseDatesIdsAnswersAndUnlocksUnchanged": true,
+  "publicSearchRulesUnchanged": true,
+  "canonicalPrayerCounts": [
+    10,
+    11,
+    10
+  ],
+  "audioFilesByteIdentical": 19,
+  "allEmbeddedMediaUnchanged": true,
+  "updatedFixturesPreserveChinese": true,
+  "browser": {
+    "passed": true,
+    "results": [
+      {
+        "document": "diary",
+        "chapter": 1,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "NEWS-007",
+        "chapter": 2,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "NEWS-024",
+        "chapter": 2,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "BLOG-01",
+        "chapter": 3,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "BLOG-04",
+        "chapter": 3,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH4-07",
+        "chapter": 4,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH4-08",
+        "chapter": 4,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH4-13",
+        "chapter": 4,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH5-05",
+        "chapter": 5,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH5-04",
+        "chapter": 5,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH6-MAIL-ANNIE",
+        "chapter": 6,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH6-NEWS-03",
+        "chapter": 6,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH6-NEWS-03",
+        "chapter": 6,
+        "englishBodyRendered": true
+      },
+      {
+        "legacyProgressAndNoteRetained": true,
+        "languageSwitchAndRefresh": true,
+        "oldAndNewQueriesMatch": true,
+        "privateFilesExcluded": true
+      },
+      {
+        "document": "CH7-DYLAN-BIOGRAPHY",
+        "chapter": 7,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH7-NEWS-ASCENSION",
+        "chapter": 7,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH7-ASCENSION-BOOKLET",
+        "chapter": 7,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH7-NEWS-MATTHEW-ARREST",
+        "chapter": 7,
+        "englishBodyRendered": true
+      },
+      {
+        "document": "CH7-NEWS-FARM-SECRETS",
+        "chapter": 7,
+        "englishBodyRendered": true
+      },
+      {
+        "chapterSevenDeadlineRetained": true,
+        "chapterSevenNoExtraVoiceOrScene": true
+      }
+    ],
+    "pageErrors": []
+  }
+}

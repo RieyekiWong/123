@@ -43,7 +43,7 @@ const OPENING_NEWS = [
         "截至发稿时，案件仍未有嫌疑人被捕。"
       ],
       "en": [
-        "Last month, Paul Miller from Ohio was found dead in the boot of a stolen car outside Snowley.",
+        "Last month, Paul Miller from Ohio was found dead in the trunk of a stolen car outside Snowley.",
         "Recently, Paul’s mother told reporters that a silver pocket recorder her son always carried was missing from the belongings the police returned.",
         "“He even showed it to me before he went to Snowley! He said he would record everything at work so he wouldn’t forget!”",
         "She asked to see the complete evidence list, but police refused to release it, saying the case was still under investigation.",
@@ -228,7 +228,7 @@ const OPENING_NEWS = [
         "Frank Davis, owner of the Oak Street Secondhand Shop, has recently been permanently blacklisted by every wedding venue in town.",
         "The reason? He attended a wedding last week and nearly had the bride and groom divorcing on the spot.",
         "Everything was perfectly normal at first.",
-        "Sitting among the guests, Frank suddenly recognised the bride’s father and excitedly began introducing him to the people nearby, even:",
+        "Sitting among the guests, Frank suddenly recognized the bride’s father and excitedly began introducing him to the people nearby, even:",
         "“This guy was quite something when he was young! I used to know he could date six or seven women at the same time.”",
         "The person sitting next to him was the bride’s mother.",
         "Frank then told the groom that his bride had once had a crush on one of the groomsmen in high school.",

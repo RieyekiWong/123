@@ -38,10 +38,10 @@ export const CHAPTER_FIVE_PUBLIC=[
         "Last Saturday, the Snowley Police Department held its annual open day, inviting residents to tour the station and learn about the police’s daily work.",
         "More than a hundred residents attended.",
         "But staff soon discovered that many residents thought all kinds of everyday disputes could be resolved free of charge that day.",
-        "Someone brought a neighbour’s bills and asked the police to help collect the debt. An elderly woman named Ellie Pitt brought a photograph of her cat and asked the police to investigate where it had been going lately",
+        "Someone brought a neighbor’s bills and asked the police to help collect the debt. An elderly woman named Ellie Pitt brought a photograph of her cat and asked the police to investigate where it had been going lately",
         "Officer Alan Price said the station welcomed residents taking part in community activities, but hoped everyone could distinguish what actually needed to be reported to the police.",
         "However, before the event ended, the elderly woman found Alan again.",
-        "”I finally found my cat, but its markings are wrong, its size is wrong and its sex is wrong. What am I supposed to do about that“",
+        "“I finally found my cat! But the markings are wrong, the size is wrong, and even the sex is wrong! What am I supposed to do about that?”",
         "According to residents at the scene, Alan remained silent for a long time.",
         "The police said next year’s open day would consider adding this “Public Service” activity."
       ]
@@ -155,7 +155,7 @@ export const CHAPTER_FIVE_PUBLIC=[
         "The driver then called the police.",
         "Officer Matthew Reed arrived and ordered Annie to leave the road. A heated argument followed.",
         "Annie was eventually taken away from the scene, and the white bus then left the scene.",
-        "But the police said no passengers had been seen asking for help, so Annie’s behaviour could only be described as that of a lunatic.",
+        "But the police said no passengers had been seen asking for help, so Annie’s behavior could only be described as that of a lunatic.",
         "Reporters tried to contact Annie but had received no response at the time of publication."
       ]
     },
@@ -218,13 +218,13 @@ export const CHAPTER_FIVE_PUBLIC=[
         "The “Technological Baptism” is intended to help those who long for change say goodbye to past failures, pain and regrets.",
         "Time: Evening of 11 July 2007",
         "Location: Snowley Old Lake District",
-        "Participants: Viety Church members and invited participants in the New Life Programme",
+        "Participants: Viety Church members and invited participants in the New Life Program",
         "Arrangements:",
         "Participants will hand over their personal belongings to staff for safekeeping before the rite begins.",
         "After the baptism, each participant will receive a certificate symbolising a new life.",
-        "May the Lord let no memory be forgotten",
-        "May the Lord grant enlightenment to all fools",
-        "May the Lord grant us eternity in another self"
+        "May the Lord ensure that no memory is ever forgotten",
+        "May the Lord grant enlightenment to every fool",
+        "May the Lord grant us eternity within our other selves"
       ]
     },
     "file": "ch5-08.html",
@@ -516,7 +516,7 @@ export const POLICE_MAINLINE_DOCUMENTS=[
         "Department: Case Management Office",
         "Joined: 2002",
         "Main duties:",
-        "Responsible for organising case material and registering complaints.",
+        "Responsible for organizing case material and registering complaints.",
         "Notes:",
         "Handled complaint CP-0602 on 3 June 2007."
       ]
@@ -577,7 +577,7 @@ export const POLICE_MAINLINE_DOCUMENTS=[
         "Responding officer: Matthew Reed",
         "Action at the scene:",
         "Officers arrived and removed the woman obstructing the vehicle from the road.",
-        "The bus driver said all the passengers were travelling voluntarily.",
+        "The bus driver said all the passengers were traveling voluntarily.",
         "The police then allowed the bus to continue.",
         "Were passengers’ identities checked: No",
         "Was the inside of the bus inspected: No",
@@ -703,7 +703,7 @@ export const POLICE_MAINLINE_DOCUMENTS=[
         "Date: 13 July 2007",
         "Subject: Further investigation into case 0711",
         "I have re-examined the material about the white bus incident on 11 July.",
-        "The driver told me that day that the bus was a jobseeker shuttle arranged by the “New Life Programme”.",
+        "The driver told me that day that the bus was a jobseeker shuttle arranged by the “New Life Program”.",
         "I was going to board it for an inspection, but the duty room ordered me to let the vehicle go immediately.",
         "Afterwards, I looked up the bus’s vehicle registration information on my own.",
         "Registered owner: Lake District Facilities Management Company",

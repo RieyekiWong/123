@@ -91,7 +91,7 @@ export function annieNameOptions(state,field) {
 const option = (id,zh,en,seen,aliases=[],all=[]) => ({id,label:text(zh,en),seen,aliases:[zh,en,...aliases],all});
 const lakeCompany=option('湖区设施管理公司','湖区设施管理公司','Lake District Facilities Management Company',['NEWS-007','NEWS-017','NEWS-018','NEWS-024']);
 const bluebird=option('青鸟照相馆','青鸟照相馆','Bluebird Photo',['profile','directory','reply'],['Bluebird Photo Studio']);
-const riverbend=option('河湾社区中心','河湾社区中心','Riverbend Community Centre',['NEWS-007','NEWS-017']);
+const riverbend=option('河湾社区中心','河湾社区中心',"Riverbend Community Center",['NEWS-007','NEWS-017'],['Riverbend Community Centre']);
 const oldLake=option('雪梨镇旧湖区','雪梨镇旧湖区','Snowley Old Lake District',['NEWS-017','NEWS-018'],['旧湖区','Old Lake District']);
 const viety=option('位体教','位体教','Viety Church',['NEWS-004','NEWS-011','NEWS-012']);
 const birch=option('桦树街6号','桦树街6号','6 Birch Street',['directory','reply'],['桦树街 6 号']);
