@@ -1,0 +1,86 @@
+// Real opening, preference, old-save and chapter-seven regressions.
+import {chromium,expect} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {createServer} from 'node:http';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {fresh,openDocument,rememberReadingView,SAVE_KEY} from './chapter-model.js';
+import {chapterSevenTrailFixture} from './chapter-seven-fixtures.mjs';
+const directory=fileURLToPath(new URL('../xueli-pc-playtest/',import.meta.url));
+const evidence=process.env.SNOWLEY_EVIDENCE_DIR||'/tmp/snowley-start-menu-browser';
+await mkdir(evidence,{recursive:true});
+const server=createServer(async(req,res)=>{
+  try {
+    const file=path.resolve(directory,'.'+new URL(req.url,'http://localhost').pathname);
+    if(!file.startsWith(directory)){res.writeHead(403).end();return;}
+    const bytes=await readFile(file),type={'.html':'text/html; charset=utf-8','.mp3':'audio/mpeg','.wav':'audio/wav'}[path.extname(file)]||'application/octet-stream';
+    res.writeHead(200,{'Content-Type':type,'Cache-Control':'no-store'}).end(bytes);
+  }catch {res.writeHead(404).end();}
+});
+await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+const url=`http://127.0.0.1:${server.address().port}/index.html`;
+// Keep the browser's real user-gesture audio policy for this suite.
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||'/usr/bin/chromium',headless:true,args:['--no-sandbox']});
+const checks=[],errors=[];const record=checks.push.bind(checks);checks.push=value=>{console.log(value);return record(value);};let current;
+async function visit(seed){
+  const context=await browser.newContext({viewport:{width:1440,height:900}}),page=await context.newPage();current=page;
+  page.on('pageerror',error=>errors.push(error.message));
+  if(seed)await page.addInitScript(({key,state})=>{if(!localStorage.getItem(key))localStorage.setItem(key,JSON.stringify(state));},{key:SAVE_KEY,state:seed});
+  await page.goto(url);await expect(page.locator('.start-menu')).toBeVisible();return page;
+}
+try {
+  let page=await visit();
+  assert.deepEqual(await page.locator('.start-menu-actions button').allTextContents(),['开启游戏','设置','English']);
+  await expect(page.locator('.opening-intro')).toHaveCount(0);await expect(page.locator('#workspace-tabs')).toBeHidden();
+  assert.equal(await page.evaluate(()=>SnowleyMusic.getState().started),false);assert.equal(await page.locator('#global-music-player').count(),1);
+  await page.screenshot({path:path.join(evidence,'start-menu-zh.png')});
+  await page.locator('[data-start-settings]').click();await expect(page.locator('.start-settings')).toBeVisible();
+  await expect(page.locator('#start-music-volume')).toHaveValue('25');
+  await page.locator('[data-start-music]').click();await page.locator('[data-start-sound]').click();
+  await page.locator('#start-music-volume').evaluate(el=>{el.value='41';el.dispatchEvent(new Event('input',{bubbles:true}));});
+  await page.screenshot({path:path.join(evidence,'settings-zh.png')});
+  assert.equal(await page.evaluate(()=>SnowleyMusic.getState().started),false);
+  await page.keyboard.press('Escape');await expect(page.locator('.start-settings')).not.toBeVisible();await expect(page.locator('[data-start-settings]')).toBeFocused();
+  await page.locator('[data-start-language]').click();
+  assert.deepEqual(await page.locator('.start-menu-actions button').allTextContents(),['Start Game','Settings','中文']);
+  await page.screenshot({path:path.join(evidence,'start-menu-en.png')});
+  await page.reload();await expect(page.locator('[data-start-game]')).toHaveText('Start Game');
+  await page.locator('[data-start-settings]').click();await expect(page.locator('[data-start-music]')).toHaveAttribute('aria-pressed','false');await expect(page.locator('[data-start-sound]')).toHaveAttribute('aria-pressed','false');await expect(page.locator('#start-music-volume')).toHaveValue('41');
+  await page.locator('[data-close-settings]').click();await page.locator('[data-start-game]').click();
+  await expect(page.locator('.opening-intro')).toBeVisible();await expect(page.locator('.intro-copy p').first()).toHaveText('October 17, 2023.');
+  await expect.poll(()=>page.evaluate(()=>SnowleyMusic.getState().started)).toBe(true);
+  assert.equal(await page.evaluate(()=>SnowleyMusic.getState().enabled),false);assert.equal(await page.evaluate(()=>SnowleyMusic.getState().volume),.41);
+  await page.locator('.intro-skip').click();await expect(page.locator('#wechat-host')).toBeVisible();
+  checks.push('exactly three bilingual opening controls; settings, keyboard close, language and audio preferences survive refresh and carry into Intro/WeChat');
+  await page.context().close();
+
+  page=await visit();await page.locator('[data-start-game]').click();await expect(page.locator('.intro-visible').first()).toBeVisible();
+  await expect.poll(()=>page.evaluate(()=>SnowleyMusic.getState().status),{timeout:15000}).toBe('playing');
+  assert.equal(await page.evaluate(()=>SnowleyMusic.getState().currentId),'tired');assert.equal(await page.locator('#global-music-player').count(),1);
+  await expect.poll(()=>page.evaluate(()=>SnowleyMusic.getState().position),{timeout:6000}).toBeGreaterThan(1);
+  const position=await page.evaluate(()=>SnowleyMusic.getState().position);
+  await page.locator('.intro-skip').click();await expect(page.locator('#wechat-host')).toBeVisible();assert.ok(await page.evaluate(()=>SnowleyMusic.getState().position)>=position);
+  checks.push('Start is a real audio gesture: Tired plays with the original Intro and continues into WeChat through one player without restarting');
+  await page.context().close();
+
+  let seed=fresh();Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,noteDraft:'已有调查记录',query:'青鸟照相馆',searchShown:true,searches:['青鸟照相馆']});
+  seed=openDocument(openDocument(seed,'note'),'profile');seed=rememberReadingView(seed,240);
+  page=await visit(seed);const original=await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY);
+  await page.locator('[data-start-settings]').click();await page.locator('[data-close-settings]').click();
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY),original);
+  await page.locator('[data-start-game]').click();await expect(page.locator('.reader[data-document=profile]')).toBeVisible();await expect(page.locator('.opening-intro')).toHaveCount(0);
+  let saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SAVE_KEY);assert.equal(saved.noteDraft,'已有调查记录');assert.equal(saved.query,'青鸟照相馆');assert.deepEqual(saved.read,seed.read);assert.ok(await page.locator('.window-content').evaluate(el=>el.scrollTop)>=230);
+  await page.reload();await expect(page.locator('.start-menu')).toBeVisible();await page.locator('[data-start-game]').click();await expect(page.locator('.reader[data-document=profile]')).toBeVisible();assert.ok(await page.locator('.window-content').evaluate(el=>el.scrollTop)>=230);
+  checks.push('an existing save remains unchanged in the menu; Start and refresh restore the current article, query, notes, read history and scroll');
+  await page.context().close();
+
+  seed=chapterSevenTrailFixture('zh',Date.now());const deadline=seed.chapterSeven.deadlineAt;
+  page=await visit(seed);await expect(page.locator('.chapter-seven-clock')).toHaveCount(0);assert.equal(await page.evaluate(()=>SnowleyMusic.getState().started),false);
+  await page.locator('[data-start-game]').click();await expect(page.locator('.chapter-seven-clock')).toBeVisible();saved=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),SAVE_KEY);assert.equal(saved.chapterSeven.deadlineAt,deadline);assert.equal(await page.evaluate(()=>SnowleyMusic.getState().chapterSilent),true);assert.notEqual(await page.evaluate(()=>SnowleyMusic.getState().status),'playing');
+  checks.push('Chapter Seven resumes its original absolute deadline and remains musically silent; no chapter UI or effects run behind the menu');
+  await page.context().close();
+  assert.deepEqual(errors,[]);
+  const report={passed:true,checks,browserErrors:errors};await writeFile(path.join(evidence,'results.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));
+}catch(error){if(current&&!current.isClosed())await current.screenshot({path:path.join(evidence,'failure.png')}).catch(()=>{});throw error;}
+finally {await browser.close();await new Promise(resolve=>server.close(resolve));}
