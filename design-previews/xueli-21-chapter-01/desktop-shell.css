@@ -168,6 +168,11 @@ body[data-site=xueli] #root .desktop-icons:has([data-app=viety])>.desktop-icon[d
 #root .native-desktop-art {width:72px;height:72px;border:0;background:transparent;box-shadow:none;}
 #root .native-desktop-art img {display:block;width:72px;height:72px;max-width:none;flex:none;image-rendering:pixelated;}
 
+#root .native-desktop-art.upgraded-search-art{position:relative;overflow:visible;}
+#root .upgraded-search-art img{filter:sepia(1) saturate(4) hue-rotate(359deg) brightness(1.2);}
+#root .upgraded-search-art .search-upgrade-star{position:absolute;top:-4px;right:-2px;width:22px;height:22px;overflow:visible;pointer-events:none;}
+#root .desktop-icon:has(.upgraded-search-art) .icon-label{color:#5b3507;background:#ffe49a;}
+
 body[data-site=xueli] #root .desktop-icons:has([data-app=police])>.desktop-icon[data-app=police] {grid-column:2;grid-row:2;}
 .chapter-five-attachment {max-width:420px;margin:18px 24px;padding:18px 22px;background:#fff;border:1px solid #d9ddd9;}
 .chapter-five-attachment p {margin:0 0 8px;color:#59695b;font-size:14px;}

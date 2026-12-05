@@ -1,5 +1,5 @@
 import {chapterLabel} from './chapter-names.js';
-import {freshChapterSeven,restoreChapterSeven,chapterSevenEligible,chapterSevenSourceAvailable,touchChapterSevenSource,chapterSevenAppAllowed,chapterSevenSourceAllowed} from './chapter-seven-model.js';
+import {freshChapterSeven,restoreChapterSeven,chapterSevenControlLocked,chapterSevenControlRestored,chapterSevenEligible,chapterSevenSourceAvailable,touchChapterSevenSource,chapterSevenAppAllowed,chapterSevenSourceAllowed,chapterSevenAppsRevealed,chapterSevenVitieScriptResult} from './chapter-seven-model.js';
 import { availableChapter as priorChapter, vietyStarted, freshViety, restoreViety } from './viety-model.js';
 import {matthewStarted,matthewComplete,policeWorkNoticeAvailable,caseFolderAvailable,freshMatthew,restoreMatthew,policeInstalled} from './matthew-model.js';
 import { ACCESS_REVISION, INTRO_ID, chapter1Verified, chapter2Started, discoveredWebSource, discoveryStage } from './chapter-access.js';
@@ -33,7 +33,7 @@ export function fresh() {
 }
 
 export function unlockedApps(state) {
-  if(chapterSevenEligible(state)&&state.chapterSeven?.enteredAt)return ['files','browser','casebook','notebook'];
+  if(chapterSevenControlLocked(state))return chapterSevenAppsRevealed(state)?['files','browser','casebook','notebook']:[];
   const list = ['chat', 'files'];
   if (state.read.includes('note')) list.push('mail', 'browser');
   if (state.read.some(id => ['profile', 'directory', 'reply'].includes(id))) list.push('casebook');
@@ -72,7 +72,8 @@ export function canRead(state, id) { return sourceUnlocked(state, BY_ID[id]); }
 export function isInternetDocument(doc) { return doc?.sourceType === 'public_web'; }
 export const isBrowserDocument=doc=>isInternetDocument(doc)||doc?.sourceType==='private_web';
 export function publicSearchDocuments(state) {
-  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc));
+  return PUBLIC_WEB_DOCUMENTS.filter(doc => doc.searchable !== false && sourceUnlocked(state, doc)
+    && (unlockedChapter(state)!==7 || doc.id!=='CH6-NEWS-DYLAN'));
 }
 export function fileDocuments(state) {
   const files=[...PRIVATE_DOCUMENTS.filter(doc => sourceUnlocked(state, doc) && (!(doc.entryPoint==='mail'||doc.sourceType==='private_web') || state.read.includes(doc.id))),
@@ -151,6 +152,7 @@ function restoreDeferred(state) {
 export function search(state, rawQuery) {
   const query=limited(rawQuery,120).trim();
   if(!normalize(query)||!unlockedApps(state).includes('browser'))return [];
+  const scripted=chapterSevenVitieScriptResult(state,query);if(scripted&&canRead(state,scripted))return [BY_ID[scripted]];
   if(/^https?:\/\//i.test(query)) {
     const page=veraDocumentForUrl(query)||blogDocumentForUrl(query);
     return page&&isInternetDocument(page)&&canRead(state,page.id)?[page]:[];
@@ -162,7 +164,8 @@ export function search(state, rawQuery) {
     return canRead(state,programme.id)?[programme]:[];
   }
   // Apply source and discovery gates before matching any curated search rule.
-  return publicSearchDocuments(state).map(doc=>({doc,score:publicQueryScore(doc,query)}))
+  const farmOnly=chapterSevenControlLocked(state)&&['黑松','blackpine','黑松农场','blackpinefarm'].includes(normalize(query));
+  return publicSearchDocuments(state).filter(doc=>!farmOnly||doc.id==='CH7-NEWS-FARM').map(doc=>({doc,score:publicQueryScore(doc,query)}))
     .filter(item=>item.score).sort((a,b)=>b.score-a.score||a.doc.date.localeCompare(b.doc.date)).map(item=>item.doc);
 }
 
@@ -341,9 +344,9 @@ export function hydrate(value) {
     }
   }
   if(READING_APPS.includes(state.app)) state.appViews[state.app].doc=state.doc;
-  if(!chapterSevenAppAllowed(state,state.app)){state.app='browser';state.doc=state.appViews.browser.doc&&BY_ID[state.appViews.browser.doc]?.sourceType==='public_web'?state.appViews.browser.doc:null;}
+  if(!chapterSevenAppAllowed(state,state.app)){state.app=chapterSevenAppsRevealed(state)?'browser':'desktop';state.doc=state.app==='browser'&&state.appViews.browser.doc&&BY_ID[state.appViews.browser.doc]?.sourceType==='public_web'?state.appViews.browser.doc:null;}
   if(state.doc&&!chapterSevenSourceAllowed(state,BY_ID[state.doc]))state.doc=null;
-  if(state.chapterSeven.urgentOpened)state.workspace='computer';
+  if(chapterSevenControlLocked(state)&&(state.chapterSeven.desktopPresented||state.chapterSeven.urgentOpened))state.workspace='computer';
   return restoreDeferred(state);
 }
 

@@ -1,0 +1,36 @@
+{
+  "countdownMinutes": 20,
+  "metalVisibleReadingSeconds": 15,
+  "invitation": {
+    "title": "位体教 · 新生计划",
+    "heading": "你愿意加入我们吗？",
+    "body": "成为下一阶段伟大计划的见证者",
+    "timeLabel": "剩余时间",
+    "button": "我愿意加入",
+    "time": "Actual saved chapter-seven deadline, never a new countdown",
+    "trigger": "Read VT-017 to its end, then close its reader, then finish voice three"
+  },
+  "voiceTranscript": [
+    "哈哈哈哈！还有更多呢……",
+    "不过，我的计划已经成功了。",
+    "现在，我邀请你加入我们。",
+    "我愿所有记忆不被遗忘",
+    "我愿所有愚者得到启示",
+    "我愿我们在另一个自己之中获得永恒",
+    "那么，你愿意加入我的计划吗？"
+  ],
+  "reconnect": [
+    "你还在吗",
+    "太好了",
+    "我终于能联系上你了",
+    "听着",
+    "他现在控制着这台电脑",
+    "我正在想办法把控制权抢回来",
+    "但我...我们需要你的帮助"
+  ],
+  "routes": {
+    "join": "Bad Ending state and event interface only; no unauthorised ending story",
+    "noChoiceAtZero": "Restore control and reconnect using the existing messenger; chapter-eight entry only"
+  },
+  "audioEffect": "Author requested same approved radio treatment as clips one and two; raw upload retained."
+}

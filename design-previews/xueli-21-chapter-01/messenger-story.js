@@ -127,6 +127,8 @@
   // Author-supplied Chapter Seven panic, one exact line per message.
   lines('xueli.chapter-07-opening','wcr_new',[["等等", "Wait"], ["你刚刚查到了谁？", "Who did you just find?"], ["斯蒂芬......迪伦？", "Stephen...... Dylan?"], ["不可能", "Impossible"], ["他怎么还在这里", "How is he still here"], ["不不不不不不不", "No no no no no no no"], ["你听我说", "Listen to me"], ["千万别让他知道你在调查这些东西", "Whatever you do, don’t let him know you’re investigating any of this"], ["我不想再被他找到", "I don’t want him to find me again"]]);
   lines('xueli.chapter-07-countdown','gg',[["奇怪，怎么电脑开始出现倒计时了？", "That’s strange. Why has a countdown appeared on the computer?"]]);
+  const reconnectCopy=globalThis.SnowleyChapterEightCopy?.reconnect;
+  lines('xueli.chapter-08-reconnect','wcr_new',(reconnectCopy?.zh||[]).map((text,index)=>[text,reconnectCopy.en?.[index]||text]));
   D.people.wcr_new = { name: ['？？？', '？？？'] };
   D.sideChats.wcr_new = { name: ['？？？', '？？？'], avatar: 'wcr_new', messages: [], kind: 'scripted' };
   globalThis.StillwaterChatPeople.order.unshift('wcr_new');
@@ -151,13 +153,21 @@
       s.story.opening = { edition: 'snowley-remote-v1', presentation:2,elapsed: Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, raw.story?.opening?.edition === 'snowley-remote-v1' ? 86400000 : Math.max(0,s.messages.filter(m=>opening.includes(m.key)).length-1)*1500)) : 0,
         queue, remaining: Number.isFinite(remaining) ? Math.max(0, Math.min(remaining, 3500)) : 650 };
       restoreMessagePresentation(s,raw);
+      // Older saves may have finished the previous seven-line version. Keep
+      // every received message key and deliver only the newly added tail.
+      const id='xueli.chapter-08-reconnect',batch=batches[id];
+      if(batch.keys.length&&s.story.delivered.includes(id)&&batch.keys.some(key=>!s.messages.some(message=>message.key===key))){
+        s.story.delivered=s.story.delivered.filter(value=>value!==id);
+        if(!s.story.opening.queue.includes(id))s.story.opening.queue.unshift(id);
+        s.story.opening.remaining=650;
+      }
     },
     queueBatch(s, id, batch) {
       if (batch.room !== 'wcr_new') return false;
       const o = s.story.opening;
-      if ((s.story.request === 'accepted'||id==='xueli.chapter-07-opening') && !o.queue.includes(id)) {
+      if ((s.story.request === 'accepted'||['xueli.chapter-07-opening','xueli.chapter-08-reconnect'].includes(id)) && !o.queue.includes(id)) {
         if (!o.queue.length) o.remaining = 650;
-        if(id==='xueli.chapter-07-opening')o.queue.unshift(id);else o.queue.push(id);
+        if(['xueli.chapter-07-opening','xueli.chapter-08-reconnect'].includes(id))o.queue.unshift(id);else o.queue.push(id);
       }
       return true;
     },
@@ -167,7 +177,7 @@
       // Deliver at most one line per tick, including while the old computer is
       // visible. Progress comes from retained message keys, never wall-clock
       // catch-up, so refreshing cannot replay a line or flood the conversation.
-      if ((s.story.request === 'accepted'||o.queue[0]==='xueli.chapter-07-opening') && o.queue.length && !globalThis.SnowleyChapterSevenChatOffline?.()) {
+      if ((s.story.request === 'accepted'||['xueli.chapter-07-opening','xueli.chapter-08-reconnect'].includes(o.queue[0])) && o.queue.length && !globalThis.SnowleyChapterSevenChatOffline?.()) {
         const id = o.queue[0], batch = batches[id];
         const key = batch.keys.find(key => !s.messages.some(m => m.key === key));
         o.remaining = Math.max(0, o.remaining - dt);

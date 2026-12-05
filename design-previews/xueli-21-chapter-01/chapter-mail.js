@@ -1,3 +1,4 @@
+import {chapterSevenControlRestored} from './chapter-seven-model.js';
 import {chapterLabel} from './chapter-names.js';
 import { annieComplete } from './annie-model.js';
 import { noraBlogAvailable, noraComplete } from './nora-model.js';
@@ -6,6 +7,7 @@ import {matthewStarted,policeWorkNoticeAvailable,policeAttachmentAvailable} from
 import {veraStarted,veraSiteAvailable,veraWarningAvailable} from './vera-model.js';
 /* Register actual completed chapters here; never infer progress from a message. */
 export const CHAPTER_MAIL = {
+  'chapter-08-entry':{batch:'xueli.chapter-08-reconnect',title:{zh:'？？？发来一条新消息',en:'？？？ sent a new message'}},
   'chapter-01': { batch: 'xueli.local-file', title: { zh:chapterLabel(1)+' 调查已完成', en:chapterLabel(1,'en')+' reviewed' } },
   'chapter-02': { batch: 'xueli.chapter-02', title: { zh:chapterLabel(2)+' 前四题已核对', en:chapterLabel(2,'en')+' first four questions reviewed' } },
   'chapter-03-blog': { batch:'xueli.nora-blog', title:{zh:'？？？发来了一条链接',en:'？？？ sent a link'} },
@@ -20,6 +22,7 @@ export const CHAPTER_MAIL = {
   'chapter-06-vera-draft':{batch:'xueli.chapter-06-vera-draft',title:{zh:'？？？发来一份邮件草稿',en:'？？？ sent an email draft'}},
 };
 export function chapterVerified(state, id) {
+  if(id==='chapter-08-entry')return chapterSevenControlRestored(state);
   if(id==='chapter-04-homicide')return vietyHomicideGuideReady(state);
   if(id==='chapter-06-opening')return veraStarted(state);
   if(id==='chapter-06-vera-site')return veraSiteAvailable(state);
