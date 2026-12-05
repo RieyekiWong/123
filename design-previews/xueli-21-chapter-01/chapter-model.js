@@ -29,7 +29,7 @@ const limited = (value, size = 500) => typeof value === 'string' ? value.slice(0
 const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && sourceById(id)))] : [];
 export function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
-    lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
+    lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, remoteOpeningRead: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', appViews: freshReadingViews(), clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
     annie: freshAnnie(), nora: freshNora(), viety: freshViety(), matthew:freshMatthew(), vera:freshVera(), chapterSix:freshChapterSix(), chapterSeven:freshChapterSeven(), chapterEight:freshChapterEight(), vietyInstall: freshVietyInstall(), policeInstall:freshPoliceInstall(), deferredNoraReviews: {}, casebookChapter: 1, casebookLine:'vera', hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
@@ -258,7 +258,7 @@ export function hydrate(value) {
   const base = fresh();
   if (!value || typeof value !== 'object' || value.schema !== 1) return base;
   const state = { ...base, introSeen: value.introSeen !== false, lang: value.lang === 'en' ? 'en' : 'zh', read: ids(value.read),
-    chatLayout: value.chatLayout === 1 ? 1 : 0, clickSound: value.clickSound !== false, workspace: value.workspace === 'computer' ? 'computer' : 'chat', remoteConnected: value.remoteConnected === true || value.workspace === 'computer' || ids(value.read).length > 0 || value.completed === true, directory: value.directory === true, chatSearch: limited(value.chatSearch, 120), notebookOpen: value.notebookOpen === true, notebookScroll: Number.isFinite(value.notebookScroll) ? Math.max(0, Math.min(100000, value.notebookScroll)) : 0,
+    chatLayout: value.chatLayout === 1 ? 1 : 0, clickSound: value.clickSound !== false, workspace: value.workspace === 'computer' ? 'computer' : 'chat', remoteConnected: value.remoteConnected === true || value.workspace === 'computer' || ids(value.read).length > 0 || value.completed === true, remoteOpeningRead: value.remoteOpeningRead === true, directory: value.directory === true, chatSearch: limited(value.chatSearch, 120), notebookOpen: value.notebookOpen === true, notebookScroll: Number.isFinite(value.notebookScroll) ? Math.max(0, Math.min(100000, value.notebookScroll)) : 0,
     query: limited(value.query, 120), searches: Array.isArray(value.searches) ? value.searches.filter(s => typeof s === 'string').slice(-20).map(s => s.slice(0, 120)) : [],
     draft: Object.fromEntries(['person', 'place', 'purpose'].map(key => [key, limited(value.draft?.[key], key === 'purpose' ? 500 : 160)])),
     hint: Math.min(3, Math.max(0, Math.trunc(Number(value.hint) || 0))),

@@ -65,11 +65,14 @@ try{
  await page.addInitScript(()=>localStorage.setItem('snowley-music:v1',JSON.stringify({schema:1,enabled:false,volume:.25})));
  await page.goto(url);await enterGame(page);await expect(page.locator('.opening-intro')).toBeVisible();await page.locator('.intro-skip').click();
  await page.evaluate(()=>{const original=StillwaterChatOpening.advance;StillwaterChatOpening.advance=(state,dt,...args)=>original(state,dt*100,...args);});await page.clock.runFor(6000);
+ await expect(page.locator('.remote-connection-card [data-connect-remote]')).toBeDisabled();
+ await page.locator('[data-chat-action=people]').click();await page.locator('[data-accept-friend]').click();await page.clock.runFor(6000);
+ await expect(page.locator('[data-story-key="xueli.accepted.14"]')).toContainText('去查看旧电脑吧');assert.equal((await saved(page)).remoteOpeningRead,true);await page.locator('[data-chat-room=gg]').click();
  await page.locator('.remote-connection-card [data-connect-remote]').click();await page.clock.runFor(500);await app(page,'files');await page.locator('button[data-folder=personal]').click();await page.locator('[data-file=note]').click();await app(page,'browser');await query(page,'青鸟照相馆','profile');await page.locator('.search-result [data-open=profile]').click();
  const photoCopy=JSON.parse(readFileSync(new URL('handoff/chapter-01/photo-print-continuity.json',import.meta.url),'utf8'));
  await expect(page.locator('.reader .article-body > p').nth(3)).toHaveText(photoCopy.after.zh);assert.equal((await saved(page)).casebookChapter,1);await expect(page.locator('[data-case-chapter="8"]')).toHaveCount(0);
  await page.locator('[data-workspace=chat]').click();await page.locator('#workspace-tabs [data-case-language]').click();await page.locator('[data-workspace=computer]').click();await page.clock.runFor(500);await expect(page.locator('.reader .article-body > p').nth(3)).toHaveText(photoCopy.after.en);
- checks.push('full game starts at Intro and Chapter One; exact revised Bluebird paragraph displays in Chinese and English via real WeChat language switching');await freshContext.close();
+ checks.push('full game starts at Intro, requires the accepted/read mystery opening before the computer, and displays the exact revised Bluebird paragraph in Chinese and English via real WeChat language switching');await freshContext.close();
  page=await pageFor(chapterEightFixture(),{reconnected:false});
  await expect(page.locator('#wechat-host')).toBeVisible();await expect(page.locator('[data-workspace=computer]')).toBeDisabled();
  await page.clock.runFor(6000);await expect(page.locator('[data-story-key="xueli.chapter-08-reconnect.8"]')).toBeVisible();await expect(page.locator('[data-workspace=computer]')).toBeEnabled();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GLkDY4KYFS2Ik2FiewdUhWvZFxGRuRfRi9r7rbMWwQM='; style-src 'sha256-rZ3gLNlvIbGK+JUM8nWxNovIgfniJ7D29MOwKdORjiI=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-arUr2KQiypkwLHFANDLWmvaSAmL6YeQo55TucXT64go='; style-src 'sha256-rZ3gLNlvIbGK+JUM8nWxNovIgfniJ7D29MOwKdORjiI=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>第一章：午后之约 Snowley</title>
 <link rel="icon" href="data:,">
@@ -2862,6 +2862,7 @@ globalThis.SnowleyChapterEightCopy = {
     ['不要把我们的对话告诉任何人', 'Don\'t tell anyone about our conversation'],
     ['尤其不要让别人知道我的存在', 'Especially don\'t let anyone know I exist'],
     ['去吧 查到什么以后再来找我', 'Go on, come back when you\'ve found something'],
+    ['去查看旧电脑吧', 'Go take a look at the old computer.'],
   ]);
   lines('xueli.appointment-confirmed', 'gg', [
     ['所以他原本约了10月16日下午三点去青鸟照相馆，看那张合影。我们先记这个吧，至于他有没有去，现在还说不准。', 'So he\'d planned to meet someone at Bluebird Photo at 3 p.m. on October 16 to look at that group photo. Let\'s write that down. We still don\'t know if he actually showed up.'],
@@ -13687,7 +13688,7 @@ const limited = (value, size = 500) => typeof value === 'string' ? value.slice(0
 const ids = value => Array.isArray(value) ? [...new Set(value.filter(id => typeof id === 'string' && sourceById(id)))] : [];
 function fresh() {
   return { schema: 1, contentRevision: CONTENT_REVISION, accessRevision: ACCESS_REVISION, legacyCompletion: false, deferredRead: [], deferredClippings: [], deferredNote: null, deferredAnnieReviews: {},
-    lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
+    lang: 'zh', introSeen: false, chatLayout: 1, clickSound: true, workspace: 'chat', remoteConnected: false, remoteOpeningRead: false, directory: false, chatSearch: '', notebookOpen: false, notebookScroll: 0, app: 'chat', read: [], doc: null, previousDoc: null,
     folder: '', appViews: freshReadingViews(), clippingsOpen: false, clippings: [], noteDraft: '', noteSource: null, query: '', searches: [], searchShown: false, draft: { person: '', place: '', purpose: '' }, choices: freshChoices(), chapterMail: {},
     annie: freshAnnie(), nora: freshNora(), viety: freshViety(), matthew:freshMatthew(), vera:freshVera(), chapterSix:freshChapterSix(), chapterSeven:freshChapterSeven(), chapterEight:freshChapterEight(), vietyInstall: freshVietyInstall(), policeInstall:freshPoliceInstall(), deferredNoraReviews: {}, casebookChapter: 1, casebookLine:'vera', hint: 0, completed: false, storyDelivered: false, scroll: {}, trail: [], readerSize: 20 };
 }
@@ -13916,7 +13917,7 @@ function hydrate(value) {
   const base = fresh();
   if (!value || typeof value !== 'object' || value.schema !== 1) return base;
   const state = { ...base, introSeen: value.introSeen !== false, lang: value.lang === 'en' ? 'en' : 'zh', read: ids(value.read),
-    chatLayout: value.chatLayout === 1 ? 1 : 0, clickSound: value.clickSound !== false, workspace: value.workspace === 'computer' ? 'computer' : 'chat', remoteConnected: value.remoteConnected === true || value.workspace === 'computer' || ids(value.read).length > 0 || value.completed === true, directory: value.directory === true, chatSearch: limited(value.chatSearch, 120), notebookOpen: value.notebookOpen === true, notebookScroll: Number.isFinite(value.notebookScroll) ? Math.max(0, Math.min(100000, value.notebookScroll)) : 0,
+    chatLayout: value.chatLayout === 1 ? 1 : 0, clickSound: value.clickSound !== false, workspace: value.workspace === 'computer' ? 'computer' : 'chat', remoteConnected: value.remoteConnected === true || value.workspace === 'computer' || ids(value.read).length > 0 || value.completed === true, remoteOpeningRead: value.remoteOpeningRead === true, directory: value.directory === true, chatSearch: limited(value.chatSearch, 120), notebookOpen: value.notebookOpen === true, notebookScroll: Number.isFinite(value.notebookScroll) ? Math.max(0, Math.min(100000, value.notebookScroll)) : 0,
     query: limited(value.query, 120), searches: Array.isArray(value.searches) ? value.searches.filter(s => typeof s === 'string').slice(-20).map(s => s.slice(0, 120)) : [],
     draft: Object.fromEntries(['person', 'place', 'purpose'].map(key => [key, limited(value.draft?.[key], key === 'purpose' ? 500 : 160)])),
     hint: Math.min(3, Math.max(0, Math.trunc(Number(value.hint) || 0))),
@@ -15109,6 +15110,16 @@ const {annieQuestionVerified}=xueliModule24;
 const {noraBlogAvailable,noraComplete}=xueliModule22;
 const {advanceVietyGuideClock,vietyGuideReady,vietyHomicideGuideReady}=xueliModule21;
 const CHAT_KEY = 'stillwater-xueli-chat:v1';
+const REMOTE_OPENING_BATCH='xueli.accepted';
+// Existing formally completed investigations keep their access. A connection
+// flag or an opened file alone must never skip the opening conversation.
+const remoteOpeningAllowed=state=>state.remoteOpeningRead===true||chapter1Verified(state);
+function restoreRemoteOpening(record,keys){
+  if(record.story?.request!=='accepted'||!record.story.delivered.includes(REMOTE_OPENING_BATCH)||keys.every(key=>record.messages.some(message=>message.key===key)))return;
+  record.story.delivered=record.story.delivered.filter(id=>id!==REMOTE_OPENING_BATCH);
+  const opening=record.story.opening;
+  if(!opening.queue.includes(REMOTE_OPENING_BATCH)){opening.queue.unshift(REMOTE_OPENING_BATCH);opening.remaining=650;}
+}
 
 function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {} }) {
   const host = document.querySelector('#wechat-host');
@@ -15138,7 +15149,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   }
   // Enforce the same gate in memory even when storage is read-only or full.
   const opening=globalThis.StillwaterChatOpening, hydrateOpening=opening.hydrate;
-  opening.hydrate=(record,raw)=>{hydrateOpening(record,raw);restrictStory(record);};
+  opening.hydrate=(record,raw)=>{hydrateOpening(record,raw);if(!remoteOpeningAllowed(getState()))restoreRemoteOpening(record,globalThis.StillwaterStoryData.batches[REMOTE_OPENING_BATCH].keys);restrictStory(record);};
   // Preserve an isolated backup before writing any migrated chat record.
   try {
     const original=localStorage.getItem(CHAT_KEY), raw=original && JSON.parse(original);
@@ -15164,19 +15175,20 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   });
   const entryPending=()=>chapterEightReconnectPending(getState(),chat.storyState().delivered)||!!getState().chapterEight?.decision&&['messages','cut'].includes(getState().chapterEight.endingPhase);
   const computerLinks='[data-connect-remote],[data-ch6-opening-vera],[data-ch6-opening-price],[data-vera-site-link],[data-ch6-vera-draft],[data-ch5-notice],[data-ch5-news],[data-ch5-install]';
-  const canConnect = () => getState().remoteConnected || chat.storyState().delivered.includes('xueli.remote-ready');
+  const remoteAvailable = () => getState().remoteConnected || chat.storyState().delivered.includes('xueli.remote-ready');
+  const canConnect = () => remoteOpeningAllowed(getState())&&remoteAvailable();
   function connectionCard() {
     if(!mounted)return;
     const log=host.querySelector('.chat-messages');if(!log)return;
     let card=log.querySelector('.remote-connection-card');
-    if(chat.storyState().conversation !== 'gg' || !canConnect()){card?.remove();return;}
+    if(chat.storyState().conversation !== 'gg' || !remoteAvailable()){card?.remove();return;}
     if(!card){
       const atBottom=log.scrollHeight-log.scrollTop-log.clientHeight<80;
       card=document.createElement('article');card.className='remote-connection-card';
       card.innerHTML=`<h2>${t('远程连接：旧电脑','Remote connection: old computer')}</h2><dl><div><dt>${t('设备名称','Device')}</dt><dd>SNOWLEY-PC</dd></div><div><dt>${t('连接状态','Status')}</dt><dd>${t('可连接','Available')}</dd></div></dl><p>${t('GGbond 家中的电脑','Computer at GGbond’s home')}</p><button data-connect-remote>${t('连接','Connect')}</button>`;
       log.append(card);if(atBottom)log.scrollTop=log.scrollHeight;
     }
-    card.querySelector('button').disabled=connecting||chapterSevenControlLocked(getState())||entryPending();
+    card.querySelector('button').disabled=connecting||!canConnect()||chapterSevenControlLocked(getState())||entryPending();
   }
   function chapterFiveAttachments(){
     if(!mounted)return;
@@ -15210,7 +15222,8 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     document.body.append(overlay);connectionCard();
     setTimeout(()=>{
       overlay.remove();if(attempt!==connectionAttempt)return;
-      connecting=false;getState().remoteConnected=true;switchTo('computer');
+      connecting=false;if(!canConnect()||chapterSevenControlLocked(getState())||entryPending())return;
+      getState().remoteConnected=true;switchTo('computer');
     },450);
   }
   function completeChapter(id, audible = true) {
@@ -15237,6 +15250,13 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   }
   function updateBadge() {
     const state = getState(), snapshot = chat.storyState();
+    if(!remoteOpeningAllowed(state)&&snapshot.request==='accepted'&&snapshot.delivered.includes(REMOTE_OPENING_BATCH)&&mounted&&state.workspace==='chat'&&!state.directory&&!document.hidden&&snapshot.conversation==='wcr_new'&&chat.unread('wcr_new')===0){
+      const key=globalThis.StillwaterStoryData.batches[REMOTE_OPENING_BATCH].keys.at(-1),last=host.querySelector(`[data-story-key="${key}"]`),log=host.querySelector('.chat-messages');
+      if(last?.getClientRects().length&&log?.getClientRects().length){
+        const line=last.getBoundingClientRect(),area=log.getBoundingClientRect();
+        if(line.top>=area.top&&line.bottom<=area.bottom){state.remoteOpeningRead=true;persist();}
+      }
+    }
     const pending = snapshot.request === 'pending';
     const guideVisible = mounted && state.workspace === 'chat' && !state.directory && snapshot.conversation === 'wcr_new';
     for (const [id, mail] of Object.entries(state.chapterMail || {})) {
@@ -15266,8 +15286,8 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     if(state.chapterEight?.letterRead&&!state.chapterEight.decision&&state.workspace==='computer'&&state.casebookChapter===8&&(state.notebookOpen||state.app==='casebook'))notice.hidden=true;
     connectionCard();chapterFiveAttachments();chapterSevenPresence();
     const waiting=entryPending();
-    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterSevenControlLocked(state)||waiting;
-    for(const button of host.querySelectorAll(computerLinks))button.disabled=waiting||chapterSevenControlLocked(state)||connecting;
+    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||!canConnect()||chapterSevenControlLocked(state)||waiting;
+    for(const button of host.querySelectorAll(computerLinks))button.disabled=!canConnect()||waiting||chapterSevenControlLocked(state)||connecting;
     if(veraSiteAvailable(state)&&snapshot.delivered.includes('xueli.chapter-06-vera-site')){
       for(const bubble of host.querySelectorAll('.chat-bubble'))if(bubble.textContent.trim()===VERA_SITE_URL&&!bubble.querySelector('[data-vera-site-link]')){
         const link=document.createElement('button');link.type='button';link.className='text-button';link.dataset.veraSiteLink='';link.textContent=VERA_SITE_URL;link.setAttribute('aria-label',t('打开维拉的私人网站','Open Vera’s personal website'));bubble.replaceChildren(link);
@@ -15307,13 +15327,14 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     if(chapterSevenControlLocked(getState())&&!scripted||workspace==='computer'&&entryPending())return;
     rememberScroll(); rememberChat();
     const state = getState();
-    if(workspace==='computer' && !state.remoteConnected)return;
+    if(workspace==='computer' && (!state.remoteConnected||!canConnect()))return;
     state.workspace = workspace;
     if (workspace === 'computer' && state.app === 'chat') state.app = 'desktop';
     persist(); render();
   }
   function sync() {
     const state = getState();
+    if(state.workspace==='computer'&&!remoteOpeningAllowed(state)){state.workspace='chat';persist();}
     if(entryPending()){
       const needsChat=state.workspace!=='chat'||chat.storyState().conversation!=='wcr_new';
       if(state.workspace!=='chat'){rememberScroll();state.workspace='chat';persist();}
@@ -15335,7 +15356,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     tabs.querySelector('[data-workspace="computer"]').textContent = t('远程电脑','Remote computer');
     const chapterLocked=chapterSevenControlLocked(state);
     tabs.querySelector('[data-workspace="chat"]').disabled=chapterLocked;
-    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterLocked||entryPending();
+    tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||!canConnect()||chapterLocked||entryPending();
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
     tabs.querySelector('[data-case-language]').textContent=t('English','中文');
     tabs.querySelector('[data-case-language]').setAttribute('aria-label',t('切换成英文','Switch to Chinese'));
@@ -15390,7 +15411,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
     if(chapterSevenControlLocked(getState())&&!target.hasAttribute('data-case-language')){event.preventDefault();event.stopImmediatePropagation();return;}
-    if(entryPending()&&target.matches(computerLinks)){event.preventDefault();event.stopImmediatePropagation();return;}
+    if((!canConnect()||entryPending())&&target.matches(computerLinks)){event.preventDefault();event.stopImmediatePropagation();return;}
     queueMicrotask(updateBadge);
     const action = target.dataset.chatAction;
     if (action === 'people' || action === 'list') {
@@ -15467,7 +15488,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   };
 }
 
-return {CHAT_KEY,createWorkspace};
+return {CHAT_KEY,remoteOpeningAllowed,restoreRemoteOpening,createWorkspace};
 })();
 const xueliModule58=(()=>{
 // Only generic icons are loaded by the chapter. No future story-art inventory.

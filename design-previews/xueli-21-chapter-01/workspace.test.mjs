@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 import { fresh, hydrate, openDocument, search, submit } from './chapter-model.js';
+import {remoteOpeningAllowed,restoreRemoteOpening} from './desktop-shell.js';
 function messenger() {
   const context = vm.createContext({});
   for (const file of ['../../site-media.js','../../chat-data.js','../../chat-personas.js','../../chat-protocol.js','../../chat-fallback.js','../../chat-model.js','../../chat-photos.js','messenger-story.js']) {
@@ -94,6 +95,30 @@ test('remote access and the exact investigation workspace survive returning to c
   assert.equal(r.scroll.weekly,480);
   const legacy={...source,workspace:'computer'};delete legacy.remoteConnected;
   assert.equal(hydrate(legacy).remoteConnected,true);
+});
+
+test('remote connection flags and opened files cannot bypass the opening; a read opening persists',()=>{
+  const state=openDocument(fresh(),'note');Object.assign(state,{workspace:'computer',remoteConnected:true});
+  assert.equal(remoteOpeningAllowed(state),false);assert.equal(remoteOpeningAllowed(hydrate(state)),false);
+  state.remoteOpeningRead=true;const restored=hydrate(JSON.parse(JSON.stringify(state)));
+  assert.equal(restored.remoteOpeningRead,true);assert.equal(remoteOpeningAllowed(restored),true);
+  assert.equal(hydrate({...state,remoteOpeningRead:'true'}).remoteOpeningRead,false);
+  const completed=submit({...fresh(),draft:{person:'朱恩',place:'青鸟',purpose:'员工合影原件'}}).state;
+  delete completed.remoteOpeningRead;assert.equal(remoteOpeningAllowed(hydrate(completed)),true);
+});
+test('the opening keeps all original lines and ends with the exact new invitation in both languages',()=>{
+  const c=messenger(),D=c.StillwaterStoryData,keys=Array.from(D.batches['xueli.accepted'].keys);
+  assert.equal(keys.length,15);assert.deepEqual(Array.from(D.messages[keys.at(-1)].text),['去查看旧电脑吧','Go take a look at the old computer.']);
+  assert.equal(D.messages[keys.at(-2)].text[0],'去吧 查到什么以后再来找我');
+});
+test('an unfinished legacy opening receives only its missing final line and never replays the old lines',()=>{
+  const c=messenger(),M=c.StillwaterChatModel,D=c.StillwaterStoryData,keys=Array.from(D.batches['xueli.accepted'].keys);
+  let s=M.fresh();s.story.request='accepted';s.story.delivered.push('xueli.accepted');s.messages.push(...keys.slice(0,-1).map(key=>({id:'m'+(++s.counter),kind:'story',key,conversation:'wcr_new',at:M.base})));s.ui.drafts.wcr_new='保留草稿';s.ui.unread.wcr_new=2;
+  s=M.hydrate(JSON.parse(JSON.stringify(s)));restoreRemoteOpening(s,keys);assert.equal(s.story.delivered.includes('xueli.accepted'),false);assert.equal(s.story.opening.queue[0],'xueli.accepted');
+  for(let i=0;i<10;i++)M.advance(s,100,{chatActive:false});
+  assert.equal(s.story.delivered.includes('xueli.accepted'),true);for(const key of keys)assert.equal(s.messages.filter(m=>m.key===key).length,1);
+  assert.equal(s.ui.drafts.wcr_new,'保留草稿');assert.equal(s.ui.unread.wcr_new,3);
+  s=M.hydrate(JSON.parse(JSON.stringify(s)));const before=JSON.stringify(s);restoreRemoteOpening(s,keys);assert.equal(JSON.stringify(s),before);
 });
 
 function settledChat(context){

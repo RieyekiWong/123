@@ -38,6 +38,7 @@ try {
   assert.equal(await page.evaluate(()=>SnowleyMusic.getState().started),false);assert.equal(await page.locator('#global-music-player').count(),1);
   await page.screenshot({path:path.join(evidence,'start-menu-zh.png')});
   await page.locator('[data-start-settings]').click();await expect(page.locator('.start-settings')).toBeVisible();
+  await expect(page.locator('[data-start-music]')).toHaveAttribute('aria-pressed','true');assert.equal(await page.evaluate(()=>SnowleyMusic.getState().enabled),true);
   await expect(page.locator('#start-music-volume')).toHaveValue('25');
   await page.locator('[data-start-music]').click();await page.locator('[data-start-sound]').click();
   await page.locator('#start-music-volume').evaluate(el=>{el.value='41';el.dispatchEvent(new Event('input',{bubbles:true}));});
@@ -58,6 +59,7 @@ try {
   await page.context().close();
 
   page=await visit();await page.locator('[data-start-game]').click();await expect(page.locator('.intro-visible').first()).toBeVisible();
+  assert.equal(await page.evaluate(()=>SnowleyMusic.getState().enabled),true);
   await expect.poll(()=>page.evaluate(()=>SnowleyMusic.getState().status),{timeout:15000}).toBe('playing');
   assert.equal(await page.evaluate(()=>SnowleyMusic.getState().currentId),'tired');assert.equal(await page.locator('#global-music-player').count(),1);
   await expect.poll(()=>page.evaluate(()=>SnowleyMusic.getState().position),{timeout:6000}).toBeGreaterThan(1);
@@ -66,7 +68,7 @@ try {
   checks.push('Start is a real audio gesture: Tired plays with the original Intro and continues into WeChat through one player without restarting');
   await page.context().close();
 
-  let seed=fresh();Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,noteDraft:'已有调查记录',query:'青鸟照相馆',searchShown:true,searches:['青鸟照相馆']});
+  let seed=fresh();Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,remoteOpeningRead:true,noteDraft:'已有调查记录',query:'青鸟照相馆',searchShown:true,searches:['青鸟照相馆']});
   seed=openDocument(openDocument(seed,'note'),'profile');seed=rememberReadingView(seed,240);
   page=await visit(seed);const original=await page.evaluate(key=>localStorage.getItem(key),SAVE_KEY);
   await page.locator('[data-start-settings]').click();await page.locator('[data-close-settings]').click();
@@ -81,7 +83,7 @@ try {
   checks.push('existing progress, article, query, notes and scroll restore; June’s corrected English reply displays while the Chinese mail stays unchanged');
   await page.context().close();
 
-  seed=fresh();Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,app:'casebook',clickSound:false});seed.draft.person='保留的旧答案';
+  seed=fresh();Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,remoteOpeningRead:true,app:'casebook',clickSound:false});seed.draft.person='保留的旧答案';
   page=await visit(seed);await page.locator('[data-start-game]').click();
   const checkLanguagePosition=async()=>{
     await expect(page.locator('[data-case-language]')).toHaveCount(1);
@@ -111,7 +113,7 @@ try {
   checks.push('five revised Chapter One instructions render in both languages; wrong answers keep choices, correct answers persist, completion contains only working buttons; the sole language button stays immediately left of the playtest label in PC and WeChat');
   await page.context().close();
 
-  seed=openDocument(terminalFixture(),'CH5-04');Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,clickSound:false});
+  seed=openDocument(terminalFixture(),'CH5-04');Object.assign(seed,{introSeen:true,workspace:'computer',remoteConnected:true,remoteOpeningRead:true,clickSound:false});
   page=await visit(seed);await page.setViewportSize({width:1280,height:720});await page.locator('[data-start-game]').click();
   await expect(page.locator('.reader[data-document="CH5-04"]')).toBeVisible();
   const desktopPositions=()=>page.locator('.desktop-icons [data-app],.desk-header,.guide-launcher,#workspace-tabs,.taskbar').evaluateAll(nodes=>nodes.map(node=>{const box=node.getBoundingClientRect();return {app:node.dataset.app||node.className||node.id,x:box.x,y:box.y,width:box.width,height:box.height};}));
