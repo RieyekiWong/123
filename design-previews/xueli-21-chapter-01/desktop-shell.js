@@ -54,6 +54,10 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
   } catch { /* The in-memory gate still applies, and the original is preserved. */ }
   globalThis.SnowleyChapterSevenChatOffline=()=>chapterSevenDisconnected(getState());
   globalThis.SnowleyChapterEightChatBatchAllowed=id=>chapterEightChatBatchAllowed(getState(),id);
+  globalThis.SnowleyStoryFocus=()=>{
+    const state=getState();
+    return !state.introSeen||chapterSevenEntered(state)||state.vietyInstall?.open===true||state.policeInstall?.open===true;
+  };
   const chat = globalThis.StillwaterChat.create({ t, esc, storageKey: CHAT_KEY,
     assetBase: '../../', canPersist: () => chatWritable,followUnreadOnOpen:true,
     getRoute: () => mounted ? 'chat' : 'computer', isConversationVisible: () => !getState().directory,
@@ -234,11 +238,14 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     tabs.querySelector('[data-workspace="chat"]').disabled=chapterLocked;
     tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterLocked||entryPending();
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
+    tabs.querySelector('[data-case-language]').textContent=t('English','中文');
+    tabs.querySelector('[data-case-language]').setAttribute('aria-label',t('切换成英文','Switch to Chinese'));
     tabs.querySelector(':scope > span').textContent = t('雪梨镇 试玩版', 'Snowley Playtest');
     if (!active && mounted) { rememberChat(); chat.leave(); mounted = false; }
     if (active && (!mounted || lastLang !== state.lang)) {
       if (mounted) { rememberChat(); chat.leave(); }
       chat.mount(host); mounted = true;
+      host.querySelector('[data-case-language]')?.remove();
       host.querySelector('#chat-search').value = state.chatSearch;
       host.querySelector('#chat-search').dispatchEvent(new Event('input', { bubbles: true }));
       const oldPC = document.createElement('button'); oldPC.dataset.connectRemote = ''; oldPC.hidden = !state.remoteConnected;
@@ -274,7 +281,12 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     }
     if (event.target.closest('[data-open-chapter-mail]')) openMessages();
   });
-  tabs.addEventListener('click', event => { const value = event.target.closest('[data-workspace]')?.dataset.workspace; if (value === 'computer') connectRemote(); else if(value) switchTo(value); });
+  function toggleLanguage(){rememberScroll();rememberChat();getState().lang=getState().lang==='zh'?'en':'zh';persist();render();}
+  tabs.addEventListener('click', event => {
+    if(event.target.closest('[data-case-language]')){toggleLanguage();return;}
+    const value=event.target.closest('[data-workspace]')?.dataset.workspace;
+    if(value==='computer')connectRemote();else if(value)switchTo(value);
+  });
   host.addEventListener('input', event => { if (event.target.id === 'chat-search') { rememberChat(); persist(); } });
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
@@ -302,7 +314,7 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     if(target.hasAttribute('data-ch5-install')&&policeAttachmentAvailable(getState())){switchTo('computer');installPolice();return;}
     if(target.hasAttribute('data-connect-remote')){connectRemote();return;}
     if (target.hasAttribute('data-case-language')) {
-      event.preventDefault(); getState().lang = getState().lang === 'zh' ? 'en' : 'zh'; persist(); render(); return;
+      event.preventDefault();toggleLanguage();return;
     }
     if (target.hasAttribute('data-case-action') || ['instructions', 'settings'].includes(action) || target.hasAttribute('data-ad-action')) {
       event.preventDefault(); event.stopImmediatePropagation();

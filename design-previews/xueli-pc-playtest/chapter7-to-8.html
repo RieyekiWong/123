@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-CYaOWRdX3GI3sMMoAhCH5SH45cw135h49alparKOqbg='; style-src 'sha256-rl2Xsq9qeY9/NM0d29fxQ4PDdI1LuU/zSOmI1FIIowk=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-D8RfkpPwXqTIAOOjunkbkKSUsYGjuQDYRc1PM3fOOCU='; style-src 'sha256-u/F13F/G1b9s6/e3djz4GdyWPZ61koR3fTC+nEnJDPs=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="Stillwater Hotel 2.1 独立调查章节样本。所有故事人物均为虚构，插图等待作者绘制。">
   <title>雪梨镇 第七章至第八章试玩</title>
 <link rel="icon" href="data:,">
@@ -1345,11 +1345,16 @@ body[data-site=chat] .chat-unread {display:inline-block;vertical-align:middle;ma
 
 /* PC workspace: original messenger on one tab, existing pixel desktop on the other. */
 body { min-width:1100px; }
+body[data-site=xueli] { overflow-y:hidden; overscroll-behavior-y:none; }
+body[data-site=xueli] .window-content,
+body[data-site=xueli] .notebook-panel,
+body[data-site=xueli] .guide-content { overscroll-behavior-y:contain; }
 [hidden] { display:none !important; }
 #workspace-tabs { height:56px; display:flex; align-items:center; gap:12px; padding:8px 24px; background:#292c30; color:#fff; font:15px "Microsoft YaHei",sans-serif; }
 #workspace-tabs button { min-width:130px; padding:8px 20px; border:1px solid #5e6469; background:#3e4449; color:#fff; border-radius:3px; box-shadow:none; }
 #workspace-tabs button[aria-pressed=true] { background:#f4f4ef; color:#222; }
-#workspace-tabs>span { margin-left:auto; color:#c8cbd0; }
+#workspace-tabs>[data-case-language] { margin-left:auto; min-width:84px; font:inherit; }
+#workspace-tabs>span { color:#c8cbd0; }
 [data-wechat-unread]:not(:empty), .friend-dot { display:inline-block; min-width:20px; padding:1px 5px; border-radius:10px; background:#c83c38; color:white; font:12px/18px sans-serif; text-align:center; }
 body[data-site=chat] #wechat-host { font:15px "Microsoft YaHei",Arial,sans-serif; }
 body[data-site=chat] #wechat-host .chat-app { height:calc(100dvh - 56px); min-height:650px; position:relative; }
@@ -1656,7 +1661,7 @@ body.start-pending {background:#2b7778;}
 </style>
 </head>
 <body class="start-pending">
-  <nav id="workspace-tabs" hidden aria-label="工作区"><button data-workspace="chat">微信 <span data-wechat-unread></span></button><button data-workspace="computer">旧电脑</button><span>雪梨镇 试玩版</span></nav>
+  <nav id="workspace-tabs" hidden aria-label="工作区"><button data-workspace="chat">微信 <span data-wechat-unread></span></button><button data-workspace="computer">旧电脑</button><button type="button" data-case-language>English</button><span>雪梨镇 试玩版</span></nav>
   <div id="wechat-host"></div>
   <div id="root"></div>
   <div id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -2703,8 +2708,8 @@ globalThis.SnowleyChapterEightCopy = {
       '你还记得王楚人的那份实验记录吗',
       '我没办法直接帮你查找这些资料',
       '如果我亲自去查，斯蒂芬很可能马上就会再次注意到（@*&&#*的存在',
-      '你去看看那份记录',
-      '试试把关键词和编号一起输入',
+      '打开「文件」里的「重要文件」，再看看那份记录',
+      '试试在「无敌搜索」里把关键词和编号一起输入',
       '或许就能找到我们需要的东西',
     ],
     en: [
@@ -2714,8 +2719,8 @@ globalThis.SnowleyChapterEightCopy = {
       "Do you remember Wang Churen's experiment record",
       "I can't search these records for you directly",
       'If I look myself, Stephen will probably notice the presence of (@*&&#* again right away',
-      'Go back and look at that record',
-      'Try entering a keyword together with the file number',
+      'Open Files, go to Important files and look at that record again',
+      'Try entering a keyword together with the file number in Invincible Search',
       'Maybe that will help us find what we need',
     ],
   },
@@ -2726,7 +2731,7 @@ globalThis.SnowleyChapterEightCopy = {
       '我还没来得及提醒你呢',
       '没错！就是这样！',
       '看来你已经发现搜索的规律了',
-      '之后也按照这个方法来',
+      '之后在「无敌搜索」里也按照这个方法来',
       '人名加编号！',
       '这样就能更准确地找到我们需要的资料了！',
     ],
@@ -2736,7 +2741,7 @@ globalThis.SnowleyChapterEightCopy = {
       "I hadn't even had a chance to give you a hint",
       "Yes! That's exactly it!",
       "Looks like you've figured out how the search works",
-      'Keep using that method from now on',
+      'Keep using that method in Invincible Search from now on',
       'A name plus a file number!',
       "That'll help us find the records we need more precisely!",
     ],
@@ -2831,7 +2836,7 @@ globalThis.SnowleyChapterEightCopy = {
     ['我建议先看看本地留下的文件，再把里面提到的人名、地点拿去查一查', 'I\'d start with the files saved on it, then look up the names and places they mention'],
     ['不过，在告诉你更多事情之前，我得先确认一件事', 'But before I tell you more, I need to make sure of one thing'],
     ['你到底有没有能力查清这些东西', 'Can you actually get to the bottom of all this'],
-    ['先打开那台电脑，找到「调查笔记」', 'First, open that computer and find “Investigation Notes”'],
+    ['先打开那台电脑，找到「调查笔记」', 'First, open that computer and find “Casebook”'],
     ['完成里面的几个小问题', 'Answer a few of the little questions in there'],
     ['如果你能找到正确答案，我会再给你一些线索', 'If you find the right answers, I\'ll give you more clues'],
     ['还有一件事', 'One more thing'],
@@ -2845,7 +2850,7 @@ globalThis.SnowleyChapterEightCopy = {
   // A warmer, more conversational voice than the guarded opening.
   lines('xueli.local-file', 'wcr_new', [
     ['哎，第一题过了哦！不错的， 挺好！', 'Hey, you passed the first question! Not bad, really nice!'],
-    ['旧电脑的「我的文档」里还有几份没整理的文件 ，你去看看哦！', 'There are still a few unsorted files in “My Documents” on the old computer, go take a look!'],
+    ['打开「文件」，进入「我的文档」里的「未整理」，看看里面有什么吧！', 'Open Files, then go to My Documents → Unsorted. See what you can find there!'],
   ]);
   // More reflective, speaking as though a half-remembered detail has resurfaced.
   lines('xueli.chapter-02', 'wcr_new', [
@@ -2974,6 +2979,25 @@ globalThis.SnowleyChapterEightCopy = {
     batchId: (_s, id) => id,
     sideMessages: (_s, room) => D.sideChats[room]?.messages || [],
   };
+  // Ordinary contacts wait during authored scenes. Keep their queued replies
+  // and remaining delays intact; plot messages continue through the same model.
+  const M=globalThis.StillwaterChatModel;
+  if(!M)return;
+  const advanceChat=M.advance,checkIn=M.checkIn;
+  const socialPaused=record=>!!globalThis.SnowleyStoryFocus?.()||
+    !!record.story.opening?.queue.length||!record.story.delivered.includes('xueli.remote-ready');
+  M.advance=(record,ms,options)=>{
+    if(!socialPaused(record))return advanceChat(record,ms,options);
+    const pending=record.pending;
+    record.pending=pending.filter(reply=>reply.kind!=='social');
+    try{return advanceChat(record,ms,{...options,proactive:false});}
+    finally{
+      const remaining=record.pending;
+      record.pending=pending.filter(reply=>reply.kind==='social'||remaining.includes(reply))
+        .concat(remaining.filter(reply=>!pending.includes(reply)));
+    }
+  };
+  M.checkIn=(record,...args)=>socialPaused(record)?null:checkIn(record,...args);
 })();
 
 /* Desktop messenger: fixed story + opt-in Worker AI + offline fallback. */
@@ -4970,8 +4994,8 @@ const xueliModule12=(()=>{
 const CHAPTER_SEVEN_EYE_OPENING = {
   title: {zh:'未知信息',en:'Unknown Message'},
   lines: {
-    zh:['好久不见，我很想你们...','你可以看到这些字吗...','太好了...','我不知道自己还能坚持多久...','你现在去文件夹...','快去...','快...'],
-    en:["Long time no see, I've missed you all...",'Can you see these words...','That’s great...',"I don’t know how much longer I can hold on...",'Go to the folder now...','Go, quickly...','Hurry...']
+    zh:['好久不见，我很想你们...','你可以看到这些字吗...','太好了...','我不知道自己还能坚持多久...','你现在去「文件」...','快去...','快...'],
+    en:["Long time no see, I've missed you all...",'Can you see these words...','That’s great...',"I don’t know how much longer I can hold on...",'Open Files now...','Go, quickly...','Hurry...']
   }
 };
 const CHAPTER_SEVEN_DOCUMENTS = [
@@ -11178,12 +11202,12 @@ const ASSETS = {
     "en": "WeChat"
   },
   "app-files": {
-    "zh": "文件夹",
+    "zh": "文件",
     "en": "Files"
   },
   "app-browser": {
-    "zh": "浏览器",
-    "en": "Browser"
+    "zh": "资料搜索",
+    "en": "Source search"
   },
   "app-casebook": {
     "zh": "调查笔记",
@@ -11292,8 +11316,8 @@ const UI_COPY = {
     "en": "Remote connection / SNOWLEY-PC"
   },
   "start": {
-    "zh": "先打开旧电脑里的拍照备忘。",
-    "en": "Open the photo notes on the old computer."
+    "zh": "先打开「文件」，阅读旧电脑里的拍照备忘。",
+    "en": "Open Files and read the photo notes on the old computer."
   },
   "afterNote": {
     "zh": "周刊里那张合影，谁拍的？",
@@ -11332,16 +11356,16 @@ const UI_COPY = {
     "en": "Write down what you've found. Just a few words is fine."
   },
   "noResults": {
-    "zh": "公开资料中没有找到。私人文件请到文件夹中查看。",
+    "zh": "公开资料中没有找到。私人文件请到「文件」中查看。",
     "en": "No public sources found. Check Files for private documents."
   },
   "success": {
-    "zh": "记下这条调查推断了，仍不能证明他实际到访。",
-    "en": "Noted. But we still can't say for sure whether he actually went."
+    "zh": "",
+    "en": ""
   },
   "newMessage": {
-    "zh": "调查记录已保存。可以到我的文档中继续查找。",
-    "en": "Your investigation has been saved. Continue looking in My Documents."
+    "zh": "调查记录已保存。打开「文件」，进入「我的文档」继续查找。",
+    "en": "Your investigation has been saved. Open Files, then go to My Documents to continue looking."
   },
   "optional": {
     "zh": "镇上其他消息",
@@ -11818,13 +11842,13 @@ const FIRST_CHAPTER_DOCUMENTS = [
 const HINTS = {
   "zh": [
     "周年报道有张照片，看看图注的摄影署名。",
-    "搜一下照相馆的名字，店主是谁？",
-    "对照备忘中想找的照片，再查看本地邮件中的约见安排。"
+    "用「资料搜索」搜一下照相馆的名字，店主是谁？",
+    "对照备忘中想找的照片，再打开「邮件」查看约见安排。"
   ],
   "en": [
     "There's a photo in the anniversary article. Check the credit beneath it.",
-    "Look up the photo studio. Who owns it?",
-    "Compare the photo Churen mentions in his notes with the appointment email saved on the computer."
+    "Use Source search to look up the photo studio. Who owns it?",
+    "Compare the photo Churen mentions in his notes with the appointment email in Mail."
   ]
 };
 
@@ -13243,14 +13267,14 @@ const review=(chapter,family,id,sources,focus,line='main')=>specs.push({id:`c${c
 const install=(chapter,app)=>specs.push({id:`c${chapter}-install-${app}`,chapter,line:'main',operation:{kind:'install',app}});
 const scope=(family,...ids)=>({family,ids});
 
-source(1,'note','local',null,['先从这台电脑原本留下的东西开始。','Start with what was already left on this computer.'],['打开文件，看看摄影课程里的本地备忘。','Open Files and look for the local photography-course notes.']);
+source(1,'note','local',null,['先从这台电脑原本留下的东西开始。','Start with what was already left on this computer.'],['打开「文件」，看看摄影课程里的本地备忘。','Open Files and look for the local photography-course notes.']);
 source(1,'weekly','web',['静水旅馆十九周年','Stillwater Hotel nineteenth anniversary'],['那张合影应该有公开的来历。','The group photo should have a public source.'],['回看拍照备忘中旅馆的完整名称，去公开报道里查它的周年活动。','Revisit the hotel’s full name in the photo notes, then look for its anniversary report.'],{from:'note',leadTo:['profile','reply']});
 source(1,'profile','web',['青鸟照相馆','Bluebird Photo'],['合影的拍摄者也许保留着原件。','The photographer may still have the originals.'],['重新查看周年报道的摄影署名，再寻找这家照相馆的店主。','Recheck the anniversary report’s photo credit, then identify the studio’s owner.'],{from:'weekly',leadTo:['reply']});
 source(1,'directory','web',['青鸟照相馆','Bluebird Photo'],['约见地点需要一个可以核实的地址。','The appointment needs a verifiable location.'],['商户目录可以帮助你核对照相馆的地点。','The business directory can confirm the photo studio’s location.'],{from:'profile'});
-source(1,'reply','local',null,['公开报道之外，还有私人的约见安排。','The appointment was arranged privately, beyond the public reports.'],['打开旧电脑的邮件程序，对照楚人想看的原件和约定的时间、地点。','Open the PC’s Mail app and compare the originals Churen wanted with the appointment details.'],{from:'note'});
+source(1,'reply','local',null,['公开报道之外，还有私人的约见安排。','The appointment was arranged privately, beyond the public reports.'],['打开「邮件」，对照楚人想看的照片和约定的时间、地点。','Open Mail and compare the photo Churen wanted to see with the agreed time and place.'],{from:'note'});
 review(1,'churen',1,['note','profile','directory','reply'],['核对邮件发件人、照相馆地点及纸质合影和原底片，姓氏与名字分别选择。','Check the sender, the studio, and the paper group photo and original negatives. Choose surname and given name separately.']);
 
-source(1,'local-investigation-note','local',null,['下一条线索仍在电脑里。','The next lead is still on this computer.'],['去我的文档的未整理文件夹，阅读留给找人的文本。','Look in My Documents, Unsorted, for the text left for the person searching.'],{afterReview:true});
+source(1,'local-investigation-note','local',null,['下一条线索仍在电脑里。','The next lead is still on this computer.'],['打开「文件」，进入「我的文档」里的「未整理」文件夹，阅读留给找人的文本。','Open Files, then go to My Documents → Unsorted and read the text left for the person searching.'],{afterReview:true});
 source(2,'NEWS-007','web',['河湾社区中心','Riverbend Community Centre'],['本地线索里提到的地点值得查查。','Look into the place named in the local clue.'],['重看本地文本里的地点和2007年4月，寻找招聘现场的报道。','Recheck the place and April 2007 in the local text, then find the recruitment report.'],{from:'local-investigation-note',leadTo:['NEWS-017','NEWS-018']});
 source(2,'NEWS-017','web',['湖区设施管理公司','Lake District Facilities Management Company'],['招聘方当时作出了什么承诺？','What did the recruiter promise at the time?'],['用招聘报道里公司的完整名称查旧广告。','Use the company’s full name from the recruitment report to find its older advertisement.'],{from:'NEWS-007',review:scope('annie',2,3)});
 source(2,'NEWS-018','web',['露西·沃克','Lucy Walker'],['找工作之后失去联系的人，可能留下寻人启事。','A worker who lost contact may have a missing-person notice.'],['回看招聘报道中提到的姐妹姓名，查失踪者的完整姓名。','Recheck the sisters’ names in the report and look up the missing woman’s full name.'],{from:'NEWS-007',review:scope('annie',1,3)});
@@ -13266,13 +13290,13 @@ source(2,'CH4-14','web',['新生计划','New Life Programme'],['旧问题可能�
 review(2,'annie',5,['CH4-14'],['在卧底报道中核对宿舍的完整地址。','Check the complete dormitory address in the undercover report.']);
 source(2,'CH4-16','web',['湖区设施管理公司','Lake District Facilities Management Company'],['公司的招牌不一定说明谁有决定权。','A company’s name does not establish who controls it.'],['查有关公司投票权与合同争议的公开新闻。','Look for the public report on voting rights and contract disputes.'],{review:scope('annie',6),optional:true});
 review(2,'annie',6,['CH4-16'],['查看78%投票权由谁持有，再核对实际控制方。','Check who holds 78% of the voting rights to identify the actual controller.']);
-source(2,'CH5-MAIL-0711','police',['0711','0711'],['车辆的安排可能另有内部记录。','The transport arrangements may have an internal record.'],['把7月11日巴士的出警记录与内部邮箱放在一起查。','Compare the July 11 bus dispatch record with Internal mail.'],{section:'mail',review:scope('annie',7),optional:true});
-source(2,'CH5-NOTICE-0711','police',['0711','0711'],['还有同编号的另一份文件。','There is another file under the same reference.'],['同一次邮箱检索会同时返回补充调查和内部工作通知，分别阅读。','The same mail query returns both the supplemental investigation and the internal work notice. Read both.'],{section:'mail',review:scope('annie',7),optional:true});
+source(2,'CH5-MAIL-0711','police',['0711','0711'],['车辆的安排可能另有内部记录。','The transport arrangements may have an internal record.'],['打开「警局内部终端」，把7月11日巴士的出警记录与「内部邮件」放在一起查。','Open the Police terminal and compare the July 11 bus dispatch record with Internal mail.'],{section:'mail',review:scope('annie',7),optional:true});
+source(2,'CH5-NOTICE-0711','police',['0711','0711'],['还有同编号的另一份文件。','There is another file under the same reference.'],['在「警局内部终端」的「内部邮件」中，同一次检索会同时返回补充调查和内部工作通知，分别阅读。','In the Police terminal’s Internal mail, the same query returns both the supplemental investigation and the internal work notice. Read both.'],{section:'mail',review:scope('annie',7),optional:true});
 source(2,'CH5-08','web',['科技洗礼','Technological Baptism'],['活动地点可以解释车辆的安排。','The event location can explain the transport plan.'],['从内部通知里的活动名称，查位体教的公开公告。','Look up the event named in the internal notice in the church’s public announcement.'],{from:'CH5-NOTICE-0711',review:scope('annie',7),optional:true,requires:['CH5-NOTICE-0711']});
 review(2,'annie',7,['CH5-MAIL-0711','CH5-NOTICE-0711','CH5-08'],['核对活动公告中明确写出的举办区域。','Check the area explicitly named in the event announcement.']);
 source(2,'CH5-CASE-0711','police',['马修·里德','Matthew Reed'],['区分春季的争执和夏季的拦车事件。','Distinguish the spring dispute from the summer bus interception.'],['在案件档案中查出警警员，核对2007年7月11日的记录。','Look up the responding officer in Case files and check the record dated 11 July 2007.'],{section:'cases',review:scope('annie',8),optional:true});
 review(2,'annie',8,['CH5-CASE-0711'],['用0711出警记录的出警警员，分开选择姓氏和名字。','Use the responding officer in dispatch record 0711, selecting surname and given name separately.']);
-source(2,'CH6-POLICE-MAIL-URGENT','police',['诺拉·贝尔','Nora Bell'],['后来的一封报告可能补上她的去向。','A later report may establish where she went.'],['在内部邮箱查看前台写的紧急报告，结合访客安排。','Read the receptionist’s urgent report in Internal mail alongside the visitor arrangements.'],{section:'mail',review:scope('annie',9),optional:true});
+source(2,'CH6-POLICE-MAIL-URGENT','police',['诺拉·贝尔','Nora Bell'],['后来的一封报告可能补上她的去向。','A later report may establish where she went.'],['打开「警局内部终端」，在「内部邮件」查看前台写的紧急报告，结合访客安排。','Open the Police terminal and read the receptionist’s urgent report in Internal mail alongside the visitor arrangements.'],{section:'mail',review:scope('annie',9),optional:true});
 review(2,'annie',9,['CH6-POLICE-MAIL-NORA','CH6-POLICE-MAIL-URGENT'],['把访客安排与紧急报告中的到访地点对应起来，核对2007年的调查地点。','Compare the visitor arrangements with the urgent report to establish the place visited in 2007.']);
 
 source(3,'hotel-open-day','web',['静水旅馆','Stillwater Hotel'],['回到最初出现过的旅馆。','Return to the hotel from the beginning.'],['新解锁的公开资料是周年开放日节目单，注意工作人员名单。','The newly available source is the anniversary open-day programme. Pay attention to the staff list.'],{review:scope('nora',1,2,3)});
@@ -13281,12 +13305,12 @@ source(3,'hotel-cleared-room','web',['诺拉·贝尔','Nora Bell'],['同一个�
 review(3,'nora',1,['hotel-open-day','hotel-fifth-floor'],['把节目单中的员工全名与五楼事件里负责开门的员工对应起来。','Match the employee’s full name in the programme with the person who opened the door in the fifth-floor incident.']);
 review(3,'nora',2,['hotel-fifth-floor'],['查看该员工在报道里担任的工作。','Check the employee’s job in the incident report.']);
 review(3,'nora',3,['hotel-cleared-room'],['比较客人和前台所说的清房时间，核对异常。','Compare the guest’s and receptionist’s accounts of when the room was cleared.']);
-source(3,'blog-home','web',['http://laowang.blog.test/','http://laowang.blog.test/'],['新的留言里有一个完整网址。','A new message contains a complete address.'],['返回微信查看？？？的博客网址，把它复制到旧电脑原来的检索框。','Read the blog address from ？？？ in WeChat and copy it into the PC’s original search box.'],{review:scope('nora',4)});
+source(3,'blog-home','web',['http://laowang.blog.test/','http://laowang.blog.test/'],['新的留言里有一个完整网址。','A new message contains a complete address.'],['返回「微信」查看？？？的博客网址，把它复制到「资料搜索」的检索框。','Read the blog address from ？？？ in WeChat and copy it into the search box in Source search.'],{review:scope('nora',4)});
 source(3,'BLOG-04','link',null,['博主也抱怨过一次公开活动。','The blogger also complained about a public event.'],['在博客文章列表最后，阅读“垃圾大赛，避雷”，注意活动名称。','Read the last post, “Garbage Competition, Avoid It”, and note the event’s name.'],{from:'blog-home',review:scope('nora',4)});
 source(3,'NEWS-016','web',['金苹果派烘焙大赛','Golden Apple Pie Baking Competition'],['公开活动留下的报道可以核对博主身份。','A public event report can identify the blogger.'],['从比赛篇里找活动全称，再查当年的新闻。','Use the competition’s full name from the post to find the contemporary report.'],{from:'BLOG-04',review:scope('nora',4)});
 review(3,'nora',4,['BLOG-04','NEWS-016'],['对照比赛新闻和博客里搬桌子领奖的经历，核对作者姓名。','Compare the report with the blogger’s account of moving tables and receiving a prize to identify the author.']);install(3,'viety');
 
-source(4,'CH4-01','viety',null,['桌面上新装的软件是这一段的起点。','The newly installed desktop program is this stage’s starting point.'],['打开VIETY的公开介绍；更深入的检索仍使用原资料搜索。','Open VIETY’s public introduction. Further searches still belong in Source search.'],{review:scope('viety',1,2,3,4,5),leadTo:['CH4-06','CH4-07','CH4-08','CH4-09','CH4-04','CH4-11','CH4-13']});
+source(4,'CH4-01','viety',null,['桌面上新装的软件是这一段的起点。','The newly installed desktop program is this stage’s starting point.'],['打开VIETY的公开介绍；更深入的检索仍使用「资料搜索」。','Open VIETY’s public introduction. Further searches still belong in Source search.'],{review:scope('viety',1,2,3,4,5),leadTo:['CH4-06','CH4-07','CH4-08','CH4-09','CH4-04','CH4-11','CH4-13']});
 source(4,'CH4-06','web',['初识礼','First Meeting Rite'],['新成员指南解释了正式加入的方式。','The new-member guide explains how to join formally.'],['查看VIETY首页的新成员指南，记下入教仪式的名称。','Read the new-member guide on VIETY’s home page and note the joining ceremony.'],{review:scope('viety',1),leadTo:['CH4-07']});
 source(4,'CH4-07','web',['初识礼','First Meeting Rite'],['入门仪式之后，还提到了另一种仪式。','The introductory ceremony points to another rite.'],['回看初识礼说明最后几段，沿着下一种仪式继续查。','Revisit the last paragraphs of the introductory rite and follow the next ceremony.'],{from:'CH4-06',review:scope('viety',2),leadTo:['CH4-08']});
 source(4,'CH4-08','web',['坦言礼','Confession Rite'],['被记录下来的讲述有一个专门的名称。','The recorded accounts have a specific name.'],['重看初识礼结尾出现的仪式，再留意它怎样称呼录音。','Follow the rite named at the end of the introductory leaflet, then note what it calls its recordings.'],{from:'CH4-07',review:scope('viety',2)});
@@ -13308,19 +13332,19 @@ source(5,'CH5-01','web',['保罗·米勒','Paul Miller'],['从失踪物品的主
 specs.push({id:'c5-file-news',chapter:5,line:'main',operation:{kind:'file',target:'CH5-01',folder:'unresolved-cases'}});
 source(5,'CH5-02','web',['银色袖珍录音机','silver pocket recorder'],['少了一件随身物品。','A personal item is missing.'],['回看遗物报道里少了什么，再用物品的完整名称查新闻。','Recheck which personal item was missing, then search its full description in the news.'],{from:'CH5-01',review:scope('matthew',1),leadTo:['CH5-03','CH5-EV-0719']});
 source(5,'CH5-03','web',['橡树街旧货店','Oak Street Secondhand Shop'],['物品上的小纸片可能比物品本身更有用。','The small label may be more useful than the object itself.'],['回看录音机新闻里的旧货店名称，查证物标签报道中的编号前缀。','Look up the secondhand shop from the recorder report and inspect the evidence-label prefix.'],{from:'CH5-02',review:scope('matthew',1),leadTo:['CH5-EV-0719','CH5-EV-0718']});install(5,'police');
-source(5,'CH5-EV-0719','police',['EV','EV'],['物品的登记历史可以排出时间线。','The item’s registration history can establish a timeline.'],['在警局终端的证物记录中查询标签前缀，打开录音机的历史记录。','Use the label prefix in the police terminal’s Evidence records and open the recorder’s history.'],{from:'CH5-03',section:'evidence',review:scope('matthew',1)});
+source(5,'CH5-EV-0719','police',['EV','EV'],['物品的登记历史可以排出时间线。','The item’s registration history can establish a timeline.'],['打开「警局内部终端」，进入「证物记录」，查询标签前缀，打开录音机的历史记录。','Open the Police terminal, go to Evidence records, search the label prefix and open the recorder’s history.'],{from:'CH5-03',section:'evidence',review:scope('matthew',1)});
 source(5,'CH5-EV-0718','police',['EV','EV'],['不要只检查一件证物。','Inspect more than one piece of evidence.'],['同一证物列表里还有别的物品。逐一比较状态，找另一件遗失物。','Compare the other items’ states in the same evidence list to find another missing item.'],{section:'evidence',review:scope('matthew',2)});
 source(5,'CH5-CASE-0526','police',['保罗·米勒','Paul Miller'],['遗失物的流转可能记在案件记录里。','The missing item’s transfers may be recorded in a case file.'],['切换到案件档案，查保罗命案，比较录像带最后交给了什么职务的人。','Switch to Case files, find Paul’s homicide and check the role of the videotape’s last recipient.'],{from:'CH5-EV-0718',section:'cases',review:scope('matthew',3)});
 source(5,'CH5-05','web',['雪梨镇警察局','Snowley Police Department'],['公开活动也会留下警员的姓名。','Public events also leave officers’ names in print.'],['查警局的公开报道，从开放日报道找到现场警员的完整姓名。','Search public reports about the police department and find the officer’s full name in its open-day report.'],{review:scope('matthew',3,4),leadTo:['CH5-PERSON-ALAN','CH5-MAIL-CP0602','CH5-CASE-CP0602','CH5-PERSON-043']});
 source(5,'CH5-PERSON-ALAN','police',['艾伦·普莱斯','Alan Price'],['公开报道中的警员，在内部资料里是什么职务？','What role does the publicly named officer hold internally?'],['将开放日报道中的完整姓名放进案件档案，查看人员资料。','Use the full name from the open-day report in Case files to inspect the personnel record.'],{from:'CH5-05',section:'cases',review:scope('matthew',3)});
 source(5,'CH5-06','web',['为民除害','Public Service'],['警局宣称的活动也留下过投诉。','An advertised police activity also led to a complaint.'],['重看开放日报道结尾的活动名称，再查这项活动的新闻。','Recheck the activity named at the open-day report’s end and search its news report.'],{from:'CH5-05',review:scope('matthew',4),leadTo:['CH5-MAIL-CP0602','CH5-CASE-CP0602','CH5-PERSON-043']});
-source(5,'CH5-MAIL-CP0602','police',['为民除害','Public Service'],['投诉本身可能保存在另一种记录里。','The complaint itself may be kept in a different kind of record.'],['切换警局内部邮箱，用活动名称查投诉转办邮件，记下投诉编号。','Switch to Internal mail and use the activity name to find its complaint referral and reference.'],{from:'CH5-06',section:'mail',review:scope('matthew',4),leadTo:['CH5-CASE-CP0602','CH5-PERSON-043']});
+source(5,'CH5-MAIL-CP0602','police',['为民除害','Public Service'],['投诉本身可能保存在另一种记录里。','The complaint itself may be kept in a different kind of record.'],['在「警局内部终端」中切换到「内部邮件」，用活动名称查投诉转办邮件，记下投诉编号。','In the Police terminal, switch to Internal mail and use the activity name to find its complaint referral and reference.'],{from:'CH5-06',section:'mail',review:scope('matthew',4),leadTo:['CH5-CASE-CP0602','CH5-PERSON-043']});
 source(5,'CH5-CASE-CP0602','police',['CP-0602','CP-0602'],['投诉后来怎样被处理？','How was the complaint handled afterwards?'],['将转办邮件中的投诉编号放进案件档案，关注记录修改人。','Use the complaint reference from the mail in Case files and inspect who modified it.'],{from:'CH5-MAIL-CP0602',section:'cases',review:scope('matthew',4),leadTo:['CH5-PERSON-043']});
 source(5,'CH5-PERSON-043','police',['043','043'],['署名只有编号，也能继续查。','A signature that is only a number can still be followed.'],['用投诉处理记录中的三位警员编号，查询人员资料。','Use the three-digit officer code from the complaint record to find the personnel file.'],{from:'CH5-CASE-CP0602',section:'cases',review:scope('matthew',4)});
 source(5,'CH5-07','web',['马修·里德','Matthew Reed'],['负责命案的警员也处理过别的事情。','The homicide investigator handled other incidents too.'],['在公开新闻中查这位警员的完整姓名，阅读白色巴士报道。','Search the officer’s full name in public news and read the white-bus report.'],{review:scope('matthew',5,6),leadTo:['CH5-CASE-0711','CH5-MAIL-0711','CH5-NOTICE-0711']});
 source(5,'CH5-CASE-0711','police',['马修·里德','Matthew Reed'],['现场经过需要内部记录印证。','The incident needs to be checked against its internal record.'],['在案件档案查同一警员，打开7月11日出警记录，留意正文里的案件编号。','Look up the same officer in Case files, open the July 11 dispatch record and note its case reference.'],{from:'CH5-07',section:'cases',review:scope('matthew',5,6),leadTo:['CH5-MAIL-0711','CH5-NOTICE-0711']});
-source(5,'CH5-MAIL-0711','police',['0711','0711'],['案件记录外，还可能有事后的补充。','There may be follow-up records outside the case file.'],['你已找到出警编号。切换内部邮箱查询同一编号，两份文件会同时出现。','You have the dispatch reference. Search it in Internal mail; both files appear together.'],{from:'CH5-CASE-0711',section:'mail',review:scope('matthew',5)});
-source(5,'CH5-NOTICE-0711','police',['0711','0711'],['同一个编号还有另一份重要文件。','Another important file shares the same reference.'],['内部邮箱里，同一编号还对应一份内部工作通知。两份文件会一起出现在检索结果里。','In Internal mail, the same reference also identifies an internal work notice. Both files appear together in the search results.'],{from:['CH5-CASE-0711','CH5-MAIL-0711'],section:'mail',review:scope('matthew',6)});
+source(5,'CH5-MAIL-0711','police',['0711','0711'],['案件记录外，还可能有事后的补充。','There may be follow-up records outside the case file.'],['你已找到出警编号。在「警局内部终端」中切换到「内部邮件」，查询同一编号，两份文件会同时出现。','You have the dispatch reference. In the Police terminal, switch to Internal mail and search it; both files appear together.'],{from:'CH5-CASE-0711',section:'mail',review:scope('matthew',5)});
+source(5,'CH5-NOTICE-0711','police',['0711','0711'],['同一个编号还有另一份重要文件。','Another important file shares the same reference.'],['在「警局内部终端」的「内部邮件」里，同一编号还对应一份内部工作通知。两份文件会一起出现在检索结果里。','In the Police terminal’s Internal mail, the same reference also identifies an internal work notice. Both files appear together in the search results.'],{from:['CH5-CASE-0711','CH5-MAIL-0711'],section:'mail',review:scope('matthew',6)});
 review(5,'matthew',1,['CH5-EV-0719'],['比较每条历史记录的经手人，找到最后一条姓名明确的交接记录。年份固定为2007，再选择那条记录的月份和日期。','Compare the handler column and find the last handover entry that names its handler. The year is fixed at 2007; choose that entry’s month and day separately.']);
 review(5,'matthew',2,['CH5-EV-0718'],['根据证物详情中的遗失状态选择物品，选项本身不会显示状态。','Choose the item whose evidence detail says Lost; the answer options do not display states.']);
 review(5,'matthew',3,['CH5-CASE-0526','CH5-PERSON-ALAN'],['将录像带流转中的副局长职务，与人员资料的完整姓名对应起来。','Match the deputy-chief role in the videotape’s transfer history to the personnel file’s full name.']);
@@ -13334,11 +13358,11 @@ source(6,'CH6-MAIL-ANNIE','local',null,['先看看姐姐当时在向谁求助。
 source(6,'CH6-NEWS-01','web',['白桦街17号','17 White Birch Street'],['那封信里的地址曾经是什么地方？','What used to be at the address in that letter?'],['重看安妮邮件里的完整门牌，查地址与侦探事务所的报道。','Recheck the full address in Annie’s email and find the report about the detective agency.'],{...vera,from:'CH6-MAIL-ANNIE',leadTo:['CH6-NEWS-02']});
 source(6,'CH6-NEWS-02','web',['黑松信息服务公司','Black Pine Information Services'],['被保留下来的档案，交给了谁？','Who was entrusted with the surviving records?'],['重看侦探所新闻最后的档案保管公司，查它转交影像的报道。','Recheck the records custodian near the end of the agency report and find the article about the video it passed on.'],{...vera,from:'CH6-NEWS-01'});
 source(6,'CH6-NEWS-03','web',['维拉·陈','Vera Chen'],['调查别人的人，也留下过自己的采访。','The investigator has an interview of her own.'],['查记者的完整姓名，留意她谈到的爱好和电影原作。','Search the reporter’s full name and note her interests and the original film she mentions.'],{line:'vera',review:scope('vera',2,3),leadTo:['CH6-VERA-NOTE-02']});
-source(6,'CH6-VERA-HOME','web',['http://vera-chen.home.test/','http://vera-chen.home.test/'],['新的留言提到了她留下笔记的地方。','A new message points to where she kept her notes.'],['读过彼得报道后，查看？？？发来的网站网址，在原检索框查询。','After reading the Peter report, check the website address sent by ？？？ and use the original search box.'],{line:'vera',review:scope('vera',2,3)});
+source(6,'CH6-VERA-HOME','web',['http://vera-chen.home.test/','http://vera-chen.home.test/'],['新的留言提到了她留下笔记的地方。','A new message points to where she kept her notes.'],['读过彼得报道后，查看？？？发来的网站网址，在「资料搜索」的检索框查询。','After reading the Peter report, check the website address sent by ？？？ and enter it in Source search.'],{line:'vera',review:scope('vera',2,3)});
 specs.push({id:'c6-vera-password',chapter:6,line:'vera',operation:{kind:'password'},review:scope('vera',2,3)});
 source(6,'CH6-VERA-NOTE-01','link',null,['先读她与家属见面后留下的第一份笔记。','Start with her first note after meeting the family.'],['在已经解锁的私人网站里，打开关于彼得的第一份调查笔记。','On the unlocked private site, open the first investigation note about Peter.'],{line:'vera',review:scope('vera',2,3),leadTo:['CH6-VERA-NOTE-02']});
 source(6,'CH6-VERA-NOTE-02','link',null,['她后来收到了一条可以核查的线索。','She later received a verifiable lead.'],['阅读第二份笔记的陌生来电部分，记下完整案件编号。','Read the unknown caller’s section in her second note and copy the complete case reference.'],{line:'vera',review:scope('vera',2,3)});
-source(6,'CH6-POLICE-MP-1999-041','police',['MP-1999-041','MP-1999-041'],['姓名本身不能代替内部案件编号。','A name cannot substitute for an internal case reference.'],['警局案件档案要用第二份笔记里的完整编号，姓名检索不会返回这份失踪案。','Use the full reference from the second note in police Case files. A name search will not return this missing-person file.'],{line:'vera',from:'CH6-VERA-NOTE-02',section:'cases',review:scope('vera',2,3)});
+source(6,'CH6-POLICE-MP-1999-041','police',['MP-1999-041','MP-1999-041'],['姓名本身不能代替内部案件编号。','A name cannot substitute for an internal case reference.'],['打开「警局内部终端」，在「案件档案」中使用第二份笔记里的完整编号，姓名检索不会返回这份失踪案。','Open the Police terminal and use the full reference from the second note in Case files. A name search will not return this missing-person file.'],{line:'vera',from:'CH6-VERA-NOTE-02',section:'cases',review:scope('vera',2,3)});
 source(6,'CH6-POLICE-018','police',['018','018'],['重复申请的署名值得单独核实。','Verify who signed the repeated requests.'],['从失踪案中找接待警员和申请人的三位编号，再查人员资料。','Find the receiving/requesting officer’s three-digit code in the case file and look up the personnel record.'],{line:'vera',from:'CH6-POLICE-MP-1999-041',section:'cases',review:scope('vera',2)});
 source(6,'CH6-MAIL-DRAFT','local',null,['还有一份没有真正发出去的提醒。','There is also a warning that was never actually sent.'],['查看？？？发来的邮件草稿附件；它仍然是未发送的草稿。','Check the email-draft attachment sent by ？？？. It remains an unsent draft.'],{line:'vera',review:scope('vera',3)});
 review(6,'vera',1,['CH6-NEWS-02'],['核对谁代为转交视频，以及视频里自称是谁。','Check who passed on the video and whom the man claims to be.'],'vera');
@@ -13346,11 +13370,11 @@ review(6,'vera',2,['CH6-VERA-NOTE-02','CH6-POLICE-MP-1999-041','CH6-POLICE-018']
 review(6,'vera',3,['CH6-POLICE-MP-1999-041'],['逐条查看驳回申请下方的审批人，核对谁一直拒绝重查。','Inspect the approver beneath the rejected requests to identify who kept refusing a new investigation.'],'vera');
 const hotel={line:'hotel',review:scope('hotel',4,5,6)};
 source(6,'CH6-MAIL-PRICE','local',null,['另一封求助邮件指向妹妹留下的物品。','The other request for help points to the sister’s belongings.'],['阅读安妮写给普莱斯的邮件，留意照片中的行李。','Read Annie’s email to Price and note the luggage in the photograph.'],{...hotel,leadTo:['CH6-EV-1996-083','CH6-POLICE-MAIL-PRICE']});
-source(6,'CH6-EV-1996-083','police',['蓝色行李箱','Blue suitcase'],['旧物的发现地点，可能比物品本身更重要。','Where an old item was found may matter more than the item itself.'],['在警局证物记录里查那只箱子，核对EV编号、登记年份与发现地点。','Find the suitcase in police Evidence records and check its EV reference, year and discovery location.'],{...hotel,from:'CH6-MAIL-PRICE',section:'evidence'});
-source(6,'CH6-POLICE-MAIL-PRICE','police',['安妮·沃克','Annie Walker'],['求助邮件有没有得到过内部回复？','Was there an internal reply to the request for help?'],['在同一个内部邮箱里查安妮的完整姓名，阅读关于露西失踪案的回复。','Search Annie’s full name in the same Internal mail system and read the reply about Lucy’s disappearance.'],{...hotel,from:'CH6-MAIL-PRICE',section:'mail',leadTo:['CH6-POLICE-MAIL-NORA','CH6-POLICE-MAIL-URGENT']});
-source(6,'CH6-POLICE-MAIL-NORA','police',['诺拉·贝尔','Nora Bell'],['接待这位客人的前台，也问过一些问题。','The receptionist expecting this visitor had questions too.'],['用回复中提到的前台全名查内部邮箱，阅读访客安排。','Use the receptionist’s full name from the reply in Internal mail and read the visitor arrangements.'],{...hotel,from:'CH6-POLICE-MAIL-PRICE',section:'mail',leadTo:['CH6-POLICE-MAIL-URGENT']});
+source(6,'CH6-EV-1996-083','police',['蓝色行李箱','Blue suitcase'],['旧物的发现地点，可能比物品本身更重要。','Where an old item was found may matter more than the item itself.'],['打开「警局内部终端」，在「证物记录」里查那只箱子，核对EV编号、登记年份与发现地点。','Open the Police terminal, find the suitcase in Evidence records and check its EV reference, year and discovery location.'],{...hotel,from:'CH6-MAIL-PRICE',section:'evidence'});
+source(6,'CH6-POLICE-MAIL-PRICE','police',['安妮·沃克','Annie Walker'],['求助邮件有没有得到过内部回复？','Was there an internal reply to the request for help?'],['在「内部邮件」中搜索安妮的完整姓名，阅读关于露西失踪案的回复。','In the Police terminal’s Internal mail, search Annie’s full name and read the reply about Lucy’s disappearance.'],{...hotel,from:'CH6-MAIL-PRICE',section:'mail',leadTo:['CH6-POLICE-MAIL-NORA','CH6-POLICE-MAIL-URGENT']});
+source(6,'CH6-POLICE-MAIL-NORA','police',['诺拉·贝尔','Nora Bell'],['接待这位客人的前台，也问过一些问题。','The receptionist expecting this visitor had questions too.'],['在「警局内部终端」的「内部邮件」中，用回复中提到的前台全名查询，阅读访客安排。','In the Police terminal’s Internal mail, search the receptionist’s full name from the reply and read the visitor arrangements.'],{...hotel,from:'CH6-POLICE-MAIL-PRICE',section:'mail',leadTo:['CH6-POLICE-MAIL-URGENT']});
 source(6,'CH6-NEWS-BASEMENT','web',['静水旅馆地下室','Stillwater Hotel basement'],['邮件里被要求准备的地方，还有公开传闻。','The place mentioned in the arrangements also has public reports.'],['回看访客邮件中的钥匙和房间位置，再查询旅馆的那个区域。','Recheck the keys and room location in the visitor email, then search that part of the hotel.'],{...hotel,from:'CH6-POLICE-MAIL-NORA'});
-source(6,'CH6-POLICE-MAIL-URGENT','police',['诺拉·贝尔','Nora Bell'],['接待安排之后，前台还写过后续报告。','The receptionist wrote a follow-up after the arrangements.'],['在同一姓名的内部邮箱结果里，打开后来那封紧急报告，比较事情是否按安排发生。','Open the later urgent report under the same name in Internal mail and compare the events with the arrangements.'],{...hotel,from:'CH6-POLICE-MAIL-NORA',section:'mail'});
+source(6,'CH6-POLICE-MAIL-URGENT','police',['诺拉·贝尔','Nora Bell'],['接待安排之后，前台还写过后续报告。','The receptionist wrote a follow-up after the arrangements.'],['在「警局内部终端」的「内部邮件」中，从同一姓名的检索结果里打开后来那封紧急报告，比较事情是否按安排发生。','In the Police terminal’s Internal mail, open the later urgent report under the same name and compare the events with the arrangements.'],{...hotel,from:'CH6-POLICE-MAIL-NORA',section:'mail'});
 source(6,'CH6-NEWS-DYLAN','web',['斯蒂芬·迪伦','Stephen Dylan'],['了解机构的最高负责人，也是调查的一部分。','Learning about the head of the institution is part of the investigation.'],['公开人物专题可以核对警局局长的身份；这一步不要求完成另一条调查线。','A public profile can establish the police chief’s identity. It does not require completing the other investigation line.'],{line:'hotel',review:scope('hotel',6)});
 review(6,'hotel',4,['CH6-EV-1996-083','CH6-POLICE-MAIL-PRICE','CH6-POLICE-MAIL-URGENT'],['把箱子发现地点、普莱斯的安排和前台所见对应起来，核对到访地点。','Compare the suitcase’s discovery location, Price’s arrangements and the receptionist’s account to establish the destination.'],'hotel');
 review(6,'hotel',5,['CH6-POLICE-MAIL-NORA','CH6-POLICE-MAIL-URGENT'],['比较最初的访客安排与紧急报告，核对是谁发出安排。','Compare the original visitor arrangements with the urgent report to establish who made the arrangements.'],'hotel');
@@ -13983,9 +14007,9 @@ function hydrate(value) {
 
 function objective(state) {
   if (chapter1Verified(state)) {
-    if (!chapter2Started(state)) return ['到我的文档里看看尚未整理的文件。','Look through the unsorted files in My Documents.'];
+    if (!chapter2Started(state)) return ['打开「文件」，进入「我的文档」里的「未整理」。','Open Files, then go to My Documents → Unsorted.'];
     if (unlockedChapter(state)>=3) return [chapterLabel(3)+'已开启，也可以回填之前的调查笔记。',chapterLabel(3,'en')+' is open. You can also revisit earlier notes.'];
-    return discoveryStage(state)===2 ? ['从本地线索中找出关键词，再到浏览器检索。','Take keywords from the local note and search in the browser.'] : ['对照读过的资料，继续调查。','Compare the sources you have read and keep investigating.'];
+    return discoveryStage(state)===2 ? ['从本地线索中找出关键词，再到「资料搜索」检索。','Take keywords from the local note and look them up in Source search.'] : ['对照读过的资料，继续调查。','Compare the sources you have read and keep investigating.'];
   }
   const key = state.completed ? 'newMessage' : !state.read.includes('note') ? 'start' :
     unlockedApps(state).includes('casebook') ? 'afterProfile' : 'afterNote';
@@ -14087,11 +14111,11 @@ function guideCopy(state,memo,step,lang='zh'){
  if(op.kind==='read'){
   const name=title(op.target,lang),app=op.system==='local'&&BY_ID[op.target].entryPoint==='mail'?(en?'Mail':'邮件'):appLabel(op.system,lang);
   let explicit;
-  if(op.query){const query=op.query[lang],section=op.section?({cases:['案件档案','Case files'],evidence:['证物记录','Evidence records'],mail:['内部邮箱','Internal mail']})[op.section][en?1:0]:'';
+  if(op.query){const query=op.query[lang],section=op.section?({cases:['案件档案','Case files'],evidence:['证物记录','Evidence records'],mail:['内部邮件','Internal mail']})[op.section][en?1:0]:'';
    explicit=en?`Open ${app}${section?', '+section:''}, search “${query}” and read “${name}”.`:`打开${app}${section?'，进入'+section:''}，搜索「${query}」，阅读《${name}》。`;
    if(memo.found[op.target])explicit=(en?`You have already found this result. Open “${name}” in ${app}${section?', '+section:''}; use “${query}” again only if you need to locate it.`:`你已经搜到过这份资料。回到${app}${section?'的'+section:''}结果中打开《${name}》；若结果已切走，可用「${query}」重新定位。`);
   }else if(op.system==='link')explicit=en?`On the unlocked website, open “${name}” from its own list of posts or notes.`:`在已打开的网站内，从文章或笔记列表选择《${name}》。`;
-  else if(op.system==='viety')explicit=en?`Open VIETY and read “${name}” in Public information. Use the original Source search for further queries.`:`打开VIETY，在公开介绍中阅读《${name}》。后续检索仍去原来的资料搜索。`;
+  else if(op.system==='viety')explicit=en?`Open VIETY and read “${name}” in Public information. Use Source search for further queries.`:`打开VIETY，在公开介绍中阅读《${name}》。后续检索仍使用「资料搜索」。`;
   else explicit=en?`Open ${app}${op.target==='local-investigation-note'?', My Documents, Unsorted':''} and read “${name}”.`:`打开${app}${op.target==='local-investigation-note'?' → 我的文档 → 未整理':''}，阅读《${name}》。`;
   const origin=(Array.isArray(step.from)?step.from:[step.from]).find(id=>state.read.includes(id));
   if(origin)explicit=(en?`You have read “${title(origin,lang)}”. Revisit its clue if you missed the name or reference. `:`你已打开过《${title(origin,lang)}》。如果漏看了名称或编号，可以回到对应段落重新查看。`)+explicit;
@@ -14102,7 +14126,7 @@ function guideCopy(state,memo,step,lang='zh'){
   const sources=op.sources.map(id=>en?`“${title(id,lang)}”`:`《${title(id,lang)}》`).join(en?', ':'、'),q=question(state,op),prompt=q?.prompt?.[lang];
   return en?['The evidence can now be compared with an unanswered question.',`Review ${sources}. ${op.focus.en}`,`Open Casebook, ${heading}${op.family==='churen'?'':', question '+op.question}. ${prompt?prompt+' ':''}${op.focus.en} Choose your answers and click Submit for review; viewing this hint does not submit anything.`]:['可以把手里的证据与尚未核对的问题对应起来。',`回看${sources}。${op.focus.zh}`,`打开调查笔记，选择${heading}${op.family==='churen'?'':'的第'+op.question+'题'}。${op.focus.zh}手动选择答案，再点提交核对；查看提示不会代为提交。`];
  }
- if(op.kind==='install')return en?['The next stage needs its desktop program.',`The ${op.app==='viety'?'VIETY':'Police terminal'} download is unlocked. Check its existing pixel download window.`,`Resume the ${op.app==='viety'?'VIETY download from the completed chapter-three notes':'Police terminal download from the chapter-five notes or its program attachment'}. Keep the remote PC open until the bar reaches 100%, then open its desktop icon.`]:['下一段调查需要相应的桌面软件。',`${op.app==='viety'?'VIETY':'警局内部终端'}下载已经解锁，查看原来的像素下载窗口。`,`从${op.app==='viety'?'已完成的第三章笔记继续VIETY下载':'第五章笔记或程序附件继续警局内部终端下载'}，保持远程电脑开启直到进度100%，再打开桌面图标。`];
+ if(op.kind==='install')return en?['The next stage needs its desktop program.',`The ${op.app==='viety'?'VIETY':'Police terminal'} download is unlocked. Check its existing pixel download window.`,`Resume the ${op.app==='viety'?'VIETY download from the completed chapter-three Casebook':'Police terminal download from the chapter-five Casebook or its program attachment in WeChat'}. Keep the remote PC open until the bar reaches 100%, then open its desktop icon.`]:['下一段调查需要相应的桌面软件。',`${op.app==='viety'?'VIETY':'警局内部终端'}下载已经解锁，查看原来的像素下载窗口。`,`从${op.app==='viety'?'「调查笔记」已完成的第三章继续VIETY下载':'「调查笔记」的第五章或「微信」中的程序附件继续警局内部终端下载'}，保持远程电脑开启直到进度100%，再打开桌面图标。`];
  if(op.kind==='password')return en?['The password refers to something she told the public.', 'Revisit Vera’s interview and her favourite film. Use the original film, not its sequel.', 'At Vera’s private website, enter the original English title: Chrysanthemum Hero and the Peach Blossom Beast. Spaces and letter case are ignored. Unlock the site yourself; this hint does not enter a password.']:['密码与她公开提到的爱好有关。','重看维拉采访里最喜欢的电影，使用原作，不是后来重映的续作。','在维拉私人网站输入原作英文片名：Chrysanthemum Hero and the Peach Blossom Beast。空格和大小写不影响验证；提示不会自动输入或解锁。'];
  return en?['A new investigation has become available.','The six chapter-five questions have been reviewed. Open the next chapter from Casebook.',`Open Casebook and select ${heading}. This enables the existing new-mail access and notice; viewing this hint alone does not enter the chapter.`]:['新的调查已经可以开始。','第五章六题已核对，可以从调查笔记进入下一章。',`打开调查笔记，选择${heading}。进入后会开放原有的新邮件权限；查看提示本身不会进入章节。`];
 }
@@ -14318,7 +14342,7 @@ function fixedYearDateFields({year,id,draft,t}){
 function matthewCasebookView({state,t,local,escape,feedback}){
   if(!matthewStarted(state))return '';
   const select=(field,q)=>{const label=field.endsWith('Surname')?t('姓氏','Surname'):field.endsWith('Given')?t('名字','Given name'):local(q.prompt),selected=matthewChoiceId(state,field);return `<label ${q.id===3||q.id===4?'':'class="sr-only"'} for="matthew-${field}">${escape(label)}</label><select id="matthew-${field}" data-matthew-field="${field}"><option value="">${t('请选择','Choose…')}</option>${matthewAnswerOptions(state,field).map(o=>`<option value="${o.id}" ${selected===o.id?'selected':''}>${escape(local(o.label))}</option>`).join('')}</select>`;};
-  return `<section class="casebook matthew-casebook"><h1>${chapterTitle(5,t)}</h1>${!policeInstalled(state)?`<p><button type="button" data-police-open>${t('继续下载警局内部终端','Resume police terminal download')}</button></p>`:''}<p class="review-progress">${t('已核对','Reviewed')} ${MATTHEW_QUESTIONS.filter(q=>matthewQuestionVerified(state,q.id)).length} / 6</p><form id="matthew-case-form">${MATTHEW_QUESTIONS.map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.id===1?fixedYearDateFields({year:q.year,id:'matthew',draft:state.matthew.draft,t}):q.fields.length===2?`<div class="name-choice-fields">${q.fields.map(f=>`<div>${select(f,q)}</div>`).join('')}</div>`:select(q.fields[0],q)}${matthewQuestionVerified(state,q.id)?`<span class="reviewed-answer">${t('已核对','Reviewed')}</span>`:''}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${feedback?`<p id="matthew-feedback" role="status">${feedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+feedback.errors.map(id=>String(id).padStart(2,'0')).join(t('、',', ')):t('已核对。','Reviewed.')}</p>`:''}</form>${matthewComplete(state)?`<section class="complete-note" id="matthew-complete"><p>${t('六题已核对。已解锁：','All six questions have been reviewed. Unlocked: ')+chapterTitle(6,t)}</p><button data-case-chapter="6">${t('查看','Open ')+chapterTitle(6,t)}</button></section>`:''}</section>`;
+  return `<section class="casebook matthew-casebook"><h1>${chapterTitle(5,t)}</h1>${!policeInstalled(state)?`<p><button type="button" data-police-open>${t('继续下载警局内部终端','Resume Police terminal download')}</button></p>`:''}<p class="review-progress">${t('已核对','Reviewed')} ${MATTHEW_QUESTIONS.filter(q=>matthewQuestionVerified(state,q.id)).length} / 6</p><form id="matthew-case-form">${MATTHEW_QUESTIONS.map(q=>`<fieldset class="annie-question" data-question="${q.id}"><legend>${String(q.id).padStart(2,'0')} ${escape(local(q.prompt))}</legend>${q.id===1?fixedYearDateFields({year:q.year,id:'matthew',draft:state.matthew.draft,t}):q.fields.length===2?`<div class="name-choice-fields">${q.fields.map(f=>`<div>${select(f,q)}</div>`).join('')}</div>`:select(q.fields[0],q)}${matthewQuestionVerified(state,q.id)?`<span class="reviewed-answer">${t('已核对','Reviewed')}</span>`:''}</fieldset>`).join('')}<button class="primary" type="submit">${t('提交核对','Submit for review')}</button>${feedback?`<p id="matthew-feedback" role="status">${feedback.errors.length?t('本次提交还需查证的题目：','Questions to investigate further: ')+feedback.errors.map(id=>String(id).padStart(2,'0')).join(t('、',', ')):t('已核对。','Reviewed.')}</p>`:''}</form>${matthewComplete(state)?`<section class="complete-note" id="matthew-complete"><p>${t('六题已核对。已解锁：','All six questions have been reviewed. Unlocked: ')+chapterTitle(6,t)}</p><button data-case-chapter="6">${t('查看','Open ')+chapterTitle(6,t)}</button></section>`:''}</section>`;
 }
 function policeTerminalView({state,t,local,escape}){
   if(!policeInstalled(state))return '';
@@ -15078,6 +15102,10 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
   } catch { /* The in-memory gate still applies, and the original is preserved. */ }
   globalThis.SnowleyChapterSevenChatOffline=()=>chapterSevenDisconnected(getState());
   globalThis.SnowleyChapterEightChatBatchAllowed=id=>chapterEightChatBatchAllowed(getState(),id);
+  globalThis.SnowleyStoryFocus=()=>{
+    const state=getState();
+    return !state.introSeen||chapterSevenEntered(state)||state.vietyInstall?.open===true||state.policeInstall?.open===true;
+  };
   const chat = globalThis.StillwaterChat.create({ t, esc, storageKey: CHAT_KEY,
     assetBase: '../../', canPersist: () => chatWritable,followUnreadOnOpen:true,
     getRoute: () => mounted ? 'chat' : 'computer', isConversationVisible: () => !getState().directory,
@@ -15258,11 +15286,14 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     tabs.querySelector('[data-workspace="chat"]').disabled=chapterLocked;
     tabs.querySelector('[data-workspace="computer"]').disabled=!state.remoteConnected||chapterLocked||entryPending();
     tabs.setAttribute('aria-label', t('工作区', 'Workspace'));
+    tabs.querySelector('[data-case-language]').textContent=t('English','中文');
+    tabs.querySelector('[data-case-language]').setAttribute('aria-label',t('切换成英文','Switch to Chinese'));
     tabs.querySelector(':scope > span').textContent = t('雪梨镇 试玩版', 'Snowley Playtest');
     if (!active && mounted) { rememberChat(); chat.leave(); mounted = false; }
     if (active && (!mounted || lastLang !== state.lang)) {
       if (mounted) { rememberChat(); chat.leave(); }
       chat.mount(host); mounted = true;
+      host.querySelector('[data-case-language]')?.remove();
       host.querySelector('#chat-search').value = state.chatSearch;
       host.querySelector('#chat-search').dispatchEvent(new Event('input', { bubbles: true }));
       const oldPC = document.createElement('button'); oldPC.dataset.connectRemote = ''; oldPC.hidden = !state.remoteConnected;
@@ -15298,7 +15329,12 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     }
     if (event.target.closest('[data-open-chapter-mail]')) openMessages();
   });
-  tabs.addEventListener('click', event => { const value = event.target.closest('[data-workspace]')?.dataset.workspace; if (value === 'computer') connectRemote(); else if(value) switchTo(value); });
+  function toggleLanguage(){rememberScroll();rememberChat();getState().lang=getState().lang==='zh'?'en':'zh';persist();render();}
+  tabs.addEventListener('click', event => {
+    if(event.target.closest('[data-case-language]')){toggleLanguage();return;}
+    const value=event.target.closest('[data-workspace]')?.dataset.workspace;
+    if(value==='computer')connectRemote();else if(value)switchTo(value);
+  });
   host.addEventListener('input', event => { if (event.target.id === 'chat-search') { rememberChat(); persist(); } });
   host.addEventListener('click', event => {
     const target = event.target.closest('button, a'); if (!target) return;
@@ -15326,7 +15362,7 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     if(target.hasAttribute('data-ch5-install')&&policeAttachmentAvailable(getState())){switchTo('computer');installPolice();return;}
     if(target.hasAttribute('data-connect-remote')){connectRemote();return;}
     if (target.hasAttribute('data-case-language')) {
-      event.preventDefault(); getState().lang = getState().lang === 'zh' ? 'en' : 'zh'; persist(); render(); return;
+      event.preventDefault();toggleLanguage();return;
     }
     if (target.hasAttribute('data-case-action') || ['instructions', 'settings'].includes(action) || target.hasAttribute('data-ad-action')) {
       event.preventDefault(); event.stopImmediatePropagation();
@@ -15761,7 +15797,7 @@ function mailView() {
 }
 function searchHome() {
   if(chapterEightStarted(state))return `<section class="search-home"><h1>${escape(appName('browser'))}</h1></section>`;
-  return `<section class="search-home"><h1>${t('从文章里的完整名称开始。', 'Start with a full name from an article.')}</h1><p>${t('检索公开新闻、商户资料和已发表文章。私人文件请到文件夹中查看。', 'Search public news, business listings and published articles. Private files are in Files.')}</p></section>`;
+  return `<section class="search-home"><h1>${t('从文章里的完整名称开始。', 'Start with a full name from an article.')}</h1><p>${t('检索公开新闻、商户资料和已发表文章。私人文件请打开「文件」查看。', 'Search public news, business listings and published articles. Open Files to view private documents.')}</p></section>`;
 }
 function resultsView() {
   if(chapterEightStarted(state))return chapterEightResultsView({state,results:search(state,state.query),t,local,escape});
@@ -15841,7 +15877,7 @@ function appointmentView() {
   const fieldError = field => errors.some(error => error.field === field);
   const select = (field, label, errorField = field) => `<div><label for="${field}">${label}</label><select id="${field}" name="${field}" aria-invalid="${fieldError(errorField)}" ${fieldError(errorField) ? 'aria-describedby="feedback"' : ''}><option value="">${t('请选择', 'Choose…')}</option>${CHOICE_OPTIONS[field].map(o => `<option value="${o.id}" ${state.choices[field] === o.id ? 'selected' : ''}>${escape(local(o.label))}</option>`).join('')}</select></div>`;
   const retained = unmappedDraft(state.draft);
-  return `<section class="casebook"><h1 tabindex="-1">${chapterTitle(1,t)}</h1><h2>${local(UI_COPY.prompt)}</h2><p class="tutorial">${t('根据本地备忘、公开报道与约见邮件，分别选择姓氏、名字、地点和所找资料。选择会自动保存，点击提交后才核对。', 'Use the local notes, public reports and appointment email to choose the surname, given name, place and source. Selections save automatically; only Submit checks them.')}</p>${retained.length ? `<details class="legacy-draft"><summary>${t('此前填写的文字（已保留）', 'Earlier writing (retained)')}</summary>${retained.map(([field, value]) => `<p><strong>${local(UI_COPY[field])}</strong> ${escape(value)}</p>`).join('')}</details>` : ''}<form id="case-form" novalidate><div class="answer-fields"><fieldset class="choice-name wide"><legend>${local(UI_COPY.person)}</legend><div class="name-choice-fields">${select('surname', t('姓氏', 'Surname'), 'person')}${select('given', t('名字', 'Given name'), 'person')}</div></fieldset><div class="wide">${select('place', local(UI_COPY.place))}</div><div class="wide">${select('purpose', local(UI_COPY.purpose))}</div></div><div class="submit-row"><button class="primary" type="submit">${t('提交核对', 'Submit for review')}</button><p>${t('四项需要一起核对。未通过时保留当前选择，可以继续检索再提交。', 'All four fields are reviewed together. A mismatch keeps your selections so you can investigate and submit again.')}</p></div>${errors.length ? `<div id="feedback" class="feedback" role="alert"><ul>${[...new Set(errors.map(e => e.code))].map(code => `<li>${escape(FEEDBACK[code][state.lang === 'en' ? 1 : 0])}</li>`).join('')}</ul></div>` : ''}</form>${state.completed ? `<div class="complete-note">${local(UI_COPY.success)} ${chapter2Started(state)?`<button class="text-button" data-case-chapter="2">${t('查看调查笔记', 'View investigation notes')}</button>`:''} <button class="text-button" data-app="chat">${t('查看消息', 'Read messages')}</button></div>` : ''}<div class="help-area"><button class="text-button" data-action="hint">${state.hint ? state.hint < 3 ? t('再给一点提示', 'Another hint') : t('已展开全部提示', 'All hints shown') : t('卡住了？查看提示', 'Stuck? Show a hint')}${state.hint ? `   ${state.hint}/3` : ''}</button>${local(HINTS).slice(0, state.hint).map((hint, i) => `<p>${i + 1}. ${escape(hint)}</p>`).join('')}</div><div class="bottom-links"><button class="text-button" data-app="browser">${t('← 回资料里继续看', '← Back to the sources')}</button><span>${t('选择自动保存', 'Selections save automatically')}</span></div></section>`;
+  return `<section class="casebook"><h1 tabindex="-1">${chapterTitle(1,t)}</h1><h2>${local(UI_COPY.prompt)}</h2><p class="tutorial">${t('根据找到的线索，填写王楚人原本的计划。', 'Use the clues you\'ve found to fill in Wang Churen\'s original plan.')}</p>${retained.length ? `<details class="legacy-draft"><summary>${t('之前填写的答案', 'Your previous answers')}</summary>${retained.map(([field, value]) => `<p><strong>${local(UI_COPY[field])}</strong> ${escape(value)}</p>`).join('')}</details>` : ''}<form id="case-form" novalidate><div class="answer-fields"><fieldset class="choice-name wide"><legend>${local(UI_COPY.person)}</legend><div class="name-choice-fields">${select('surname', t('姓氏', 'Surname'), 'person')}${select('given', t('名字', 'Given name'), 'person')}</div></fieldset><div class="wide">${select('place', local(UI_COPY.place))}</div><div class="wide">${select('purpose', local(UI_COPY.purpose))}</div></div><div class="submit-row"><button class="primary" type="submit">${t('提交核对', 'Submit for review')}</button><p>${t('确认答案后点击提交，答错了可以重新选择。', 'Confirm your answers and click Submit. You can change any incorrect answers.')}</p></div>${errors.length ? `<div id="feedback" class="feedback" role="alert"><ul>${[...new Set(errors.map(e => e.code))].map(code => `<li>${escape(FEEDBACK[code][state.lang === 'en' ? 1 : 0])}</li>`).join('')}</ul></div>` : ''}</form>${state.completed ? `<div class="complete-note">${chapter2Started(state)?`<button class="text-button" data-case-chapter="2">${t('查看调查笔记', 'View investigation notes')}</button>`:''} <button class="text-button" data-app="chat">${t('查看消息', 'Read messages')}</button></div>` : ''}<div class="help-area"><button class="text-button" data-action="hint">${state.hint ? state.hint < 3 ? t('再给一点提示', 'Another hint') : t('已展开全部提示', 'All hints shown') : t('卡住了？查看提示', 'Stuck? Show a hint')}${state.hint ? `   ${state.hint}/3` : ''}</button>${local(HINTS).slice(0, state.hint).map((hint, i) => `<p>${i + 1}. ${escape(hint)}</p>`).join('')}</div><div class="bottom-links"><button class="text-button" data-app="browser">${t('← 回资料里继续看', '← Back to the sources')}</button><span>${t('答案会自动保存', 'Answers save automatically')}</span></div></section>`;
 }
 function casebookNavView(current){
   return `<nav class="chapter-tabs" aria-label="${t('调查章节','Investigation chapters')}"><button data-case-chapter="1" aria-pressed="${current===1}">${chapterTitle(1,t)}</button>${chapter2Started(state)?`<button data-case-chapter="2" aria-pressed="${current===2}">${chapterTitle(2,t)}</button>`:''}${unlockedChapter(state)>=3?`<button data-case-chapter="3" aria-pressed="${current===3}">${chapterTitle(3,t)}</button>`:''}${vietyStarted(state)?`<button data-case-chapter="4" aria-pressed="${current===4}">${chapterTitle(4,t)}</button>`:''}${matthewStarted(state)?`<button data-case-chapter="5" aria-pressed="${current===5}">${chapterTitle(5,t)}</button>`:''}${veraStarted(state)?`<button data-case-chapter="6" aria-pressed="${current===6}">${chapterTitle(6,t)}</button>`:''}${chapterSevenEntered(state)?`<button data-case-chapter="7" aria-pressed="${current===7}">${chapterTitle(7,t)}</button>`:''}${chapterEightStarted(state)?`<button data-case-chapter="8" aria-pressed="${current===8}">${chapterTitle(8,t)}</button>`:''}</nav>`;
@@ -15886,7 +15922,7 @@ function render({ focus = false, restore = true } = {}) {
   document.documentElement.lang = state.lang === 'en' ? 'en' : 'zh-CN';
   document.body.className = state.lang === 'en' ? 'en' : '';
   const activeBlog = state.app !== 'desktop' && BY_ID[state.doc]?.kind === 'blog' ? BY_ID[state.doc] : null;
-  const activeObjective=chapterEightStarted(state)?['无敌搜索','Invincible Search']:chapterSevenEntered(state)?['紧急.txt','Emergency.txt']:matthewStarted(state)?['查看本地文件与警局内部终端，继续调查。','Examine local files and the police terminal to continue investigating.']:vietyStarted(state)?['查阅位体教公开资料与独立新闻，核对调查笔记。','Read the Viety Church publications and independent reports to review your investigation notes.']:objective(state);
+  const activeObjective=chapterEightStarted(state)?['无敌搜索','Invincible Search']:chapterSevenEntered(state)?['紧急.txt','Emergency.txt']:matthewStarted(state)?['查看本地文件与警局内部终端，继续调查。','Open Files and the Police terminal to continue investigating.']:vietyStarted(state)?['查阅位体教公开资料与独立新闻，核对调查笔记。','Read the Viety Church publications and independent reports to review your investigation notes.']:objective(state);
   document.title = (chapterEightStarted(state)?chapterTitle(8,t):chapterSevenEntered(state)?chapterTitle(7,t):activeBlog ? local(activeBlog.title) + (activeBlog.blogPage === 'home' ? '' : ' ' + local(BY_ID['blog-home'].title)) : state.app==='police'?t('警局内部终端','Police terminal'):state.casebookChapter===6&&veraStarted(state)?chapterTitle(6,t):state.casebookChapter===5&&matthewStarted(state)?chapterTitle(5,t):state.app==='viety'?'VIETY':state.casebookChapter===4&&vietyStarted(state)?chapterTitle(4,t):state.casebookChapter===3&&unlockedChapter(state)>=3?chapterTitle(3,t):chapter2Started(state) && state.casebookChapter === 2 ? chapterTitle(2,t) : chapterTitle(1,t)) + ' ' + t('雪梨镇','Snowley');
   root.innerHTML = `<header class="sample-strip"><p>${t('STILLWATER 2.1   独立章节样本', 'STILLWATER 2.1   CHAPTER SAMPLE')}</p><div><button data-action="language">${t('English', '中文')}</button></div></header>${storageWarning ? `<div class="storage-warning" role="status">${storageWarning === 'restore' ? t('样本存档暂时无法读取，原始内容已保留。现在可以临时试玩；如需重新保存，请用底部的“重开样本”确认。正式游戏存档未动。', 'The sample save could not be read and has been kept intact. You can play without saving, or confirm “Restart sample” to start a new sample save. Production saves are untouched.') : t('浏览器未能保存这个样本。可以继续试玩，但刷新后可能回到之前的进度。', 'The browser could not save this sample. You can continue, but a refresh may return to earlier progress.')}</div>` : ''}<div class="desktop ${chapterSevenControlLocked(state)?'linear-chapter-seven':''}"><header class="desk-header"><div><p class="desk-brand pixel">${t('远程控制','Remote control')}</p></div><p class="objective"><small>${t('正在想的事', 'THE QUESTION')}</small>${escape(activeObjective[state.lang === 'en' ? 1 : 0])}</p></header><div class="desktop-layout"><nav class="desktop-icons" aria-label="${t('已发现的程序', 'Available apps')}">${unlocked.map(app => `<button class="desktop-icon" data-app="${app}" aria-label="${escape(t('打开', 'Open ') + appName(app))}">${art(`app-${app}`)}<span class="icon-label">${escape(appName(app))}</span></button>`).join('')}</nav>${state.app === 'desktop' ? `<main class="desktop-rest" aria-label="${t('桌面', 'Desktop')}"></main>` : `<main class="window"><header class="window-title" data-app="${state.app}"><p>${appName(state.app)}</p><div class="title-controls"><button data-action="minimize" aria-label="${t('最小化窗口', 'Minimize window')}">—</button><button data-action="close-window" aria-label="${t('关闭窗口', 'Close window')}">×</button></div></header><div class="window-content" tabindex="-1">${names[state.app]?.() || chatView()}</div></main>`}</div></div><nav class="taskbar" aria-label="${t('程序切换', 'Switch apps')}"><span class="task-label pixel">X</span>${unlocked.map(app => `<button data-app="${app}" aria-pressed="${state.app === app}">${escape(appName(app))}</button>`).join('')}<span class="clock">${t('2026年11月','November 2026')}</span><button class="text-button" title="${t('点击、打字与消息提示音', 'Click, typing and message sounds')}" data-action="click-sound" aria-pressed="${state.clickSound}">${state.clickSound ? t('交互音效：开', 'Interaction sounds: on') : t('交互音效：关', 'Interaction sounds: off')}</button><button class="text-button" data-action="reset">${t('重开样本', 'Restart sample')}</button></nav><dialog class="reset-dialog"><h2>${t('从这段调查的开头重来？', 'Restart this sample?')}</h2><p>${t('只重开本试玩的调查与聊天，不会清除正式游戏或原版微信记录。', 'This restarts this sample investigation and chat. Production game and messenger records are retained.')}</p><button data-action="cancel-reset">${t('继续当前调查', 'Keep investigating')}</button><button class="primary" data-action="confirm-reset">${t('重开这个样本', 'Restart this sample')}</button></dialog>`;
   const reader = root.querySelector('.reader');

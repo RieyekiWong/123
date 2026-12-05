@@ -34,12 +34,12 @@ export const ASSETS = {
     "en": "WeChat"
   },
   "app-files": {
-    "zh": "文件夹",
+    "zh": "文件",
     "en": "Files"
   },
   "app-browser": {
-    "zh": "浏览器",
-    "en": "Browser"
+    "zh": "资料搜索",
+    "en": "Source search"
   },
   "app-casebook": {
     "zh": "调查笔记",
@@ -148,8 +148,8 @@ export const UI_COPY = {
     "en": "Remote connection / SNOWLEY-PC"
   },
   "start": {
-    "zh": "先打开旧电脑里的拍照备忘。",
-    "en": "Open the photo notes on the old computer."
+    "zh": "先打开「文件」，阅读旧电脑里的拍照备忘。",
+    "en": "Open Files and read the photo notes on the old computer."
   },
   "afterNote": {
     "zh": "周刊里那张合影，谁拍的？",
@@ -188,16 +188,16 @@ export const UI_COPY = {
     "en": "Write down what you've found. Just a few words is fine."
   },
   "noResults": {
-    "zh": "公开资料中没有找到。私人文件请到文件夹中查看。",
+    "zh": "公开资料中没有找到。私人文件请到「文件」中查看。",
     "en": "No public sources found. Check Files for private documents."
   },
   "success": {
-    "zh": "记下这条调查推断了，仍不能证明他实际到访。",
-    "en": "Noted. But we still can't say for sure whether he actually went."
+    "zh": "",
+    "en": ""
   },
   "newMessage": {
-    "zh": "调查记录已保存。可以到我的文档中继续查找。",
-    "en": "Your investigation has been saved. Continue looking in My Documents."
+    "zh": "调查记录已保存。打开「文件」，进入「我的文档」继续查找。",
+    "en": "Your investigation has been saved. Open Files, then go to My Documents to continue looking."
   },
   "optional": {
     "zh": "镇上其他消息",
@@ -674,13 +674,13 @@ export const FIRST_CHAPTER_DOCUMENTS = [
 export const HINTS = {
   "zh": [
     "周年报道有张照片，看看图注的摄影署名。",
-    "搜一下照相馆的名字，店主是谁？",
-    "对照备忘中想找的照片，再查看本地邮件中的约见安排。"
+    "用「资料搜索」搜一下照相馆的名字，店主是谁？",
+    "对照备忘中想找的照片，再打开「邮件」查看约见安排。"
   ],
   "en": [
     "There's a photo in the anniversary article. Check the credit beneath it.",
-    "Look up the photo studio. Who owns it?",
-    "Compare the photo Churen mentions in his notes with the appointment email saved on the computer."
+    "Use Source search to look up the photo studio. Who owns it?",
+    "Compare the photo Churen mentions in his notes with the appointment email in Mail."
   ]
 };
 

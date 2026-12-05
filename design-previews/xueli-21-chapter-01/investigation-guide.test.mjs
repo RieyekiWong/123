@@ -28,7 +28,7 @@ function perform(state,memo,step){
 function maximum(){let s=enterChapterSix(chapterSixFixture());for(const id of ['NEWS-007','NEWS-018','hotel-open-day','CH5-NOTICE-0711','CH6-NEWS-02','CH6-NEWS-03','blog-home','BLOG-04','CH6-POLICE-MP-1999-041','CH6-POLICE-018','CH5-01'])s=openDocument(s,id);s=unlockVeraSite(s,movie).state;return s;}
 for(const step of GUIDE_STEPS)test('guide level three executes real action: '+step.id,()=>{
  let s=maximum();if(step.operation.kind==='install')s=step.operation.app==='viety'?{...chapterFourFixture(),vietyInstall:{started:true,open:true,progress:40}}:chapterFiveFixture();if(step.operation.kind==='password'){s={...s,vera:{...s.vera,siteUnlocked:false}};}
- assert.ok(guideStepAvailable(s,step),step.id);const memo=freshGuide(),before=JSON.stringify(s);for(const lang of ['zh','en']){const lines=guideCopy(s,memo,step,lang);assert.equal(lines.length,3);assert.ok(lines.every(line=>typeof line==='string'&&line.length>5));}assert.equal(JSON.stringify(s),before,'reading hints is not a game action');
+ assert.ok(guideStepAvailable(s,step),step.id);const memo=freshGuide(),before=JSON.stringify(s);for(const lang of ['zh','en']){const lines=guideCopy(s,memo,step,lang);assert.equal(lines.length,3);assert.ok(lines.every(line=>typeof line==='string'&&line.length>5));assert.doesNotMatch(lines.join('\n'),/内部邮箱|警局终端|警局查询|Go to the folder now/);if(step.operation.kind==='read'&&step.operation.section==='mail')assert.ok(lines[2].includes(lang==='en'?'Internal mail':'内部邮件'));}assert.equal(JSON.stringify(s),before,'reading hints is not a game action');
  perform(s,memo,step);
 });
 function walk(state,chapter,line='main'){

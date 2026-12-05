@@ -1,0 +1,53 @@
+{
+  "sourceTests": {
+    "passed": 452,
+    "failed": 0
+  },
+  "existingRootTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "browserGroups": 19,
+  "browserReports": {
+    "opening_and_desktop": {
+      "passed": true,
+      "checks": [
+        "exactly three bilingual opening controls; settings, keyboard close, language and audio preferences survive refresh and carry into Intro/WeChat",
+        "Start is a real audio gesture: Tired plays with the original Intro and continues into WeChat through one player without restarting",
+        "existing progress, article, query, notes and scroll restore; June’s corrected English reply displays while the Chinese mail stays unchanged",
+        "five revised Chapter One instructions render in both languages; wrong answers keep choices, correct answers persist, completion contains only working buttons; the sole language button stays immediately left of the playtest label in PC and WeChat",
+        "1280×720 desktop icons, header, eye and taskbar remain stationary during outer scrolling and article-edge overscroll; long articles still scroll in both directions and language changes preserve the reader",
+        "Chapter Seven resumes its original absolute deadline and remains musically silent; no chapter UI or effects run behind the menu"
+      ],
+      "browserErrors": []
+    },
+    "chapters_three_to_seven": {
+      "passed": true,
+      "checks": [
+        "four-to-five transition, original installer, all evidence/cases/mail, both 0711 files, bilingual controls and six formal fifth-chapter reviews",
+        "both sixth-chapter lines, old fifth-chapter mail, private-site password, code-only case, all six formal reviews and original seventh-chapter handoff",
+        "third-chapter full blog, post/competition discovery, correct identity review and unchanged VIETY installation"
+      ],
+      "browserErrors": []
+    },
+    "chapter_eight": {
+      "passed": true,
+      "checks": [
+        "full game starts at Intro and Chapter One; exact revised Bluebird paragraph displays in Chinese and English via real WeChat language switching",
+        "reconnect once, gold icon, important folder first, blank initial notebook",
+        "14 real searches and document opens, exact Chinese and English rendering, no premature question",
+        "opened internal records are archived, file-reader scroll survives refresh, Important files stays first, and only the finished letter enters Private letters with Tired",
+        "Tired through singleton, mute/volume/pause retained, letter end opens standard notebook, circular independent toggles, refresh",
+        "Bad End 2 exact 18 lines and retry; final four true-ending messages remain visible before the white Chinese/English ending, which persists without replay",
+        "broad search gets tutorial only once; old chapters, codes alone and names alone excluded",
+        "Bad End 1 black screen, invitation retry restores saved time; no join then recovers at deadline",
+        "shipped chapter8.html checkpoint opens, searches, refreshes and preserves all four production save keys",
+        "timeout during Chapter Seven garbled typing does not leave Chapter Eight search locked"
+      ],
+      "browserErrors": []
+    }
+  },
+  "originalDocumentsUnchangedExceptApprovedJuneEnglish": true,
+  "hintTargetsQueriesAndGatesUnchanged": true,
+  "generatedEntryCSPChecks": 5
+}

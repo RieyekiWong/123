@@ -1,0 +1,357 @@
+[
+  {
+    "file": "chapter-data.js",
+    "before": "\"zh\": \"文件夹\",\n    \"en\": \"Files\"",
+    "after": "\"zh\": \"文件\",\n    \"en\": \"Files\""
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "\"zh\": \"浏览器\",\n    \"en\": \"Browser\"",
+    "after": "\"zh\": \"资料搜索\",\n    \"en\": \"Source search\""
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "先打开旧电脑里的拍照备忘。",
+    "after": "先打开「文件」，阅读旧电脑里的拍照备忘。"
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "Open the photo notes on the old computer.",
+    "after": "Open Files and read the photo notes on the old computer."
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "公开资料中没有找到。私人文件请到文件夹中查看。",
+    "after": "公开资料中没有找到。私人文件请到「文件」中查看。"
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "调查记录已保存。可以到我的文档中继续查找。",
+    "after": "调查记录已保存。打开「文件」，进入「我的文档」继续查找。"
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "Your investigation has been saved. Continue looking in My Documents.",
+    "after": "Your investigation has been saved. Open Files, then go to My Documents to continue looking."
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "搜一下照相馆的名字，店主是谁？",
+    "after": "用「资料搜索」搜一下照相馆的名字，店主是谁？"
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "Look up the photo studio. Who owns it?",
+    "after": "Use Source search to look up the photo studio. Who owns it?"
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "对照备忘中想找的照片，再查看本地邮件中的约见安排。",
+    "after": "对照备忘中想找的照片，再打开「邮件」查看约见安排。"
+  },
+  {
+    "file": "chapter-data.js",
+    "before": "Compare the photo Churen mentions in his notes with the appointment email saved on the computer.",
+    "after": "Compare the photo Churen mentions in his notes with the appointment email in Mail."
+  },
+  {
+    "file": "chapter-app.js",
+    "before": "检索公开新闻、商户资料和已发表文章。私人文件请到文件夹中查看。",
+    "after": "检索公开新闻、商户资料和已发表文章。私人文件请打开「文件」查看。"
+  },
+  {
+    "file": "chapter-app.js",
+    "before": "Search public news, business listings and published articles. Private files are in Files.",
+    "after": "Search public news, business listings and published articles. Open Files to view private documents."
+  },
+  {
+    "file": "chapter-app.js",
+    "before": "Examine local files and the police terminal to continue investigating.",
+    "after": "Open Files and the Police terminal to continue investigating."
+  },
+  {
+    "file": "chapter-seven-data.js",
+    "before": "你现在去文件夹...",
+    "after": "你现在去「文件」..."
+  },
+  {
+    "file": "chapter-seven-data.js",
+    "before": "Go to the folder now...",
+    "after": "Open Files now..."
+  },
+  {
+    "file": "messenger-story.js",
+    "before": "旧电脑的「我的文档」里还有几份没整理的文件 ，你去看看哦！",
+    "after": "打开「文件」，进入「我的文档」里的「未整理」，看看里面有什么吧！"
+  },
+  {
+    "file": "messenger-story.js",
+    "before": "There are still a few unsorted files in “My Documents” on the old computer, go take a look!",
+    "after": "Open Files, then go to My Documents → Unsorted. See what you can find there!"
+  },
+  {
+    "file": "messenger-story.js",
+    "before": "First, open that computer and find “Investigation Notes”",
+    "after": "First, open that computer and find “Casebook”"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "打开文件，看看摄影课程里的本地备忘。",
+    "after": "打开「文件」，看看摄影课程里的本地备忘。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "打开旧电脑的邮件程序，对照楚人想看的原件和约定的时间、地点。",
+    "after": "打开「邮件」，对照楚人想看的照片和约定的时间、地点。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Open the PC’s Mail app and compare the originals Churen wanted with the appointment details.",
+    "after": "Open Mail and compare the photo Churen wanted to see with the agreed time and place."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "去我的文档的未整理文件夹，阅读留给找人的文本。",
+    "after": "打开「文件」，进入「我的文档」里的「未整理」文件夹，阅读留给找人的文本。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Look in My Documents, Unsorted, for the text left for the person searching.",
+    "after": "Open Files, then go to My Documents → Unsorted and read the text left for the person searching."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "把7月11日巴士的出警记录与内部邮箱放在一起查。",
+    "after": "打开「警局内部终端」，把7月11日巴士的出警记录与「内部邮件」放在一起查。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Compare the July 11 bus dispatch record with Internal mail.",
+    "after": "Open the Police terminal and compare the July 11 bus dispatch record with Internal mail."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "同一次邮箱检索会同时返回补充调查和内部工作通知，分别阅读。",
+    "after": "在「警局内部终端」的「内部邮件」中，同一次检索会同时返回补充调查和内部工作通知，分别阅读。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "The same mail query returns both the supplemental investigation and the internal work notice. Read both.",
+    "after": "In the Police terminal’s Internal mail, the same query returns both the supplemental investigation and the internal work notice. Read both."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "在内部邮箱查看前台写的紧急报告，结合访客安排。",
+    "after": "打开「警局内部终端」，在「内部邮件」查看前台写的紧急报告，结合访客安排。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Read the receptionist’s urgent report in Internal mail alongside the visitor arrangements.",
+    "after": "Open the Police terminal and read the receptionist’s urgent report in Internal mail alongside the visitor arrangements."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "返回微信查看？？？的博客网址，把它复制到旧电脑原来的检索框。",
+    "after": "返回「微信」查看？？？的博客网址，把它复制到「资料搜索」的检索框。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Read the blog address from ？？？ in WeChat and copy it into the PC’s original search box.",
+    "after": "Read the blog address from ？？？ in WeChat and copy it into the search box in Source search."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "打开VIETY的公开介绍；更深入的检索仍使用原资料搜索。",
+    "after": "打开VIETY的公开介绍；更深入的检索仍使用「资料搜索」。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "在警局终端的证物记录中查询标签前缀，打开录音机的历史记录。",
+    "after": "打开「警局内部终端」，进入「证物记录」，查询标签前缀，打开录音机的历史记录。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Use the label prefix in the police terminal’s Evidence records and open the recorder’s history.",
+    "after": "Open the Police terminal, go to Evidence records, search the label prefix and open the recorder’s history."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "切换警局内部邮箱，用活动名称查投诉转办邮件，记下投诉编号。",
+    "after": "在「警局内部终端」中切换到「内部邮件」，用活动名称查投诉转办邮件，记下投诉编号。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Switch to Internal mail and use the activity name to find its complaint referral and reference.",
+    "after": "In the Police terminal, switch to Internal mail and use the activity name to find its complaint referral and reference."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "你已找到出警编号。切换内部邮箱查询同一编号，两份文件会同时出现。",
+    "after": "你已找到出警编号。在「警局内部终端」中切换到「内部邮件」，查询同一编号，两份文件会同时出现。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "You have the dispatch reference. Search it in Internal mail; both files appear together.",
+    "after": "You have the dispatch reference. In the Police terminal, switch to Internal mail and search it; both files appear together."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "内部邮箱里，同一编号还对应一份内部工作通知。两份文件会一起出现在检索结果里。",
+    "after": "在「警局内部终端」的「内部邮件」里，同一编号还对应一份内部工作通知。两份文件会一起出现在检索结果里。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "In Internal mail, the same reference also identifies an internal work notice. Both files appear together in the search results.",
+    "after": "In the Police terminal’s Internal mail, the same reference also identifies an internal work notice. Both files appear together in the search results."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "读过彼得报道后，查看？？？发来的网站网址，在原检索框查询。",
+    "after": "读过彼得报道后，查看？？？发来的网站网址，在「资料搜索」的检索框查询。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "After reading the Peter report, check the website address sent by ？？？ and use the original search box.",
+    "after": "After reading the Peter report, check the website address sent by ？？？ and enter it in Source search."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "警局案件档案要用第二份笔记里的完整编号，姓名检索不会返回这份失踪案。",
+    "after": "打开「警局内部终端」，在「案件档案」中使用第二份笔记里的完整编号，姓名检索不会返回这份失踪案。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Use the full reference from the second note in police Case files. A name search will not return this missing-person file.",
+    "after": "Open the Police terminal and use the full reference from the second note in Case files. A name search will not return this missing-person file."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "在警局证物记录里查那只箱子，核对EV编号、登记年份与发现地点。",
+    "after": "打开「警局内部终端」，在「证物记录」里查那只箱子，核对EV编号、登记年份与发现地点。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Find the suitcase in police Evidence records and check its EV reference, year and discovery location.",
+    "after": "Open the Police terminal, find the suitcase in Evidence records and check its EV reference, year and discovery location."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "在同一个内部邮箱里查安妮的完整姓名，阅读关于露西失踪案的回复。",
+    "after": "在「内部邮件」中搜索安妮的完整姓名，阅读关于露西失踪案的回复。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Search Annie’s full name in the same Internal mail system and read the reply about Lucy’s disappearance.",
+    "after": "In the Police terminal’s Internal mail, search Annie’s full name and read the reply about Lucy’s disappearance."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "用回复中提到的前台全名查内部邮箱，阅读访客安排。",
+    "after": "在「警局内部终端」的「内部邮件」中，用回复中提到的前台全名查询，阅读访客安排。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Use the receptionist’s full name from the reply in Internal mail and read the visitor arrangements.",
+    "after": "In the Police terminal’s Internal mail, search the receptionist’s full name from the reply and read the visitor arrangements."
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "在同一姓名的内部邮箱结果里，打开后来那封紧急报告，比较事情是否按安排发生。",
+    "after": "在「警局内部终端」的「内部邮件」中，从同一姓名的检索结果里打开后来那封紧急报告，比较事情是否按安排发生。"
+  },
+  {
+    "file": "investigation-guide-data.js",
+    "before": "Open the later urgent report under the same name in Internal mail and compare the events with the arrangements.",
+    "after": "In the Police terminal’s Internal mail, open the later urgent report under the same name and compare the events with the arrangements."
+  },
+  {
+    "file": "investigation-guide-model.js",
+    "before": "mail:['内部邮箱','Internal mail']",
+    "after": "mail:['内部邮件','Internal mail']"
+  },
+  {
+    "file": "investigation-guide-model.js",
+    "before": "后续检索仍去原来的资料搜索。",
+    "after": "后续检索仍使用「资料搜索」。"
+  },
+  {
+    "file": "investigation-guide-model.js",
+    "before": "Use the original Source search for further queries.",
+    "after": "Use Source search for further queries."
+  },
+  {
+    "file": "chapter-eight-copy.js",
+    "before": "'你去看看那份记录'",
+    "after": "'打开「文件」里的「重要文件」，再看看那份记录'"
+  },
+  {
+    "file": "chapter-eight-copy.js",
+    "before": "'Go back and look at that record'",
+    "after": "'Open Files, go to Important files and look at that record again'"
+  },
+  {
+    "file": "chapter-eight-copy.js",
+    "before": "'试试把关键词和编号一起输入'",
+    "after": "'试试在「无敌搜索」里把关键词和编号一起输入'"
+  },
+  {
+    "file": "chapter-eight-copy.js",
+    "before": "'Try entering a keyword together with the file number'",
+    "after": "'Try entering a keyword together with the file number in Invincible Search'"
+  },
+  {
+    "file": "chapter-eight-copy.js",
+    "before": "'之后也按照这个方法来'",
+    "after": "'之后在「无敌搜索」里也按照这个方法来'"
+  },
+  {
+    "file": "chapter-eight-copy.js",
+    "before": "'Keep using that method from now on'",
+    "after": "'Keep using that method in Invincible Search from now on'"
+  },
+  {
+    "file": "matthew-view.js",
+    "before": "Resume police terminal download",
+    "after": "Resume Police terminal download"
+  },
+  {
+    "file": "chapter-model.js",
+    "before": "到我的文档里看看尚未整理的文件。",
+    "after": "打开「文件」，进入「我的文档」里的「未整理」。"
+  },
+  {
+    "file": "chapter-model.js",
+    "before": "Look through the unsorted files in My Documents.",
+    "after": "Open Files, then go to My Documents → Unsorted."
+  },
+  {
+    "file": "chapter-model.js",
+    "before": "从本地线索中找出关键词，再到浏览器检索。",
+    "after": "从本地线索中找出关键词，再到「资料搜索」检索。"
+  },
+  {
+    "file": "chapter-model.js",
+    "before": "Take keywords from the local note and search in the browser.",
+    "after": "Take keywords from the local note and look them up in Source search."
+  },
+  {
+    "file": "investigation-guide-model.js",
+    "before": "VIETY download from the completed chapter-three notes",
+    "after": "VIETY download from the completed chapter-three Casebook"
+  },
+  {
+    "file": "investigation-guide-model.js",
+    "before": "Police terminal download from the chapter-five notes or its program attachment",
+    "after": "Police terminal download from the chapter-five Casebook or its program attachment in WeChat"
+  },
+  {
+    "file": "investigation-guide-model.js",
+    "before": "已完成的第三章笔记继续VIETY下载",
+    "after": "「调查笔记」已完成的第三章继续VIETY下载"
+  },
+  {
+    "file": "investigation-guide-model.js",
+    "before": "第五章笔记或程序附件继续警局内部终端下载",
+    "after": "「调查笔记」的第五章或「微信」中的程序附件继续警局内部终端下载"
+  }
+]
