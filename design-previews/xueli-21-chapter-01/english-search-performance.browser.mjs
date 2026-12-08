@@ -2,6 +2,7 @@
 // these checkpoints never replace english-full-run.browser.mjs acceptance.
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createServer} from 'node:http';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
@@ -11,8 +12,15 @@ const captured=process.env.SNOWLEY_CAPTURED_SAVES||'/workspace/artifacts/snowley
 const evidence=process.env.SNOWLEY_EVIDENCE_DIR||'/tmp/snowley-bilingual-performance';await mkdir(evidence,{recursive:true});
 const acceptance=JSON.parse(await readFile(path.join(captured,'results.json'),'utf8'));
 assert.equal(acceptance.passed,true);assert.equal(acceptance.freshBrowser,true);assert.equal(acceptance.saveSeeding,false);
+const testedHtmlSHA256=createHash('sha256').update(await readFile(path.join(directory,'notebook-v1.html'))).digest('hex');
 const server=createServer(async(req,res)=>{try{const file=path.resolve(directory,'.'+new URL(req.url,'http://localhost').pathname);if(!file.startsWith(directory+'/'))return res.writeHead(403).end();res.writeHead(200,{'Content-Type':file.endsWith('.html')?'text/html; charset=utf-8':file.endsWith('.mp3')?'audio/mpeg':'application/octet-stream','Cache-Control':'no-store'}).end(await readFile(file));}catch{res.writeHead(404).end();}});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const browser=await chromium.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--mute-audio']}),reports=[],errors=[],languageChecks=[];
+let resumedMeasurements=0;
+if(process.env.SNOWLEY_RESUME_PERFORMANCE==='1'){
+ const prior=JSON.parse(await readFile(path.join(evidence,'partial-results.json'),'utf8'));
+ assert.equal(prior.testedHtmlSHA256,testedHtmlSHA256,'resume only measurements of the exact same game HTML');
+ assert.deepEqual(prior.browserErrors,[]);reports.push(...prior.reports);languageChecks.push(...prior.languageChecks);resumedMeasurements=reports.length;
+}
 const scenarios=[
  {chapter:1,save:'chapter-1',queries:[['青鸟照相馆','Bluebird Photo','profile'],['青鸟照相馆','Bluebird Photo','directory']]},
  {chapter:2,save:'chapter-2',queries:[['安妮沃克','Annie Walker','NEWS-004'],['沃克面包店','Walker Bakery','NEWS-034']]},
@@ -42,10 +50,11 @@ try{
  for(const scenario of scenarios){
   const storage=JSON.parse(await readFile(path.join(captured,'checkpoint-'+scenario.save+'.json'),'utf8'));
   for(const rate of [1,...[5,6,8].includes(scenario.chapter)?[4]:[]])for(const lang of ['zh','en']){
+   if(reports.some(r=>r.chapter===scenario.chapter&&r.cpuRate===rate&&r.lang===lang))continue;
    const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage();page.on('pageerror',error=>errors.push(error.message));
-   // Keep this replayed checkpoint at its earned story time. Only Date is fixed;
-   // performance.now, animation frames, typing and measured CPU remain real.
-   if(scenario.chapter===7){const state=JSON.parse(storage['stillwater-xueli-sample:v1']);await page.clock.setFixedTime(new Date(state.chapterSeven.lastProgressAt));}
+   // Keep the replayed countdown at its earned time. Do not install a simulated
+   // Playwright clock: its animation-frame shim distorts a painting benchmark.
+   if(scenario.chapter===7){const state=JSON.parse(storage['stillwater-xueli-sample:v1']);await page.addInitScript(at=>{const realNow=Date.now.bind(Date),offset=at-realNow();Date.now=()=>realNow()+offset;},state.chapterSeven.lastProgressAt);}
    await page.addInitScript(storage=>{for(const[key,value]of Object.entries(storage))localStorage.setItem(key,value);window.__measuredActions=[];window.__longTasks=[];new PerformanceObserver(list=>{for(const task of list.getEntries())window.__longTasks.push({at:task.startTime,ms:task.duration});}).observe({type:'longtask',buffered:true});const measure=(kind,target)=>{const start=performance.now();requestAnimationFrame(()=>window.__measuredActions.push({kind,target,ms:performance.now()-start}));};document.addEventListener('submit',event=>{if(event.target.id==='search-form')measure('search',document.querySelector('#query').value);},true);document.addEventListener('click',event=>{const button=event.target.closest('[data-open]');if(button)measure('open',button.dataset.open);},true);document.addEventListener('input',event=>{if(event.target.id==='query')measure('input','query');},true);},storage);
    const cdp=await context.newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate});await cdp.send('Performance.enable');
    await page.goto(`http://127.0.0.1:${server.address().port}/notebook-v1.html`);
@@ -67,9 +76,9 @@ try{
    // End-to-end waits include Playwright input/painting overhead. A return of
    // the former multi-second synchronous stall must fail this benchmark.
    assert.ok(report.openPaintP95<(rate===1?400:1200),JSON.stringify(report));assert.ok(report.searchPaintP95<(rate===1?300:1000),JSON.stringify(report));assert.ok(report.inputPaintP95<(rate===1?150:500),JSON.stringify(report));assert.ok(actions.every(a=>a.openMs<2500&&a.searchMs<2500));
-   reports.push(report);await writeFile(path.join(evidence,'partial-results.json'),JSON.stringify({passed:false,inProgress:true,reports,languageChecks,browserErrors:errors},null,2)+'\n');console.log(JSON.stringify({chapter:scenario.chapter,lang,rate,openP95:report.openPaintP95,searchP95:report.searchPaintP95,inputP95:report.inputPaintP95}));await context.close();
+   reports.push(report);await writeFile(path.join(evidence,'partial-results.json'),JSON.stringify({passed:false,inProgress:true,testedHtmlSHA256,reports,languageChecks,browserErrors:errors},null,2)+'\n');console.log(JSON.stringify({chapter:scenario.chapter,lang,rate,openP95:report.openPaintP95,searchP95:report.searchPaintP95,inputP95:report.inputPaintP95}));await context.close();
   }
  }
- assert.deepEqual(errors,[]);await writeFile(path.join(evidence,'results.json'),JSON.stringify({passed:true,checkpointProvenance:'Actual successful fresh English run; no fabricated progress',primaryAcceptance:urlFrom(acceptance),reports,languageChecks,browserErrors:errors},null,2)+'\n');
+ assert.equal(reports.length,22);assert.deepEqual(errors,[]);await writeFile(path.join(evidence,'results.json'),JSON.stringify({passed:true,testedHtmlSHA256,resumedMeasurements,checkpointProvenance:'Actual successful fresh English run; no fabricated progress',primaryAcceptance:urlFrom(acceptance),reports,languageChecks,browserErrors:errors},null,2)+'\n');
 }finally{await browser.close();await new Promise(resolve=>server.close(resolve));}
 function urlFrom(acceptance){return acceptance.url;}

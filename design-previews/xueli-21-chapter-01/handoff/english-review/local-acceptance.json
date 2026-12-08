@@ -1,0 +1,1710 @@
+{
+  "status": "local acceptance passed; public fresh-browser acceptance follows deployment",
+  "runtimeCommit": "04d28e36bedac13560d43f1861d168c1d7057905",
+  "testedHtmlSHA256": "aac6471ca15a1230df30da3a24887485590afbe98c2dee254340901d711f6494",
+  "freshEnglishRun": {
+    "passed": true,
+    "url": "http://127.0.0.1:39297/notebook-v1.html",
+    "freshBrowser": true,
+    "saveSeeding": false,
+    "progressMutation": false,
+    "checks": [
+      "Chapter 1 refresh preserves English, read history and all formal reviews",
+      "Fresh English opening, request/read gate, English clues and Chapter One formal review",
+      "Chapter 2 refresh preserves English, read history and all formal reviews",
+      "Chapter 3 refresh preserves English, read history and all formal reviews",
+      "English Nora clues, blog URL/four posts, contest and VIETY installation",
+      "Chapter 4 refresh preserves English, read history and all formal reviews",
+      "English VIETY, all rite/program searches, five formal reviews and Police terminal installation",
+      "Chapter 5 refresh preserves English, read history and all formal reviews",
+      "English evidence/case/mail searches, filing and all six Matthew reviews",
+      "Chapter 6 refresh preserves English, read history and all formal reviews",
+      "Both English sixth-chapter lines, movie password, private records and all six formal reviews",
+      "Chapter 7 refresh preserves English, read history and all formal reviews",
+      "English panic/eye/Emergency, controlled cursor, all three English voice events, BAD END 1 retry and unchanged deadline recovery",
+      "Chapter 8 refresh preserves English, read history and all formal reviews",
+      "All fourteen English archive queries, all four VT-4-OBS records/fragments, final letter/Tired/empty-until-read notes, all 18 BAD END 2 lines, retry and persisted full English True Ending"
+    ],
+    "searches": [
+      {
+        "system": "public",
+        "query": "Stillwater Hotel",
+        "id": "weekly"
+      },
+      {
+        "system": "public",
+        "query": "Bluebird Photo",
+        "id": "profile"
+      },
+      {
+        "system": "public",
+        "query": "Bluebird Photo",
+        "id": "directory"
+      },
+      {
+        "system": "public",
+        "query": "Riverbend Community Center",
+        "id": "NEWS-007"
+      },
+      {
+        "system": "public",
+        "query": "Lake District Facilities Management Company",
+        "id": "NEWS-017"
+      },
+      {
+        "system": "public",
+        "query": "Lucy Walker",
+        "id": "NEWS-018"
+      },
+      {
+        "system": "public",
+        "query": "Annie Walker",
+        "id": "NEWS-004"
+      },
+      {
+        "system": "public",
+        "query": "Annie Walker",
+        "id": "NEWS-024"
+      },
+      {
+        "system": "public",
+        "query": "Bluebird Photo",
+        "id": "directory"
+      },
+      {
+        "system": "public",
+        "query": "Walker Bakery",
+        "id": "NEWS-034"
+      },
+      {
+        "system": "public",
+        "query": "Stillwater Hotel",
+        "id": "hotel-open-day"
+      },
+      {
+        "system": "public",
+        "query": "Nora Bell",
+        "id": "hotel-fifth-floor"
+      },
+      {
+        "system": "public",
+        "query": "Nora Bell",
+        "id": "hotel-cleared-room"
+      },
+      {
+        "system": "public",
+        "query": "http://laowang.blog.test/",
+        "id": "blog-home"
+      },
+      {
+        "system": "public",
+        "query": "http://laowang.blog.test/",
+        "id": "blog-home"
+      },
+      {
+        "system": "public",
+        "query": "http://laowang.blog.test/",
+        "id": "blog-home"
+      },
+      {
+        "system": "public",
+        "query": "http://laowang.blog.test/",
+        "id": "blog-home"
+      },
+      {
+        "system": "public",
+        "query": "Golden Apple Pie Baking Competition",
+        "id": "NEWS-016"
+      },
+      {
+        "system": "public",
+        "query": "Vin Diesel Long",
+        "id": "baking-dragon-profile"
+      },
+      {
+        "system": "public",
+        "query": "The First Meeting Rite",
+        "id": "CH4-07"
+      },
+      {
+        "system": "public",
+        "query": "The Confession Rite",
+        "id": "CH4-08"
+      },
+      {
+        "system": "public",
+        "query": "Memory Sunday",
+        "id": "CH4-09"
+      },
+      {
+        "system": "public",
+        "query": "Thomas Hudson",
+        "id": "CH4-10"
+      },
+      {
+        "system": "public",
+        "query": "Thomas Hudson",
+        "id": "CH4-11"
+      },
+      {
+        "system": "public",
+        "query": "New Life Program",
+        "id": "CH4-12"
+      },
+      {
+        "system": "public",
+        "query": "New Life Program",
+        "id": "CH4-14"
+      },
+      {
+        "system": "public",
+        "query": "Paul Miller",
+        "id": "CH4-13"
+      },
+      {
+        "system": "public",
+        "query": "Paul Miller",
+        "id": "CH5-01"
+      },
+      {
+        "system": "public",
+        "query": "silver pocket recorder",
+        "id": "CH5-02"
+      },
+      {
+        "system": "public",
+        "query": "Oak Street Secondhand Shop",
+        "id": "CH5-03"
+      },
+      {
+        "system": "police-evidence",
+        "query": "EV"
+      },
+      {
+        "system": "police-evidence",
+        "query": "EV-0719",
+        "id": "CH5-EV-0719"
+      },
+      {
+        "system": "police-evidence",
+        "query": "EV-0718",
+        "id": "CH5-EV-0718"
+      },
+      {
+        "system": "public",
+        "query": "Snowley Police Department",
+        "id": "CH5-05"
+      },
+      {
+        "system": "public",
+        "query": "Public Service",
+        "id": "CH5-06"
+      },
+      {
+        "system": "police-cases",
+        "query": "Alan Price",
+        "id": "CH5-PERSON-ALAN"
+      },
+      {
+        "system": "police-cases",
+        "query": "07-0526",
+        "id": "CH5-CASE-0526"
+      },
+      {
+        "system": "police-mail",
+        "query": "CP-0602",
+        "id": "CH5-MAIL-CP0602"
+      },
+      {
+        "system": "police-cases",
+        "query": "CP-0602",
+        "id": "CH5-CASE-CP0602"
+      },
+      {
+        "system": "police-cases",
+        "query": "043",
+        "id": "CH5-PERSON-043"
+      },
+      {
+        "system": "public",
+        "query": "Matthew Reed",
+        "id": "CH5-07"
+      },
+      {
+        "system": "police-cases",
+        "query": "0711",
+        "id": "CH5-CASE-0711"
+      },
+      {
+        "system": "police-mail",
+        "query": "0711"
+      },
+      {
+        "system": "police-mail",
+        "query": "0711",
+        "id": "CH5-MAIL-0711"
+      },
+      {
+        "system": "police-mail",
+        "query": "0711",
+        "id": "CH5-NOTICE-0711"
+      },
+      {
+        "system": "public",
+        "query": "Technological Baptism",
+        "id": "CH5-08"
+      },
+      {
+        "system": "public",
+        "query": "17 White Birch Street",
+        "id": "CH6-NEWS-01"
+      },
+      {
+        "system": "public",
+        "query": "Grey Crow Investigation Agency",
+        "id": "CH6-NEWS-01"
+      },
+      {
+        "system": "public",
+        "query": "Black Pine Information Services",
+        "id": "CH6-NEWS-02"
+      },
+      {
+        "system": "public",
+        "query": "Vera Chen",
+        "id": "CH6-NEWS-03"
+      },
+      {
+        "system": "public",
+        "query": "http://vera-chen.home.test/",
+        "id": "CH6-VERA-HOME"
+      },
+      {
+        "system": "public",
+        "query": "http://vera-chen.home.test/",
+        "id": "CH6-VERA-HOME"
+      },
+      {
+        "system": "police-cases",
+        "query": "MP-1999-041",
+        "id": "CH6-POLICE-MP-1999-041"
+      },
+      {
+        "system": "police-cases",
+        "query": "018",
+        "id": "CH6-POLICE-018"
+      },
+      {
+        "system": "police-mail",
+        "query": "Annie Walker",
+        "id": "CH6-POLICE-MAIL-PRICE"
+      },
+      {
+        "system": "police-evidence",
+        "query": "EV-1996-083",
+        "id": "CH6-EV-1996-083"
+      },
+      {
+        "system": "public",
+        "query": "Stillwater Hotel basement",
+        "id": "CH6-NEWS-BASEMENT"
+      },
+      {
+        "system": "police-mail",
+        "query": "Nora Bell",
+        "id": "CH6-POLICE-MAIL-NORA"
+      },
+      {
+        "system": "police-mail",
+        "query": "Nora Bell",
+        "id": "CH6-POLICE-MAIL-URGENT"
+      },
+      {
+        "system": "public",
+        "query": "Stephen Dylan",
+        "id": "CH6-NEWS-DYLAN"
+      },
+      {
+        "system": "public",
+        "query": "Snowley meteorite",
+        "id": "CH7-NEWS-METEORITE"
+      },
+      {
+        "system": "public",
+        "query": "Black Pine Farm",
+        "id": "CH7-NEWS-FARM"
+      },
+      {
+        "system": "public",
+        "query": "North Ridge Land Management Company",
+        "id": "CH7-NEWS-NORTH-RIDGE"
+      },
+      {
+        "system": "public",
+        "query": "Stephen Dylan",
+        "id": "CH7-DYLAN-BIOGRAPHY"
+      },
+      {
+        "system": "public",
+        "query": "2007",
+        "id": "CH7-NEWS-ASCENSION"
+      },
+      {
+        "system": "public",
+        "query": "Ascension",
+        "id": "CH7-ASCENSION-BOOKLET"
+      },
+      {
+        "system": "public",
+        "query": "Nora Bell",
+        "id": "CH7-NEWS-MATTHEW-ARREST"
+      },
+      {
+        "system": "public",
+        "query": "Vera Chen",
+        "id": "CH7-NEWS-FARM-SECRETS"
+      },
+      {
+        "system": "public",
+        "query": "Vitie",
+        "id": "CH7-NEWS-METAL-EXHIBITION"
+      },
+      {
+        "system": "public",
+        "query": "Wang Churen VT-107",
+        "id": "CH8-VT-107"
+      },
+      {
+        "system": "public",
+        "query": "Stillwater Hotel SH-0722",
+        "id": "CH8-SH-0722"
+      },
+      {
+        "system": "public",
+        "query": "Nora Bell NW-0724",
+        "id": "CH8-NW-0724"
+      },
+      {
+        "system": "public",
+        "query": "Annie Walker AW-0722",
+        "id": "CH8-AW-0722"
+      },
+      {
+        "system": "public",
+        "query": "Vera Chen VC-0916",
+        "id": "CH8-VC-0916"
+      },
+      {
+        "system": "public",
+        "query": "Matthew Reed MR-0912",
+        "id": "CH8-MR-0912"
+      },
+      {
+        "system": "public",
+        "query": "Annie Walker VT-4-OBS",
+        "id": "CH8-VT-4-OBS-ANNIE"
+      },
+      {
+        "system": "public",
+        "query": "Nora Bell VT-4-OBS",
+        "id": "CH8-VT-4-OBS-NORA"
+      },
+      {
+        "system": "public",
+        "query": "Vera Chen VT-4-OBS",
+        "id": "CH8-VT-4-OBS-VERA"
+      },
+      {
+        "system": "public",
+        "query": "Matthew Reed VT-4-OBS",
+        "id": "CH8-VT-4-OBS-MATTHEW"
+      },
+      {
+        "system": "public",
+        "query": "Wang Churen PD-1018",
+        "id": "CH8-PD-1018"
+      },
+      {
+        "system": "public",
+        "query": "Wang Churen VT-2023-04",
+        "id": "CH8-VT-2023-04"
+      },
+      {
+        "system": "public",
+        "query": "Wang Churen SYS-1021",
+        "id": "CH8-SYS-1021"
+      },
+      {
+        "system": "public",
+        "query": "Wang Churen SYS-1022",
+        "id": "CH8-SYS-1022"
+      }
+    ],
+    "localizedScreens": [
+      {
+        "name": "opening-chat",
+        "leaked": []
+      },
+      {
+        "name": "photo-memo",
+        "leaked": []
+      },
+      {
+        "name": "weekly",
+        "leaked": []
+      },
+      {
+        "name": "profile",
+        "leaked": []
+      },
+      {
+        "name": "directory",
+        "leaked": []
+      },
+      {
+        "name": "chapter-one-reviewed",
+        "leaked": []
+      },
+      {
+        "name": "NEWS-007",
+        "leaked": []
+      },
+      {
+        "name": "NEWS-017",
+        "leaked": []
+      },
+      {
+        "name": "NEWS-018",
+        "leaked": []
+      },
+      {
+        "name": "NEWS-004",
+        "leaked": []
+      },
+      {
+        "name": "NEWS-024",
+        "leaked": []
+      },
+      {
+        "name": "directory",
+        "leaked": []
+      },
+      {
+        "name": "NEWS-034",
+        "leaked": []
+      },
+      {
+        "name": "hotel-open-day",
+        "leaked": []
+      },
+      {
+        "name": "hotel-fifth-floor",
+        "leaked": []
+      },
+      {
+        "name": "hotel-cleared-room",
+        "leaked": []
+      },
+      {
+        "name": "blog-home",
+        "leaked": []
+      },
+      {
+        "name": "BLOG-01",
+        "leaked": []
+      },
+      {
+        "name": "blog-home",
+        "leaked": []
+      },
+      {
+        "name": "BLOG-02",
+        "leaked": []
+      },
+      {
+        "name": "blog-home",
+        "leaked": []
+      },
+      {
+        "name": "BLOG-03",
+        "leaked": []
+      },
+      {
+        "name": "blog-home",
+        "leaked": []
+      },
+      {
+        "name": "BLOG-04",
+        "leaked": []
+      },
+      {
+        "name": "NEWS-016",
+        "leaked": []
+      },
+      {
+        "name": "baking-dragon-profile",
+        "leaked": []
+      },
+      {
+        "name": "CH4-01",
+        "leaked": []
+      },
+      {
+        "name": "CH4-02",
+        "leaked": []
+      },
+      {
+        "name": "CH4-03",
+        "leaked": []
+      },
+      {
+        "name": "CH4-04",
+        "leaked": []
+      },
+      {
+        "name": "CH4-05",
+        "leaked": []
+      },
+      {
+        "name": "CH4-06",
+        "leaked": []
+      },
+      {
+        "name": "CH4-07",
+        "leaked": []
+      },
+      {
+        "name": "CH4-08",
+        "leaked": []
+      },
+      {
+        "name": "CH4-09",
+        "leaked": []
+      },
+      {
+        "name": "CH4-10",
+        "leaked": []
+      },
+      {
+        "name": "CH4-11",
+        "leaked": []
+      },
+      {
+        "name": "CH4-12",
+        "leaked": []
+      },
+      {
+        "name": "CH4-14",
+        "leaked": []
+      },
+      {
+        "name": "CH4-13",
+        "leaked": []
+      },
+      {
+        "name": "CH5-01",
+        "leaked": []
+      },
+      {
+        "name": "CH5-02",
+        "leaked": []
+      },
+      {
+        "name": "CH5-03",
+        "leaked": []
+      },
+      {
+        "name": "CH5-EV-0719",
+        "leaked": []
+      },
+      {
+        "name": "CH5-EV-0718",
+        "leaked": []
+      },
+      {
+        "name": "CH5-05",
+        "leaked": []
+      },
+      {
+        "name": "CH5-06",
+        "leaked": []
+      },
+      {
+        "name": "CH5-PERSON-ALAN",
+        "leaked": []
+      },
+      {
+        "name": "CH5-CASE-0526",
+        "leaked": []
+      },
+      {
+        "name": "CH5-MAIL-CP0602",
+        "leaked": []
+      },
+      {
+        "name": "CH5-CASE-CP0602",
+        "leaked": []
+      },
+      {
+        "name": "CH5-PERSON-043",
+        "leaked": []
+      },
+      {
+        "name": "CH5-07",
+        "leaked": []
+      },
+      {
+        "name": "CH5-CASE-0711",
+        "leaked": []
+      },
+      {
+        "name": "CH5-MAIL-0711",
+        "leaked": []
+      },
+      {
+        "name": "CH5-NOTICE-0711",
+        "leaked": []
+      },
+      {
+        "name": "CH5-08",
+        "leaked": []
+      },
+      {
+        "name": "CH6-NEWS-01",
+        "leaked": []
+      },
+      {
+        "name": "CH6-NEWS-01",
+        "leaked": []
+      },
+      {
+        "name": "CH6-NEWS-02",
+        "leaked": []
+      },
+      {
+        "name": "CH6-NEWS-03",
+        "leaked": []
+      },
+      {
+        "name": "CH6-VERA-HOME",
+        "leaked": []
+      },
+      {
+        "name": "CH6-VERA-HOME",
+        "leaked": []
+      },
+      {
+        "name": "CH6-POLICE-MP-1999-041",
+        "leaked": []
+      },
+      {
+        "name": "CH6-POLICE-018",
+        "leaked": []
+      },
+      {
+        "name": "CH6-POLICE-MAIL-PRICE",
+        "leaked": []
+      },
+      {
+        "name": "CH6-EV-1996-083",
+        "leaked": []
+      },
+      {
+        "name": "CH6-NEWS-BASEMENT",
+        "leaked": []
+      },
+      {
+        "name": "CH6-POLICE-MAIL-NORA",
+        "leaked": []
+      },
+      {
+        "name": "CH6-POLICE-MAIL-URGENT",
+        "leaked": []
+      },
+      {
+        "name": "CH6-NEWS-DYLAN",
+        "leaked": []
+      },
+      {
+        "name": "emergency",
+        "leaked": []
+      },
+      {
+        "name": "CH7-NEWS-METEORITE",
+        "leaked": []
+      },
+      {
+        "name": "CH7-NEWS-FARM",
+        "leaked": []
+      },
+      {
+        "name": "CH7-NEWS-NORTH-RIDGE",
+        "leaked": []
+      },
+      {
+        "name": "CH7-NEWS-ASCENSION",
+        "leaked": []
+      },
+      {
+        "name": "CH7-ASCENSION-BOOKLET",
+        "leaked": []
+      },
+      {
+        "name": "CH7-NEWS-MATTHEW-ARREST",
+        "leaked": []
+      },
+      {
+        "name": "CH7-NEWS-FARM-SECRETS",
+        "leaked": []
+      },
+      {
+        "name": "invitation",
+        "leaked": []
+      },
+      {
+        "name": "CH8-VT-107",
+        "leaked": []
+      },
+      {
+        "name": "CH8-SH-0722",
+        "leaked": []
+      },
+      {
+        "name": "CH8-NW-0724",
+        "leaked": []
+      },
+      {
+        "name": "CH8-AW-0722",
+        "leaked": []
+      },
+      {
+        "name": "CH8-VC-0916",
+        "leaked": []
+      },
+      {
+        "name": "CH8-MR-0912",
+        "leaked": []
+      },
+      {
+        "name": "CH8-VT-4-OBS-ANNIE",
+        "leaked": []
+      },
+      {
+        "name": "CH8-VT-4-OBS-NORA",
+        "leaked": []
+      },
+      {
+        "name": "CH8-VT-4-OBS-VERA",
+        "leaked": []
+      },
+      {
+        "name": "CH8-VT-4-OBS-MATTHEW",
+        "leaked": []
+      },
+      {
+        "name": "CH8-PD-1018",
+        "leaked": []
+      },
+      {
+        "name": "CH8-VT-2023-04",
+        "leaked": []
+      },
+      {
+        "name": "CH8-SYS-1021",
+        "leaked": []
+      },
+      {
+        "name": "CH8-SYS-1022",
+        "leaked": []
+      },
+      {
+        "name": "true-ending",
+        "leaked": []
+      }
+    ],
+    "voices": [
+      {
+        "kind": "play",
+        "src": "http://127.0.0.1:39297/audio/voice/stephen_vitie_voice.en.mp3"
+      },
+      {
+        "kind": "ended",
+        "src": "http://127.0.0.1:39297/audio/voice/stephen_vitie_voice.en.mp3"
+      },
+      {
+        "kind": "play",
+        "src": "http://127.0.0.1:39297/audio/voice/stephen_vitie_second.en.mp3"
+      },
+      {
+        "kind": "ended",
+        "src": "http://127.0.0.1:39297/audio/voice/stephen_vitie_second.en.mp3"
+      },
+      {
+        "kind": "play",
+        "src": "http://127.0.0.1:39297/audio/voice/stephen_vitie_invitation.en.mp3"
+      },
+      {
+        "kind": "ended",
+        "src": "http://127.0.0.1:39297/audio/voice/stephen_vitie_invitation.en.mp3"
+      }
+    ],
+    "browserErrors": [],
+    "resourceErrors": []
+  },
+  "chapterUnitTests": {
+    "passed": 480,
+    "failed": 0
+  },
+  "rootUnitTests": {
+    "passed": 156,
+    "failed": 0
+  },
+  "rootBuild": "passed",
+  "playtestBuild": "passed",
+  "regressions": {
+    "start-menu": {
+      "passed": true,
+      "checks": [
+        "exactly three bilingual opening controls; settings, keyboard close, language and audio preferences survive refresh and carry into Intro/WeChat",
+        "Start is a real audio gesture: Tired plays with the original Intro and continues into WeChat through one player without restarting",
+        "existing progress, article, query, notes and scroll restore; June’s corrected English reply displays while the Chinese mail stays unchanged",
+        "five revised Chapter One instructions render in both languages; wrong answers keep choices, correct answers persist, completion contains only working buttons; the sole language button stays immediately left of the playtest label in PC and WeChat",
+        "1280×720 desktop icons, header, eye and taskbar remain stationary during outer scrolling and article-edge overscroll; long articles still scroll in both directions and language changes preserve the reader",
+        "Chapter Seven resumes its original absolute deadline and remains musically silent; no chapter UI or effects run behind the menu"
+      ],
+      "browserErrors": []
+    },
+    "eye-introduction": {
+      "passed": true,
+      "checks": [
+        "zh: first open alone sends seven paced lines; six lines do not return or flash; all seven return to the same article, flash exactly three times, remain once-only through reopen/refresh, and allow formal review without touching the eye",
+        "en: first open alone sends seven paced lines; six lines do not return or flash; all seven return to the same article, flash exactly three times, remain once-only through reopen/refresh, and allow formal review without touching the eye",
+        "an old already-read anniversary save is preserved without a retroactive tutorial",
+        "zh 1280×720: objective stays left of the eye, the eye clears the top bar, the raised window clears both, software columns stay aligned, and desktop scrolling remains locked",
+        "en 1280×720: objective stays left of the eye, the eye clears the top bar, the raised window clears both, software columns stay aligned, and desktop scrolling remains locked",
+        "zh 1440×900: objective stays left of the eye, the eye clears the top bar, the raised window clears both, software columns stay aligned, and desktop scrolling remains locked",
+        "en 1440×900: objective stays left of the eye, the eye clears the top bar, the raised window clears both, software columns stay aligned, and desktop scrolling remains locked",
+        "zh 1920×1080: objective stays left of the eye, the eye clears the top bar, the raised window clears both, software columns stay aligned, and desktop scrolling remains locked",
+        "en 1920×1080: objective stays left of the eye, the eye clears the top bar, the raised window clears both, software columns stay aligned, and desktop scrolling remains locked"
+      ],
+      "browserErrors": []
+    },
+    "remote-opening": {
+      "passed": true,
+      "checks": [
+        "zh: request acceptance and every opening line are required; card, toolbar and reconnect handlers cannot bypass; background delivery and refresh stay locked; reading the last line unlocks once and survives later switching/reload",
+        "en: request acceptance and every opening line are required; card, toolbar and reconnect handlers cannot bypass; background delivery and refresh stay locked; reading the last line unlocks once and survives later switching/reload",
+        "refresh during the opening resumes only unsent lines; browsing earlier chat history stays locked until the final line is actually shown",
+        "an old skipped-opening computer save returns to WeChat, adds only the missing final line, retains its article/query/notes/draft, and then resumes the same computer",
+        "existing formally completed first-chapter saves retain their established access and reviews"
+      ],
+      "browserErrors": []
+    },
+    "performance-regression": {
+      "passed": true,
+      "checks": [
+        "four-to-five transition, original installer, all evidence/cases/mail, both 0711 files, bilingual controls and six formal fifth-chapter reviews",
+        "both sixth-chapter lines, old fifth-chapter mail, private-site password, code-only case, all six formal reviews and original seventh-chapter handoff",
+        "third-chapter full blog, post/competition discovery, correct identity review and unchanged VIETY installation"
+      ],
+      "browserErrors": []
+    },
+    "chapter-eight": {
+      "passed": true,
+      "checks": [
+        "full game starts at Intro, requires the accepted/read mystery opening before the computer, and displays the exact revised Bluebird paragraph in Chinese and English via real WeChat language switching",
+        "reconnect once, gold icon, important folder first, blank initial notebook",
+        "14 real searches and document opens, exact Chinese and English rendering, no premature question",
+        "opened internal records are archived, file-reader scroll survives refresh, Important files stays first, and only the finished letter enters Private letters with Tired",
+        "Tired through singleton, mute/volume/pause retained, letter end opens standard notebook, circular independent toggles, refresh",
+        "Bad End 2 exact 18 lines and retry; final four true-ending messages remain visible before the white Chinese/English ending, which persists without replay",
+        "broad search gets tutorial only once; old chapters, codes alone and names alone excluded",
+        "Bad End 1 black screen, invitation retry restores saved time; no join then recovers at deadline",
+        "shipped chapter8.html checkpoint opens, searches, refreshes and preserves all four production save keys",
+        "timeout during Chapter Seven garbled typing does not leave Chapter Eight search locked"
+      ],
+      "browserErrors": []
+    }
+  },
+  "regressionChecks": 33,
+  "performance": {
+    "passed": true,
+    "testedHtmlSHA256": "aac6471ca15a1230df30da3a24887485590afbe98c2dee254340901d711f6494",
+    "resumedMeasurements": 16,
+    "checkpointProvenance": "Actual successful fresh English run; no fabricated progress",
+    "languageChecks": [
+      {
+        "chapter": 1,
+        "rate": 1,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 1,
+        "rate": 1,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 2,
+        "rate": 1,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 2,
+        "rate": 1,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 3,
+        "rate": 1,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 3,
+        "rate": 1,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 4,
+        "rate": 1,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 4,
+        "rate": 1,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 5,
+        "rate": 1,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 5,
+        "rate": 1,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 5,
+        "rate": 4,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 5,
+        "rate": 4,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 6,
+        "rate": 1,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 6,
+        "rate": 1,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 6,
+        "rate": 4,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 6,
+        "rate": 4,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 7,
+        "rate": 1,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 7,
+        "rate": 1,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 8,
+        "rate": 1,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 8,
+        "rate": 1,
+        "lang": "en",
+        "preserved": true
+      },
+      {
+        "chapter": 8,
+        "rate": 4,
+        "lang": "zh",
+        "preserved": true
+      },
+      {
+        "chapter": 8,
+        "rate": 4,
+        "lang": "en",
+        "preserved": true
+      }
+    ]
+  },
+  "performanceCases": [
+    {
+      "chapter": 1,
+      "lang": "zh",
+      "cpuRate": 1,
+      "idleMainThreadMs": 14.356999999999953,
+      "openPaintP95": 18.399999998509884,
+      "searchPaintP95": 14.199999999254942,
+      "inputPaintP95": 18.400000002235174,
+      "maxLongTaskMs": 170
+    },
+    {
+      "chapter": 1,
+      "lang": "en",
+      "cpuRate": 1,
+      "idleMainThreadMs": 11.989999999999945,
+      "openPaintP95": 13.399999998509884,
+      "searchPaintP95": 15.800000000745058,
+      "inputPaintP95": 14.699999999254942,
+      "maxLongTaskMs": 168
+    },
+    {
+      "chapter": 2,
+      "lang": "zh",
+      "cpuRate": 1,
+      "idleMainThreadMs": 33.209999999999965,
+      "openPaintP95": 18.900000002235174,
+      "searchPaintP95": 43.19999999925494,
+      "inputPaintP95": 31.900000002235174,
+      "maxLongTaskMs": 202
+    },
+    {
+      "chapter": 2,
+      "lang": "en",
+      "cpuRate": 1,
+      "idleMainThreadMs": 26.959999999999983,
+      "openPaintP95": 15.800000000745058,
+      "searchPaintP95": 31,
+      "inputPaintP95": 15.300000000745058,
+      "maxLongTaskMs": 178
+    },
+    {
+      "chapter": 3,
+      "lang": "zh",
+      "cpuRate": 1,
+      "idleMainThreadMs": 36.65599999999991,
+      "openPaintP95": 21.899999998509884,
+      "searchPaintP95": 38.69999999925494,
+      "inputPaintP95": 40.69999999925494,
+      "maxLongTaskMs": 241
+    },
+    {
+      "chapter": 3,
+      "lang": "en",
+      "cpuRate": 1,
+      "idleMainThreadMs": 36.497,
+      "openPaintP95": 20.800000000745058,
+      "searchPaintP95": 39,
+      "inputPaintP95": 14.699999999254942,
+      "maxLongTaskMs": 253
+    },
+    {
+      "chapter": 4,
+      "lang": "zh",
+      "cpuRate": 1,
+      "idleMainThreadMs": 30.743999999999993,
+      "openPaintP95": 77.39999999850988,
+      "searchPaintP95": 37.399999998509884,
+      "inputPaintP95": 43.5,
+      "maxLongTaskMs": 287
+    },
+    {
+      "chapter": 4,
+      "lang": "en",
+      "cpuRate": 1,
+      "idleMainThreadMs": 32.52599999999995,
+      "openPaintP95": 76.60000000149012,
+      "searchPaintP95": 36.69999999925494,
+      "inputPaintP95": 14.899999998509884,
+      "maxLongTaskMs": 238
+    },
+    {
+      "chapter": 5,
+      "lang": "zh",
+      "cpuRate": 1,
+      "idleMainThreadMs": 43.72699999999996,
+      "openPaintP95": 121.29999999701977,
+      "searchPaintP95": 55.69999999925494,
+      "inputPaintP95": 54,
+      "maxLongTaskMs": 311
+    },
+    {
+      "chapter": 5,
+      "lang": "en",
+      "cpuRate": 1,
+      "idleMainThreadMs": 54.24999999999991,
+      "openPaintP95": 120.40000000223517,
+      "searchPaintP95": 57.099999997764826,
+      "inputPaintP95": 15.300000000745058,
+      "maxLongTaskMs": 382
+    },
+    {
+      "chapter": 5,
+      "lang": "zh",
+      "cpuRate": 4,
+      "idleMainThreadMs": 249.99100000000053,
+      "openPaintP95": 624.5,
+      "searchPaintP95": 288.69999999925494,
+      "inputPaintP95": 19.5,
+      "maxLongTaskMs": 1595
+    },
+    {
+      "chapter": 5,
+      "lang": "en",
+      "cpuRate": 4,
+      "idleMainThreadMs": 149.25999999999993,
+      "openPaintP95": 576.3000000007451,
+      "searchPaintP95": 274.69999999925494,
+      "inputPaintP95": 12.899999998509884,
+      "maxLongTaskMs": 1549
+    },
+    {
+      "chapter": 6,
+      "lang": "zh",
+      "cpuRate": 1,
+      "idleMainThreadMs": 49.54299999999989,
+      "openPaintP95": 138.19999999925494,
+      "searchPaintP95": 60.600000001490116,
+      "inputPaintP95": 65.5,
+      "maxLongTaskMs": 354
+    },
+    {
+      "chapter": 6,
+      "lang": "en",
+      "cpuRate": 1,
+      "idleMainThreadMs": 42.24800000000006,
+      "openPaintP95": 139.90000000223517,
+      "searchPaintP95": 68.40000000223517,
+      "inputPaintP95": 15.099999997764826,
+      "maxLongTaskMs": 367
+    },
+    {
+      "chapter": 6,
+      "lang": "zh",
+      "cpuRate": 4,
+      "idleMainThreadMs": 180.47799999999992,
+      "openPaintP95": 675.8000000007451,
+      "searchPaintP95": 373.19999999925494,
+      "inputPaintP95": 13.400000002235174,
+      "maxLongTaskMs": 1878
+    },
+    {
+      "chapter": 6,
+      "lang": "en",
+      "cpuRate": 4,
+      "idleMainThreadMs": 181.90099999999987,
+      "openPaintP95": 643.1999999992549,
+      "searchPaintP95": 322.5999999977648,
+      "inputPaintP95": 13,
+      "maxLongTaskMs": 1903
+    },
+    {
+      "chapter": 7,
+      "lang": "zh",
+      "cpuRate": 1,
+      "idleMainThreadMs": 56.3340000000001,
+      "openPaintP95": 179.39999999850988,
+      "searchPaintP95": 70.69999999925494,
+      "inputPaintP95": 80.60000000149012,
+      "maxLongTaskMs": 332
+    },
+    {
+      "chapter": 7,
+      "lang": "en",
+      "cpuRate": 1,
+      "idleMainThreadMs": 58.48900000000001,
+      "openPaintP95": 193.80000000074506,
+      "searchPaintP95": 69,
+      "inputPaintP95": 14.899999998509884,
+      "maxLongTaskMs": 388
+    },
+    {
+      "chapter": 8,
+      "lang": "zh",
+      "cpuRate": 1,
+      "idleMainThreadMs": 26.973999999999943,
+      "openPaintP95": 103.5,
+      "searchPaintP95": 23.600000001490116,
+      "inputPaintP95": 14.5,
+      "maxLongTaskMs": 213
+    },
+    {
+      "chapter": 8,
+      "lang": "en",
+      "cpuRate": 1,
+      "idleMainThreadMs": 25.67300000000006,
+      "openPaintP95": 103.59999999776483,
+      "searchPaintP95": 19.199999999254942,
+      "inputPaintP95": 15.299999997019768,
+      "maxLongTaskMs": 219
+    },
+    {
+      "chapter": 8,
+      "lang": "zh",
+      "cpuRate": 4,
+      "idleMainThreadMs": 77.85099999999989,
+      "openPaintP95": 474.20000000298023,
+      "searchPaintP95": 111.10000000149012,
+      "inputPaintP95": 13.199999999254942,
+      "maxLongTaskMs": 893
+    },
+    {
+      "chapter": 8,
+      "lang": "en",
+      "cpuRate": 4,
+      "idleMainThreadMs": 161.16799999999998,
+      "openPaintP95": 520,
+      "searchPaintP95": 124.60000000149012,
+      "inputPaintP95": 14.400000002235174,
+      "maxLongTaskMs": 1084
+    }
+  ],
+  "chineseSourceIntegrity": {
+    "passed": true,
+    "files": 61,
+    "chineseStrings": 3623,
+    "rows": [
+      {
+        "file": "annie-model.js",
+        "count": 117,
+        "unchanged": true,
+        "sha256": "2ca9e03665fd166ee5a53bf31c2983b8471cc68be671cc424b375af390addad6"
+      },
+      {
+        "file": "blog-address.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "blog-router.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "blog-view.js",
+        "count": 14,
+        "unchanged": true,
+        "sha256": "6f94b9dbcf21d8ffd10569637dc0d26f5944e5450fdd1531505ba61ace8f4393"
+      },
+      {
+        "file": "chapter-access.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "chapter-app.js",
+        "count": 162,
+        "unchanged": true,
+        "sha256": "833fd48ea034523316476d84dbe51c765e3824037d732853308058340815825c"
+      },
+      {
+        "file": "chapter-data.js",
+        "count": 176,
+        "unchanged": true,
+        "sha256": "d1485e4390495f04589038f04989ffce6ce987f217ebed0ed653be53eaeb941a"
+      },
+      {
+        "file": "chapter-eight-chat.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "chapter-eight-copy.js",
+        "count": 51,
+        "unchanged": true,
+        "sha256": "8a91e0094182392df5d45acc22b5d2d3a4dce22c3a4fc5538b44e20539211fa2"
+      },
+      {
+        "file": "chapter-eight-data.js",
+        "count": 471,
+        "unchanged": true,
+        "sha256": "67a0fc076738d1c71e35225845a54d215218213398d79041bcf439963d957575"
+      },
+      {
+        "file": "chapter-eight-model.js",
+        "count": 6,
+        "unchanged": true,
+        "sha256": "f9386a79a239e1386d32a5a08caafa239403a4748b63cb99071a985747fc1174"
+      },
+      {
+        "file": "chapter-eight-ui.js",
+        "count": 3,
+        "unchanged": true,
+        "sha256": "d5edfe81c9700c63f523532adc6de2b7d8a0e157eda0bee93d2e61977657edf1"
+      },
+      {
+        "file": "chapter-eight-view.js",
+        "count": 6,
+        "unchanged": true,
+        "sha256": "89ff7dcef22cccb28fc48c8214a69bc61c26d2efe2af8f71f44503cf06192d59"
+      },
+      {
+        "file": "chapter-five-data.js",
+        "count": 86,
+        "unchanged": true,
+        "sha256": "f198a264274aae3d4f4c8c46dd69f4060ba412ec7fd635fd27a5677785b16612"
+      },
+      {
+        "file": "chapter-five-mainline-data.js",
+        "count": 184,
+        "unchanged": true,
+        "sha256": "65ef812ff3bcbb85dbd3fb6dd2f65a6c2de69cd26ba52c5b0bd6fa59f64e988d"
+      },
+      {
+        "file": "chapter-five-side-data.js",
+        "count": 57,
+        "unchanged": true,
+        "sha256": "77b21a36b15dc75fc214b3ec088e82beb53a7ad08cceda75b99b1e5f77562ce0"
+      },
+      {
+        "file": "chapter-four-data.js",
+        "count": 318,
+        "unchanged": true,
+        "sha256": "fdbb1c4f50a16a8515d05530f597badbf8b97dec1103b120db535b8528bdba93"
+      },
+      {
+        "file": "chapter-images.js",
+        "count": 8,
+        "unchanged": true,
+        "sha256": "039ef17fda3a93deae40b560fe0d72628ac2dfd11c6356e53062c9a52ff096a6"
+      },
+      {
+        "file": "chapter-mail.js",
+        "count": 18,
+        "unchanged": true,
+        "sha256": "431a7586e4865511dde6206388ca7f50e98a8e7af1fc5c47057844a44b882da7"
+      },
+      {
+        "file": "chapter-model.js",
+        "count": 5,
+        "unchanged": true,
+        "sha256": "707c8551358713dddf44e5b88e53066f5b9c7899c817a8348909c108112c3e76"
+      },
+      {
+        "file": "chapter-names.js",
+        "count": 9,
+        "unchanged": true,
+        "sha256": "46e726cab59223492241bb8f71ced0d3633fecb475c9023fd05baa924b45bc42"
+      },
+      {
+        "file": "chapter-seven-data.js",
+        "count": 244,
+        "unchanged": true,
+        "sha256": "e87c2d7c0d817b28c00477bc72eb011289237c266de706cd42028b1335110b0a"
+      },
+      {
+        "file": "chapter-seven-invitation-ui.js",
+        "count": 5,
+        "unchanged": true,
+        "sha256": "31c2ae597b9d3e4d4a97732f2dbc9deb3f9151de7cd12aea67bd94697b27496f"
+      },
+      {
+        "file": "chapter-seven-model.js",
+        "count": 51,
+        "unchanged": true,
+        "sha256": "d402fdccaf15f638a98efdaa7a0a066897d7d7ce003dc6ad0242c014c6b6d19a"
+      },
+      {
+        "file": "chapter-seven-static.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "chapter-seven-ui.js",
+        "count": 12,
+        "unchanged": true,
+        "sha256": "10b9a33b6db87bc72dcb3ea899c0eb510afd54aa7fea043942e1ca595e46a5dc"
+      },
+      {
+        "file": "chapter-seven-vitie-ui.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "chapter-seven-voice.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "chapter-six-data.js",
+        "count": 340,
+        "unchanged": true,
+        "sha256": "834c54c929b4144aec71f15bff4289615303c9262f891344c0c7169c3825d2a8"
+      },
+      {
+        "file": "chapter-six-model.js",
+        "count": 8,
+        "unchanged": true,
+        "sha256": "23cdb575c61918617576caeca6279dcd73fe629d6e4be63dc0b656e202b98c5f"
+      },
+      {
+        "file": "chapter-three-data.js",
+        "count": 170,
+        "unchanged": true,
+        "sha256": "8ac9a737ec8a7df6fbef3d8d62f027f1d647597ebb886d77d2ba53f888978942"
+      },
+      {
+        "file": "chapter-two-data.js",
+        "count": 127,
+        "unchanged": true,
+        "sha256": "fde0125b61ed48ca4ebeae9e40f39f8b1a411de56bc154e90022ffba4a9505f0"
+      },
+      {
+        "file": "desktop-audio.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "desktop-program-icons.js",
+        "count": 11,
+        "unchanged": true,
+        "sha256": "c579f1094851445978f7637c9fb0dfc095819e39259f5ef4f1a8b7679b0a6672"
+      },
+      {
+        "file": "desktop-shell.js",
+        "count": 59,
+        "unchanged": true,
+        "sha256": "7c6a47751e83e8b0fee1825fba19b68c231c0cdd75f7e4a84e71da3441788683"
+      },
+      {
+        "file": "download-audio.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "global-music.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "intro-note.js",
+        "count": 10,
+        "unchanged": true,
+        "sha256": "01412cdb8d85b86bc269702333cecb7fb7ac3ca2f23fc7a749fb0e387264c4d6"
+      },
+      {
+        "file": "investigation-guide-data.js",
+        "count": 218,
+        "unchanged": true,
+        "sha256": "888363487fe99b066dd3b9cb970fa799b1243aa7256d256dbf543f39d465570f"
+      },
+      {
+        "file": "investigation-guide-model.js",
+        "count": 26,
+        "unchanged": true,
+        "sha256": "c6a85bca34307cc53ebf4a270e5888a2cd8cf8e5cdd7a8b7a5f014c45d9c468b"
+      },
+      {
+        "file": "investigation-guide-ui.js",
+        "count": 14,
+        "unchanged": true,
+        "sha256": "b65fdd99901a149ce194aaea2ba66c2969085e019d83367600bc769b59eae8f4"
+      },
+      {
+        "file": "matthew-model.js",
+        "count": 25,
+        "unchanged": true,
+        "sha256": "4efab73f6bfadb62c1c6ae91b9219f96e6b55ee4febfc1717de9476ef93827f0"
+      },
+      {
+        "file": "matthew-view.js",
+        "count": 38,
+        "unchanged": true,
+        "sha256": "ed9e04dbed51bf07e43b8af19d1df0106a504941db65a1b511a40579ca6e35f7"
+      },
+      {
+        "file": "messenger-story.js",
+        "count": 73,
+        "unchanged": true,
+        "sha256": "2732ae53a9987955a9d7d1d342b46024dabd8c2a0aeba8130f0929a32c238e00"
+      },
+      {
+        "file": "music-controls.js",
+        "count": 11,
+        "unchanged": true,
+        "sha256": "5db8367f6a803406089865136b9aabbf6be45d746fc703b1e130f6d169f65c7a"
+      },
+      {
+        "file": "music-files.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "music-library.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "nora-model.js",
+        "count": 37,
+        "unchanged": true,
+        "sha256": "8edd67de3d5acdb147b55923b04bfd65a896246e94c2415e6a855bafa7175913"
+      },
+      {
+        "file": "nora-view.js",
+        "count": 11,
+        "unchanged": true,
+        "sha256": "d15660afddfae9e0a13381ea3fcfdfdb57fb7cf80ed7709a3e937a42b981b1fe"
+      },
+      {
+        "file": "notebook-choices.js",
+        "count": 23,
+        "unchanged": true,
+        "sha256": "b4de1c329a337c14bc9df18cf7655c8adcb92ce7b83b1211dfaafffa0721d63d"
+      },
+      {
+        "file": "opening-intro.js",
+        "count": 14,
+        "unchanged": true,
+        "sha256": "6f3065b13731f5e5abbbddfb1acd20449806ddd9197a75790c1ae491a55f581b"
+      },
+      {
+        "file": "person-name-options.js",
+        "count": 49,
+        "unchanged": true,
+        "sha256": "0ea0d845bd1460c34b468d4d72c361f44edd53c7cf68b6434659329031bd342b"
+      },
+      {
+        "file": "police-installer.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "search-rules.js",
+        "count": 233,
+        "unchanged": true,
+        "sha256": "6e520c64263e59fa2f4cea19ebdc1200bcca707d4628377dcb8e006c18a210e6"
+      },
+      {
+        "file": "start-menu.js",
+        "count": 12,
+        "unchanged": true,
+        "sha256": "c52a6358434d8003cd4b5da7a76433cec4a9d4dfcae451b1195221df061cca72"
+      },
+      {
+        "file": "vera-address.js",
+        "count": 0,
+        "unchanged": true,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      {
+        "file": "vera-model.js",
+        "count": 16,
+        "unchanged": true,
+        "sha256": "b3b058fed2011669750dad1af8f0188c1036f47781335cd0d25266dea9d16d6b"
+      },
+      {
+        "file": "vera-view.js",
+        "count": 22,
+        "unchanged": true,
+        "sha256": "51b59e7d4c655f905ca91cf3dd8fcc2ef82b4d302ac035925fb5c094fb6ece84"
+      },
+      {
+        "file": "viety-installer.js",
+        "count": 5,
+        "unchanged": true,
+        "sha256": "1ae5bf24c9641bd5b1b44b6f363ef49f273311b76c3cb20682dfbd33b83e8e32"
+      },
+      {
+        "file": "viety-model.js",
+        "count": 49,
+        "unchanged": true,
+        "sha256": "f1d35406f8b20fbb46d166be3362574e9f3b36b8faf39469e6605ac886558a0f"
+      },
+      {
+        "file": "viety-view.js",
+        "count": 19,
+        "unchanged": true,
+        "sha256": "790e8cdaa284cdb95347cc72ec68c33afcede7d9942c5f7f0cb471ebaf0f1b0e"
+      }
+    ]
+  },
+  "browserVoiceLoading": {
+    "passed": true,
+    "clips": [
+      {
+        "file": "audio/voice/stephen_vitie_voice.mp3",
+        "duration": 9.821958,
+        "readyState": 4,
+        "error": null
+      },
+      {
+        "file": "audio/voice/stephen_vitie_voice.en.mp3",
+        "duration": 8.933833,
+        "readyState": 4,
+        "error": null
+      },
+      {
+        "file": "audio/voice/stephen_vitie_second.mp3",
+        "duration": 13.531333,
+        "readyState": 4,
+        "error": null
+      },
+      {
+        "file": "audio/voice/stephen_vitie_second.en.mp3",
+        "duration": 15.673958,
+        "readyState": 4,
+        "error": null
+      },
+      {
+        "file": "audio/voice/stephen_vitie_invitation.mp3",
+        "duration": 29.648875,
+        "readyState": 4,
+        "error": null
+      },
+      {
+        "file": "audio/voice/stephen_vitie_invitation.en.mp3",
+        "duration": 35.449958,
+        "readyState": 4,
+        "error": null
+      }
+    ]
+  },
+  "untestedPlatforms": [
+    "Physical WeChat webview",
+    "macOS Safari"
+  ]
+}
