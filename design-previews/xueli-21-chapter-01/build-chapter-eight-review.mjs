@@ -24,6 +24,6 @@ const literal=JSON.stringify(seeds).replace(/</g,'\\u003c');
 const bootstrap=`// Review checkpoint seeds once. Refresh keeps this independent playthrough.\n(()=>{try{if(!localStorage.getItem(${JSON.stringify(keys['stillwater-xueli-sample:v1'])})){const seeds=${literal};for(const [name,value]of Object.entries(seeds))localStorage.setItem(name,value);}}catch{}})();\n`;
 let runtime=script[1];for(const[key,value]of Object.entries(keys))runtime=runtime.replaceAll(key,value);runtime=bootstrap+runtime;
 let result=html.slice(0,script.index+8)+runtime+html.slice(script.index+8+script[1].length);
-result=result.replace(/script-src 'sha256-[^']+'/,`script-src 'sha256-${createHash('sha256').update(runtime).digest('base64')}'`).replace(/<title>[\s\S]*?<\/title>/,'<title>雪梨镇 第八章专项试玩</title>');
+result=result.replace(/script-src 'sha256-[^']+'/,`script-src 'sha256-${createHash('sha256').update(runtime).digest('base64')}'`).replace(/<title>[\s\S]*?<\/title>/,'<title>雪梨镇</title>');
 await writeFile(out,result);
 console.log(JSON.stringify({file:out,bytes:Buffer.byteLength(result),isolatedSavePrefix:'snowley-chapter-eight-review:',chapterEightReads:state.read.filter(id=>id.startsWith('CH8-')),reconnectPending:true}));

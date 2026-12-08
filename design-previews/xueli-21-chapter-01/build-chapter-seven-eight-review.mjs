@@ -31,7 +31,7 @@ const start=runtime.indexOf('globalThis.XueliAssets=')+'globalThis.XueliAssets='
 for(const file of CHAPTER_SEVEN_VOICE_FILES){const name=path.basename(file,'.mp3'),bytes=await readFile(base+'/'+file);assets[file]='data:audio/mpeg;base64,'+bytes.toString('base64');voices[name]=createHash('sha256').update(bytes).digest('hex');}
 runtime=runtime.slice(0,start)+JSON.stringify(assets)+runtime.slice(end);for(const[key,value]of Object.entries(keys))runtime=runtime.replaceAll(key,value);runtime=bootstrap+runtime;
 html=html.slice(0,match.index+8)+runtime+html.slice(match.index+8+match[1].length);
-html=html.replace(/script-src 'sha256-[^']+'/,`script-src 'sha256-${createHash('sha256').update(runtime).digest('base64')}'`).replace(/<title>[\s\S]*?<\/title>/,'<title>雪梨镇 第七章至第八章试玩</title>');
+html=html.replace(/script-src 'sha256-[^']+'/,`script-src 'sha256-${createHash('sha256').update(runtime).digest('base64')}'`).replace(/<title>[\s\S]*?<\/title>/,'<title>雪梨镇</title>');
 await writeFile(output,html);
 const manifest={route:'design-previews/xueli-pc-playtest/chapter7-to-8.html',bytes:Buffer.byteLength(html),sha256:createHash('sha256').update(html).digest('hex'),countdownMinutes:CHAPTER_SEVEN_DURATION/60000,saveKeys:keys,voicesSHA256:voices,chapterSevenReads:state.read.filter(id=>id.startsWith('CH7-')),chapterEightReads:state.read.filter(id=>id.startsWith('CH8-')),allSixPreviousReviews:[...Object.keys(state.vera.reviews),...Object.keys(state.chapterSix.reviews)].sort(),restartAtChapterSeven:true};
 console.log(JSON.stringify({...manifest,file:output}));
