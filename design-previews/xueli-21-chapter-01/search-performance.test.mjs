@@ -39,11 +39,13 @@ test('reading history, optional reviews and folder copies survive the same save 
   for(const family of ['annie','nora','viety','matthew','vera','chapterSix'])assert.deepEqual(answers(state[family].reviews),answers(original[family].reviews));
  }
 });
-test('searches, readable sources, folders and completion decisions match the pre-optimization published saves',()=>{
+test('searches, readable sources, folders and completion decisions match published saves except the approved White Birch disambiguation',()=>{
  const baseline=JSON.parse(readFileSync(new URL('handoff/performance/baseline-contract.json',import.meta.url),'utf8'));
+ const corrections=JSON.parse(readFileSync(new URL('handoff/english-review/approved-search-corrections.json',import.meta.url),'utf8')).deltas;
  for(const record of baseline.cases){
   const state=hydrate(record.state);
-  assert.deepEqual(searchBatch(state,record.queries).map(results=>results.map(doc=>doc.id)),record.results,record.name);
+  const expected=record.results.map((ids,i)=>{const correction=corrections.find(change=>change.case===record.name&&change.query===record.queries[i]);if(!correction)return ids;assert.deepEqual(ids,correction.before);assert.deepEqual(correction.after,ids.filter(id=>id!=='directory'));return correction.after;});
+  assert.deepEqual(searchBatch(state,record.queries).map(results=>results.map(doc=>doc.id)),expected,record.name);
   assert.deepEqual(fileDocuments(state).map(doc=>doc.id),record.fileIds,record.name+' folders');
   for(const id of record.readableIds)assert.equal(canRead(state,id),true,record.name+' '+id);
   const allIds=new Set(record.readableIds);for(const doc of DOCUMENTS)assert.equal(canRead(state,doc.id),allIds.has(doc.id),record.name+' '+doc.id);

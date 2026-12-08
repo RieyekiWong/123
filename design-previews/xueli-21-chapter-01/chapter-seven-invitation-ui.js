@@ -50,7 +50,7 @@ export function createChapterSevenInvitationUI({getState,setState,persist,render
    const key=s.lang+':'+bad;
    if(stamp!==key){
     stamp=key;
-    panel.innerHTML=`<header>${t('位体教 新生计划','Viety Church New Life Programme')}</header><div class="chapter-seven-invitation-body"><h1 id="chapter-seven-invitation-heading">${t('你愿意加入我们吗？','Will you join us?')}</h1><p>${t('成为下一阶段伟大计划的见证者','Witness the next stage of our great plan')}</p><p class="invitation-time-label">${t('剩余时间','Time remaining')}</p><output class="invitation-countdown" role="timer" aria-live="off"></output><button type="button" class="primary" data-accept-invitation ${bad?'disabled aria-pressed="true"':''}>${t('我愿意加入','I will join')}</button></div>`;
+    panel.innerHTML=`<header>${t('位体教 新生计划',"Viety Church New Life Program")}</header><div class="chapter-seven-invitation-body"><h1 id="chapter-seven-invitation-heading">${t('你愿意加入我们吗？','Will you join us?')}</h1><p>${t('成为下一阶段伟大计划的见证者','Witness the next stage of our great plan')}</p><p class="invitation-time-label">${t('剩余时间','Time remaining')}</p><output class="invitation-countdown" role="timer" aria-live="off"></output><button type="button" class="primary" data-accept-invitation ${bad?'disabled aria-pressed="true"':''}>${t('我愿意加入','I will join')}</button></div>`;
    }
    panel.querySelector('.invitation-countdown').textContent=chapterSevenClock(s,now());
   }finally{syncing=false;}

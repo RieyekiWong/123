@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { parse } from 'acorn';
 import { fileURLToPath } from 'node:url';
+import {CHAPTER_SEVEN_VOICE_FILES} from './chapter-seven-voice-assets.js';
 const repo=fileURLToPath(new URL('../../', import.meta.url));
 const base=path.join(repo,'design-previews/xueli-21-chapter-01');
 const out=path.resolve(process.argv[2] || path.join(repo, 'design-previews/xueli-pc-playtest/index.html'));
@@ -20,7 +21,7 @@ for(const track of musicLibrary.MUSIC_LIBRARY){
   if(!embedAudio&&path.resolve(source)!==path.resolve(target))fs.copyFileSync(source,target);
  }
 }
-const voiceFiles=['audio/voice/stephen_vitie_voice.mp3','audio/voice/stephen_vitie_second.mp3','audio/voice/stephen_vitie_invitation.mp3'];
+const voiceFiles=CHAPTER_SEVEN_VOICE_FILES;
 for(const voiceFile of voiceFiles){
  const voiceSource=path.join(base,voiceFile);if(!fs.existsSync(voiceSource))throw new Error('Missing author-approved Chapter Seven voice: '+voiceFile);
  audioSources.set(voiceFile,voiceSource);

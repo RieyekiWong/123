@@ -41,7 +41,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "欢迎加入位体教，欢迎加入全新未来。"
       ],
       "en": [
-        "We are the Viety Church, an organisation dedicated to technology education, community service and humanity’s future development.",
+        "We are the Viety Church, an organization dedicated to technology education, community service and humanity’s future development.",
         "We believe technology can do more than make our lives easier. It can also help people discover a whole new self.",
         "Since our founding, as part of the Snowley community, we have offered residents and visitors free courses, vocational training, home-video restoration, community assistance and other services, helping more people experience new technology.",
         "Our philosophy",
@@ -105,7 +105,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
       ],
       "en": [
         "Do you really know yourself?",
-        "Do you remember your favourite childhood toy?",
+        "Do you remember your favorite childhood toy?",
         "Do you still remember the surprise of hearing a recording of your own voice for the first time?",
         "Our memories may gradually fade with time, but we live in a whole new era! And technology is changing all of this!",
         "At the Viety Church, we firmly believe that human memories, emotions and thoughts, everything that makes us who we are, deserve to be taken seriously and carefully preserved.",
@@ -184,8 +184,8 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "But a memory belongs to its rightful owner.",
         "Until ownership is confirmed, we cannot simply hand someone’s memories over to another person.",
         "We pray for her and hope that one day she will be reunited with her sister.",
-        "May the Lord let no memory be forgotten",
-        "May the Lord bring enlightenment to all the foolish",
+        "May the Lord ensure that no memory is ever forgotten",
+        "May the Lord grant enlightenment to every fool",
         "May the Lord grant us eternity within our other selves"
       ]
     },
@@ -253,7 +253,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "We believe everyone has the right to start again.",
         "People who lose their jobs should not lose hope. Those who leave their hometowns should also have somewhere to build a new life.",
         "With the support of the Viety Church, the Lake District Employment Assistance Foundation continues to help unemployed people, workers from elsewhere and residents in financial difficulty.",
-        "Our assistance programmes",
+        "Our assistance programs",
         "Free vocational training",
         "We provide basic skills training for job seekers with little work experience, helping them adapt to a new workplace.",
         "Employment referrals",
@@ -262,8 +262,8 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "Eligible applicants can receive temporary accommodation, transport arrangements and living allowances to ease the burden of looking for work.",
         "Partner company",
         "Lake District Facilities Management Company",
-        "The company has long provided training placements and related support for our employment assistance programmes.",
-        "Programme supporters",
+        "The company has long provided training placements and related support for our employment assistance programs.",
+        "Program supporters",
         "Our thanks to Mr Daniel Mercer for his longstanding support of community welfare.",
         "Everyone willing to start again deserves a future of their own.",
         "May our kindness become the starting point of someone else’s new life."
@@ -343,7 +343,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
       ],
       "en": [
         "In Snowley, when Daniel Mercer’s name comes up, many people first think of his support for community charities.",
-        "At the winter charity dinner in 2005, he donated an additional $50,000 to support the foundation’s employment assistance programmes.",
+        "At the winter charity dinner in 2005, he donated an additional $50,000 to support the foundation’s employment assistance programs.",
         "Q: Why does employment assistance matter so much to you?",
         "Daniel: I went through a lot when I was young. I worked my way up from having just ten dollars in my pocket to where I am today. Along the way, I met many people who were like me back then. They had ability and were willing to work hard, but after one failure, they never got another chance to start again.",
         "I believe the Lord will never abandon anyone willing to change.",
@@ -358,8 +358,8 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "Daniel: Don’t feel ashamed of past failures.",
         "If you have nowhere left to go, you are welcome in Snowley.",
         "There will always be someone here willing to welcome you.",
-        "May the Lord let no memory be forgotten",
-        "May the Lord bring enlightenment to all the foolish",
+        "May the Lord ensure that no memory is ever forgotten",
+        "May the Lord grant enlightenment to every fool",
         "May the Lord grant us eternity within our other selves"
       ]
     },
@@ -436,10 +436,10 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "2. Reject no one because of poverty, illness or status",
         "3. Treasure your own memories and respect those of others",
         "4. Do not disclose another member’s personal information without their consent",
-        "5. Trust in the Lord’s guidance and believe that technology can lead us towards a better future",
+        "5. Trust in the Lord’s guidance and believe that technology can lead us toward a better future",
         "Initiation prayer",
-        "May the Lord let no memory be forgotten",
-        "May the Lord bring enlightenment to all the foolish",
+        "May the Lord ensure that no memory is ever forgotten",
+        "May the Lord grant enlightenment to every fool",
         "May the Lord grant us eternity within our other selves"
       ]
     },
@@ -518,14 +518,14 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "New members enter the recording room and, under staff guidance, speak into a microphone, stating their name, date of birth and a message for their future self.",
         "Staff then play back the recording, allowing new members to listen to themselves as an observer for the first time.",
         "Step two: Record your appearance",
-        "New members stand in the centre of the photography area.",
+        "New members stand in the center of the photography area.",
         "The equipment photographs members from the front, side and back, and makes a full 360-degree video recording.",
         "Staff also take facial close-ups to ensure every detail is clearly preserved.",
         "Step three: Meet your other self",
         "Once recording is complete, staff play the images and voices back for members to watch and hear.",
         "Members face themselves on the screen and recite the initiation prayer.",
-        "May the Lord let no memory be forgotten",
-        "May the Lord bring enlightenment to all the foolish",
+        "May the Lord ensure that no memory is ever forgotten",
+        "May the Lord grant enlightenment to every fool",
         "May the Lord grant us eternity within our other selves",
         "After the ceremony, every member receives a commemorative card bearing their photograph.",
         "All original images and voice recordings will serve as the first testimony to the member’s journey through life.",
@@ -604,16 +604,16 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "What is the Confession Rite?",
         "The Confession Rite is a special ceremony the Viety Church holds for its members.",
         "Participants choose an experience that has deeply affected them and tell the other members about it on the day of the gathering.",
-        "We believe that speaking bravely about the past is an important step towards knowing ourselves anew.",
+        "We believe that speaking bravely about the past is an important step toward knowing ourselves anew.",
         "How will the Lord listen to you?",
-        "At the beginning of the ceremony, members approach the microphone in the centre of the meeting hall.",
+        "At the beginning of the ceremony, members approach the microphone in the center of the meeting hall.",
         "Every account is recorded in full.",
         "We call these records “Testimony Recordings”.",
         "These voices help us remember the lives each of our brothers and sisters has lived, and remind us not to forget the second chance the Lord has given us.",
         "After the Confession Rite",
         "Members can collect a copy of their own recording as a keepsake.",
-        "May the Lord let no memory be forgotten",
-        "May the Lord bring enlightenment to all the foolish",
+        "May the Lord ensure that no memory is ever forgotten",
+        "May the Lord grant enlightenment to every fool",
         "May the Lord grant us eternity within our other selves"
       ]
     },
@@ -680,12 +680,12 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "Dear brothers and sisters:",
         "Thank you all for attending this year’s Memory Sunday!",
         "The event has ended, but a small number of videotapes remain unclaimed.",
-        "To protect these precious memories, we have decided to transfer all of these tapes to the Lake District Records Preservation Centre, where dedicated staff will continue to look after them.",
+        "To protect these precious memories, we have decided to transfer all of these tapes to the Lake District Records Preservation Center, where dedicated staff will continue to look after them.",
         "How to claim a videotape",
         "Please provide the following information when applying:",
         "1. The approximate year the footage was filmed",
         "2. A brief description of its contents",
-        "3. The colour of the cassette casing and any other distinguishing features",
+        "3. The color of the cassette casing and any other distinguishing features",
         "Staff will contact applicants after checking the information.",
         "Please note that, out of respect for the owners of the original recordings, no application with missing information will be granted the tape.",
         "If you saw familiar footage at the event but cannot confirm whether the tape belongs to you, you may also apply to the community services department.",
@@ -748,14 +748,14 @@ export const CHAPTER_FOUR_DOCUMENTS = [
       ],
       "en": [
         "Last winter, Thomas Hudson, 32, lost his job.",
-        "Rent, bills and car payments piled up. To save money, he moved out of his flat and slept on a friend’s sofa for two whole months. Before long, his friend could no longer put up with it either, and just as he was about to end up on the streets......",
+        "Rent, bills and car payments piled up. To save money, he moved out of his apartment and slept on a friend’s sofa for two whole months. Before long, his friend could no longer put up with it either, and just as he was about to end up on the streets......",
         "In March this year, he met Viety Church volunteers at a free vocational training session.",
-        "The volunteers introduced him to a long-term employment assistance programme funded by Mr Daniel Mercer. Thomas was then given a free ticket to Snowley.",
+        "The volunteers introduced him to a long-term employment assistance program funded by Mr Daniel Mercer. Thomas was then given a free ticket to Snowley.",
         "After arriving in Snowley, Thomas completed two weeks of training and was referred to a local business for work.",
         "He told us it had been a long time since he had enjoyed a peaceful night’s sleep.",
-        "Staff responsible for the programme said that, as well as helping applicants find work, they hoped to help them regain confidence in life.",
+        "Staff responsible for the program said that, as well as helping applicants find work, they hoped to help them regain confidence in life.",
         "We hope that everyone facing hardship can have a chance to start again.",
-        "May the Lord bring enlightenment to all the foolish"
+        "May the Lord grant enlightenment to every fool"
       ]
     },
     "searchTerms": [
@@ -816,12 +816,12 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "The 33-year-old has recently been invited to cities across Ohio to share how he found work and regained his confidence in Snowley.",
         "Last Saturday, he attended a free information session. The venue was packed with job seekers and people with similar experiences.",
         "Thomas told reporters he hoped more and more people in difficulty would get the same opportunity he had.",
-        "Leaflets bearing the words “New Life Programme” were displayed throughout the venue. Staff explained that the programme was funded by Daniel Mercer, the Viety Church’s financial officer, and offered eligible applicants vocational training, transport subsidies and temporary accommodation.",
+        "Leaflets bearing the words “New Life Program” were displayed throughout the venue. Staff explained that the program was funded by Daniel Mercer, the Viety Church’s financial officer, and offered eligible applicants vocational training, transport subsidies and temporary accommodation.",
         "One applicant asked what they should do if they had no money at all.",
         "Thomas took a slightly faded ticket from his pocket.",
         "“I went to Snowley with a ticket just like this. If I could do it, so can you.”",
         "After the session, staff began handing out application forms. Many people filled in their details on the spot, while others asked whether they could bring their families.",
-        "The organisers said the next information session would take place in two weeks.",
+        "The organizers said the next information session would take place in two weeks.",
         "As Thomas was leaving, several applicants stopped him for photographs. He smiled and said:",
         "“I hope that next time we meet, I’ll hear good news from all of you!”"
       ]
@@ -885,7 +885,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "至于他最终有没有获得工作，主办方表示，很难。"
       ],
       "en": [
-        "Last Saturday, a New Life Programme employment briefing took a ridiculous turn. To improve his chances of being hired, an unemployed man pretended to be a recruitment interviewer and turned away 23 jobseekers!",
+        "Last Saturday, a New Life Program employment briefing took a ridiculous turn. To improve his chances of being hired, an unemployed man pretended to be a recruitment interviewer and turned away 23 jobseekers!",
         "That day, 37-year-old Paul Miller arrived an hour early, wearing an oversized suit bought from a second-hand shop.",
         "When he noticed that the interviewer had not arrived, he had a sudden idea and sat down behind the interview desk.",
         "As the first applicant walked in, Paul solemnly picked up the résumé on the desk without even looking at it.",
@@ -898,7 +898,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "Paul was then told to leave the interviewer’s seat.",
         "But instead of leaving the venue, he took off his suit jacket and sat down on the other side of the desk.",
         "“Right, now it is my turn to be interviewed.”",
-        "The organizers eventually cancelled that day’s interview results and contacted the applicants who had left to arrange new interviews.",
+        "The organizers eventually canceled that day’s interview results and contacted the applicants who had left to arrange new interviews.",
         "Speaking to reporters, Paul still felt he had done nothing wrong.",
         "“Isn’t job hunting a competition? This is a battlefield!”",
         "As for whether he eventually got a job, the organizers said it was unlikely."
@@ -967,9 +967,9 @@ export const CHAPTER_FOUR_DOCUMENTS = [
       "en": [
         "On Tuesday morning, a highway maintenance worker found an abandoned car outside Snowley.",
         "The car had been there for several days, with its windows closed and an unpleasant smell coming from inside. Realizing that something was wrong, the worker called the police.",
-        "Officers arrived and found a man’s body in the boot of the car.",
+        "Officers arrived and found a man’s body in the trunk of the car.",
         "Police subsequently identified the dead man as Paul Miller, 38, from Ohio.",
-        "Last September, Paul made the local news after pretending to be a New Life Programme recruitment interviewer and turning away 23 applicants.",
+        "Last September, Paul made the local news after pretending to be a New Life Program recruitment interviewer and turning away 23 applicants.",
         "No one expected him to appear in the news again in this way.",
         "Police said the man had visible injuries and that the case was being investigated as a homicide.",
         "More puzzling still, the car in which the body was found did not belong to Paul. Its owner was a retired man living in Snowley.",
@@ -979,8 +979,8 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "“He told me the work and everything had all been arranged, and said the people there were especially good to him......”",
         "That was the last time she heard her son’s voice.",
         "Officer Matthew Reed, who is investigating the case, said police were looking for a man who might know about the victim’s final movements.",
-        "According to an employee at a petrol station, Paul had argued fiercely with a man wearing a grey coat before he disappeared.",
-        "The two men then left the petrol station together.",
+        "According to an employee at a gas station, Paul had argued fiercely with a man wearing a gray coat before he disappeared.",
+        "The two men then left the gas station together.",
         "At the time of publication, there had been no further developments."
       ]
     },
@@ -1038,7 +1038,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "截至发稿时，项目负责人尚未回应记者关于夜间人员转移的任何问题。"
       ],
       "en": [
-        "The New Life Programme claims to provide free meals and accommodation, so our reporter decided to pose as a job seeker and try it for three days.",
+        "The New Life Program claims to provide free meals and accommodation, so our reporter decided to pose as a job seeker and try it for three days.",
         "The dormitory is a three-storey old building at 47 Pinewood Road, Old Lake District, Snowley.",
         "Everything was normal during the day. Residents played cards, chatted and ate together.",
         "But at ten at night, everyone had to return to their rooms.",
@@ -1049,7 +1049,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "“Why would someone who found a job move out in the middle of the night?”",
         "The manager answered with a smile:",
         "“Young people, you know. Eager to get to work!”",
-        "At the time of publication, those responsible for the programme had not responded to any of the reporter’s questions about people being moved during the night."
+        "At the time of publication, those responsible for the program had not responded to any of the reporter’s questions about people being moved during the night."
       ]
     },
     "searchTerms": [
@@ -1112,7 +1112,7 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "A businessman who declined to give his name eventually bought the shoes.",
         "A reporter asked why he was willing to spend so much.",
         "“If wearing them can make me rich, what the hell is $3,000!”",
-        "Foundation staff said that the shoes’ original owner was Thomas Hudson and that all the auction proceeds would go towards helping other unemployed people.",
+        "Foundation staff said that the shoes’ original owner was Thomas Hudson and that all the auction proceeds would go toward helping other unemployed people.",
         "As for whether the shoes really bring good luck, perhaps only their new owner knows."
       ]
     },
@@ -1166,9 +1166,9 @@ export const CHAPTER_FOUR_DOCUMENTS = [
         "The winning bidder was the Lake District Facilities Management Company. Some residents questioned how the company had won the town’s maintenance projects for years in a row, leaving other businesses with no real chance to compete.",
         "Reporters then checked the company’s public registration records and discovered a very interesting fact.",
         "The Viety Church holds 78% of the voting rights in the Lake District Facilities Management Company.",
-        "In other words, these public works in town were being handled by a company controlled by a religious organisation.",
+        "In other words, these public works in town were being handled by a company controlled by a religious organization.",
         "When challenged by reporters, the company’s representative said the Viety Church had long supported community development and that their cooperation was entirely legal.",
-        "“Can’t a religious organisation do business? Can’t we even do good!”"
+        "“Can’t a religious organization do business? Can’t we even do good!”"
       ]
     },
     "searchTerms": [

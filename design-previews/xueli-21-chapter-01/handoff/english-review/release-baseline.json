@@ -1,0 +1,17 @@
+{
+  "baseCommit": "60075b1691ce73dba3a1d22a8a24b7d62fc58eb0",
+  "documents": 113,
+  "chineseAndMetadataSHA256": "48826fde8d7b62ba2f8c93eac91a31bd640d9dbeacacd75757d734003e8558dd",
+  "publicSearchRulesSHA256": "bc6bba48078b4aa4e3348710979788d7225a31e63c5aec321d10e89a84858590",
+  "nonVoiceAudio": {
+    "audio/music/atmospheric-mysterious-ambiance.mp3": "cfd429e1503a7f36acdf34b1422707405a45dd4ad67579437868caf7298c286e",
+    "audio/music/chill-synthwave-1.mp3": "8817f14e0fd5f69506ea1849e24363181661f0af32fc330ccf876b937c5b3769",
+    "audio/music/dark-melancholic-atmosphere.mp3": "324b8e15f2692ec8d19cb7165ade6fd8f1932368504af4c90f41940fe15838d9",
+    "audio/music/hope.mp3": "15f21d023d8d7da380f7948244dc5ed6423d627a98c08944a14060b1820ce6b7",
+    "audio/music/loaded.mp3": "a24ef251f3e6808ca797f3857adbec40666e60d5c00c5d8fb6346fc34c73e5d5",
+    "audio/music/tired.mp3": "0ed548d5fc750f8bbd8d58bbc30916cfb6cb8ff8257ab33c7683582bdd1d3bab",
+    "audio/music/twilight-blur.mp3": "0b7c79539622f0eb78915383083ed70fd7696bed3dc7e116f8e1d01cd0110de1",
+    "audio/effects/chapter-seven-static.wav": "b0a2e13ea2c021b18d05c4151959462d9465b1cb8aacea861bdb2d4b45294c5a",
+    "audio/effects/install-complete.wav": "b23339f3fdcd9f54520ca73caa3a9ae93ecfb3675acdaf1468990feb5d55d5fa"
+  }
+}

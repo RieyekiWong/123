@@ -22,7 +22,7 @@ export const CHAPTER_THREE_DOCUMENTS = [
     },
     "origin": {
       "zh": "静水旅馆 / 周年活动节目单",
-      "en": "Stillwater Hotel / Anniversary programme"
+      "en": "Stillwater Hotel / Anniversary program"
     },
     "file": "hotel-open-day.html",
     "paragraphs": {

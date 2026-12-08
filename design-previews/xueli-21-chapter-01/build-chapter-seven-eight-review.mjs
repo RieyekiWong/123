@@ -10,6 +10,7 @@ import {hydrate} from './chapter-model.js';
 import {freshChapterSeven,chapterSevenEligible,CHAPTER_SEVEN_DURATION} from './chapter-seven-model.js';
 import {freshChapterEight} from './chapter-eight-model.js';
 import {CHAPTER_MAIL,chapterVerified} from './chapter-mail.js';
+import {CHAPTER_SEVEN_VOICE_FILES} from './chapter-seven-voice-assets.js';
 const base=fileURLToPath(new URL('.',import.meta.url));
 const input=path.resolve(process.argv[2]||path.join(base,'../xueli-pc-playtest/index.html'));
 const output=path.resolve(process.argv[3]||path.join(path.dirname(input),'chapter7-to-8.html'));
@@ -27,7 +28,7 @@ const seeds={[keys['stillwater-xueli-sample:v1']]:JSON.stringify(state),[keys['s
 const bootstrap=`// Isolated Chapters Seven to Eight. Refresh preserves the absolute countdown.\n(()=>{const keys=${JSON.stringify(keys)},seeds=${JSON.stringify(seeds).replace(/</g,'\\u003c')},gameKey=keys['stillwater-xueli-sample:v1'],restartKey=${JSON.stringify(prefix+'restart:v1')};try{const raw=localStorage.getItem(restartKey);if(raw||!localStorage.getItem(gameKey)){for(const[name,value]of Object.entries(seeds))localStorage.setItem(name,value);if(raw){const prefs=JSON.parse(raw),next=JSON.parse(seeds[gameKey]);next.lang=prefs.lang==='en'?'en':'zh';next.clickSound=prefs.clickSound!==false;localStorage.setItem(gameKey,JSON.stringify(next));localStorage.removeItem(keys['stillwater-xueli-guide:v1']);}localStorage.removeItem(restartKey);}}catch{}document.addEventListener('click',event=>{const button=event.target.closest?.('[data-action="confirm-reset"]');if(!button||button.disabled)return;event.preventDefault();event.stopImmediatePropagation();try{const saved=JSON.parse(localStorage.getItem(gameKey)||'{}');localStorage.setItem(restartKey,JSON.stringify({lang:saved.lang,clickSound:saved.clickSound}));location.reload();}catch{}},true);})();\n`;
 let html=await readFile(input,'utf8'),match=html.match(/<script>([\s\S]*?)<\/script>/),runtime=match[1];
 const start=runtime.indexOf('globalThis.XueliAssets=')+'globalThis.XueliAssets='.length,end=runtime.indexOf(';\n',start),assets=JSON.parse(runtime.slice(start,end)),voices={};
-for(const name of ['stephen_vitie_voice','stephen_vitie_second','stephen_vitie_invitation']){const file='audio/voice/'+name+'.mp3',bytes=await readFile(base+'/'+file);assets[file]='data:audio/mpeg;base64,'+bytes.toString('base64');voices[name]=createHash('sha256').update(bytes).digest('hex');}
+for(const file of CHAPTER_SEVEN_VOICE_FILES){const name=path.basename(file,'.mp3'),bytes=await readFile(base+'/'+file);assets[file]='data:audio/mpeg;base64,'+bytes.toString('base64');voices[name]=createHash('sha256').update(bytes).digest('hex');}
 runtime=runtime.slice(0,start)+JSON.stringify(assets)+runtime.slice(end);for(const[key,value]of Object.entries(keys))runtime=runtime.replaceAll(key,value);runtime=bootstrap+runtime;
 html=html.slice(0,match.index+8)+runtime+html.slice(match.index+8+match[1].length);
 html=html.replace(/script-src 'sha256-[^']+'/,`script-src 'sha256-${createHash('sha256').update(runtime).digest('base64')}'`).replace(/<title>[\s\S]*?<\/title>/,'<title>雪梨镇 第七章至第八章试玩</title>');

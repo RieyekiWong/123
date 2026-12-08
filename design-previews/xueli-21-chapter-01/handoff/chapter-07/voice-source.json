@@ -1,9 +1,9 @@
 {
   "file": "audio/voice/stephen_vitie_voice.mp3",
   "source": "user-supplied first voice with the author-approved heavy synthetic and electronic-static effect",
-  "bytes": 79784,
-  "durationSeconds": 9.936,
-  "sha256": "1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411",
+  "bytes": 79340,
+  "durationSeconds": 9.888,
+  "sha256": "dd6f1fb03dc6d6276d1966fb0c7e6c8881bc52d918c4a376a4578f4face2faad",
   "modified": true,
   "original": {
     "file": "handoff/chapter-07/stephen_vitie_voice.original.mp3",
@@ -11,16 +11,72 @@
     "durationSeconds": 9.821938,
     "sha256": "57f273556ed34338aab8e42999543a553d3508ddfda0461cc65cb3ff01ab3923"
   },
-  "approval": "The author approved the heavy synthetic/static preview and then requested automatically recurring static throughout Chapter Seven.",
+  "approval": "Author requests localized English recordings, matching stronger blurred electronic effects for all six voices, and distant screams in the background.",
   "processing": {
-    "effect": "heavy phase-locked synthetic voice, lower shadow, ring modulation, digital reduction and buzzing static",
+    "effectVersion": 2,
+    "effect": "Muffled synthetic speech, reduced clarity, buzzing static and distant procedural shrieks",
+    "heavyFilter": "[0:a]aresample=48000,highpass=f=100,lowpass=f=5000,acompressor=threshold=0.09:ratio=4:attack=2:release=70:makeup=1.3,asplit=4[dry][robot][lower][metal];[dry]highpass=f=230,lowpass=f=4200,volume=0.05[d];[robot]afftfilt=real='hypot(re,im)':imag=0:win_size=4096:overlap=0.75,highpass=f=130,lowpass=f=3600,acrusher=bits=6:samples=4:mix=0.58:aa=0.65,volume=0.90[r];[lower]rubberband=tempo=1:pitch=0.749153538:formant=preserved:pitchq=quality,lowpass=f=2400,adelay=17,volume=0.22[l];[metal]afreqshift=shift=95,highpass=f=240,lowpass=f=4200,aeval=exprs='val(0)*sin(2*PI*77*t)',acrusher=bits=8:mix=0.25,adelay=13,volume=0.62[m];[d][r][l][m]amix=inputs=4:duration=longest:normalize=0,highpass=f=115,lowpass=f=4100,aecho=0.9:0.92:37|83:0.14|0.07,loudnorm=I=-17:TP=-1.8:LRA=6,alimiter=limit=0.84:level=0,afade=t=in:d=0.018,areverse,afade=t=in:d=0.045,areverse,aresample=24000[out]",
+    "mixFilter": "[0:a][1:a]amix=inputs=2:duration=first:normalize=0,highpass=f=85,lowpass=f=5000,loudnorm=I=-17:TP=-1.8:LRA=6,alimiter=limit=0.84:level=0,afade=t=in:d=0.018,areverse,afade=t=in:d=0.05,areverse,aresample=24000[out]",
+    "staticBurstWindows": [
+      [
+        0.4,
+        0.22,
+        0.82
+      ],
+      [
+        2.0,
+        0.25,
+        0.7
+      ],
+      [
+        4.02,
+        0.31,
+        0.94
+      ],
+      [
+        5.9,
+        0.18,
+        0.66
+      ],
+      [
+        7.72,
+        0.27,
+        0.86
+      ],
+      [
+        9.15,
+        0.31,
+        0.88
+      ]
+    ],
+    "staticCycleSeconds": 9.84,
+    "screamWindows": [
+      [
+        3.2,
+        2.25
+      ]
+    ],
+    "screamSource": "handoff/chapter-07/distant-shriek-v2.wav",
+    "screamSourceSHA256": "d655822ec8d2830aa85d298e5578b1b6b183edd50a982ace6b6bb1a0a8d3050e",
+    "screamSourceKind": "Original procedural nonverbal sound effect; no sampled person or dialogue",
+    "peakAfterDecode": 0.7848687171936035,
     "playbackRate": 1,
+    "tempo": 1,
     "pitchChanged": true,
     "dialogueChanged": false,
-    "dialogueRegenerated": false
+    "dialogueRegenerated": false,
+    "referenceFile": "audio/voice/stephen_vitie_voice.mp3",
+    "referenceSHA256": "dd6f1fb03dc6d6276d1966fb0c7e6c8881bc52d918c4a376a4578f4face2faad"
   },
   "previousRadioVersion": {
     "file": "handoff/chapter-07/stephen_vitie_voice.radio-approved.mp3",
     "sha256": "6e7247ba5a99cdca2f5a7fcb6a7d183e21a4fe4f0ddf6106197d155b88c0f263"
-  }
+  },
+  "previousSyntheticVersion": {
+    "file": "handoff/chapter-07/stephen_vitie_voice.synthetic-static-v1.mp3",
+    "sha256": "1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411",
+    "bytes": 79784
+  },
+  "language": "zh",
+  "event": "first-vitie-search"
 }

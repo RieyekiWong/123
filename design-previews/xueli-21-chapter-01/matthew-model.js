@@ -32,7 +32,7 @@ const pick=(value,max)=>{const n=Number(value);return typeof value==='string'&&/
 const draft=raw=>Object.fromEntries(fieldNames.map(field=>[field,field==='month'?pick(raw?.[field],12):field==='day'?pick(raw?.[field],31):typeof raw?.[field]==='string'?raw[field].slice(0,500):'']));
 export const matthewNameOptions=(state,field)=>matthewStarted(state)?globalPersonNameOptions(field):[];
 const organisations=[option('lake-facilities','湖区设施管理公司','Lake District Facilities Management Company'),option('lake-employment-foundation','湖区就业援助基金会','Lake District Employment Assistance Foundation'),option('viety-church','位体教','Viety Church'),option('bluebird-photo','青鸟照相馆','Bluebird Photo')];
-const rites=[option('first-meeting','初识礼','First Meeting Rite'),option('confession','坦言礼','Confession Rite'),option('memory-sunday','记忆星期日','Memory Sunday'),option('technological-baptism','科技洗礼','Technological Baptism')];
+const rites=[option('first-meeting','初识礼',"The First Meeting Rite"),option('confession','坦言礼',"The Confession Rite"),option('memory-sunday','记忆星期日','Memory Sunday'),option('technological-baptism','科技洗礼','Technological Baptism')];
 export function matthewAnswerOptions(state,field){
  if(!matthewStarted(state))return [];
  if(/(?:Surname|Given)$/.test(field))return matthewNameOptions(state,field);
@@ -92,7 +92,7 @@ export function finishPoliceMail(state){
 export function searchPoliceEvidence(state,query){
  if(!policeInstalled(state))return [];
  const q=String(query??'').normalize('NFKC').trim().toLowerCase();if(!norm(q))return [];
- return [...POLICE_RECORDS,...CHAPTER_SIX_POLICE.filter(d=>d.policeSection==='evidence'&&matthewComplete(state))].filter(record=>/^ev(?:[-\s]?\d)*(?:[-\s]\d*)?$/i.test(q)?norm(record.evidenceCode).startsWith(norm(q)):[record.title.zh,record.title.en,record.owner?.zh||'',record.owner?.en||''].some(term=>norm(term).includes(norm(q))));
+ return [...POLICE_RECORDS,...CHAPTER_SIX_POLICE.filter(d=>d.policeSection==='evidence'&&matthewComplete(state))].filter(record=>/^ev\d*$/i.test(norm(q))?norm(record.evidenceCode).startsWith(norm(q)):[record.title.zh,record.title.en,record.owner?.zh||'',record.owner?.en||''].some(term=>norm(term).includes(norm(q))));
 }
 export function searchPoliceDocuments(state,section,query){
  if(!policeInstalled(state))return [];

@@ -1,0 +1,74 @@
+{
+  "file": "audio/voice/stephen_vitie_voice.en.mp3",
+  "original": {
+    "file": "handoff/chapter-07/stephen_vitie_voice.en.original.mp3",
+    "bytes": 143010,
+    "durationSeconds": 8.933813,
+    "sha256": "ccf612d7d7e9fad755055c42d9f027bb5d53abf3e9592c430f6d38e6810932cd",
+    "uploadId": "file_00000000f31081f6a71a2f9b7c341d62",
+    "uploadFilename": "斯蒂芬-迪伦-2026-12-04-18-00-[soft,-emotional-tone]-Oh...-you've-made-it-this.mp3"
+  },
+  "language": "en",
+  "event": "first-vitie-search",
+  "bytes": 72236,
+  "durationSeconds": 9.0,
+  "sha256": "94472ae8f6232e2939b2bdd6f3f283e9d8f1a22a23bdb2a0a5285b189cb69121",
+  "modified": true,
+  "processing": {
+    "effectVersion": 2,
+    "effect": "Muffled synthetic speech, reduced clarity, buzzing static and distant procedural shrieks",
+    "heavyFilter": "[0:a]aresample=48000,highpass=f=100,lowpass=f=5000,acompressor=threshold=0.09:ratio=4:attack=2:release=70:makeup=1.3,asplit=4[dry][robot][lower][metal];[dry]highpass=f=230,lowpass=f=4200,volume=0.05[d];[robot]afftfilt=real='hypot(re,im)':imag=0:win_size=4096:overlap=0.75,highpass=f=130,lowpass=f=3600,acrusher=bits=6:samples=4:mix=0.58:aa=0.65,volume=0.90[r];[lower]rubberband=tempo=1:pitch=0.749153538:formant=preserved:pitchq=quality,lowpass=f=2400,adelay=17,volume=0.22[l];[metal]afreqshift=shift=95,highpass=f=240,lowpass=f=4200,aeval=exprs='val(0)*sin(2*PI*77*t)',acrusher=bits=8:mix=0.25,adelay=13,volume=0.62[m];[d][r][l][m]amix=inputs=4:duration=longest:normalize=0,highpass=f=115,lowpass=f=4100,aecho=0.9:0.92:37|83:0.14|0.07,loudnorm=I=-17:TP=-1.8:LRA=6,alimiter=limit=0.84:level=0,afade=t=in:d=0.018,areverse,afade=t=in:d=0.045,areverse,aresample=24000[out]",
+    "mixFilter": "[0:a][1:a]amix=inputs=2:duration=first:normalize=0,highpass=f=85,lowpass=f=5000,loudnorm=I=-17:TP=-1.8:LRA=6,alimiter=limit=0.84:level=0,afade=t=in:d=0.018,areverse,afade=t=in:d=0.05,areverse,aresample=24000[out]",
+    "staticBurstWindows": [
+      [
+        0.4,
+        0.22,
+        0.82
+      ],
+      [
+        2.0,
+        0.25,
+        0.7
+      ],
+      [
+        4.02,
+        0.31,
+        0.94
+      ],
+      [
+        5.9,
+        0.18,
+        0.66
+      ],
+      [
+        7.72,
+        0.27,
+        0.86
+      ]
+    ],
+    "staticCycleSeconds": 9.84,
+    "screamWindows": [
+      [
+        3.2,
+        2.25
+      ]
+    ],
+    "screamSource": "handoff/chapter-07/distant-shriek-v2.wav",
+    "screamSourceSHA256": "d655822ec8d2830aa85d298e5578b1b6b183edd50a982ace6b6bb1a0a8d3050e",
+    "screamSourceKind": "Original procedural nonverbal sound effect; no sampled person or dialogue",
+    "peakAfterDecode": 0.7932473421096802,
+    "playbackRate": 1,
+    "tempo": 1,
+    "pitchChanged": true,
+    "dialogueChanged": false,
+    "dialogueRegenerated": false,
+    "referenceFile": "audio/voice/stephen_vitie_voice.mp3",
+    "referenceSHA256": "dd6f1fb03dc6d6276d1966fb0c7e6c8881bc52d918c4a376a4578f4face2faad"
+  },
+  "approval": "Author requests localized English recordings, matching stronger blurred electronic effects for all six voices, and distant screams in the background.",
+  "source": "Author-supplied English MP3; full original retained byte-for-byte",
+  "roleVerification": {
+    "method": "Original upload filename and offline speech-recognition role check; no transcript used as game copy",
+    "role": "first Vitie search; upload 18:00"
+  }
+}

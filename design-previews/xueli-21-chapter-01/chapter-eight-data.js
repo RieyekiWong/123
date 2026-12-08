@@ -689,7 +689,7 @@ export const CHAPTER_EIGHT_DOCUMENTS = [
         "Force Annie to repeatedly witness her sister Lucy being tortured and simultaneously experience the pain she hears",
         "Experiment Two: Memory deletion",
         "Gradually delete Annie's memories of Lucy while inflicting severe pain",
-        "Even when she can no longer recognise her sister, hearing Lucy's voice still causes her to break down",
+        "Even when she can no longer recognize her sister, hearing Lucy's voice still causes her to break down",
         "Experiment Three: Forced calling",
         "Temporarily restore Annie's ability to speak, but allow her only to keep calling Lucy's name",
         "She cannot stop or control her own voice",
@@ -1571,7 +1571,7 @@ export const CHAPTER_EIGHT_DOCUMENTS = [
         "You're really amazing",
         "Actually, there's something I haven't told you",
         "It wasn't a coincidence that the old computer appeared in his second-hand search results",
-        "After I wanted to escape, I found a way to get it into your hands",
+        "After I escaped, I found a way to get that computer into your hands",
         "I know you must have many questions",
         "Why I'm here",
         "Why I know so much",
@@ -1589,7 +1589,7 @@ export const CHAPTER_EIGHT_DOCUMENTS = [
         "Thank you for believing in me",
         "We've made it this far",
         "Come on, there's one last question",
-        "Now, can you help discover my identity",
+        "Now, can you help me figure out who I am?",
         "???"
       ]
     },

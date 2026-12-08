@@ -12,6 +12,9 @@ const incompleteNames=new Set();
 const broadTerms=new Set(['静水','旅馆','酒店','青鸟','照相馆','照片','旧照片','招聘','巴士','大巴','公司','湖区','面包店','学校','校长','录像','星期日','Stillwater','hotel','Bluebird','photo','photography','recruitment','bus','company','bakery','school','headteacher','principal','video','Sunday','Birch','Maggie','阿尔','Al'].map(compact));
 function aliasMatches(query,alias) {
   if(/[\p{Script=Han}]/u.test(alias))return compact(query).includes(compact(alias));
+  // White Birch Street is a different authored location from Birch Street.
+  // The shared trailing words must not send the English address to the shop directory.
+  if(alias==='Birch Street'&&/\bwhite[\s\p{P}\p{S}]+birch[\s\p{P}\p{S}]*street\b/iu.test(query.normalize('NFKC')))return false;
   if(!compiled.has(alias)) {
     const words=alias.normalize('NFKC').toLowerCase().match(/[a-z0-9]+/g)||[];
     compiled.set(alias,words.length?new RegExp(`(^|[^a-z0-9])${words.map(escape).join('[\\s\\p{P}\\p{S}]*')}(?![a-z0-9])`,'iu'):null);
