@@ -2,6 +2,8 @@
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
 import {createServer} from 'node:http';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import path from 'node:path';
@@ -81,10 +83,15 @@ async function chat(){await dismiss();await page.locator('[data-workspace=chat]'
 async function computer(){await page.locator('[data-workspace=computer]').click();await tick(600);await expect(page.locator('#root')).toBeVisible();}
 
 try{
+ // The complete inline game exceeds Chromium's inspector response cache on
+ // HTTPS. Verify its bytes before navigation without the inspector cache. Curl
+ // also honors the execution environment's HTTPS proxy, unlike Node's direct
+ // HTTP client. This reads the exact public URL and never writes game state.
+ const build=process.env.SNOWLEY_PUBLIC_URL?(await promisify(execFile)('curl',['--fail','--silent','--show-error','--compressed','--max-time','60',url],{encoding:null,maxBuffer:64*1024*1024})).stdout:await readFile(path.join(directory,'notebook-v1.html'));
+ testedHtmlSHA256=createHash('sha256').update(build).digest('hex');
+ if(process.env.SNOWLEY_EXPECTED_HTML_SHA256)assert.equal(testedHtmlSHA256,process.env.SNOWLEY_EXPECTED_HTML_SHA256,'published HTML matches the reviewed build');
  const entry=await page.goto(url,{waitUntil:'domcontentloaded',timeout:60000});
  assert.equal(entry.status(),200);
- testedHtmlSHA256=createHash('sha256').update(await entry.body()).digest('hex');
- if(process.env.SNOWLEY_EXPECTED_HTML_SHA256)assert.equal(testedHtmlSHA256,process.env.SNOWLEY_EXPECTED_HTML_SHA256,'published HTML matches the reviewed build');
  await accelerateChat();
  assert.equal(await page.evaluate(key=>localStorage.getItem(key),saveKey),null);
  await page.locator('[data-start-language]').click();await expect(page.locator('[data-start-game]')).toHaveText('Start Game');await screenshot('00-start-menu-en');
