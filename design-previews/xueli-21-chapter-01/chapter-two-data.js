@@ -80,7 +80,7 @@ export const CHAPTER_TWO_DOCUMENTS = [
     },
     "origin": {
       "zh": "河湾公告 / 招聘广告",
-      "en": "Riverbend Bulletin / Recruitment Advert"
+      "en": "Riverbend Bulletin / Job Ad"
     },
     "file": "news-017.html",
     "keywords": [

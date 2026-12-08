@@ -57,7 +57,7 @@ let veraFeedback=null,veraSiteFeedback=null;
 let investigationGuide=null;
 let chapterEightUI=null;
 let chapterSevenUI=null,chapterSevenVitieUI=null,chapterSevenInvitationUI=null,chapterSevenFeedback=null;
-const chapterSevenVoice=createChapterSevenVoice();
+const chapterSevenVoice=createChapterSevenVoice({getLanguage:()=>state.lang});
 let searchRequest=0;
 let storageWarning = '';
 let saveBlocked = false;

@@ -1,0 +1,94 @@
+{
+  "reason": "White Birch Street and Birch Street are distinct authored locations. English must match the Chinese result and must not add the Birch/Oak shop directory for the White Birch address.",
+  "baseCommit": "60075b1691ce73dba3a1d22a8a24b7d62fc58eb0",
+  "deltas": [
+    {
+      "case": "chapter-six",
+      "query": "17 White Birch Street",
+      "before": [
+        "CH6-NEWS-01",
+        "directory"
+      ],
+      "after": [
+        "CH6-NEWS-01"
+      ]
+    },
+    {
+      "case": "chapter-six",
+      "query": "White Birch Street 17",
+      "before": [
+        "CH6-NEWS-01",
+        "directory"
+      ],
+      "after": [
+        "CH6-NEWS-01"
+      ]
+    },
+    {
+      "case": "chapter-six-private-site",
+      "query": "17 White Birch Street",
+      "before": [
+        "CH6-NEWS-01",
+        "directory"
+      ],
+      "after": [
+        "CH6-NEWS-01"
+      ]
+    },
+    {
+      "case": "chapter-six-private-site",
+      "query": "White Birch Street 17",
+      "before": [
+        "CH6-NEWS-01",
+        "directory"
+      ],
+      "after": [
+        "CH6-NEWS-01"
+      ]
+    },
+    {
+      "case": "chapter-seven",
+      "query": "17 White Birch Street",
+      "before": [
+        "CH6-NEWS-01",
+        "directory"
+      ],
+      "after": [
+        "CH6-NEWS-01"
+      ]
+    },
+    {
+      "case": "chapter-seven",
+      "query": "White Birch Street 17",
+      "before": [
+        "CH6-NEWS-01",
+        "directory"
+      ],
+      "after": [
+        "CH6-NEWS-01"
+      ]
+    },
+    {
+      "case": "chapter-seven-archive",
+      "query": "17 White Birch Street",
+      "before": [
+        "CH6-NEWS-01",
+        "directory"
+      ],
+      "after": [
+        "CH6-NEWS-01"
+      ]
+    },
+    {
+      "case": "chapter-seven-archive",
+      "query": "White Birch Street 17",
+      "before": [
+        "CH6-NEWS-01",
+        "directory"
+      ],
+      "after": [
+        "CH6-NEWS-01"
+      ]
+    }
+  ]
+}

@@ -41,6 +41,10 @@ export function restoreChapterSeven(raw,state){
  out.promptCharacters=Math.max(0,Math.min(special.prompt.length,Math.trunc(Number(raw.promptCharacters)||0)));
  out.typedCharacters=Math.max(0,Math.min(special.answer.length,Math.trunc(Number(raw.typedCharacters)||0)));
  out.typingFocused=raw.typingFocused===true;out.typingComplete=raw.typingComplete===true&&out.typedCharacters===special.answer.length;out.typingUpdatedAt=stamp(raw.typingUpdatedAt);
+ // A finished authored scene stays finished when the interface language changes.
+ // Its stored character counts belong to the language in which it was typed.
+ const completedOtherLanguage=raw.phase==='complete'&&raw.typingComplete===true&&out.automaticChoices.length>0&&['zh','en'].some(lang=>{const text=chapterSevenSpecialText(lang);return raw.promptCharacters===text.prompt.length&&raw.typedCharacters===text.answer.length;});
+ if(completedOtherLanguage){out.promptCharacters=special.prompt.length;out.typedCharacters=special.answer.length;out.typingComplete=true;}
  out.dropdownOpened=raw.dropdownOpened===true;
  out.appsRevealed=raw.appsRevealed===true||out.urgentOpened||state.read.some(id=>CHAPTER_SEVEN_DOCUMENTS.some(d=>d.id===id))||out.automaticChoices.length>0;
  out.phase=out.automaticChoices.length===4||raw.phase==='complete'&&out.typingComplete?'complete':out.automaticChoices.length?'question-2':raw.phase==='question-1'&&out.startedAt?'question-1':'idle';
@@ -133,7 +137,8 @@ export function advanceChapterSevenTyping(state,{automatic=false,now=Date.now()}
  if(!automatic||state.chapterSeven.phase!=='question-2')return state;
  const scene=state.chapterSeven,text=chapterSevenSpecialText(state.lang);
  if(scene.promptCharacters<text.prompt.length)return {...state,chapterSeven:{...scene,promptCharacters:scene.promptCharacters+1,typingUpdatedAt:now}};
- if(!scene.typingFocused||scene.typedCharacters>=text.answer.length)return state;
+ if(!scene.typingFocused)return state;
+ if(scene.typedCharacters>=text.answer.length)return scene.typingComplete?state:{...state,chapterSeven:{...scene,typedCharacters:text.answer.length,typingComplete:true,typingUpdatedAt:now,lastProgressAt:now}};
  const typedCharacters=scene.typedCharacters+1;
  return {...state,chapterSeven:{...scene,typedCharacters,typingComplete:typedCharacters===text.answer.length,typingUpdatedAt:now,lastProgressAt:now}};
 }
@@ -168,9 +173,9 @@ export const CHAPTER_SEVEN_QUESTIONS=[
  {id:4,field:'ritual',answer:'ascension',prompt:label('斯蒂芬·迪伦宣布自己完成了什么仪式？','Which ritual did Stephen Dylan announce he had completed?')},
 ];
 export const CHAPTER_SEVEN_OPTIONS={
- impactPlace:[['black-pine-farm','黑松农场','Black Pine Farm'],['hotel','静水旅馆','Stillwater Hotel'],['old-lake','旧湖区','Old Lake District'],['riverbend','河湾社区中心','Riverbend Community Centre']],
+ impactPlace:[['black-pine-farm','黑松农场','Black Pine Farm'],['hotel','静水旅馆','Stillwater Hotel'],['old-lake','旧湖区','Old Lake District'],['riverbend','河湾社区中心',"Riverbend Community Center"]],
  buyer:[['north-ridge','北岭土地管理公司','North Ridge Land Management Company'],['black-pine-information','黑松信息服务公司','Black Pine Information Services'],['lake-district-facilities','湖区设施管理公司','Lake District Facilities Management Company'],['grey-crow','灰鸦调查事务所','Grey Crow Investigations']],
- ritual:[['ascension','升位','Ascension'],['first-acquaintance','初识礼','First Acquaintance'],['confession','坦言礼','Confession'],['technological-baptism','科技洗礼','Technological Baptism'],['memory-sunday','记忆星期日','Memory Sunday']],
+ ritual:[['ascension','升位','Ascension'],['first-acquaintance','初识礼',"The First Meeting Rite"],['confession','坦言礼',"The Confession Rite"],['technological-baptism','科技洗礼','Technological Baptism'],['memory-sunday','记忆星期日','Memory Sunday']],
 };
 const correctChapterSevenAnswer=(answer,q)=>CHAPTER_SEVEN_OPTIONS[q.field].some(([id,zh,en])=>id===q.answer&&[id,zh,en].some(value=>compact(value)===compact(answer?.[q.field])));
 export const chapterSevenQuestionVerified=(state,id)=>chapterSevenEntered(state)&&CHAPTER_SEVEN_QUESTIONS.some(q=>q.id===id&&correctChapterSevenAnswer(state.chapterSeven.reviews?.[id],q));

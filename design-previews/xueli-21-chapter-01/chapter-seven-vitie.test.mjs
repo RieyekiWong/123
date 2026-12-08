@@ -25,7 +25,7 @@ test('voices two and three use one approved first-clip effect and preserve their
  const metas=['second-voice-source.json','invitation-voice-source.json'].map(file=>JSON.parse(readFileSync(new URL('handoff/chapter-07/'+file,import.meta.url))));
  const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
  const first=readFileSync(new URL('audio/voice/stephen_vitie_voice.mp3',import.meta.url));
- assert.equal(hash(first),'1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411');
+ const firstMeta=JSON.parse(readFileSync(new URL('handoff/chapter-07/voice-source.json',import.meta.url)));assert.equal(hash(first),firstMeta.sha256);assert.equal(firstMeta.previousSyntheticVersion.sha256,'1ec86d268703217e643e866a788546f8f7e2b4ef72d904214b78729f1304b411');
  assert.equal(metas[0].processing.heavyFilter,metas[1].processing.heavyFilter);
  for(const meta of metas){
   for(const info of [meta,meta.original,meta.previousRadioVersion]){
