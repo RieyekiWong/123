@@ -35,6 +35,7 @@ function data(file){file=path.resolve(file);if(!embedded.has(file)){const bytes=
 const context=vm.createContext({});
 for(const name of ['site-media.js','chat-data.js','chat-personas.js','chat-photos.js'])vm.runInContext(read(path.join(repo,name)),context);
 const assetPaths=new Set(['assets/emblem.svg']);
+for(const file of fs.readdirSync(path.join(base,'art/mr-popup')).sort())if(file.endsWith('.png'))assetPaths.add('art/mr-popup/'+file);
 const vietyInstaller=await import(path.join(base,'viety-installer.js'));
 assetPaths.add(vietyInstaller.VIETY_ICON_FILE);
 const downloadAudio=await import(path.join(base,'download-audio.js'));
@@ -54,7 +55,7 @@ assetPaths.add('desktop-icons/serenity/arrow.png');
 const assetMap={};
 for(const file of assetPaths){const full=(file.startsWith('reuse/')||file.startsWith('art/')||file.startsWith('desktop-icons/')||file.startsWith('audio/'))?path.join(base,file):path.join(repo,file);assetMap[file]=data(full);}
 if(embedAudio)for(const [file,source] of audioSources)assetMap[file]=data(source);
-let css=['chapter.css','../../chat-style.css','desktop-shell.css','chapter-seven.css','chapter-eight.css','start-menu.css'].map(name=>{
+let css=['chapter.css','../../chat-style.css','desktop-shell.css','chapter-seven.css','chapter-eight.css','start-menu.css','mr-popup.css'].map(name=>{
   const file=path.join(base,name);
   return read(file).replace(/url\(['"]?([^'")]+)['"]?\)/g,(_m,url)=>`url("${data(path.resolve(path.dirname(file),url))}")`);
 }).join('\n');

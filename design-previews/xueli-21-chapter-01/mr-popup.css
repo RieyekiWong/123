@@ -1,0 +1,36 @@
+.mr-popup[hidden],.mr-dock[hidden],body:not([data-site=xueli]) .mr-popup{display:none!important}
+#root .taskbar .mr-dock{padding:0;background:#fff4c9;border:2px outset #fff;flex:0 0 36px;width:36px;height:36px;margin:0}
+.mr-dock img,.mr-face img{image-rendering:pixelated;pointer-events:none;width:100%;height:100%}
+.mr-popup{position:fixed;bottom:72px;right:24px;width:min(392px,calc(100vw - 24px));padding:4px;border:2px outset #faf9f2;box-shadow:3px 4px #13253785;background:#d4d0c8;color:#182134;z-index:65;font:16px/1.4 Fusion,monospace;box-sizing:border-box}
+.mr-popup header,.mr-popup footer,.mr-row{display:flex;align-items:center;gap:6px}
+.mr-popup header{padding:3px 4px 3px 10px;background:linear-gradient(90deg,#133a81,#147e9b);color:white;justify-content:space-between}
+.mr-popup button{font:inherit;padding:4px 9px;color:#141b28;background:#e2dfd6;border:2px outset white;box-shadow:none;cursor:pointer;min-height:32px}
+.mr-popup button:active{border-style:inset}
+.mr-popup button:focus-visible,.mr-dock:focus-visible{outline:2px dotted #132383;outline-offset:1px}
+.mr-popup header button{width:32px;padding:0;font:bold 21px Arial}
+.mr-popup footer{justify-content:flex-end;flex-wrap:wrap;margin-top:5px}
+.mr-popup footer button:first-child{font-weight:bold;background:#fff4bd}
+.mr-row{background:#fff9df;border:2px inset white;margin-top:4px;gap:12px;padding:10px}
+.mr-row b{color:#114889}
+.mr-row p{margin:4px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.mr-face{width:128px;height:128px;display:block;position:relative;flex:none}
+.mr-dock .mr-face{width:32px;height:32px}
+.mr-face img{position:absolute;inset:0}
+.mr-face .mr-speaking{filter:drop-shadow(0 -2px #ffbe23)}
+.mr-popup .mr-x{position:absolute;background:transparent;padding:0;border:none;width:11%;height:11%;min-height:0}
+.mr-popup .mr-x:hover{outline:2px solid #eb3f28}
+.mr-popup.mr-interrupt{position:absolute;right:calc(100% + 18px);bottom:0;width:288px;font-size:15px}
+.mr-interrupt .mr-face{width:64px;height:64px}
+.mr-interrupt .mr-row{min-height:102px}
+@media(max-width:1210px){
+ .mr-popup.mr-interrupt{right:0;bottom:auto;top:calc(100% + 8px);width:100%}
+ .mr-interrupt header,.mr-interrupt .mr-face{display:none}
+ .mr-interrupt .mr-row{min-height:0;margin:0;padding:5px 8px}
+ .mr-interrupt .mr-row p,.mr-interrupt .mr-row b{display:inline;margin-right:6px}
+ .mr-interrupt footer{margin:0;position:absolute;right:4px;top:5px}
+ .mr-interrupt .mr-row{padding-right:125px}
+}
+@media(max-width:1210px) and (max-height:660px){
+ .mr-popup.mr-interrupt{bottom:auto;top:0}
+}
+@media(max-width:500px){.mr-popup{right:12px;font-size:14px}.mr-row{gap:6px;padding:6px}}
