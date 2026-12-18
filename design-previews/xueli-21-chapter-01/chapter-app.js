@@ -42,6 +42,7 @@ import { createVietyInstaller, startVietyInstall } from './viety-installer.js';
 import {createPoliceInstaller,startPoliceInstall} from './police-installer.js';
 import {createDownloadSound} from './download-audio.js';
 
+import {createPopup} from './mr-popup.js';
 const root = document.querySelector('#root');
 const announcement = document.querySelector('#announcement');
 const t = (zh, en) => state.lang === 'en' ? en : zh;
@@ -348,7 +349,7 @@ function render({ focus = false, restore = true } = {}) {
   }
   if(chapterSevenControlLocked(state))for(const button of root.querySelectorAll('[data-open]'))if(!chapterSevenSourceAllowed(state,BY_ID[button.dataset.open])){button.disabled=true;button.title=t('第七章暂不可用','Locked during Chapter Seven');}
   if(chapterSevenControlLocked(state))for(const button of root.querySelectorAll('[data-action=reset],[data-action=confirm-reset]'))button.disabled=true;
-  workspace?.sync();investigationGuide?.sync();musicControls.sync();vietyInstaller?.sync();policeInstaller?.sync();chapterSevenUI?.sync();chapterSevenVitieUI?.sync();chapterSevenInvitationUI?.sync();chapterEightUI?.sync();chapterSevenStatic.sync();
+  workspace?.sync();popup.sync();investigationGuide?.sync();musicControls.sync();vietyInstaller?.sync();policeInstaller?.sync();chapterSevenUI?.sync();chapterSevenVitieUI?.sync();chapterSevenInvitationUI?.sync();chapterEightUI?.sync();chapterSevenStatic.sync();
   requestAnimationFrame(checkPoliceMailEnd);
   if(showMailUnlock)showMailQueryNotice();
   if(!mailQueryNotice.hidden)mailQueryNotice.textContent=t('警局内部邮件权限已经全部打开！','All police internal mail permissions are now enabled!');
@@ -397,6 +398,7 @@ function goDocument(id, app) {
   const next = openDocument(state, id, app==='files'?'files':state.app==='viety'&&BY_ID[id]?.publicationType==='official'?'viety':undefined);
   if (next === state) return;
   state = next;
+  popup.observe('read',id);
   if(shouldIntroduceEye(state,id,wasRead))workspace.completeChapter(EYE_INTRODUCTION_ID);
   persist(); render({ focus: true });
   if(id==='CH7-URGENT')return;
@@ -437,6 +439,7 @@ function doSearch(query) {
     state=recordChapterEightSearch(state,state.query);
     persist();render({focus:true,restore:false});
     if(chapterEightStarted(state))workspace.completeChapter('chapter-08-'+state.chapterEight.guidance);
+    if(state.query)popup.observe('search',search(state,state.query).length);
     announce(`${search(state,state.query).length} ${t('份检索结果','search results')}`);
   };
   if(playVoice){state.chapterSeven.voicePending=state.query;persist();chapterSevenVoice.play().finally(()=>{state=finishChapterSevenFirstVoice(state);delete state.chapterSeven.voicePending;if(chapterSevenEventActive(state))finishSearch();else persist();});return;}
@@ -481,6 +484,7 @@ root.addEventListener('click', event => {
     if (!state.noteDraft.trim()) return;
     if (!source || !state.read.includes(source)) { announce(t('请先从文章复制内容，再粘贴到笔记本。', 'Copy text from an article before pasting it here.')); return; }
     state.clippings.push({ text: state.noteDraft.trim().slice(0, 10000), source });
+    popup.observe('notes',state.clippings.length);
     state.clippings = state.clippings.slice(-200); state.noteDraft = ''; state.noteSource = null; persist(); render(); return;
   }
   if (action === 'browser-home') { rememberScroll(); state.doc = null; state.searchShown = false; state.query = ''; state=rememberReadingView(state,0); persist(); render({restore:false}); return; }
@@ -501,7 +505,7 @@ root.addEventListener('click', event => {
     const {lang,clickSound} = state;
     try { localStorage.removeItem(SAVE_KEY); saveBlocked = false; storageWarning = ''; }
     catch { saveBlocked = true; storageWarning = 'write'; }
-    state = fresh(); Object.assign(state,{lang,clickSound}); errors = []; annieFeedback = null; noraFeedback = null; vietyFeedback=null; matthewFeedback=null;veraFeedback=null;veraSiteFeedback=null; hideMailQueryNotice(); workspace.reset(); investigationGuide?.reset();chapterSevenUI?.reset(); persist(); startIntro();
+    state = fresh(); popup.reset(); Object.assign(state,{lang,clickSound}); errors = []; annieFeedback = null; noraFeedback = null; vietyFeedback=null; matthewFeedback=null;veraFeedback=null;veraSiteFeedback=null; hideMailQueryNotice(); workspace.reset(); investigationGuide?.reset();chapterSevenUI?.reset(); persist(); startIntro();
   }
 });
 root.addEventListener('keydown', desktopClick.keydown);
@@ -538,26 +542,27 @@ root.addEventListener('submit', event => {
   event.preventDefault();
   if(event.target.id==='chapter-eight-identity-form'){rememberScroll();const next=confirmChapterEightIdentity(state);if(next===state)return;state=next;persist();workspace.completeChapter('chapter-08-'+state.chapterEight.decision);render();workspace.openMessages('wcr_new',{scripted:true});return;}
   if(event.target.id==='chapter-seven-form'){rememberScroll();const result=submitChapterSeven(state);state=result.state;chapterSevenFeedback=result;persist();render();root.querySelector('#chapter-seven-feedback')?.scrollIntoView({block:'nearest'});return;}
-  if(event.target.id==='vera-case-form'){rememberScroll();const result=submitChapterSix(state);state=result.state;veraFeedback=result;persist();render();root.querySelector('#vera-feedback')?.scrollIntoView({block:'nearest'});return;}
+  if(event.target.id==='vera-case-form'){rememberScroll();const result=submitChapterSix(state);popup.observe('answer',result.ok);state=result.state;veraFeedback=result;persist();render();root.querySelector('#vera-feedback')?.scrollIntoView({block:'nearest'});return;}
   if(event.target.id==='vera-site-login'){rememberScroll();const result=unlockVeraSite(state,new FormData(event.target).get('veraPassword'));state=result.state;veraSiteFeedback={ok:result.ok};persist();render({focus:true,restore:false});return;}
-  if(event.target.id==='matthew-case-form'){rememberScroll();const result=submitMatthew(state);state=result.state;matthewFeedback=result;persist();render();root.querySelector('#matthew-feedback')?.scrollIntoView({block:'nearest'});return;}
+  if(event.target.id==='matthew-case-form'){rememberScroll();const result=submitMatthew(state);popup.observe('answer',result.ok);state=result.state;matthewFeedback=result;persist();render();root.querySelector('#matthew-feedback')?.scrollIntoView({block:'nearest'});return;}
   if(event.target.id==='police-search-form'){rememberScroll();state.matthew.query=String(new FormData(event.target).get('policeQuery')||'').trim().slice(0,120);state.matthew.searchShown=true;state.doc=null;state=rememberReadingView(state,0);persist();render({focus:true,restore:false});return;}
-  if(event.target.id==='viety-case-form'){rememberScroll();const result=submitViety(state);state=result.state;vietyFeedback=result;if(result.ok&&!state.viety.endPromptShown){state.viety.endPromptShown=true;announce(t('下一位调查人物：马修·里德','Next person to investigate: Matthew Reed'));}if(result.ok)workspace.completeChapter('chapter-05');persist();render();root.querySelector(result.ok?'#viety-complete':'#viety-feedback')?.scrollIntoView({block:'nearest'});return;}
+  if(event.target.id==='viety-case-form'){rememberScroll();const result=submitViety(state);popup.observe('answer',result.ok);state=result.state;vietyFeedback=result;if(result.ok&&!state.viety.endPromptShown){state.viety.endPromptShown=true;announce(t('下一位调查人物：马修·里德','Next person to investigate: Matthew Reed'));}if(result.ok)workspace.completeChapter('chapter-05');persist();render();root.querySelector(result.ok?'#viety-complete':'#viety-feedback')?.scrollIntoView({block:'nearest'});return;}
   if (event.target.id === 'search-form') return doSearch(new FormData(event.target).get('query'));
   if(event.target.id==='nora-form') {
-    rememberScroll();const result=submitNora(state);state=result.state;noraFeedback=result;
+    rememberScroll();const result=submitNora(state);popup.observe('answer',result.ok);state=result.state;noraFeedback=result;
     for(const milestone of result.milestones)workspace.verifiedMilestone(milestone);
     if(result.ok)workspace.completeChapter('chapter-03');
     persist();render();root.querySelector('#nora-feedback')?.scrollIntoView({block:'nearest'});return;
   }
   if (event.target.id === 'annie-form') {
-    rememberScroll(); const result = submitAnnie(state); state = result.state; annieFeedback = result;
+    rememberScroll(); const result = submitAnnie(state);popup.observe('answer',result.ok); state = result.state; annieFeedback = result;
     for (const milestone of result.milestones) workspace.verifiedMilestone(milestone);
     if (result.ok) workspace.completeChapter('chapter-02');
     persist(); render(); root.querySelector('#annie-feedback')?.scrollIntoView({block:'nearest'}); return;
   }
   if (event.target.id !== 'case-form') return;
-  const result = submitChoices(state);
+  const result = submitChoices(state);popup.observe('answer',result.ok);
+  if(result.errors.some(e=>e.code==='person')&&state.choices.surname&&state.choices.given)popup.observe('personMismatch');
   errors = result.errors;
   if (result.ok) {
     state = result.state; workspace.completeSample(); persist(); render({ focus: true, restore: false });
@@ -612,7 +617,8 @@ function startIntro() {
   announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';investigationGuide?.sync();chapterSevenUI?.sync();musicControls.sync();
   playIntro({lang:state.lang,onFirstText:()=>music.restart(),onLanguageChange(lang){state.lang=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';persist();musicControls.sync();},onFinish(){desktopClick.notify();startWorkspace();}});
 }
-createStartMenu({music,getState:()=>state,
+const popup=createPopup(()=>state,unlockedChapter,SAVE_KEY);
+createStartMenu({music,popup,getState:()=>state,
   onLanguageChange(lang){state.lang=lang;persist();musicControls.sync();},
   onSoundChange(enabled){state.clickSound=enabled;persist();},
   onStart(){gameStarted=true;initializeGameUI();if(state.introSeen)startWorkspace();else startIntro();},
