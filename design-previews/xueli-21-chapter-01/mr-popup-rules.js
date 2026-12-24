@@ -12,6 +12,16 @@ export const rules={
  ]
 };
 export const interval=()=>rules.check[0]+Math.random()*(rules.check[1]-rules.check[0]);
+// Mail IDs describe the incoming message, not necessarily the case just reviewed.
+export const resultChapters={'chapter-01':1,'chapter-02':2,'chapter-03':3,'chapter-05':4,'chapter-06-opening':5};
+export function resultCopy(m,results,chapter,delivered){
+ const script=results[chapter];
+ if(!script||!m.enabled||!m.ads||m.off.length===5)return null;
+ if(chapter===7&&m.off.length)return {headline:results.partial,lines:script.lines.slice(-2)};
+ if(script.lines.some(line=>m.off.includes(+line[0])))return {lines:['5'+script.solo]};
+ if(script.waiting&&!delivered)return {...script,lines:[...script.lines.slice(0,-1),script.waiting]};
+ return script;
+}
 export function initial(){return {enabled:true,ads:true,seen:[],off:[],seconds:0,next:rules.first,hold:0,
   closed:0,opens:0,visits:{},lastProgress:0,stage:0,since:0,met:false,declined:false};}
 export function noteClose(m){
@@ -21,7 +31,7 @@ export function noteClose(m){
  else if(m.closed===2)m.pending='fastClose';
  m.reopen=true;
 }
-export function observe(m,action,value){
+export function observe(m,action,value,transitions=false){
  if(!m.enabled||m.stage>=7)return;
  if(action==='read'){
   m.visits[value]=(m.visits[value]||0)+1;
@@ -36,7 +46,7 @@ export function observe(m,action,value){
  }
  if(action==='notes'&&value>=rules.notes)m.pending='notes';
  if(action==='answer'){
-  if(value){m.lastProgress=m.seconds;m.pending=m.seconds-m.since<rules.quick?'quick':'right';}
+  if(value){m.lastProgress=m.seconds;m.pending=transitions?null:m.seconds-m.since<rules.quick?'quick':'right';}
   else m.pending='wrong';
  }
  if(action==='personMismatch')m.pending='guess';

@@ -1,6 +1,39 @@
 // Speaker prefix: 0 hair, 1 optics, 2 dating, 3 dental, 4 coupon, 5 ensemble.
 export const zh={
  names:['头发','左眼','右眼','嘴巴','领结','弹窗先生'],
+ results:{
+  done:'调查完成',firstFour:'前四题已核对',recovered:'已夺回电脑',partial:'老客户回访',
+  1:{
+   ad:'同城交友广告',headline:'恭喜！本店终于撮合成了一对！',
+   lines:['2王楚人和朱恩·沃德，约在青鸟照相馆！','1人家约的是看合影。','2……那这颗爱心换成什么？','5换个对勾。给您，这事是您查出来的。'],
+   solo:'王楚人和朱恩·沃德约在青鸟照相馆看合影。'
+  },
+  2:{
+   ad:'桦树街眼镜行广告',headline:'您的验光结果出来了！',
+   lines:['11996年，2007年。两次招人的都是湖区设施管理公司。','2隔了十一年，您都能认出来？','5走吧。这副眼镜卖不出去了。'],
+   solo:'1996年和2007年，两次招人的都是湖区设施管理公司。'
+  },
+  3:{
+   ad:'生发广告',headline:'记这么多人名，您怎么保住头发的？',
+   lines:['5诺拉·贝尔值夜班，诺尔·帕克写博客。您都分清了。','0冒昧问一句，您用的哪一款？','3人家用的调查笔记。'],
+   solo:'您分清了值夜班的诺拉·贝尔和写博客的诺尔·帕克。'
+  },
+  4:{
+   ad:'广告',headline:'今天这个位置，只登一个名字',name:'马修·里德',
+   lines:['5您找到了。负责调查保罗·米勒命案的警员就是他。','4名字再放大一点。广告费算我的。'],
+   solo:'您找到了负责调查保罗·米勒命案的警员马修·里德。'
+  },
+  5:{
+   ad:'广告',headline:'今天提前收摊',
+   lines:['5您连那盘监控录像带最后送给了谁都查出来了。','5艾伦·普莱斯。','3我还剩两句广告词呢。','5两封信也在等。咱们让让。'],
+   waiting:'5省下来吧。让他先看看微信。',
+   solo:'您查出那盘监控录像带最后送给了艾伦·普莱斯。'
+  },
+  7:{
+   ad:'同城交友广告',headline:'附近有五个人一直在等您。',
+   lines:['2我就说他会回来吧。','1你刚才每隔两秒就问我一次。','5……真好。','5您又能把我关掉了。']
+  }
+ },
  title:'附近有五个人想认识您！',body:'其实都是我。\n广告位太贵了，我们五家拼了一个。',
  yes:'认识一下',no:'不想认识',next:'下一句',skip:'跳过',close:'关闭',more:'聊聊',restore:'全部叫回来',quiet:'收起',context:'听听看',
  hello:'5您好！我是弹窗先生！|4初次见面，全场五折！|1我们没有东西可以卖给他。|4那就打个招呼，半价！',
@@ -36,6 +69,39 @@ export const zh={
 };
 export const en={
  names:['Hair','Left eye','Right eye','Smile','Bow tie','Mr. Pop-Up'],
+ results:{
+  done:'Investigation complete',firstFour:'First four answers verified',recovered:'Computer control restored',partial:'Checking in',
+  1:{
+   ad:'Dating ad',headline:'We finally made a match!',
+   lines:['2Churen and June Ward, meeting at Bluebird Photo!','1To look at a group photo.','2…What do I put where the heart goes?','5A check mark. For you. You figured it out.'],
+   solo:'Churen and June Ward arranged to meet at Bluebird Photo to look at a group photo.'
+  },
+  2:{
+   ad:'Optical ad',headline:'Your eye test results are in!',
+   lines:['11996 and 2007. Same employer both times. Lake District Facilities Management Company.','2Eleven years apart and you still spotted it?','5Pack up, folks. We’re not selling any glasses here.'],
+   solo:'Lake District Facilities Management Company was hiring in both 1996 and 2007.'
+  },
+  3:{
+   ad:'Hair growth ad',headline:'How do you keep all those names straight and still have hair?',
+   lines:['5Nora Bell worked nights. Noel Parker wrote the blog. You got both right.','0Can I ask what you use?','3The Casebook.'],
+   solo:'You identified Nora Bell as the night receptionist and Noel Parker as the blogger.'
+  },
+  4:{
+   ad:'Ad',headline:'Today, this space is for one name only',name:'Matthew Reed',
+   lines:['5You found the officer who investigated Paul Miller’s murder.','4Make his name a little bigger. I’ll pay for the space.'],
+   solo:'You found Matthew Reed, the officer who investigated Paul Miller’s murder.'
+  },
+  5:{
+   ad:'Ad',headline:'Closing early today',
+   lines:['5You traced the gas station tape to the last person it was sent to.','5Alan Price.','3I’ve still got two lines of ad copy.','5Two emails are waiting, too. Let’s make room.'],
+   waiting:'5Save them. Let’s give you a moment to check WeChat.',
+   solo:'You traced the gas station tape to Alan Price, the last person it was sent to.'
+  },
+  7:{
+   ad:'Dating ad',headline:'Five people nearby have been waiting for you.',
+   lines:['2I told you they’d come back.','1You asked me every two seconds.','5…What a relief.','5You can close me again.']
+  }
+ },
  title:'Five people nearby want to meet you!',body:'Actually, they’re all me.\nAd space costs a fortune. Five of us split the bill.',
  yes:'Say hello',no:'No thanks',next:'Next',skip:'Skip',close:'Close',more:'Chat',restore:'Bring everyone back',quiet:'Minimize',context:'Listen',
  hello:'5Hello! I’m Mr. Pop-Up!|4Half off everything for our first meeting!|1We have nothing to sell.|4Then say hello. Half price!',

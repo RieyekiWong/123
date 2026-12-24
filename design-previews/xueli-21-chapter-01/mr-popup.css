@@ -34,3 +34,47 @@
  .mr-popup.mr-interrupt{bottom:auto;top:0}
 }
 @media(max-width:500px){.mr-popup{right:12px;font-size:14px}.mr-row{gap:6px;padding:6px}}
+
+/* The five reviews use the mail window itself, on its original side of the desk. */
+html[data-mr-transitions]{--mr-width:clamp(366px,50vw - 236px,444px)}
+#chapter-mail-notice.mr-notice,.mr-popup.mr-return{
+ width:var(--mr-width);box-sizing:border-box;padding:4px;background:#d4d0c8;color:#182134;
+ border:2px outset #faf9f2;box-shadow:3px 4px #13253785;font:16px/1.38 Fusion,monospace;
+}
+#chapter-mail-notice.mr-notice header{
+ background:linear-gradient(90deg,#133a81,#147e9b);color:#fff;font-weight:bold;padding:4px 10px;
+}
+.mr-result{background:#fff9df;margin-top:4px;border:2px inset white;padding:10px 12px}
+.mr-status{color:#145b59;font-weight:bold;border-bottom:1px dashed #ae9673;padding-bottom:7px;white-space:pre-line}
+.mr-headline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:9px;color:#89222a;font-size:20px;font-weight:bold;line-height:1.25;text-wrap:balance}
+.mr-headline span{background:#ffda66;color:#552623;font-size:14px;padding:2px 6px}
+.mr-name{font-size:29px;color:#133a81;font-weight:bold;line-height:1.2;margin-top:6px}
+.mr-dialogue{display:flex;align-items:center;gap:12px;margin-top:9px}
+.mr-dialogue .mr-face{width:64px;height:64px}
+.mr-line b{color:#114889;margin-right:4px;white-space:nowrap}
+.mr-line+.mr-line{margin-top:4px}
+#chapter-mail-notice.mr-notice p{margin:7px 8px;color:#203542}
+#chapter-mail-notice.mr-notice button{font:inherit;padding:6px 11px}
+body.en .mr-result{line-height:1.24}
+body.en .mr-status{font-size:15px}
+
+/* Keep the interactive notebook alongside the notice, including panel mode. */
+body:has(#chapter-mail-notice.mr-notice:not([hidden])) #root .window:has(.window-title[data-app=casebook]){
+ margin-left:max(0px,calc(var(--mr-width) - 110px - max(0px,50vw - 726px)));
+}
+body:has(#chapter-mail-notice.mr-notice:not([hidden])) #root:has(.desktop-icon[data-app=viety]) .window:has(.window-title[data-app=casebook]){
+ margin-left:0;margin-right:max(0px,calc(var(--mr-width) + 16px - max(0px,50vw - 726px)));
+}
+body[data-site=xueli]:has(.desktop-icon[data-app=viety]):has(.notebook-panel) #chapter-mail-notice.mr-notice{
+ left:24px;right:auto;
+}
+@media(max-width:1210px){
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])) .police-installer{left:min(50%,calc(100% - 236px - var(--mr-width)))}
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])) .viety-installer,
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])):has(.notebook-panel) .police-installer{left:max(50%,calc(236px + var(--mr-width)))}
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])) #root .casebook{padding-inline:18px}
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])) #root .answer-fields{grid-template-columns:1fr}
+ #chapter-mail-notice.mr-notice,.mr-popup.mr-return{font-size:15px}
+ .mr-result{padding:8px}
+ .mr-headline{font-size:18px}
+}

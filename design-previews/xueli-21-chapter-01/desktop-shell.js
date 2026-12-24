@@ -22,7 +22,7 @@ export function restoreRemoteOpening(record,keys){
   if(!opening.queue.includes(REMOTE_OPENING_BATCH)){opening.queue.unshift(REMOTE_OPENING_BATCH);opening.remaining=650;}
 }
 
-export function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {} }) {
+export function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {}, chapterNotice }) {
   const host = document.querySelector('#wechat-host');
   const root = document.querySelector('#root');
   const tabs = document.querySelector('#workspace-tabs');
@@ -173,13 +173,30 @@ export function createWorkspace({ getState, persist, render, rememberScroll, ope
     const reminder = unreadChapters.find(([id]) => !dismissed.has(id));
     const generic = unreadChapters.length === 0 && latestIncoming && !messageDismissed && chat.unread(latestIncoming.room)>0;
     notice.hidden = (!reminder && !generic) || state.workspace === 'chat';
-    const noticeKey = `${state.lang}:${reminder?.[0]}:${snapshot.request}:${generic?latestIncoming.room:''}`;
+    const id=reminder?.[0];
+    const accepted=snapshot.request==='accepted';
+    const delivered=accepted&&snapshot.delivered.includes(CHAPTER_MAIL[id]?.batch);
+    const result=chapterNotice&&!notice.hidden&&id&&chapterVerified(state,id)?chapterNotice(id,delivered):null;
+    const noticeKey = `${state.lang}:${id}:${snapshot.request}:${generic?latestIncoming.room:''}:${result?.key??''}`;
     if (!notice.hidden && notice.dataset.key !== noticeKey) {
       notice.dataset.key = noticeKey;
-      if(generic){notice.innerHTML=`<strong>${esc(latestIncoming.name)}${t(' 发来一条新消息。',' sent a new message.')}</strong><p>${t('可以继续调查，稍后再查看。','You can keep investigating and read it later.')}</p><button data-read-incoming>${t('返回微信','Return to WeChat')}</button> <button data-keep-investigating>${t('继续调查','Keep investigating')}</button>`;} else {
-      const title = CHAPTER_MAIL[reminder[0]].title[state.lang];
-      notice.innerHTML = `<strong>${esc(title)}</strong><p>${snapshot.request === 'accepted' ? t('？？？发来了新的留言。回微信看看。', '？？？ has a new message. Check WeChat.') : t('微信有新的动态。回去查看。', 'There is something new in WeChat.')}</p><button data-open-chapter-mail>${t('查看微信留言 →', 'Read WeChat messages →')}</button> <button data-dismiss-chapter-mail>${t('稍后', 'Later')}</button>`;
-    }
+      notice.classList.toggle('mr-notice',!!result?.render);
+      if(generic){
+        notice.innerHTML=`<strong>${esc(latestIncoming.name)}${t(' 发来一条新消息。',' sent a new message.')}</strong><p>${t('可以继续调查，稍后再查看。','You can keep investigating and read it later.')}</p><button data-read-incoming>${t('返回微信','Return to WeChat')}</button> <button data-keep-investigating>${t('继续调查','Keep investigating')}</button>`;
+      }else{
+        const title=CHAPTER_MAIL[id].title[state.lang];
+        const ready=result?delivered:accepted;
+        const message=ready?t('？？？发来了新的留言。回微信看看。','？？？ has a new message. Check WeChat.'):t('微信有新的动态。回去查看。','There is something new in WeChat.');
+        // Delivery can finish while either action has keyboard focus. Update only
+        // the copy, keeping the original targets and delegated click handlers.
+        if(!result||!notice.querySelector('[data-open-chapter-mail]')){
+          notice.innerHTML='<strong></strong><p></p><button data-open-chapter-mail></button> <button data-dismiss-chapter-mail></button>';
+        }
+        notice.firstElementChild.outerHTML=result?.render?`<div>${result.render()}</div>`:`<strong>${esc(result?.attachment&&!ready?result.status:title)}</strong>`;
+        notice.querySelector('p').textContent=result?.render&&result.attachment&&ready?title:message;
+        notice.querySelector('[data-open-chapter-mail]').textContent=t('查看微信留言 →','Read WeChat messages →');
+        notice.querySelector('[data-dismiss-chapter-mail]').textContent=t('稍后','Later');
+      }
     }
     if(chapterSevenControlLocked(state))notice.hidden=true;
     // The final identity form uses the same right-hand notebook space as the

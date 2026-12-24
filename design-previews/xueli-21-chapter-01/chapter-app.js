@@ -602,7 +602,7 @@ function startWorkspace() {
   state.introSeen = true; persist();
   if(introReplay){const url=new URL(location.href);url.searchParams.delete('intro');history.replaceState(null,'',url.pathname+url.search+url.hash);}
   document.querySelector('#workspace-tabs').hidden=false;
-  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, openWebsite:goWebsite, installPolice:openPolice, notify: desktopClick.notify });
+  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, openWebsite:goWebsite, installPolice:openPolice, notify: desktopClick.notify, chapterNotice:popup.chapterNotice });
   render();
 }
 function startIntro() {
@@ -617,7 +617,10 @@ function startIntro() {
   announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';investigationGuide?.sync();chapterSevenUI?.sync();musicControls.sync();
   playIntro({lang:state.lang,onFirstText:()=>music.restart(),onLanguageChange(lang){state.lang=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';persist();musicControls.sync();},onFinish(){desktopClick.notify();startWorkspace();}});
 }
-const popup=createPopup(()=>state,unlockedChapter,SAVE_KEY);
+const popup=createPopup(()=>state,unlockedChapter,SAVE_KEY,{
+ transitions:document.documentElement.hasAttribute('data-mr-transitions'),
+ reconnected:()=>chapterSevenControlRestored(state)&&workspace?.storyDelivered('xueli.chapter-08-reconnect')
+});
 createStartMenu({music,popup,getState:()=>state,
   onLanguageChange(lang){state.lang=lang;persist();musicControls.sync();},
   onSoundChange(enabled){state.clickSound=enabled;persist();},

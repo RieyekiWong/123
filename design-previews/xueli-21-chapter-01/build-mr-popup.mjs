@@ -28,6 +28,7 @@ function seed(keys,prefix){
 runtime='"use strict";\n('+seed.toString()+')('+JSON.stringify(keys)+','+JSON.stringify(prefix)+');\n'+runtime;
 html=html.slice(0,match.index+8)+runtime+html.slice(match.index+8+match[1].length);
 html=html.replace(/script-src 'sha256-[^']+'/,()=> "script-src 'sha256-"+createHash('sha256').update(runtime).digest('base64')+"'")
+ .replace('<html lang="zh-Hans">','<html lang="zh-Hans" data-mr-transitions>')
  .replace('property="og:title" content="雪梨镇"','property="og:title" content="雪梨镇 · 弹窗先生试玩版"')
  .replace('property="og:description" content="雪梨镇"','property="og:description" content="附近有五个人想认识您！打开旧电脑，开始八章调查。"');
 writeFileSync(target,html);

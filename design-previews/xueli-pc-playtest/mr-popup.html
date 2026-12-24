@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="zh-Hans">
+<html lang="zh-Hans" data-mr-transitions>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RprJP4GBvb9m3YhX2IfgHxa8ZWnrnrzxhZ41VaQrljA='; style-src 'sha256-Jl4cy9V9nhBoRXX2ooCJ4RB1ihm737mostIa+1nFkqs=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-P2k7uZG1AnVaYAviateRssP1B/YwgiHqyqPvkpzqFYc='; style-src 'sha256-VreCohQ5r24ctMpuO4wO97IsPhYONwlxkYv4323L1I0=' 'unsafe-hashes'; font-src data:; img-src data:; media-src 'self' data:; connect-src https://damp-rain-a5a6.ywang254.workers.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="description" content="雪梨镇">
   <meta property="og:type" content="website">
   <meta property="og:title" content="雪梨镇 · 弹窗先生试玩版">
@@ -1713,6 +1713,50 @@ body.start-pending {background:#2b7778;}
  .mr-popup.mr-interrupt{bottom:auto;top:0}
 }
 @media(max-width:500px){.mr-popup{right:12px;font-size:14px}.mr-row{gap:6px;padding:6px}}
+
+/* The five reviews use the mail window itself, on its original side of the desk. */
+html[data-mr-transitions]{--mr-width:clamp(366px,50vw - 236px,444px)}
+#chapter-mail-notice.mr-notice,.mr-popup.mr-return{
+ width:var(--mr-width);box-sizing:border-box;padding:4px;background:#d4d0c8;color:#182134;
+ border:2px outset #faf9f2;box-shadow:3px 4px #13253785;font:16px/1.38 Fusion,monospace;
+}
+#chapter-mail-notice.mr-notice header{
+ background:linear-gradient(90deg,#133a81,#147e9b);color:#fff;font-weight:bold;padding:4px 10px;
+}
+.mr-result{background:#fff9df;margin-top:4px;border:2px inset white;padding:10px 12px}
+.mr-status{color:#145b59;font-weight:bold;border-bottom:1px dashed #ae9673;padding-bottom:7px;white-space:pre-line}
+.mr-headline{display:flex;flex-wrap:wrap;align-items:center;gap:4px 9px;margin-top:9px;color:#89222a;font-size:20px;font-weight:bold;line-height:1.25;text-wrap:balance}
+.mr-headline span{background:#ffda66;color:#552623;font-size:14px;padding:2px 6px}
+.mr-name{font-size:29px;color:#133a81;font-weight:bold;line-height:1.2;margin-top:6px}
+.mr-dialogue{display:flex;align-items:center;gap:12px;margin-top:9px}
+.mr-dialogue .mr-face{width:64px;height:64px}
+.mr-line b{color:#114889;margin-right:4px;white-space:nowrap}
+.mr-line+.mr-line{margin-top:4px}
+#chapter-mail-notice.mr-notice p{margin:7px 8px;color:#203542}
+#chapter-mail-notice.mr-notice button{font:inherit;padding:6px 11px}
+body.en .mr-result{line-height:1.24}
+body.en .mr-status{font-size:15px}
+
+/* Keep the interactive notebook alongside the notice, including panel mode. */
+body:has(#chapter-mail-notice.mr-notice:not([hidden])) #root .window:has(.window-title[data-app=casebook]){
+ margin-left:max(0px,calc(var(--mr-width) - 110px - max(0px,50vw - 726px)));
+}
+body:has(#chapter-mail-notice.mr-notice:not([hidden])) #root:has(.desktop-icon[data-app=viety]) .window:has(.window-title[data-app=casebook]){
+ margin-left:0;margin-right:max(0px,calc(var(--mr-width) + 16px - max(0px,50vw - 726px)));
+}
+body[data-site=xueli]:has(.desktop-icon[data-app=viety]):has(.notebook-panel) #chapter-mail-notice.mr-notice{
+ left:24px;right:auto;
+}
+@media(max-width:1210px){
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])) .police-installer{left:min(50%,calc(100% - 236px - var(--mr-width)))}
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])) .viety-installer,
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])):has(.notebook-panel) .police-installer{left:max(50%,calc(236px + var(--mr-width)))}
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])) #root .casebook{padding-inline:18px}
+ body:has(#chapter-mail-notice.mr-notice:not([hidden])) #root .answer-fields{grid-template-columns:1fr}
+ #chapter-mail-notice.mr-notice,.mr-popup.mr-return{font-size:15px}
+ .mr-result{padding:8px}
+ .mr-headline{font-size:18px}
+}
 </style>
 </head>
 <body class="start-pending">
@@ -15285,7 +15329,7 @@ function restoreRemoteOpening(record,keys){
   if(!opening.queue.includes(REMOTE_OPENING_BATCH)){opening.queue.unshift(REMOTE_OPENING_BATCH);opening.remaining=650;}
 }
 
-function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {} }) {
+function createWorkspace({ getState, persist, render, rememberScroll, openSource, openWebsite, installPolice, notify = () => {}, chapterNotice }) {
   const host = document.querySelector('#wechat-host');
   const root = document.querySelector('#root');
   const tabs = document.querySelector('#workspace-tabs');
@@ -15436,13 +15480,30 @@ function createWorkspace({ getState, persist, render, rememberScroll, openSource
     const reminder = unreadChapters.find(([id]) => !dismissed.has(id));
     const generic = unreadChapters.length === 0 && latestIncoming && !messageDismissed && chat.unread(latestIncoming.room)>0;
     notice.hidden = (!reminder && !generic) || state.workspace === 'chat';
-    const noticeKey = `${state.lang}:${reminder?.[0]}:${snapshot.request}:${generic?latestIncoming.room:''}`;
+    const id=reminder?.[0];
+    const accepted=snapshot.request==='accepted';
+    const delivered=accepted&&snapshot.delivered.includes(CHAPTER_MAIL[id]?.batch);
+    const result=chapterNotice&&!notice.hidden&&id&&chapterVerified(state,id)?chapterNotice(id,delivered):null;
+    const noticeKey = `${state.lang}:${id}:${snapshot.request}:${generic?latestIncoming.room:''}:${result?.key??''}`;
     if (!notice.hidden && notice.dataset.key !== noticeKey) {
       notice.dataset.key = noticeKey;
-      if(generic){notice.innerHTML=`<strong>${esc(latestIncoming.name)}${t(' 发来一条新消息。',' sent a new message.')}</strong><p>${t('可以继续调查，稍后再查看。','You can keep investigating and read it later.')}</p><button data-read-incoming>${t('返回微信','Return to WeChat')}</button> <button data-keep-investigating>${t('继续调查','Keep investigating')}</button>`;} else {
-      const title = CHAPTER_MAIL[reminder[0]].title[state.lang];
-      notice.innerHTML = `<strong>${esc(title)}</strong><p>${snapshot.request === 'accepted' ? t('？？？发来了新的留言。回微信看看。', '？？？ has a new message. Check WeChat.') : t('微信有新的动态。回去查看。', 'There is something new in WeChat.')}</p><button data-open-chapter-mail>${t('查看微信留言 →', 'Read WeChat messages →')}</button> <button data-dismiss-chapter-mail>${t('稍后', 'Later')}</button>`;
-    }
+      notice.classList.toggle('mr-notice',!!result?.render);
+      if(generic){
+        notice.innerHTML=`<strong>${esc(latestIncoming.name)}${t(' 发来一条新消息。',' sent a new message.')}</strong><p>${t('可以继续调查，稍后再查看。','You can keep investigating and read it later.')}</p><button data-read-incoming>${t('返回微信','Return to WeChat')}</button> <button data-keep-investigating>${t('继续调查','Keep investigating')}</button>`;
+      }else{
+        const title=CHAPTER_MAIL[id].title[state.lang];
+        const ready=result?delivered:accepted;
+        const message=ready?t('？？？发来了新的留言。回微信看看。','？？？ has a new message. Check WeChat.'):t('微信有新的动态。回去查看。','There is something new in WeChat.');
+        // Delivery can finish while either action has keyboard focus. Update only
+        // the copy, keeping the original targets and delegated click handlers.
+        if(!result||!notice.querySelector('[data-open-chapter-mail]')){
+          notice.innerHTML='<strong></strong><p></p><button data-open-chapter-mail></button> <button data-dismiss-chapter-mail></button>';
+        }
+        notice.firstElementChild.outerHTML=result?.render?`<div>${result.render()}</div>`:`<strong>${esc(result?.attachment&&!ready?result.status:title)}</strong>`;
+        notice.querySelector('p').textContent=result?.render&&result.attachment&&ready?title:message;
+        notice.querySelector('[data-open-chapter-mail]').textContent=t('查看微信留言 →','Read WeChat messages →');
+        notice.querySelector('[data-dismiss-chapter-mail]').textContent=t('稍后','Later');
+      }
     }
     if(chapterSevenControlLocked(state))notice.hidden=true;
     // The final identity form uses the same right-hand notebook space as the
@@ -15840,6 +15901,39 @@ const xueliModule62=(()=>{
 // Speaker prefix: 0 hair, 1 optics, 2 dating, 3 dental, 4 coupon, 5 ensemble.
 const zh={
  names:['头发','左眼','右眼','嘴巴','领结','弹窗先生'],
+ results:{
+  done:'调查完成',firstFour:'前四题已核对',recovered:'已夺回电脑',partial:'老客户回访',
+  1:{
+   ad:'同城交友广告',headline:'恭喜！本店终于撮合成了一对！',
+   lines:['2王楚人和朱恩·沃德，约在青鸟照相馆！','1人家约的是看合影。','2……那这颗爱心换成什么？','5换个对勾。给您，这事是您查出来的。'],
+   solo:'王楚人和朱恩·沃德约在青鸟照相馆看合影。'
+  },
+  2:{
+   ad:'桦树街眼镜行广告',headline:'您的验光结果出来了！',
+   lines:['11996年，2007年。两次招人的都是湖区设施管理公司。','2隔了十一年，您都能认出来？','5走吧。这副眼镜卖不出去了。'],
+   solo:'1996年和2007年，两次招人的都是湖区设施管理公司。'
+  },
+  3:{
+   ad:'生发广告',headline:'记这么多人名，您怎么保住头发的？',
+   lines:['5诺拉·贝尔值夜班，诺尔·帕克写博客。您都分清了。','0冒昧问一句，您用的哪一款？','3人家用的调查笔记。'],
+   solo:'您分清了值夜班的诺拉·贝尔和写博客的诺尔·帕克。'
+  },
+  4:{
+   ad:'广告',headline:'今天这个位置，只登一个名字',name:'马修·里德',
+   lines:['5您找到了。负责调查保罗·米勒命案的警员就是他。','4名字再放大一点。广告费算我的。'],
+   solo:'您找到了负责调查保罗·米勒命案的警员马修·里德。'
+  },
+  5:{
+   ad:'广告',headline:'今天提前收摊',
+   lines:['5您连那盘监控录像带最后送给了谁都查出来了。','5艾伦·普莱斯。','3我还剩两句广告词呢。','5两封信也在等。咱们让让。'],
+   waiting:'5省下来吧。让他先看看微信。',
+   solo:'您查出那盘监控录像带最后送给了艾伦·普莱斯。'
+  },
+  7:{
+   ad:'同城交友广告',headline:'附近有五个人一直在等您。',
+   lines:['2我就说他会回来吧。','1你刚才每隔两秒就问我一次。','5……真好。','5您又能把我关掉了。']
+  }
+ },
  title:'附近有五个人想认识您！',body:'其实都是我。\n广告位太贵了，我们五家拼了一个。',
  yes:'认识一下',no:'不想认识',next:'下一句',skip:'跳过',close:'关闭',more:'聊聊',restore:'全部叫回来',quiet:'收起',context:'听听看',
  hello:'5您好！我是弹窗先生！|4初次见面，全场五折！|1我们没有东西可以卖给他。|4那就打个招呼，半价！',
@@ -15875,6 +15969,39 @@ const zh={
 };
 const en={
  names:['Hair','Left eye','Right eye','Smile','Bow tie','Mr. Pop-Up'],
+ results:{
+  done:'Investigation complete',firstFour:'First four answers verified',recovered:'Computer control restored',partial:'Checking in',
+  1:{
+   ad:'Dating ad',headline:'We finally made a match!',
+   lines:['2Churen and June Ward, meeting at Bluebird Photo!','1To look at a group photo.','2…What do I put where the heart goes?','5A check mark. For you. You figured it out.'],
+   solo:'Churen and June Ward arranged to meet at Bluebird Photo to look at a group photo.'
+  },
+  2:{
+   ad:'Optical ad',headline:'Your eye test results are in!',
+   lines:['11996 and 2007. Same employer both times. Lake District Facilities Management Company.','2Eleven years apart and you still spotted it?','5Pack up, folks. We’re not selling any glasses here.'],
+   solo:'Lake District Facilities Management Company was hiring in both 1996 and 2007.'
+  },
+  3:{
+   ad:'Hair growth ad',headline:'How do you keep all those names straight and still have hair?',
+   lines:['5Nora Bell worked nights. Noel Parker wrote the blog. You got both right.','0Can I ask what you use?','3The Casebook.'],
+   solo:'You identified Nora Bell as the night receptionist and Noel Parker as the blogger.'
+  },
+  4:{
+   ad:'Ad',headline:'Today, this space is for one name only',name:'Matthew Reed',
+   lines:['5You found the officer who investigated Paul Miller’s murder.','4Make his name a little bigger. I’ll pay for the space.'],
+   solo:'You found Matthew Reed, the officer who investigated Paul Miller’s murder.'
+  },
+  5:{
+   ad:'Ad',headline:'Closing early today',
+   lines:['5You traced the gas station tape to the last person it was sent to.','5Alan Price.','3I’ve still got two lines of ad copy.','5Two emails are waiting, too. Let’s make room.'],
+   waiting:'5Save them. Let’s give you a moment to check WeChat.',
+   solo:'You traced the gas station tape to Alan Price, the last person it was sent to.'
+  },
+  7:{
+   ad:'Dating ad',headline:'Five people nearby have been waiting for you.',
+   lines:['2I told you they’d come back.','1You asked me every two seconds.','5…What a relief.','5You can close me again.']
+  }
+ },
  title:'Five people nearby want to meet you!',body:'Actually, they’re all me.\nAd space costs a fortune. Five of us split the bill.',
  yes:'Say hello',no:'No thanks',next:'Next',skip:'Skip',close:'Close',more:'Chat',restore:'Bring everyone back',quiet:'Minimize',context:'Listen',
  hello:'5Hello! I’m Mr. Pop-Up!|4Half off everything for our first meeting!|1We have nothing to sell.|4Then say hello. Half price!',
@@ -15926,6 +16053,16 @@ const rules={
  ]
 };
 const interval=()=>rules.check[0]+Math.random()*(rules.check[1]-rules.check[0]);
+// Mail IDs describe the incoming message, not necessarily the case just reviewed.
+const resultChapters={'chapter-01':1,'chapter-02':2,'chapter-03':3,'chapter-05':4,'chapter-06-opening':5};
+function resultCopy(m,results,chapter,delivered){
+ const script=results[chapter];
+ if(!script||!m.enabled||!m.ads||m.off.length===5)return null;
+ if(chapter===7&&m.off.length)return {headline:results.partial,lines:script.lines.slice(-2)};
+ if(script.lines.some(line=>m.off.includes(+line[0])))return {lines:['5'+script.solo]};
+ if(script.waiting&&!delivered)return {...script,lines:[...script.lines.slice(0,-1),script.waiting]};
+ return script;
+}
 function initial(){return {enabled:true,ads:true,seen:[],off:[],seconds:0,next:rules.first,hold:0,
   closed:0,opens:0,visits:{},lastProgress:0,stage:0,since:0,met:false,declined:false};}
 function noteClose(m){
@@ -15935,7 +16072,7 @@ function noteClose(m){
  else if(m.closed===2)m.pending='fastClose';
  m.reopen=true;
 }
-function observe(m,action,value){
+function observe(m,action,value,transitions=false){
  if(!m.enabled||m.stage>=7)return;
  if(action==='read'){
   m.visits[value]=(m.visits[value]||0)+1;
@@ -15950,7 +16087,7 @@ function observe(m,action,value){
  }
  if(action==='notes'&&value>=rules.notes)m.pending='notes';
  if(action==='answer'){
-  if(value){m.lastProgress=m.seconds;m.pending=m.seconds-m.since<rules.quick?'quick':'right';}
+  if(value){m.lastProgress=m.seconds;m.pending=transitions?null:m.seconds-m.since<rules.quick?'quick':'right';}
   else m.pending='wrong';
  }
  if(action==='personMismatch')m.pending='guess';
@@ -15981,18 +16118,19 @@ function choose(m,manual,idle){
  return pool[Math.floor(Math.random()*pool.length)]||(manual?'together':undefined);
 }
 
-return {rules,interval,initial,noteClose,observe,observation,choose};
+return {rules,interval,resultChapters,resultCopy,initial,noteClose,observe,observation,choose};
 })();
 const xueliModule61=(()=>{
 const {zh,en}=xueliModule62;
-const {rules,initial,observe,noteClose,interval,choose,observation}=xueliModule63;
+const {rules,initial,observe,noteClose,interval,choose,observation,resultChapters,resultCopy}=xueliModule63;
+const {chapterLabel}=xueliModule10;
 const sprites=['01-hair','02-optics','03-dating','04-dental','05-coupon','06-pointer'];
 const corners=[[47,0],[25,14],[51,16],[44,36],[57,46]];
 function image(name){
  const file='art/mr-popup/'+name+'.png';
  return globalThis.XueliAssets?.[file]||file;
 }
-function createPopup(getState,chapter,saveKey){
+function createPopup(getState,chapter,saveKey,{transitions=false,reconnected}={}){
  const key=saveKey+':mr-popup:1';
  let m=initial();
  try{
@@ -16005,6 +16143,10 @@ function createPopup(getState,chapter,saveKey){
    if(!Array.isArray(m.recent))m.recent=[];
   }
  }catch{}
+ if(transitions){
+  m.finished=false;
+  if(['solved','quick','right'].includes(m.pending))m.pending=null;
+ }
  const save=()=>{try{localStorage.setItem(key,JSON.stringify(m));}catch{}};
  const box=document.createElement('aside'),dock=document.createElement('button');
  box.className='mr-popup';box.hidden=true;box.setAttribute('role','region');
@@ -16013,7 +16155,9 @@ function createPopup(getState,chapter,saveKey){
  let current='',index=0,elapsed=0,manual=false,idle=0,pressed=false,lang='',last=performance.now(),blink=0;
  const copy=()=>getState().lang==='en'?en:zh;
  const active=i=>i===5||!m.off.includes(i);
- const lines=()=>current==='invite'?[]:copy()[current].split('|').filter(s=>active(+s[0]));
+ const returning=()=>transitions&&current==='c8';
+ const reporting=()=>transitions&&!!document.querySelector('#chapter-mail-notice.mr-notice:not([hidden])');
+ const lines=()=>current==='invite'||returning()?[]:copy()[current].split('|').filter(s=>active(+s[0]));
  function portrait(small=false,speaker=5){
   const c=copy();
   return '<span class="mr-face">'+sprites.map((name,i)=>{
@@ -16022,6 +16166,31 @@ function createPopup(getState,chapter,saveKey){
    const cross=small||i===5||current==='c7'?'':'<button class="mr-x mr-x'+i+'" data-part="'+i+'" title="'+c.close+' '+c.names[i]+'" aria-label="'+c.close+' '+c.names[i]+'"></button>';
    return '<img alt="" class="'+(speaker===i?'mr-speaking':'')+'" data-frame="'+i+'" src="'+image(name)+'">'+cross;
   }).join('')+'</span>';
+ }
+ function resultStatus(number){
+  const {results}=copy(),lang=getState().lang,label=chapterLabel(number,lang);
+  const status=number===2?results.firstFour:number===7?results.recovered:results.done;
+  return lang==='en'?label+'\n'+status:label.replace('：','《')+'》'+status;
+ }
+ // Only authored, localized copy and the existing sprite layers enter this markup.
+ function resultBody(number,script){
+  const c=copy();
+  const heading=script.headline?'<div class="mr-headline">'+(script.ad?'<span>'+script.ad+'</span> ':'')+'<b>'+script.headline+'</b></div>':'';
+  const name=script.name?'<div class="mr-name">'+script.name+'</div>':'';
+  const voices=script.lines.map(line=>'<div class="mr-line"><b>'+c.names[+line[0]]+'</b> '+line.slice(1)+'</div>').join('');
+  return '<div class="mr-result"><div class="mr-status">✓ '+resultStatus(number)+'</div>'+heading+name+
+   '<div class="mr-dialogue">'+portrait(true)+'<div>'+voices+'</div></div></div>';
+ }
+ function chapterNotice(id,delivered){
+  const number=resultChapters[id],s=getState();
+  if(!number||chapter(s)>=7)return;
+  const script=resultCopy(m,copy().results,number,delivered);
+  return {
+   key:(script?m.off.join(','):'plain')+':'+delivered,
+   attachment:number===4||number===5,
+   status:resultStatus(number),
+   render:script?()=>'<header>'+copy().names[5]+'</header>'+resultBody(number,script):null
+  };
  }
  function syncDock(){
   const c=copy(),slot=document.querySelector('#root .task-label');
@@ -16040,6 +16209,12 @@ function createPopup(getState,chapter,saveKey){
   box.setAttribute('aria-label',title);
   const context=manual&&m.ads&&observation(m,getState().read);
   const button=(id,label)=>'<button data-mr="'+id+'">'+label+'</button>';
+  if(returning()){
+   box.innerHTML='<header><strong>'+title+'</strong>'+button('close','×')+'</header>'+
+    resultBody(7,resultCopy(m,c.results,7,true))+'<footer>'+button('close',c.quiet)+'</footer>';
+   box.querySelector('header button').setAttribute('aria-label',c.close);
+   box.hidden=false;syncDock();return;
+  }
   const controls=intro?button('yes',c.yes)+button('no',c.no):
    (index+1<lines().length?button('next',c.next)+button('skip',c.skip):button('close',c.quiet))+
    (manual&&m.stage<7?button('more',c.more):'')+(context?button('context',c.context):'')+
@@ -16058,10 +16233,16 @@ function createPopup(getState,chapter,saveKey){
   if(user&&(!manual||current==='invite')&&m.stage<=4)noteClose(m);
   else if(m.stage<7)m.hold=Math.max(m.hold,m.seconds+rules.cooldown);
   if(current==='c7')box.classList.remove('mr-interrupt');
+  box.classList.remove('mr-return');
   box.hidden=true;box.replaceChildren();current='';manual=false;save();
  }
  function show(id,byHand=false){
   if(!id)return;
+  if(transitions&&id==='c8'){
+   const s=getState();
+   if(!m.ads||!m.enabled||m.off.length===5||m.seen.includes('c8')||document.hidden||
+      s.workspace!=='computer'||!s.remoteConnected||!safeDesktop(s)||!reconnected())return;
+  }
   current=id;index=elapsed=0;manual=byHand;
   if(id==='invite')m.met=true;
   if(id==='hello'){m.declined=false;m.closed=0;}
@@ -16071,7 +16252,8 @@ function createPopup(getState,chapter,saveKey){
   if(id==='solved')m.finished=false;
   if(id==='invite'&&byHand)m.opens=0;
   if(!m.seen.includes(id))m.seen.push(id);
-  if(id!=='invite'&&!lines().length){hide();return;}
+  if(id!=='invite'&&!returning()&&!lines().length){hide();return;}
+  box.classList.toggle('mr-return',returning());
   const interrupt=id==='c7';
   box.classList.toggle('mr-interrupt',interrupt);
   (interrupt?document.querySelector('.chapter-seven-invitation'):document.body).append(box);
@@ -16084,6 +16266,7 @@ function createPopup(getState,chapter,saveKey){
  dock.onclick=()=>{
   if(current){hide(true);return;}
   if(!m.enabled||m.stage===7||getState().chapterEight.letterRead)return;
+  if(reporting())return;
   if(m.off.length===5){m.off=[];syncDock();}
   if(m.met&&(!m.declined||m.seen.includes('back')))m.opens++;
   show(choose(m,true,idle),true);
@@ -16115,15 +16298,22 @@ function createPopup(getState,chapter,saveKey){
   const s=getState(),n=chapter(s);
   if(n!==m.stage){
    hide();
-   if(m.stage&&n>m.stage&&n<=4)m.finished=true;
+   if(!transitions&&m.stage&&n>m.stage&&n<=4)m.finished=true;
    m.since=m.lastProgress=m.seconds;m.stage=n;
    if(n>=5)m.pending=null;
    save();
   }
   syncDock();
+  if(current&&n<7&&reporting())hide();
+  if(returning()&&s.chapterEight.letterRead)hide();
   if(current&&lang!==s.lang)paint();
   if(current&&s.workspace!=='computer')hide();
   if(current==='c7'&&!box.isConnected)document.querySelector('.chapter-seven-invitation')?.append(box);
+ }
+ function safeDesktop(s){
+  return s.app==='desktop'&&!s.notebookOpen&&!s.clippingsOpen&&!s.vietyInstall.open&&!s.policeInstall.open&&
+   !s.chapterEight.letterRead&&!s.chapterEight.decision&&!pressed&&!document.querySelector('dialog[open],.investigation-guide:not([hidden]),#chapter-mail-notice:not([hidden]),[aria-modal=true]:not([hidden]):not(.chapter-seven-invitation)')&&
+   !document.activeElement?.matches('input,textarea,select,[contenteditable=true]')&&!window.getSelection()?.toString();
  }
  function tick(){
   const now=performance.now(),dt=Math.min(1,(now-last)/1000);last=now;
@@ -16140,12 +16330,10 @@ function createPopup(getState,chapter,saveKey){
   }
   const before=m.seconds;m.seconds+=dt;idle+=dt;
   if(Math.floor(before/10)!==Math.floor(m.seconds/10))save();
-  const safe=s.app==='desktop'&&!s.notebookOpen&&!s.clippingsOpen&&!s.vietyInstall.open&&!s.policeInstall.open&&
-   !s.chapterEight.letterRead&&!s.chapterEight.decision&&!pressed&&!document.querySelector('dialog[open],.investigation-guide:not([hidden]),#chapter-mail-notice:not([hidden]),[aria-modal=true]:not([hidden]):not(.chapter-seven-invitation)')&&
-   !document.activeElement?.matches('input,textarea,select,[contenteditable=true]')&&!window.getSelection()?.toString();
+  const safe=safeDesktop(s);
   if(current){
    if(pressed)return;
-   if(!safe&&!manual&&m.stage!==7){hide();return;}
+   if(!safe&&(!manual||returning())&&m.stage!==7){hide();return;}
    blink=(blink+1)%19;
    const speaking=lines()[index]?.[0];
    for(const img of box.querySelectorAll('[data-frame]')){
@@ -16160,14 +16348,16 @@ function createPopup(getState,chapter,saveKey){
    else if(!manual&&elapsed>=(current==='invite'?rules.invite:rules.linger)&&(m.stage===7||!box.matches(':hover,:focus-within')))hide();
    return;
   }
-  if(pressed||!safe||m.stage===7||idle<rules.quiet||innerWidth<360||innerHeight<400)return;
+  if(pressed||!safe||m.stage===7||innerWidth<360||innerHeight<400)return;
+  if(transitions&&m.stage===8){if(!m.seen.includes('c8'))show('c8');return;}
+  if(idle<rules.quiet)return;
   if(m.stage!==8&&(m.seconds<m.next||m.seconds<m.hold))return;
   if(m.stage===8&&m.seen.includes('c8'))return;
   m.next=m.seconds+interval();show(choose(m,false,idle));
  }
  window.addEventListener('pagehide',save);
  setInterval(tick,rules.tick);
- return {sync,observe(action,value){observe(m,action,value);save();},
+ return {sync,chapterNotice:transitions?chapterNotice:null,observe(action,value){observe(m,action,value,transitions);save();},
   settings:()=>m,toggle(k){m[k]=!m[k];hide();save();},
   reset(){hide();m={...initial(),enabled:m.enabled,ads:m.ads};save();sync();}};
 }
@@ -16779,7 +16969,7 @@ function startWorkspace() {
   state.introSeen = true; persist();
   if(introReplay){const url=new URL(location.href);url.searchParams.delete('intro');history.replaceState(null,'',url.pathname+url.search+url.hash);}
   document.querySelector('#workspace-tabs').hidden=false;
-  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, openWebsite:goWebsite, installPolice:openPolice, notify: desktopClick.notify });
+  if(!workspace)workspace = createWorkspace({ getState: () => state, persist, render, rememberScroll, openSource: goDocument, openWebsite:goWebsite, installPolice:openPolice, notify: desktopClick.notify, chapterNotice:popup.chapterNotice });
   render();
 }
 function startIntro() {
@@ -16794,7 +16984,10 @@ function startIntro() {
   announcement.textContent='';document.body.className='intro-pending';document.body.dataset.site='intro';investigationGuide?.sync();chapterSevenUI?.sync();musicControls.sync();
   playIntro({lang:state.lang,onFirstText:()=>music.restart(),onLanguageChange(lang){state.lang=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';persist();musicControls.sync();},onFinish(){desktopClick.notify();startWorkspace();}});
 }
-const popup=createPopup(()=>state,unlockedChapter,SAVE_KEY);
+const popup=createPopup(()=>state,unlockedChapter,SAVE_KEY,{
+ transitions:document.documentElement.hasAttribute('data-mr-transitions'),
+ reconnected:()=>chapterSevenControlRestored(state)&&workspace?.storyDelivered('xueli.chapter-08-reconnect')
+});
 createStartMenu({music,popup,getState:()=>state,
   onLanguageChange(lang){state.lang=lang;persist();musicControls.sync();},
   onSoundChange(enabled){state.clickSound=enabled;persist();},
