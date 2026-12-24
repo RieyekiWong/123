@@ -1,7 +1,49 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {initial,choose,observe,observation,noteClose,interval,rules} from './mr-popup-rules.js';
+import {initial,choose,observe,observation,noteClose,interval,rules,resultChapters,resultCopy} from './mr-popup-rules.js';
 import {zh,en} from './mr-popup-copy.js';
+import {CHAPTER_MAIL} from './chapter-mail.js';
+
+test('Only five review notices get an ad, plus the separate recovery scene',()=>{
+ assert.deepEqual(Object.keys(CHAPTER_MAIL).filter(id=>resultChapters[id]).map(id=>[id,resultChapters[id]]),
+  [['chapter-01',1],['chapter-02',2],['chapter-03',3],['chapter-05',4],['chapter-06-opening',5]]);
+ for(const chapter of [1,2,3,4,5,7]){
+  const speakers=c=>c.results[chapter].lines.map(line=>line[0]);
+  assert.deepEqual(speakers(zh),speakers(en));
+  for(const copy of [zh,en]){
+   const m=initial(),script=resultCopy(m,copy.results,chapter,true);
+   assert.ok(script.lines.length>=2&&script.lines.length<=4);
+   for(const opts of [{ads:false},{enabled:false},{off:[0,1,2,3,4]}]){
+    assert.equal(resultCopy({...m,...opts},copy.results,chapter,true),null);
+   }
+   for(let part=0;part<5;part++){
+    const partial=resultCopy({...m,off:[part]},copy.results,chapter,true);
+    if(chapter===7){
+     assert.equal(partial.headline,copy.results.partial);
+     assert.deepEqual(partial.lines,script.lines.slice(-2));
+    }else if(speakers(copy).includes(String(part))){
+     assert.deepEqual(partial.lines,['5'+script.solo]);
+     assert.ok(script.solo);
+    }else assert.equal(partial,script);
+   }
+  }
+ }
+ for(const chapter of [6,8])assert.equal(resultCopy(initial(),zh.results,chapter,true),null);
+});
+test('Mail is only mentioned after delivery and no second celebration is queued',()=>{
+ const m={...initial(),stage:2,met:true};
+ for(const copy of [zh,en]){
+  const result=delivered=>resultCopy(m,copy.results,5,delivered).lines.at(-1);
+  assert.match(result(false),/省下来吧|Save them/);
+  assert.match(result(true),/两封信|Two emails/);
+ }
+ for(const seconds of [1,120]){
+  m.seconds=seconds;observe(m,'answer',true,true);
+  assert.equal(m.pending,null);assert.equal(m.lastProgress,seconds);
+  assert.equal(choose(m,false,0),'c2');
+ }
+ observe(m,'answer',false,true);assert.equal(m.pending,'wrong');
+});
 
 test('Translations keep every voice and every beat',()=>{
  assert.deepEqual(Object.keys(zh).sort(),Object.keys(en).sort());
